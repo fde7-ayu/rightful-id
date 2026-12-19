@@ -29,6 +29,12 @@ export const config = {
   get redirectUri(): string {
     return required("OIDC_REDIRECT_URI", "https://my.rightfulstack.com/callback");
   },
+  /** Public origin of this portal (scheme + host), derived from OIDC_REDIRECT_URI.
+   *  Railway containers see Host: 0.0.0.0:8080, so request.url.origin is unusable
+   *  for building absolute redirects — always use this instead. */
+  get publicOrigin(): string {
+    return new URL(config.redirectUri).origin;
+  },
   get port(): number {
     return Number(process.env.PORT ?? 3000);
   },
