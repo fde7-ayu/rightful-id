@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm nx run @zitadel/docs:build",
+  "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
+  "framework": "nextjs",
+  "github": {
+    "enabled": true
+  },
+  "cleanUrls": true
+}
