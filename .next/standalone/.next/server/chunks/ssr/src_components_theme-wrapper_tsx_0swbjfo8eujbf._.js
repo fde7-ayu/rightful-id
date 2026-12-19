@@ -1,0 +1,10 @@
+module.exports=[3129,a=>{"use strict";var b=a.i(31418),c=a.i(84962),d=a.i(15640),e=a.i(80826),f=a.i(24387);a.s(["ThemeWrapper",0,({children:a,branding:g})=>{let{setTheme:h}=(0,d.i)();return(0,e.useLayoutEffect)(()=>{let a="zitadel-custom-font";if(g?.fontUrl){let b;try{b=new URL(g.fontUrl).href}catch{return}let c=document.getElementById(a);c||((c=document.createElement("style")).id=a,document.head.appendChild(c));let d=getComputedStyle(document.documentElement).fontFamily||"sans-serif",e=`'ZitadelCustomFont', ${d}`;c.textContent=`
+        @font-face {
+          font-family: 'ZitadelCustomFont';
+          font-style: normal;
+          font-display: swap;
+          src: url('${b}');
+        }
+      `,document.documentElement.style.setProperty("--zitadel-font-family",e),document.documentElement.style.setProperty("font-family",e)}else{let b=document.getElementById(a);b&&b.remove(),document.documentElement.style.removeProperty("--zitadel-font-family"),document.documentElement.style.removeProperty("font-family")}return()=>{let b=document.getElementById(a);b&&b.remove(),document.documentElement.style.removeProperty("--zitadel-font-family"),document.documentElement.style.removeProperty("font-family")}},[g?.fontUrl]),(0,e.useEffect)(()=>{(0,f.v)(g?.themeMode??c.f.UNSPECIFIED)},[g?.themeMode]),(0,e.useLayoutEffect)(()=>{if(g?.themeMode!==void 0)switch(g.themeMode){case c.f.LIGHT:document.documentElement.classList.remove("dark");try{localStorage.setItem("cp-theme","light")}catch{}h("light");break;case c.f.DARK:document.documentElement.classList.add("dark");try{localStorage.setItem("cp-theme","dark")}catch{}h("dark");break;case c.f.AUTO:case c.f.UNSPECIFIED:default:h("system")}},[g?.themeMode]),(0,b.jsx)("div",{children:a})}])}];
+
+//# sourceMappingURL=src_components_theme-wrapper_tsx_0swbjfo8eujbf._.js.map

@@ -85,8 +85,8 @@ export const ROUNDNESS_CLASSES = {
   },
   mid: {
     card: "rounded-lg",
-    button: "rounded-md",
-    input: "rounded-md",
+    button: "rounded-lg",
+    input: "rounded-lg",
     image: "rounded-lg",
     avatar: "rounded-lg",
     avatarContainer: "rounded-md",

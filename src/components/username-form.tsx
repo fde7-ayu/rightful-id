@@ -3,13 +3,13 @@
 import { sendLoginname } from "@/lib/actions/loginname";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { useSettledAction } from "@/lib/settled-action";
+import { UserIcon } from "@heroicons/react/24/outline";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Alert } from "./alert";
-import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
@@ -114,6 +114,7 @@ export function UsernameForm({
             {...register("loginName", { required: t("required.loginName") })}
             label={inputLabel}
             data-testid="username-text-input"
+            icon={<UserIcon className="h-[18px] w-[18px]" />}
             suffix={hideSuffix ? undefined : suffix}
           />
           {allowRegister && (
@@ -144,11 +145,10 @@ export function UsernameForm({
           </div>
         )}
         <div className="flex w-full flex-row items-center gap-3">
-          <BackButton data-testid="back-button" />
           <Button
             data-testid="submit-button"
             type="submit"
-            className="w-full flex-1"
+            className="h-11 w-full flex-1 text-[15px] font-medium"
             variant={ButtonVariants.Primary}
             disabled={loading || !formState.isValid}
             onClick={handleSubmit((e) => submitLoginName(e, organization))}
