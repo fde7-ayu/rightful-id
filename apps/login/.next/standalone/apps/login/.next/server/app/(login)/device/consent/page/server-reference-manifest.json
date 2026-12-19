@@ -1,6 +1,6 @@
 {
   "node": {
-    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+    "4091b7817c4d33506f4dc40738dace95cb18362388": {
       "workers": {
         "app/(login)/device/consent/page": {
           "moduleId": 16730,
@@ -10,7 +10,7 @@
       "exportedName": "setLanguageCookie",
       "filename": "apps/login/src/lib/actions/language.ts"
     },
-    "40a597b674f3e531891e85c6f9cbf9157b6c3bddbd": {
+    "403e581ca5d3225f0ad5733a256ee5312344a7031e": {
       "workers": {
         "app/(login)/device/consent/page": {
           "moduleId": 16730,
@@ -20,7 +20,7 @@
       "exportedName": "approveDeviceAuthorization",
       "filename": "apps/login/src/lib/actions/device.ts"
     },
-    "40675c4a57cce7e3c1d69c5a7e61b0578305379553": {
+    "40c029c99c5566275ff105b8d07d0d068cb135f417": {
       "workers": {
         "app/(login)/device/consent/page": {
           "moduleId": 16730,

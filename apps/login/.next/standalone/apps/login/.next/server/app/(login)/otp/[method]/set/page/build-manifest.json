@@ -8,15 +8,15 @@
   "rootMainFiles": [
     "static/chunks/006geh4jo-f9x.js",
     "static/chunks/07me0e05mo6d5.js",
-    "static/chunks/3vk_ti1jfbtce.js",
+    "static/chunks/244noaicquxb1.js",
     "static/chunks/1fcextevft6vi.js",
-    "static/chunks/turbopack-3k0ay5cbyhken.js"
+    "static/chunks/turbopack-1ue_6bmvfyc21.js"
   ],
   "pages": {},
   "ampFirstPages": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
-    "/(login)/otp/[method]/set/page": {"otherChunks":["static/chunks/006geh4jo-f9x.js","static/chunks/07me0e05mo6d5.js","static/chunks/3vk_ti1jfbtce.js","static/chunks/1fcextevft6vi.js"],"runtimeModuleIds":[21134]}
+    "/(login)/otp/[method]/set/page": {"otherChunks":["static/chunks/006geh4jo-f9x.js","static/chunks/07me0e05mo6d5.js","static/chunks/244noaicquxb1.js","static/chunks/1fcextevft6vi.js"],"runtimeModuleIds":[21134]}
   },
   "chunkLoadingGlobal": "TURBOPACK"
 }

@@ -1,6 +1,6 @@
 {
   "node": {
-    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+    "4091b7817c4d33506f4dc40738dace95cb18362388": {
       "workers": {
         "app/(login)/idp/[provider]/process/page": {
           "moduleId": 12911,
@@ -10,7 +10,7 @@
       "exportedName": "setLanguageCookie",
       "filename": "apps/login/src/lib/actions/language.ts"
     },
-    "405444d7b913b3e9cc0743172ef3636a00e1fdadc2": {
+    "40b3593bcedb910457787a8995b217c8424243e105": {
       "workers": {
         "app/(login)/idp/[provider]/process/page": {
           "moduleId": 12911,

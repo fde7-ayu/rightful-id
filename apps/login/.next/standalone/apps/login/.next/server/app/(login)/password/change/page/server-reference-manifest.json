@@ -1,6 +1,6 @@
 {
   "node": {
-    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+    "4091b7817c4d33506f4dc40738dace95cb18362388": {
       "workers": {
         "app/(login)/password/change/page": {
           "moduleId": 66472,
@@ -10,7 +10,7 @@
       "exportedName": "setLanguageCookie",
       "filename": "apps/login/src/lib/actions/language.ts"
     },
-    "40c96d809df99fa90446448299045863ba467597a3": {
+    "408d1323d1d31496f4403ad71468260a588b1742e3": {
       "workers": {
         "app/(login)/password/change/page": {
           "moduleId": 66472,
@@ -20,7 +20,7 @@
       "exportedName": "checkSessionAndSetPassword",
       "filename": "apps/login/src/lib/actions/password.ts"
     },
-    "4014939fcb2579ce02f90bf795e4fbaef6e96ddb60": {
+    "40af20e7ef0a95c196beb052c2520fbc181b495155": {
       "workers": {
         "app/(login)/password/change/page": {
           "moduleId": 66472,

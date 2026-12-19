@@ -1,6 +1,6 @@
 {
   "node": {
-    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+    "4091b7817c4d33506f4dc40738dace95cb18362388": {
       "workers": {
         "app/(login)/verify/page": {
           "moduleId": 23608,
@@ -10,7 +10,7 @@
       "exportedName": "setLanguageCookie",
       "filename": "apps/login/src/lib/actions/language.ts"
     },
-    "405194e0c1cf734a133446769766d1ef1e0162cf7d": {
+    "40810766f8e140b5aa0a5196b7d6f7d6d0530c465c": {
       "workers": {
         "app/(login)/verify/page": {
           "moduleId": 23608,
@@ -20,7 +20,7 @@
       "exportedName": "resendVerification",
       "filename": "apps/login/src/lib/actions/verify.ts"
     },
-    "405da5d407dafb90beffcbf7e7a05746df7687b334": {
+    "401dacfb22291fb4419171366ecee2a6ce550c53ec": {
       "workers": {
         "app/(login)/verify/page": {
           "moduleId": 23608,
