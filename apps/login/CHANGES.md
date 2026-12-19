@@ -62,6 +62,26 @@ locales/public. Keep every edit listed here so update-day merges stay small.
 
 - Login app raw-token env var: `ZITADEL_SERVICE_USER_TOKEN` works (verified 2026-12-19). This resolves plan §11 open item 1 — on Railway pass the login-client PAT as this secret env var, no token file needed.
 
+## Local final testing — PASSED 2026-12-19
+
+- Clean production build (`rm -rf .next` + `NEXT_OUTPUT_MODE=standalone next build`
+  + `node checks/server-actions.mjs` allowlist 28/28) exit 0.
+- Fresh image `rightful-login:local` (id fc59428e0de7, 233 MB) built from a
+  clean context (Dockerfile + `.next/standalone` only). Container test green:
+  `/ui/v2/login/ready` → 200, title "Welcome back!", E2E
+  authorize→loginname→password→`callback?code=` PASS. Required runtime env:
+  `ZITADEL_SERVICE_USER_TOKEN` + `ZITADEL_SESSION_COOKIE_SECRET` (server logs
+  error and never goes ready without them).
+- Locale JSON is inlined into server JS chunks by Turbopack — the standalone
+  output does NOT need a separate `locales/` dir on disk.
+- **Core hosted translations override fork locales** (merge order in
+  `src/i18n/request.ts`: fallback < fork locale < hosted). Core defaults carry
+  44 "Zitadel" strings. Register page showed "Create your Zitadel account"
+  until the rebranded locale was uploaded via
+  `PUT /v2/settings/hosted_login_translation` at instance AND org level
+  (needs `iam.policy.write`). After upload: "Create your Rightful ID account".
+  This must be repeated on every deployment — see runbook §8.
+
 ## Design source
 
 - Craft Science design system: `https://github.com/Rightful-labs/craft-science`
