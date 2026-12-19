@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /** Handles ?code=...&state= from the OIDC redirect: validates state,
  * exchanges the code for tokens, fetches userinfo, sets the session
- * cookie, and redirects to /account. */
+ * cookie, and redirects to the post-login target (or /account). */
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
@@ -29,10 +29,33 @@ export async function GET(request: Request) {
     return NextResponse.redirect(new URL("/?error=state_mismatch", origin), 302);
   }
 
+  // Optional post-login target set by /login (already sanitized to this
+  // portal's origin there). Re-validate here so the cookie can never be used
+  // to bounce the user somewhere else.
+  const { cookies } = await import("next/headers");
+  const store = await cookies();
+  const target = store.get("rightful_post_login")?.value ?? null;
+  store.set("rightful_post_login", "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+  let destination = "/account";
+  if (target) {
+    try {
+      const parsed = new URL(target);
+      if (parsed.origin === origin) destination = parsed.pathname + parsed.search;
+    } catch {
+      // keep /account
+    }
+  }
+
   try {
     const user = await completeLogin(code);
     await setSessionCookie(user);
-    return NextResponse.redirect(new URL("/account", origin), 302);
+    return NextResponse.redirect(new URL(destination, origin), 302);
   } catch (err) {
     console.error("callback: login failed", err);
     return NextResponse.redirect(new URL("/?error=login_failed", origin), 302);

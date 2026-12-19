@@ -79,7 +79,7 @@ export function PasswordForm() {
             onChange={(e) => setCurrent(e.target.value)}
             required
             autoComplete="current-password"
-            className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 pr-12 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+            className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 pr-12 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
           />
         </div>
 
@@ -95,7 +95,7 @@ export function PasswordForm() {
               required
               minLength={8}
               autoComplete="new-password"
-              className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 pr-12 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+              className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 pr-12 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
             />
             <button
               type="button"
@@ -132,7 +132,7 @@ export function PasswordForm() {
             required
             minLength={8}
             autoComplete="new-password"
-            className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+            className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
           />
         </div>
 
@@ -152,7 +152,7 @@ export function PasswordForm() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-pink-500/30 transition hover:opacity-90 disabled:opacity-50"
+          className="rounded-xl bg-[#13694b] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,105,75,0.3)] transition hover:bg-[#0f5a40] disabled:opacity-50"
         >
           {saving ? "Changing…" : "Change password"}
         </button>

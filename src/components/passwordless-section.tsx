@@ -88,7 +88,7 @@ export function PasswordlessSection() {
   }
 
   const ghostCls =
-    "rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-pink-300 hover:text-pink-600 disabled:opacity-50";
+    "rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-[#13694b]/40 hover:text-[#13694b] disabled:opacity-50";
 
   return (
     <div className="rounded-2xl border border-slate-200 p-6">
@@ -126,7 +126,7 @@ export function PasswordlessSection() {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 block break-all text-sm font-medium text-pink-600 underline-offset-2 hover:underline"
+            className="mt-1 block break-all text-sm font-medium text-[#13694b] underline-offset-2 hover:underline"
           >
             {link}
           </a>

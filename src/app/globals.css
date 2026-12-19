@@ -1,7 +1,7 @@
 /* Rightful ID — "My Account" portal styles.
-   Dark-first design language shared with the sign-in shell:
-   near-black brand panel (#0a0a0a), subtle circuit pattern,
-   accent green #4cc38a on dark surfaces.
+   MC²-UI-inspired design language: light neutral canvas, white cards with
+   hairline borders and soft shadows, pill buttons, Rightful green accent.
+   Clean, calm, slightly playful — same family as the sign-in UI.
 
    Tailwind v4 note: all custom CSS below is wrapped in @layer base /
    @layer components so that Tailwind's @layer utilities (declared later in
@@ -11,19 +11,31 @@
 @import "tailwindcss";
 
 :root {
-  --panel-black: #0a0a0a;
-  --surface: #0c0c0b;
-  --card: #141413;
-  --card-border: rgba(236, 235, 230, 0.09);
-  --text-primary: #ecebe6;
-  --text-secondary: rgba(236, 235, 230, 0.62);
-  --text-tertiary: rgba(236, 235, 230, 0.4);
-  --accent: #4cc38a;
-  --accent-strong: #3fae79;
-  --accent-contrast: #06251a;
-  --circuit-line: rgba(236, 235, 230, 0.13);
-  --circuit-node: rgba(236, 235, 230, 0.5);
-  --danger: #e5695e;
+  /* Rightful ID brand greens */
+  --accent: #13694b;
+  --accent-strong: #0f5a40;
+  --accent-soft: #e7f3ee;
+  --accent-contrast: #ffffff;
+
+  /* MC²-style neutrals */
+  --canvas: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #fafaf9;
+  --card-border: rgba(22, 22, 21, 0.08);
+  --card-border-strong: rgba(22, 22, 21, 0.14);
+  --text-primary: #161615;
+  --text-secondary: rgba(22, 22, 21, 0.6);
+  --text-tertiary: rgba(22, 22, 21, 0.42);
+  --ink: #0a0a0a;
+  --danger: #c14b41;
+  --danger-soft: #fdf1f0;
+  --ok: #157f4d;
+  --ok-soft: #e9f6ef;
+  --warn: #9a6b12;
+  --warn-soft: #fbf3e2;
+
+  --shadow-card: 0 1px 2px rgba(22, 22, 21, 0.05), 0 8px 24px -12px rgba(22, 22, 21, 0.12);
+  --shadow-pop: 0 2px 4px rgba(22, 22, 21, 0.06), 0 16px 40px -16px rgba(22, 22, 21, 0.2);
 }
 
 @layer base {
@@ -37,7 +49,7 @@
   }
 
   body {
-    background: var(--surface);
+    background: var(--canvas);
     color: var(--text-primary);
     font-family:
       -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -50,7 +62,7 @@
 }
 
 @layer components {
-  /* ---- split-screen shell ---- */
+  /* ---- split-screen shell (landing) ---- */
 
   .shell {
     display: flex;
@@ -63,7 +75,7 @@
     position: relative;
     display: none;
     overflow: hidden;
-    background: var(--panel-black);
+    background: var(--ink);
     width: 52%;
     flex-shrink: 0;
   }
@@ -76,7 +88,7 @@
     align-items: center;
     justify-content: center;
     padding: 3rem 1.5rem;
-    background: var(--surface);
+    background: var(--canvas);
   }
 
   .shell-content {
@@ -121,10 +133,11 @@
   /* ---- cards & typography ---- */
 
   .card {
-    background: var(--card);
+    background: var(--surface);
     border: 1px solid var(--card-border);
-    border-radius: 16px;
+    border-radius: 20px;
     padding: 2rem;
+    box-shadow: var(--shadow-card);
   }
 
   .eyebrow {
@@ -156,7 +169,7 @@
     line-height: 1.5;
   }
 
-  /* ---- buttons ---- */
+  /* ---- buttons (MC² pill style) ---- */
 
   .btn {
     display: inline-flex;
@@ -165,7 +178,7 @@
     gap: 0.5rem;
     width: 100%;
     padding: 0.8rem 1.25rem;
-    border-radius: 12px;
+    border-radius: 999px;
     border: 1px solid transparent;
     font-size: 0.95rem;
     font-weight: 600;
@@ -174,37 +187,57 @@
     transition:
       background 0.15s ease,
       border-color 0.15s ease,
-      color 0.15s ease;
+      color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
   }
 
   .btn-primary {
-    background: var(--accent);
-    color: var(--accent-contrast);
+    background: var(--ink);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(22, 22, 21, 0.2);
   }
 
   .btn-primary:hover {
+    background: #2a2a28;
+    box-shadow: 0 2px 6px rgba(22, 22, 21, 0.25);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 1px 2px rgba(19, 105, 75, 0.3);
+  }
+
+  .btn-accent:hover {
     background: var(--accent-strong);
   }
 
   .btn-ghost {
-    background: transparent;
-    border-color: var(--card-border);
+    background: var(--surface);
+    border-color: var(--card-border-strong);
     color: var(--text-secondary);
   }
 
   .btn-ghost:hover {
-    border-color: var(--text-tertiary);
+    border-color: rgba(22, 22, 21, 0.3);
     color: var(--text-primary);
+    background: var(--surface-2);
   }
 
   .btn-danger {
-    background: transparent;
-    border-color: rgba(229, 105, 94, 0.35);
+    background: var(--danger-soft);
+    border-color: rgba(193, 75, 65, 0.25);
     color: var(--danger);
   }
 
   .btn-danger:hover {
-    background: rgba(229, 105, 94, 0.08);
+    background: #fbe4e2;
+    border-color: rgba(193, 75, 65, 0.4);
   }
 
   /* ---- profile ---- */
@@ -259,13 +292,13 @@
   }
 
   .badge-ok {
-    background: rgba(76, 195, 138, 0.14);
-    color: var(--accent);
+    background: var(--ok-soft);
+    color: var(--ok);
   }
 
   .badge-warn {
-    background: rgba(229, 105, 94, 0.14);
-    color: var(--danger);
+    background: var(--warn-soft);
+    color: var(--warn);
   }
 
   .actions {
@@ -278,7 +311,7 @@
   /* ---- error page ---- */
 
   .error-box {
-    border-color: rgba(229, 105, 94, 0.35);
+    border-color: rgba(193, 75, 65, 0.35);
   }
 
   .error-box .title {

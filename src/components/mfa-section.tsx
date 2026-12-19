@@ -155,9 +155,9 @@ export function MfaSection() {
   }
 
   const ghostCls =
-    "rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-pink-300 hover:text-pink-600 disabled:opacity-50";
+    "rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-[#13694b]/40 hover:text-[#13694b] disabled:opacity-50";
   const btnCls =
-    "rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-500 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-pink-500/25 transition hover:opacity-90 disabled:opacity-50";
+    "rounded-xl bg-[#13694b] px-4 py-2 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(19,105,75,0.25)] transition hover:bg-[#0f5a40] disabled:opacity-50";
 
   return (
     <div className="rounded-2xl border border-slate-200 p-6">
@@ -202,7 +202,7 @@ export function MfaSection() {
                 placeholder="123456"
                 inputMode="numeric"
                 maxLength={6}
-                className="w-full rounded-xl border-2 border-slate-200 px-4 py-2.5 text-sm font-medium tracking-widest text-slate-900 focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                className="w-full rounded-xl border-2 border-slate-200 px-4 py-2.5 text-sm font-medium tracking-widest text-slate-900 focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
               />
               <div className="flex gap-2">
                 <button type="button" className={btnCls} disabled={busy === "totp-verify" || totpCode.length < 6} onClick={confirmTotp}>

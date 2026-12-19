@@ -189,7 +189,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
                   onChange={(e) => setGivenName(e.target.value)}
                   required
                   maxLength={200}
-                  className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                  className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
                 />
               </div>
               <div className="relative">
@@ -201,7 +201,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
                   onChange={(e) => setFamilyName(e.target.value)}
                   required
                   maxLength={200}
-                  className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                  className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
                 />
               </div>
             </div>
@@ -217,7 +217,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
                 onChange={(e) => setNickName(e.target.value)}
                 maxLength={200}
                 placeholder="—"
-                className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition placeholder:text-slate-300 focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                className="w-full rounded-xl border-2 border-slate-200 px-4 pb-2.5 pt-6 text-sm font-medium text-slate-900 transition placeholder:text-slate-300 focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
               />
             </div>
             <div>
@@ -225,7 +225,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
               >
                 {LANGUAGES.map(([code, label]) => (
                   <option key={code} value={code}>
@@ -239,7 +239,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
-                className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+                className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 transition focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
               >
                 {GENDERS.map(([code, label]) => (
                   <option key={code || "unset"} value={code}>
@@ -266,7 +266,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-pink-500/30 transition hover:opacity-90 disabled:opacity-50"
+            className="rounded-xl bg-[#13694b] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,105,75,0.3)] transition hover:bg-[#0f5a40] disabled:opacity-50"
           >
             {saving ? "Saving…" : "Save changes"}
           </button>
@@ -277,12 +277,12 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
       <div>
         <h3 className="text-sm font-semibold text-slate-700">Profile photo</h3>
         <div className="mt-3 flex flex-col items-center gap-4">
-          <div className="relative h-36 w-36 overflow-hidden rounded-full ring-4 ring-pink-100">
+          <div className="relative h-36 w-36 overflow-hidden rounded-full ring-4 ring-[#13694b]/15">
             {avatar ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={`data:image/jpeg;base64,${avatar}`} alt="Profile" className="h-full w-full object-cover" />
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-amber-400 via-pink-500 to-purple-600 text-3xl font-bold text-white">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0a0a0a] to-[#13694b] text-3xl font-bold text-white">
                 {(givenName[0] ?? familyName[0] ?? "?").toUpperCase()}
               </div>
             )}
@@ -292,7 +292,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={uploading}
-            className="flex items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-pink-300 hover:text-pink-600 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-[#13694b]/40 hover:text-[#13694b] disabled:opacity-50"
           >
             <CameraIcon className="h-4 w-4" />
             {uploading ? "Uploading…" : "Upload new"}

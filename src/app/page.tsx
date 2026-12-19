@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { AuthLanding } from "@/components/auth-landing";
+import { config } from "@/lib/config";
 import { getSessionUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -11,8 +11,10 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 /**
- * Landing / sign-in page. With a valid session, go straight to the account;
- * otherwise show the split-screen auth page with the sign-in form.
+ * Portal entry point. Sign-in itself lives on the hosted login
+ * (auth.rightfulstack.com) — this page only shows a friendly error when the
+ * OIDC round-trip failed, and otherwise sends the user straight to the
+ * hosted login. With a valid session we go straight to the account.
  */
 export default async function LandingPage({
   searchParams,
@@ -23,9 +25,10 @@ export default async function LandingPage({
   if (user) {
     redirect("/account");
   }
+
   const params = await searchParams;
   const raw = typeof params.error === "string" ? params.error : undefined;
   const errorMessage = raw ? ERROR_MESSAGES[raw] ?? "Sign-in failed. Please try again." : undefined;
 
-  return <AuthLanding errorMessage={errorMessage} />;
+  redirect(`/login?redirect=${encodeURIComponent(`${config.publicOrigin}/account`)}`);
 }

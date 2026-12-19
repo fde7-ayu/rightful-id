@@ -68,7 +68,7 @@ export function ActivitySection() {
         ) : (
           <ul className="mt-5 space-y-3">
             {changes.map((c, i) => (
-              <li key={i} className="flex items-start gap-3 border-l-2 border-pink-200 pl-4">
+              <li key={i} className="flex items-start gap-3 border-l-2 border-[#13694b]/25 pl-4">
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-slate-800">
                     {c.eventType?.localizedMessage || c.eventType?.key || "Change"}

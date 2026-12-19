@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ActivityIcon, GearIcon, KeyIcon, LinkIcon, LogoutIcon, ShieldIcon, UserIcon } from "./icons";
+import { ActivityIcon, KeyIcon, LinkIcon, LogoutIcon, ShieldIcon, UserIcon } from "./icons";
 
 export interface ShellUser {
   name: string;
@@ -25,54 +25,57 @@ const NAV = [
   { href: "/account/activity", label: "Activity", icon: ActivityIcon },
 ];
 
-/** Craft Science style account shell: warm gradient backdrop, frosted-glass
- *  sidebar with the user card, and a white rounded main panel. */
+/** Rightful ID account shell — MC²-UI-inspired light design: soft neutral
+ *  canvas, white hairline cards, pill nav with an ink active state and the
+ *  Rightful green accent. */
 export function AccountShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#e8834a]">
-      {/* layered gradient backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(90rem 60rem at 12% -5%, rgba(255,196,92,0.95), transparent 55%)," +
-            "radial-gradient(80rem 55rem at 55% 30%, rgba(244,63,142,0.85), transparent 60%)," +
-            "radial-gradient(90rem 70rem at 95% 95%, rgba(124,45,214,0.9), transparent 55%)," +
-            "radial-gradient(50rem 35rem at 45% 0%, rgba(255,255,255,0.35), transparent 60%)," +
-            "linear-gradient(160deg, #f5a04c 0%, #ef5d8f 45%, #a63ad0 100%)",
-        }}
-      />
-      <div className="relative mx-auto flex min-h-screen max-w-[1440px] flex-col gap-5 p-4 md:flex-row md:gap-6 md:p-6">
-        {/* ---------------- sidebar ---------------- */}
-        <aside className="flex w-full shrink-0 flex-col rounded-[2rem] border border-white/25 bg-white/15 p-5 shadow-2xl shadow-black/10 backdrop-blur-2xl md:w-[290px] md:p-6">
-          <div className="flex items-center gap-3">
-            <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-white/40">
+    <div className="min-h-dvh bg-[#f6f6f4]">
+      {/* soft brand glows, MC² style */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-white blur-3xl" />
+        <div className="absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-[#13694b]/[0.07] blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto flex min-h-dvh max-w-[1200px] flex-col gap-4 p-4 md:flex-row md:gap-5 md:p-6">
+        {/* ---------------- sidebar card ---------------- */}
+        <aside className="flex w-full shrink-0 flex-col rounded-[24px] border border-black/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(22,22,21,0.05),0_12px_32px_-16px_rgba(22,22,21,0.14)] md:w-[260px] md:p-5">
+          {/* brand */}
+          <Link href="/account" className="mb-5 flex items-center gap-2.5 px-1">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#0a0a0a]">
+              <svg viewBox="0 0 48 48" className="h-4.5 w-4.5 text-white" fill="none" aria-hidden="true" style={{ height: "1.125rem", width: "1.125rem" }}>
+                <rect x="2.5" y="2.5" width="43" height="43" rx="12" stroke="currentColor" strokeWidth="4" />
+                <circle cx="24" cy="18.5" r="6.5" fill="currentColor" />
+                <path d="M20.9 23.5 L18.2 37.5 L29.8 37.5 L27.1 23.5 Z" fill="currentColor" />
+              </svg>
+            </span>
+            <span className="text-[15px] font-bold tracking-tight text-[#161615]">
+              Rightful <span className="text-[#13694b]">ID</span>
+            </span>
+          </Link>
+
+          {/* user card */}
+          <div className="flex items-center gap-3 rounded-2xl bg-[#f6f6f4] p-3">
+            <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-[#13694b]/25">
               {user.avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={`data:image/jpeg;base64,${user.avatar}`} alt="" className="h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-fuchsia-500 to-purple-600 text-sm font-bold text-white">
+                <div className="flex h-full w-full items-center justify-center bg-[#0a0a0a] text-xs font-bold text-white">
                   {initials(user.name, user.email)}
                 </div>
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs text-white/70">Welcome back,</p>
-              <p className="truncate text-lg font-bold text-white">{user.name || user.email}</p>
+              <p className="truncate text-[11px] font-medium uppercase tracking-wide text-[#161615]/45">Welcome back,</p>
+              <p className="truncate text-sm font-bold text-[#161615]">{user.name || user.email}</p>
             </div>
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/25 text-white transition hover:bg-white/35"
-              aria-label="Settings"
-            >
-              <GearIcon className="h-5 w-5" />
-            </button>
           </div>
 
-          <nav className="mt-8 flex flex-1 flex-col gap-1.5">
+          {/* nav */}
+          <nav className="mt-4 flex flex-1 flex-col gap-1">
             {NAV.map((item) => {
               const active = pathname === item.href;
               const Icon = item.icon;
@@ -82,30 +85,30 @@ export function AccountShell({ user, children }: { user: ShellUser; children: Re
                   href={item.href}
                   className={
                     active
-                      ? "flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-slate-900 shadow-lg shadow-black/10"
-                      : "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-white/85 transition hover:bg-white/15 hover:text-white"
+                      ? "flex items-center gap-3 rounded-xl bg-[#0a0a0a] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(10,10,10,0.25)]"
+                      : "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#161615]/60 transition hover:bg-black/[0.04] hover:text-[#161615]"
                   }
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-[18px] w-[18px]" />
                   {item.label}
                 </Link>
               );
             })}
           </nav>
 
-          <form action="/logout" method="post" className="mt-6">
+          <form action="/logout" method="post" className="mt-4 border-t border-black/[0.06] pt-3">
             <button
               type="submit"
-              className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-white/75 transition hover:bg-white/15 hover:text-white"
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#161615]/55 transition hover:bg-black/[0.04] hover:text-[#c14b41]"
             >
-              <LogoutIcon className="h-5 w-5" />
+              <LogoutIcon className="h-[18px] w-[18px]" />
               Sign out
             </button>
           </form>
         </aside>
 
-        {/* ---------------- main panel ---------------- */}
-        <main className="flex-1 rounded-[2rem] bg-white/95 p-6 shadow-2xl shadow-black/20 backdrop-blur-xl md:p-9">
+        {/* ---------------- main card ---------------- */}
+        <main className="flex-1 rounded-[24px] border border-black/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(22,22,21,0.05),0_12px_32px_-16px_rgba(22,22,21,0.14)] md:p-8">
           {children}
         </main>
       </div>
@@ -113,27 +116,27 @@ export function AccountShell({ user, children }: { user: ShellUser; children: Re
   );
 }
 
-/** Shared panel header: back button + title + bell. */
+/** Shared panel header: back button + title + bell (MC² style). */
 export function PanelHeader({ title, backHref = "/account" }: { title: string; backHref?: string }) {
   return (
-    <div className="mb-8 flex items-center gap-4">
+    <div className="mb-7 flex items-center gap-3">
       <Link
         href={backHref}
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#161615]/60 transition hover:bg-[#f6f6f4] hover:text-[#161615]"
         aria-label="Back"
       >
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg className="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ height: "1.125rem", width: "1.125rem" }}>
           <path d="m12 19-7-7 7-7" />
           <path d="M19 12H5" />
         </svg>
       </Link>
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">{title}</h1>
+      <h1 className="text-xl font-bold tracking-tight text-[#161615] md:text-2xl">{title}</h1>
       <button
         type="button"
-        className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50"
+        className="ml-auto flex h-10 w-10 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#161615]/50 transition hover:bg-[#f6f6f4] hover:text-[#161615]"
         aria-label="Notifications"
       >
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg className="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ height: "1.125rem", width: "1.125rem" }}>
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>

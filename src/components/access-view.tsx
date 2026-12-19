@@ -31,7 +31,7 @@ export function AccessView({ access }: { access: UserAccess }) {
             {access.iamRoles.map((role) => (
               <span
                 key={role.roleKey}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-pink-500 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-md shadow-pink-500/20"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#13694b] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-[0_2px_8px_rgba(19,105,75,0.25)]"
               >
                 <CrownIcon className="h-4 w-4" />
                 {humanizeRole(role.roleKey)}
@@ -78,9 +78,9 @@ function humanizeRole(key: string): string {
 
 function OrgCard({ org }: { org: OrgMembership }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-pink-200 hover:shadow-md">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-[#13694b]/30 hover:shadow-md">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500 to-fuchsia-600 text-white">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0a0a0a] to-[#13694b] text-white">
           <BuildingIcon className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
@@ -93,7 +93,7 @@ function OrgCard({ org }: { org: OrgMembership }) {
           {org.roles.map((role) => (
             <span
               key={role.roleKey}
-              className="rounded-full bg-pink-50 px-3 py-1 text-xs font-semibold text-pink-600"
+              className="rounded-full bg-[#e7f3ee] px-3 py-1 text-xs font-semibold text-[#13694b]"
             >
               {humanizeRole(role.roleKey)}
             </span>
