@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { passwordSignin } from "@/lib/auth-login";
+import { config } from "@/lib/config";
 import { findUserIdByEmail, userHasSecondFactor } from "@/lib/db";
 import { newState, setSessionCookie } from "@/lib/session";
 
@@ -22,7 +23,10 @@ export async function POST(request: Request) {
   const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
 
-  const fail = () => NextResponse.redirect(new URL("/?error=login_failed", request.url), 302);
+  // Railway containers see Host: 0.0.0.0:8080, so request.url cannot be used
+  // to build absolute redirects — always resolve against publicOrigin.
+  const origin = config.publicOrigin;
+  const fail = () => NextResponse.redirect(`${origin}/?error=login_failed`, 302);
 
   if (!email || !password) {
     return fail();
@@ -41,7 +45,7 @@ export async function POST(request: Request) {
   // A second factor is on file → send to the hosted login so MFA is enforced there.
   try {
     if (await userHasSecondFactor(userId)) {
-      return NextResponse.redirect(new URL("/login", request.url), 302);
+      return NextResponse.redirect(`${origin}/login`, 302);
     }
   } catch {
     return fail();
@@ -50,7 +54,7 @@ export async function POST(request: Request) {
   try {
     const user = await passwordSignin(userId, password, newState());
     await setSessionCookie(user);
-    return NextResponse.redirect(new URL("/account", request.url), 302);
+    return NextResponse.redirect(`${origin}/account`, 302);
   } catch {
     // Wrong password, no password, or any backend failure look the same.
     return fail();
