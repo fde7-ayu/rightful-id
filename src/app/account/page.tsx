@@ -1,64 +1,49 @@
 import { redirect } from "next/navigation";
-import { PortalShell } from "@/components/portal-shell";
+import { PanelHeader } from "@/components/account-shell";
+import { ProfileForm, type ProfileData } from "@/components/profile-form";
 import { getSessionUser } from "@/lib/session";
+import { getUser, getMetadata } from "@/lib/zitadel";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "My Account" };
+export const metadata = { title: "Account Settings" };
 
-function initials(name?: string, email?: string): string {
-  const source = name?.trim() || email?.split("@")[0] || "?";
-  const parts = source.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return source.slice(0, 2).toUpperCase();
-}
-
-/** Shows the signed-in user's profile. Without a valid session, redirect
- * to the sign-in flow. */
+/** Account settings landing page: user information + profile photo. */
 export default async function AccountPage() {
-  const user = await getSessionUser();
-  if (!user) {
-    redirect("/login");
+  const session = await getSessionUser();
+  if (!session) redirect("/login");
+
+  let data: ProfileData;
+  try {
+    const [res, meta] = await Promise.all([getUser(session.sub), getMetadata(session.sub)]);
+    const u = res.user;
+    data = {
+      givenName: u.human?.profile?.givenName ?? "",
+      familyName: u.human?.profile?.familyName ?? "",
+      nickName: u.human?.profile?.nickName ?? "",
+      preferredLanguage: u.human?.profile?.preferredLanguage ?? "",
+      email: u.human?.email?.email ?? session.email ?? "",
+      emailVerified: u.human?.email?.isVerified ?? false,
+      userId: u.userId,
+      createdAt: u.details?.creationDate ?? "",
+      passwordChanged: u.human?.passwordChanged ?? "",
+      avatar: meta["avatar"] ?? null,
+    };
+  } catch (err) {
+    console.error("account page: failed to load profile", err);
+    return (
+      <>
+        <PanelHeader title="Account Settings" backHref="/" />
+        <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          Could not load your profile. Please try again later.
+        </p>
+      </>
+    );
   }
 
   return (
-    <PortalShell>
-      <div className="card">
-        <div className="profile-avatar" aria-hidden="true">
-          {initials(user.name, user.email)}
-        </div>
-        <p className="eyebrow">My Account</p>
-        <h1 className="title">{user.name ?? "Signed in"}</h1>
-
-        <dl className="profile-list">
-          <div className="profile-row">
-            <dt>Email</dt>
-            <dd>{user.email ?? "—"}</dd>
-          </div>
-          <div className="profile-row">
-            <dt>Email verified</dt>
-            <dd>
-              {user.emailVerified ? (
-                <span className="badge badge-ok">Verified</span>
-              ) : (
-                <span className="badge badge-warn">Not verified</span>
-              )}
-            </dd>
-          </div>
-          <div className="profile-row">
-            <dt>Account ID</dt>
-            <dd>{user.sub}</dd>
-          </div>
-        </dl>
-
-        <div className="actions">
-          <form action="/logout" method="post">
-            <button type="submit" className="btn btn-danger">
-              Sign out
-            </button>
-          </form>
-        </div>
-      </div>
-      <p className="footnote">Session is stored locally and expires automatically.</p>
-    </PortalShell>
+    <>
+      <PanelHeader title="Account Settings" backHref="/" />
+      <ProfileForm initial={data} />
+    </>
   );
 }

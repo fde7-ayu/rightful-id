@@ -1,0 +1,135 @@
+import { Pool } from "pg";
+
+/**
+ * Read-only pool against the Zitadel projection database (Railway private
+ * network). Used for the "Roles & Access" page: organization memberships,
+ * project memberships, and role keys are projected into these tables and
+ * there is no user-facing API for them yet, so we read them directly.
+ *
+ * DATABASE_URL must point at postgres.railway.internal (same Railway project).
+ */
+
+let pool: Pool | null = null;
+
+function getPool(): Pool {
+  if (!pool) {
+    const connectionString = process.env.DATABASE_URL;
+    if (!connectionString) {
+      throw new Error("Missing required environment variable: DATABASE_URL");
+    }
+    pool = new Pool({
+      connectionString,
+      max: 3,
+      idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 5_000,
+    });
+  }
+  return pool;
+}
+
+export interface RoleAssignment {
+  /** role key, e.g. IAM_OWNER or a project role key */
+  roleKey: string;
+  /** human-readable display name when available */
+  displayName?: string;
+}
+
+export interface OrgMembership {
+  orgId: string;
+  orgName: string;
+  orgDomain?: string;
+  roles: RoleAssignment[];
+}
+
+export interface ProjectMembership {
+  projectId: string;
+  projectName: string;
+  orgId?: string;
+  roles: RoleAssignment[];
+}
+
+export interface UserAccess {
+  iamRoles: RoleAssignment[];
+  orgMemberships: OrgMembership[];
+  projectMemberships: ProjectMembership[];
+}
+
+/** IAM (instance-level) membership roles for a user, e.g. IAM_OWNER. */
+async function iamRoles(userId: string): Promise<RoleAssignment[]> {
+  const res = await getPool().query(
+    `SELECT roles FROM projections.instance_members4 WHERE user_id = $1 LIMIT 5`,
+    [userId],
+  );
+  const roles: RoleAssignment[] = [];
+  for (const row of res.rows) {
+    for (const roleKey of row.roles ?? []) {
+      roles.push({ roleKey });
+    }
+  }
+  return roles;
+}
+
+/** Organization memberships with org name/domain and role keys. */
+async function orgMemberships(userId: string): Promise<OrgMembership[]> {
+  const res = await getPool().query(
+    `SELECT m.org_id, m.roles, o.name AS org_name, o.primary_domain AS org_domain
+       FROM projections.org_members4 m
+       LEFT JOIN projections.orgs1 o ON o.id = m.org_id
+      WHERE m.user_id = $1
+      ORDER BY o.name NULLS LAST`,
+    [userId],
+  );
+  return res.rows.map((row) => ({
+    orgId: row.org_id,
+    orgName: row.org_name ?? row.org_id,
+    orgDomain: row.org_domain ?? undefined,
+    roles: (row.roles ?? []).map((roleKey: string) => ({ roleKey })),
+  }));
+}
+
+/** Project memberships with project name, owning org, and role display names. */
+async function projectMemberships(userId: string): Promise<ProjectMembership[]> {
+  const res = await getPool().query(
+    `SELECT m.project_id, m.roles, p.name AS project_name, p.resource_owner AS org_id,
+            (SELECT json_agg(json_build_object('role_key', r.role_key, 'display_name', r.display_name))
+               FROM projections.project_roles4 r
+              WHERE r.project_id = m.project_id) AS role_defs
+       FROM projections.project_members4 m
+       LEFT JOIN projections.projects4 p ON p.id = m.project_id
+      WHERE m.user_id = $1
+      ORDER BY p.name NULLS LAST`,
+    [userId],
+  );
+  return res.rows.map((row) => {
+    const defs: { role_key: string; display_name: string | null }[] = row.role_defs ?? [];
+    const defMap = new Map(defs.map((d) => [d.role_key, d.display_name]));
+    return {
+      projectId: row.project_id,
+      projectName: row.project_name ?? row.project_id,
+      orgId: row.org_id ?? undefined,
+      roles: (row.roles ?? []).map((roleKey: string) => ({
+        roleKey,
+        displayName: defMap.get(roleKey) ?? undefined,
+      })),
+    };
+  });
+}
+
+/** Full access picture for one user: IAM roles + org memberships + project roles. */
+export async function getUserAccess(userId: string): Promise<UserAccess> {
+  const [iam, orgs, projects] = await Promise.all([
+    iamRoles(userId),
+    orgMemberships(userId),
+    projectMemberships(userId),
+  ]);
+  return { iamRoles: iam, orgMemberships: orgs, projectMemberships: projects };
+}
+
+/** Map a Zitadel org id to its display name (falls back to the id). */
+export async function orgName(orgId: string): Promise<string> {
+  const res = await getPool().query(
+    `SELECT name FROM projections.orgs1 WHERE id = $1 LIMIT 1`,
+    [orgId],
+  );
+  return res.rows[0]?.name ?? orgId;
+}
