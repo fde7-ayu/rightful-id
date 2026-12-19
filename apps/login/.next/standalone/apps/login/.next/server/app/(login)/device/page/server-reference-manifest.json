@@ -1,0 +1,25 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/device/page": {
+          "moduleId": 79419,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "4073b92f29e4d02efe2173743a56bf979de6ccaa67": {
+      "workers": {
+        "app/(login)/device/page": {
+          "moduleId": 79419,
+          "async": false
+        }
+      },
+      "exportedName": "getDeviceAuthorizationRequest",
+      "filename": "apps/login/src/lib/actions/oidc.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+{
+  "/(login)/u2f/set/page": "app/(login)/u2f/set/page.js"
+}

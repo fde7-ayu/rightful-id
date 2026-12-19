@@ -1,0 +1,3 @@
+{
+  "/(login)/authenticator/set/page": "app/(login)/authenticator/set/page.js"
+}

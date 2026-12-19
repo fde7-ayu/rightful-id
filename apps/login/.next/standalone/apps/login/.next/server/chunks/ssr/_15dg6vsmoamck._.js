@@ -1,0 +1,3 @@
+module.exports=[40584,a=>{"use strict";var b=a.i(73959);let c=(0,b.createServerReference)("402f7abac59559d2de2f47ab7a146a60cd6edb2d6f",b.callServer,void 0,b.findSourceMapURL,"resetPassword");a.s(["f",0,c])},33844,a=>{"use strict";var b=a.i(73959);let c=(0,b.createServerReference)("4014939fcb2579ce02f90bf795e4fbaef6e96ddb60",b.callServer,void 0,b.findSourceMapURL,"sendPassword");a.s(["f",0,c])},31995,a=>{"use strict";a.s(["f",0,function(a,b,...c){if(c.length>0)throw Error();return a.services[b]}])}];
+
+//# sourceMappingURL=_15dg6vsmoamck._.js.map

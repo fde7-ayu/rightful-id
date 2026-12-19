@@ -1,0 +1,35 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/verify/page": {
+          "moduleId": 23608,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "405194e0c1cf734a133446769766d1ef1e0162cf7d": {
+      "workers": {
+        "app/(login)/verify/page": {
+          "moduleId": 23608,
+          "async": false
+        }
+      },
+      "exportedName": "resendVerification",
+      "filename": "apps/login/src/lib/actions/verify.ts"
+    },
+    "405da5d407dafb90beffcbf7e7a05746df7687b334": {
+      "workers": {
+        "app/(login)/verify/page": {
+          "moduleId": 23608,
+          "async": false
+        }
+      },
+      "exportedName": "sendVerification",
+      "filename": "apps/login/src/lib/actions/verify.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,15 @@
+{
+  "node": {
+    "40b1442c4c48b37ec34078d3ec248ed2e2d02366a3": {
+      "workers": {
+        "app/login/route": {
+          "moduleId": 89683,
+          "async": false
+        }
+      },
+      "exportedName": "sendLoginname",
+      "filename": "apps/login/src/lib/actions/loginname.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+{
+  "/(login)/mfa/set/page": "app/(login)/mfa/set/page.js"
+}

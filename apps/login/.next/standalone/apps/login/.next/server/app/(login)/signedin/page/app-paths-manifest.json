@@ -1,0 +1,3 @@
+{
+  "/(login)/signedin/page": "app/(login)/signedin/page.js"
+}

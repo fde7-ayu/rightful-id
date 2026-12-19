@@ -1,0 +1,25 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/register/password/page": {
+          "moduleId": 25585,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "400689f6d9596ec7b5fb7e54e918d9743e3488571d": {
+      "workers": {
+        "app/(login)/register/password/page": {
+          "moduleId": 25585,
+          "async": false
+        }
+      },
+      "exportedName": "registerUser",
+      "filename": "apps/login/src/lib/actions/register.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,25 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/idp/ldap/page": {
+          "moduleId": 38570,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "40fca186f2b4ff298dc9fb35c2140594408d08d90b": {
+      "workers": {
+        "app/(login)/idp/ldap/page": {
+          "moduleId": 38570,
+          "async": false
+        }
+      },
+      "exportedName": "createNewSessionForLDAP",
+      "filename": "apps/login/src/lib/actions/idp.ts"
+    }
+  },
+  "edge": {}
+}

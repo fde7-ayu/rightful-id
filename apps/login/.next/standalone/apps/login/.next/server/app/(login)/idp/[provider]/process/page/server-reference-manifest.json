@@ -1,0 +1,25 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/idp/[provider]/process/page": {
+          "moduleId": 12911,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "405444d7b913b3e9cc0743172ef3636a00e1fdadc2": {
+      "workers": {
+        "app/(login)/idp/[provider]/process/page": {
+          "moduleId": 12911,
+          "async": false
+        }
+      },
+      "exportedName": "processIDPCallback",
+      "filename": "apps/login/src/lib/actions/idp-intent.ts"
+    }
+  },
+  "edge": {}
+}

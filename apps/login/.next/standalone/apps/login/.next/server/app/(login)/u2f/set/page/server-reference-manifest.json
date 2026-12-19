@@ -1,0 +1,45 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/u2f/set/page": {
+          "moduleId": 69272,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "60e141e8dd01e86d2085fb3c1a1601872ae929c240": {
+      "workers": {
+        "app/(login)/u2f/set/page": {
+          "moduleId": 69272,
+          "async": false
+        }
+      },
+      "exportedName": "completeFlowOrGetUrl",
+      "filename": "apps/login/src/lib/actions/flow.ts"
+    },
+    "40e0095a5cf31a5d0161f96b1de16a2323ff48e8a8": {
+      "workers": {
+        "app/(login)/u2f/set/page": {
+          "moduleId": 69272,
+          "async": false
+        }
+      },
+      "exportedName": "addU2F",
+      "filename": "apps/login/src/lib/actions/u2f.ts"
+    },
+    "4099e88fe23b90f5cbb3513986baea87cfa4638b59": {
+      "workers": {
+        "app/(login)/u2f/set/page": {
+          "moduleId": 69272,
+          "async": false
+        }
+      },
+      "exportedName": "verifyU2F",
+      "filename": "apps/login/src/lib/actions/u2f.ts"
+    }
+  },
+  "edge": {}
+}

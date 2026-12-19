@@ -1,0 +1,3 @@
+module.exports=[8796,a=>{"use strict";var b=a.i(85769),c=a.i(74377),d=a.i(76273),e=a.i(33423);a.s(["default",0,function({error:a,reset:f}){return(0,b.jsx)("html",{lang:"en",children:(0,b.jsx)("body",{children:(0,b.jsx)(e.f,{branding:void 0,children:(0,b.jsx)(c.f,{labels:["Login Error"],color:"red",children:(0,b.jsxs)("div",{className:"space-y-4",children:[(0,b.jsxs)("div",{className:"text-sm text-red-500 dark:text-red-500",children:[(0,b.jsx)("span",{className:"font-bold",children:"Error:"})," ",a?.message]}),(0,b.jsx)("div",{children:(0,b.jsx)(d.K,{onClick:()=>f(),children:"Try Again"})})]})})})})})}])}];
+
+//# sourceMappingURL=apps_login_src_app_global-error_tsx_1gl84vlj1zrpc._.js.map

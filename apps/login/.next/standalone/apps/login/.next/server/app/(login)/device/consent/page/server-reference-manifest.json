@@ -1,0 +1,35 @@
+{
+  "node": {
+    "40f7d66364ac0ccc76a3a539daa0b1d0ca66d8f634": {
+      "workers": {
+        "app/(login)/device/consent/page": {
+          "moduleId": 16730,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "apps/login/src/lib/actions/language.ts"
+    },
+    "40a597b674f3e531891e85c6f9cbf9157b6c3bddbd": {
+      "workers": {
+        "app/(login)/device/consent/page": {
+          "moduleId": 16730,
+          "async": false
+        }
+      },
+      "exportedName": "approveDeviceAuthorization",
+      "filename": "apps/login/src/lib/actions/device.ts"
+    },
+    "40675c4a57cce7e3c1d69c5a7e61b0578305379553": {
+      "workers": {
+        "app/(login)/device/consent/page": {
+          "moduleId": 16730,
+          "async": false
+        }
+      },
+      "exportedName": "denyDeviceAuthorization",
+      "filename": "apps/login/src/lib/actions/device.ts"
+    }
+  },
+  "edge": {}
+}
