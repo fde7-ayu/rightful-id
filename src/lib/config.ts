@@ -40,17 +40,18 @@ export const config = {
 } as const;
 
 export const endpoints = {
-  // Zitadel supports both v1 and v2; v1 is the long-stable default.
+  // Zitadel v4 serves the OIDC endpoints under /oauth/v2/* (confirmed via
+  // /.well-known/openid-configuration); userinfo/end_session stay under /oidc/v1/*.
   get authorize(): string {
-    return `${config.issuer}/oauth/v1/authorize`;
+    return `${config.issuer}/oauth/v2/authorize`;
   },
   get token(): string {
-    return `${config.issuer}/oauth/v1/token`;
+    return `${config.issuer}/oauth/v2/token`;
   },
   get userinfo(): string {
     return `${config.issuer}/oidc/v1/userinfo`;
   },
   get endSession(): string {
-    return `${config.issuer}/oauth/v1/end_session`;
+    return `${config.issuer}/oidc/v1/end_session`;
   },
 } as const;
