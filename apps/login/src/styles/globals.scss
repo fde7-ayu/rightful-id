@@ -1,5 +1,8 @@
 // https://github.com/tailwindlabs/tailwindcss/discussions/16173
 @use "tailwindcss";
+// Rightful ID fork: Craft Science design system (see CHANGES.md).
+@use "./craft-science/tokens.css";
+@use "./craft-science-skin.css";
 @config "../../tailwind.config.mjs";
 
 @layer base {
