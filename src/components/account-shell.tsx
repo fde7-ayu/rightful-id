@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GearIcon, KeyIcon, LogoutIcon, ShieldIcon, UserIcon } from "./icons";
+import { ActivityIcon, GearIcon, KeyIcon, LinkIcon, LogoutIcon, ShieldIcon, UserIcon } from "./icons";
 
 export interface ShellUser {
   name: string;
@@ -21,6 +21,8 @@ const NAV = [
   { href: "/account", label: "Profile", icon: UserIcon },
   { href: "/account/security", label: "Security", icon: ShieldIcon },
   { href: "/account/access", label: "Access & Roles", icon: KeyIcon },
+  { href: "/account/connections", label: "Connections", icon: LinkIcon },
+  { href: "/account/activity", label: "Activity", icon: ActivityIcon },
 ];
 
 /** Craft Science style account shell: warm gradient backdrop, frosted-glass

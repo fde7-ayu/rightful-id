@@ -19,8 +19,11 @@ export async function GET() {
       nickName: u.human?.profile?.nickName ?? "",
       displayName: u.human?.profile?.displayName ?? "",
       preferredLanguage: u.human?.profile?.preferredLanguage ?? "",
+      gender: u.human?.profile?.gender ?? "",
       email: u.human?.email?.email ?? "",
       emailVerified: u.human?.email?.isVerified ?? false,
+      phone: u.human?.phone?.phone ?? "",
+      phoneVerified: u.human?.phone?.isVerified ?? false,
       state: u.state ?? "",
       createdAt: u.details?.creationDate ?? "",
       changeDate: u.details?.changeDate ?? "",
@@ -38,7 +41,13 @@ export async function GET() {
 export async function PUT(request: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: { givenName?: string; familyName?: string; nickName?: string; preferredLanguage?: string };
+  let body: {
+    givenName?: string;
+    familyName?: string;
+    nickName?: string;
+    preferredLanguage?: string;
+    gender?: string;
+  };
   try {
     body = await request.json();
   } catch {
@@ -58,6 +67,7 @@ export async function PUT(request: Request) {
       familyName,
       nickName: body.nickName?.trim() || undefined,
       preferredLanguage: body.preferredLanguage?.trim() || undefined,
+      gender: body.gender?.trim() || undefined,
     });
     return NextResponse.json({ ok: true });
   } catch (err) {

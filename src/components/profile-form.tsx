@@ -8,6 +8,7 @@ export interface ProfileData {
   familyName: string;
   nickName: string;
   preferredLanguage: string;
+  gender: string;
   email: string;
   emailVerified: boolean;
   userId: string;
@@ -23,6 +24,13 @@ const LANGUAGES = [
   ["es", "Español"],
   ["it", "Italiano"],
   ["hi", "हिन्दी"],
+] as const;
+
+const GENDERS = [
+  ["", "Prefer not to say"],
+  ["GENDER_FEMALE", "Female"],
+  ["GENDER_MALE", "Male"],
+  ["GENDER_DIVERSE", "Diverse"],
 ] as const;
 
 /** Resize an image file to a 256px JPEG data URL client-side (canvas), so the
@@ -63,6 +71,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
   const [familyName, setFamilyName] = useState(initial.familyName);
   const [nickName, setNickName] = useState(initial.nickName);
   const [language, setLanguage] = useState(initial.preferredLanguage || "en");
+  const [gender, setGender] = useState(initial.gender || "");
   const [avatar, setAvatar] = useState<string | null>(initial.avatar);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -77,7 +86,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
       const res = await fetch("/api/me/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ givenName, familyName, nickName, preferredLanguage: language }),
+        body: JSON.stringify({ givenName, familyName, nickName, preferredLanguage: language, gender }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "save_failed");
       setMessage({ kind: "ok", text: "Profile updated." });
@@ -198,7 +207,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-3">
             <div className="relative">
               <span className="pointer-events-none absolute left-4 top-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
                 Nickname
@@ -220,6 +229,20 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               >
                 {LANGUAGES.map(([code, label]) => (
                   <option key={code} value={code}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <span className="mb-1.5 block text-sm font-semibold text-slate-700">Gender</span>
+              <select
+                value={gender}
+                onChange={(e) => setGender(e.target.value)}
+                className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-900 transition focus:border-pink-500 focus:outline-none focus:ring-4 focus:ring-pink-500/10"
+              >
+                {GENDERS.map(([code, label]) => (
+                  <option key={code || "unset"} value={code}>
                     {label}
                   </option>
                 ))}

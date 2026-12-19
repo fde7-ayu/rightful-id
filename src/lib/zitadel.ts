@@ -54,6 +54,11 @@ export interface ZitadelUserEmail {
   isVerified?: boolean;
 }
 
+export interface ZitadelUserPhone {
+  phone?: string;
+  isVerified?: boolean;
+}
+
 export interface ZitadelUser {
   userId: string;
   state?: string;
@@ -62,6 +67,7 @@ export interface ZitadelUser {
   human?: {
     profile?: ZitadelUserProfile;
     email?: ZitadelUserEmail;
+    phone?: ZitadelUserPhone;
     passwordChanged?: string;
   };
 }
@@ -85,6 +91,8 @@ export interface UpdateProfileInput {
   familyName: string;
   nickName?: string;
   preferredLanguage?: string;
+  /** Gender enum value, e.g. "GENDER_FEMALE". Omit to leave unchanged. */
+  gender?: string;
 }
 
 export function updateHumanProfile(userId: string, input: UpdateProfileInput): Promise<unknown> {
@@ -94,6 +102,7 @@ export function updateHumanProfile(userId: string, input: UpdateProfileInput): P
       familyName: input.familyName,
       ...(input.nickName ? { nickName: input.nickName } : {}),
       ...(input.preferredLanguage ? { preferredLanguage: input.preferredLanguage } : {}),
+      ...(input.gender ? { gender: input.gender } : {}),
     },
   });
 }
@@ -140,4 +149,238 @@ export interface OrgInfo {
 export async function listOrganizations(): Promise<OrgInfo[]> {
   const res = await core<{ organizations?: OrgInfo[] }>("POST", "/v2beta/organizations/search", {});
   return res.organizations ?? [];
+}
+
+// ---------------------------------------------------------------------------
+// Email (change + verify + resend)
+// ---------------------------------------------------------------------------
+
+export function setEmail(userId: string, email: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/email`, { email });
+}
+
+export function verifyEmail(userId: string, code: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/email/verify`, { code });
+}
+
+export function resendEmailCode(userId: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/email/resend`, {});
+}
+
+// ---------------------------------------------------------------------------
+// Phone (add + verify + resend + remove)
+// ---------------------------------------------------------------------------
+
+export function setPhone(userId: string, phone: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/phone`, { phone });
+}
+
+export function verifyPhone(userId: string, code: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/phone/verify`, { code });
+}
+
+export function resendPhoneCode(userId: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/phone/resend`, {});
+}
+
+export function removePhone(userId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/phone`);
+}
+
+// ---------------------------------------------------------------------------
+// MFA — TOTP
+// ---------------------------------------------------------------------------
+
+export interface TotpSecret {
+  secret?: string;
+  uri?: string;
+}
+
+export function registerTotp(userId: string): Promise<TotpSecret> {
+  return core("POST", `/v2/users/${userId}/totp`, {});
+}
+
+export function verifyTotp(userId: string, code: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/totp/verify`, { code });
+}
+
+export function removeTotp(userId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/totp`);
+}
+
+// ---------------------------------------------------------------------------
+// MFA — OTP (email / SMS)
+// ---------------------------------------------------------------------------
+
+export function addOtpEmail(userId: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/otp_email`, {});
+}
+
+export function removeOtpEmail(userId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/otp_email`);
+}
+
+export function addOtpSms(userId: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/otp_sms`, {});
+}
+
+export function removeOtpSms(userId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/otp_sms`);
+}
+
+// ---------------------------------------------------------------------------
+// MFA — recovery codes
+// ---------------------------------------------------------------------------
+
+export interface RecoveryCodes {
+  recoveryCodes?: string[];
+}
+
+export function generateRecoveryCodes(userId: string): Promise<RecoveryCodes> {
+  return core("POST", `/v2/users/${userId}/recovery_codes`, {});
+}
+
+export function removeRecoveryCodes(userId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/recovery_codes`);
+}
+
+// ---------------------------------------------------------------------------
+// MFA — passkeys / U2F (list + remove; registration happens via link)
+// ---------------------------------------------------------------------------
+
+export interface PasskeyInfo {
+  id?: string;
+  name?: string;
+  createdAt?: string;
+  publicKey?: string;
+}
+
+export async function listPasskeys(userId: string): Promise<PasskeyInfo[]> {
+  const res = await core<{ result?: PasskeyInfo[] }>("POST", `/v2/users/${userId}/passkeys/_search`, { limit: 50 });
+  return res.result ?? [];
+}
+
+export function removePasskey(userId: string, passkeyId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/passkeys/${passkeyId}`);
+}
+
+// ---------------------------------------------------------------------------
+// Passwordless (management v1 — list / generate link / send / remove)
+// ---------------------------------------------------------------------------
+
+export interface PasswordlessEntry {
+  id?: string;
+  displayName?: string;
+  createdAt?: string;
+  lastSeen?: string;
+}
+
+export async function listPasswordless(userId: string): Promise<PasswordlessEntry[]> {
+  const res = await core<{ result?: PasswordlessEntry[] }>(
+    "POST",
+    `/management/v1/users/${userId}/passwordless/_search`,
+    { limit: 50 },
+  );
+  return res.result ?? [];
+}
+
+export interface PasswordlessLink {
+  link?: string;
+  expiration?: string;
+}
+
+export function addPasswordlessRegistration(userId: string): Promise<PasswordlessLink> {
+  return core("POST", `/management/v1/users/${userId}/passwordless/_link`, { user_id: userId });
+}
+
+export function sendPasswordlessRegistration(userId: string): Promise<unknown> {
+  return core("POST", `/management/v1/users/${userId}/passwordless/_send_link`, { user_id: userId });
+}
+
+export function removePasswordless(userId: string, tokenId: string): Promise<unknown> {
+  return core("DELETE", `/management/v1/users/${userId}/passwordless/${tokenId}`);
+}
+
+// ---------------------------------------------------------------------------
+// External identity providers (linked IdPs)
+// ---------------------------------------------------------------------------
+
+export interface IdpLink {
+  idpId?: string;
+  idpName?: string;
+  displayName?: string;
+  idpDisplayName?: string;
+  linkedUserId?: string;
+  externalId?: string;
+}
+
+export async function listIdpLinks(userId: string): Promise<IdpLink[]> {
+  const res = await core<{ result?: IdpLink[] }>("POST", `/v2/users/${userId}/links/_search`, { limit: 50 });
+  return res.result ?? [];
+}
+
+export function removeIdpLink(userId: string, idpId: string, linkedUserId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}/links/${idpId}/${linkedUserId}`);
+}
+
+// ---------------------------------------------------------------------------
+// Activity — user changes (account history)
+// ---------------------------------------------------------------------------
+
+export interface UserChange {
+  changeDate?: string;
+  sequence?: string;
+  eventType?: { key?: string; localizedMessage?: string };
+  editorId?: string;
+  editorDisplayName?: string;
+  editorPreferredLoginName?: string;
+}
+
+export async function listUserChanges(userId: string, limit = 25): Promise<UserChange[]> {
+  const res = await core<{ result?: UserChange[] }>(
+    "POST",
+    `/management/v1/users/${userId}/changes/_search`,
+    { user_id: userId, limit },
+  );
+  return res.result ?? [];
+}
+
+// ---------------------------------------------------------------------------
+// Active sessions
+// ---------------------------------------------------------------------------
+
+export interface UserSession {
+  id: string;
+  creationDate?: string;
+  changeDate?: string;
+  expirationDate?: string;
+  user_agent?: { description?: string; ip?: string };
+  factors?: {
+    user?: { loginName?: string; displayName?: string };
+    password?: { verifiedAt?: string };
+  };
+}
+
+export async function listUserSessions(userId: string, limit = 25): Promise<UserSession[]> {
+  const res = await core<{ sessions?: UserSession[] }>("POST", "/v2/sessions/search", {
+    queries: [{ user_id_query: { id: userId } }],
+    query: { limit },
+  });
+  return res.sessions ?? [];
+}
+
+export function deleteSession(sessionId: string): Promise<unknown> {
+  return core("DELETE", `/v2/sessions/${sessionId}`);
+}
+
+// ---------------------------------------------------------------------------
+// Account lifecycle — delete / deactivate
+// ---------------------------------------------------------------------------
+
+export function deleteUser(userId: string): Promise<unknown> {
+  return core("DELETE", `/v2/users/${userId}`);
+}
+
+export function deactivateUser(userId: string): Promise<unknown> {
+  return core("POST", `/v2/users/${userId}/deactivate`, {});
 }
