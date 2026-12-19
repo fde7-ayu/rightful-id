@@ -1,0 +1,3 @@
+module.exports=[55691,a=>{"use strict";var b=a.i(73959);let c=(0,b.createServerReference)("40aa180bd8828498d94497e9981a8a24354b01fafc",b.callServer,void 0,b.findSourceMapURL,"resetPassword");a.s(["f",0,c])},85136,a=>{"use strict";var b=a.i(73959);let c=(0,b.createServerReference)("40af20e7ef0a95c196beb052c2520fbc181b495155",b.callServer,void 0,b.findSourceMapURL,"sendPassword");a.s(["f",0,c])},31995,a=>{"use strict";a.s(["f",0,function(a,b,...c){if(c.length>0)throw Error();return a.services[b]}])}];
+
+//# sourceMappingURL=_07oaqrg4djewf._.js.map
