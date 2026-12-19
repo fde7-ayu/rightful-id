@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    ".next",
+    "acceptance",
+    "dockerized",
+    "vitest.config*.ts",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "apps",
+    "packages",
+    "console",
+    "deploy",
+    "tests",
+    "pkg",
+    "proto",
+    "skills",
+    "backend",
+    "benchmark",
+    "cmd",
+    "internal",
+    "openapi"
+  ]
+}

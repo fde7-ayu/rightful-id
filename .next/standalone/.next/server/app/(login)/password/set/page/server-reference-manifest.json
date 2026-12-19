@@ -1,0 +1,45 @@
+{
+  "node": {
+    "4055118c2f39e6697abd101373aa2630594c575a42": {
+      "workers": {
+        "app/(login)/password/set/page": {
+          "moduleId": 20006,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "src/lib/actions/language.ts"
+    },
+    "40fdbe2edf289bb5ee6783b07ecb15ae4a63b19c80": {
+      "workers": {
+        "app/(login)/password/set/page": {
+          "moduleId": 20006,
+          "async": false
+        }
+      },
+      "exportedName": "changePassword",
+      "filename": "src/lib/actions/password.ts"
+    },
+    "40907b531c40173fe2782dafdd0d0598aac67d7a0c": {
+      "workers": {
+        "app/(login)/password/set/page": {
+          "moduleId": 20006,
+          "async": false
+        }
+      },
+      "exportedName": "resetPassword",
+      "filename": "src/lib/actions/password.ts"
+    },
+    "406e478a9723d65e486cdafc28c6bfda8bd6802858": {
+      "workers": {
+        "app/(login)/password/set/page": {
+          "moduleId": 20006,
+          "async": false
+        }
+      },
+      "exportedName": "sendPassword",
+      "filename": "src/lib/actions/password.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+module.exports=[29001,a=>{"use strict";var b=a.i(31418),c=a.i(8458),d=a.i(54738),e=a.i(66467);a.s(["VerifySuccessContinue",0,function({continueUrl:a}){let f=(0,d.useRouter)(),g=(0,c.f)("verify");return(0,b.jsx)("div",{className:"mt-8 flex w-full flex-row items-center justify-end",children:(0,b.jsx)(e.K,{type:"button",variant:e.h.Primary,onClick:()=>f.push(a),"data-testid":"continue-button",children:g("successContinue")})})}])}];
+
+//# sourceMappingURL=src_components_verify-success-continue_tsx_1bt7yi530v3bl._.js.map

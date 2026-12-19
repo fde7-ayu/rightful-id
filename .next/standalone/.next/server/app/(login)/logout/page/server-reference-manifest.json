@@ -1,0 +1,45 @@
+{
+  "node": {
+    "4055118c2f39e6697abd101373aa2630594c575a42": {
+      "workers": {
+        "app/(login)/logout/page": {
+          "moduleId": 9313,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "src/lib/actions/language.ts"
+    },
+    "4001e23c8c11be8ee2d3ed8d26544dc67a67d03f91": {
+      "workers": {
+        "app/(login)/logout/page": {
+          "moduleId": 9313,
+          "async": false
+        }
+      },
+      "exportedName": "clearSession",
+      "filename": "src/lib/actions/session.ts"
+    },
+    "406476d08f8040e8913d7cac724ae66b22e2db27e6": {
+      "workers": {
+        "app/(login)/logout/page": {
+          "moduleId": 9313,
+          "async": false
+        }
+      },
+      "exportedName": "sendLoginname",
+      "filename": "src/lib/actions/loginname.ts"
+    },
+    "4003fe7551ca718faf88e638fa618b85cac5c8dde9": {
+      "workers": {
+        "app/(login)/logout/page": {
+          "moduleId": 9313,
+          "async": false
+        }
+      },
+      "exportedName": "continueWithSession",
+      "filename": "src/lib/actions/session.ts"
+    }
+  },
+  "edge": {}
+}
