@@ -6,12 +6,12 @@
           "moduleId": 30898,
           "async": false
         },
-        "app/(login)/loginname/page": {
-          "moduleId": 39103,
-          "async": false
-        },
         "app/(login)/logout/page": {
           "moduleId": 9313,
+          "async": false
+        },
+        "app/(login)/page": {
+          "moduleId": 93143,
           "async": false
         },
         "app/login/route": {
@@ -73,7 +73,7 @@
           "async": false
         },
         "app/(login)/loginname/page": {
-          "moduleId": 39103,
+          "moduleId": 11638,
           "async": false
         },
         "app/(login)/logout/done/page": {
@@ -101,7 +101,7 @@
           "async": false
         },
         "app/(login)/page": {
-          "moduleId": 40671,
+          "moduleId": 93143,
           "async": false
         },
         "app/(login)/passkey/page": {
@@ -156,6 +156,28 @@
       "filename": "src/lib/actions/language.ts",
       "exportedName": "setLanguageCookie"
     },
+    "609957884a18a1aa4a28a3acfcfa5c33b1d546f97d": {
+      "workers": {
+        "app/(login)/authenticator/set/page": {
+          "moduleId": 17567,
+          "async": false
+        },
+        "app/(login)/idp/page": {
+          "moduleId": 9354,
+          "async": false
+        },
+        "app/(login)/page": {
+          "moduleId": 93143,
+          "async": false
+        },
+        "app/(login)/register/page": {
+          "moduleId": 6868,
+          "async": false
+        }
+      },
+      "filename": "src/lib/actions/idp.ts",
+      "exportedName": "redirectToIdp"
+    },
     "4001e23c8c11be8ee2d3ed8d26544dc67a67d03f91": {
       "workers": {
         "app/(login)/accounts/page": {
@@ -183,28 +205,6 @@
       },
       "filename": "src/lib/actions/session.ts",
       "exportedName": "continueWithSession"
-    },
-    "609957884a18a1aa4a28a3acfcfa5c33b1d546f97d": {
-      "workers": {
-        "app/(login)/authenticator/set/page": {
-          "moduleId": 17567,
-          "async": false
-        },
-        "app/(login)/idp/page": {
-          "moduleId": 9354,
-          "async": false
-        },
-        "app/(login)/loginname/page": {
-          "moduleId": 39103,
-          "async": false
-        },
-        "app/(login)/register/page": {
-          "moduleId": 6868,
-          "async": false
-        }
-      },
-      "filename": "src/lib/actions/idp.ts",
-      "exportedName": "redirectToIdp"
     },
     "40e2d3289f4b324fd96fdc096245675b78add47846": {
       "workers": {
