@@ -214,6 +214,43 @@ h1, .ztdl-h1 {
   font-weight: 500;
 }
 
+/* Google IdP button: official "Sign in with Google" branding — white pill,
+   hairline #dadce0 border, soft elevation (light) / dark surface (dark).
+   Unlayered rules win over the base-button's theme background utilities. */
+.auth-shell button[data-idp="google"] {
+  height: 2.75rem;
+  background-color: #ffffff;
+  border-color: #dadce0;
+  color: #3c4043;
+  border-radius: 9999px;
+  font-weight: 500;
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+}
+.auth-shell button[data-idp="google"]:hover {
+  background-color: #f8fafd;
+  border-color: #d2d2d2;
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.3);
+}
+.auth-shell button[data-idp="google"]:focus-visible {
+  border-color: #a1a1a1;
+  outline: 2px solid #185abc33;
+  outline-offset: 1px;
+}
+:root.dark .auth-shell button[data-idp="google"] {
+  background-color: #1f1f1f;
+  border-color: #5f6368;
+  color: #e8eaed;
+  box-shadow: none;
+}
+:root.dark .auth-shell button[data-idp="google"]:hover {
+  background-color: #2a2a2a;
+  border-color: #7a7f85;
+}
+
 /* ---- Buttons: solid ink, 8px radius ---- */
 button, [type="submit"] {
   border-radius: var(--radius-element, 8px);
