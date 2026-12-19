@@ -1,0 +1,23 @@
+{
+  "name": "rightful-my",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "NEXT_PUBLIC_BASE_PATH= next build",
+    "start": "next start",
+    "clean": "rm -rf node_modules .next"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.7.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

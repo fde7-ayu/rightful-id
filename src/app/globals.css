@@ -1,0 +1,278 @@
+/* Rightful ID — "My Account" portal styles.
+   Dark-first design language shared with the sign-in shell:
+   near-black brand panel (#0a0a0a), subtle circuit pattern,
+   accent green #4cc38a on dark surfaces. */
+
+:root {
+  --panel-black: #0a0a0a;
+  --surface: #0c0c0b;
+  --card: #141413;
+  --card-border: rgba(236, 235, 230, 0.09);
+  --text-primary: #ecebe6;
+  --text-secondary: rgba(236, 235, 230, 0.62);
+  --text-tertiary: rgba(236, 235, 230, 0.4);
+  --accent: #4cc38a;
+  --accent-strong: #3fae79;
+  --accent-contrast: #06251a;
+  --circuit-line: rgba(236, 235, 230, 0.13);
+  --circuit-node: rgba(236, 235, 230, 0.5);
+  --danger: #e5695e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100dvh;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---- split-screen shell ---- */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+}
+
+.shell-panel {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  background: var(--panel-black);
+  width: 52%;
+  flex-shrink: 0;
+}
+
+.shell-main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: var(--surface);
+}
+
+.shell-content {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.shell-mobile-logo {
+  margin-bottom: 2.5rem;
+}
+
+.shell-panel-logo {
+  position: absolute;
+  bottom: 3rem;
+  left: 3rem;
+  z-index: 10;
+}
+
+.shell-panel-logo img {
+  width: 11rem;
+  max-width: 55%;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    flex-direction: row;
+  }
+  .shell-panel {
+    display: block;
+  }
+  .shell-main {
+    padding: 3rem;
+  }
+  .shell-mobile-logo {
+    display: none;
+  }
+}
+
+/* ---- cards & typography ---- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+h1.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+p.tagline {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footnote {
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ---- buttons ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--card-border);
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--text-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: rgba(229, 105, 94, 0.35);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: rgba(229, 105, 94, 0.08);
+}
+
+/* ---- profile ---- */
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+}
+
+.profile-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.9rem;
+}
+
+.profile-row dt {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.profile-row dd {
+  text-align: right;
+  word-break: break-all;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background: rgba(76, 195, 138, 0.14);
+  color: var(--accent);
+}
+
+.badge-warn {
+  background: rgba(229, 105, 94, 0.14);
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* ---- error page ---- */
+
+.error-box {
+  border-color: rgba(229, 105, 94, 0.35);
+}
+
+.error-box .title {
+  color: var(--danger);
+}
