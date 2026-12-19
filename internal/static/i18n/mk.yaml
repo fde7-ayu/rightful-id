@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "не можев да контактираме со SMTP-серверот користејќи TLS, проверете ја портата, проблеми со заштитен ѕид..."
     CouldNotCreateClient: "не можев да креирам smtp клиент"
     CouldNotStartTLS: "не можеше да започне tls"
-    CouldNotAuth: "не можев да додадам smtp auth, проверете дали и корисникот и лозинката се точни, дали се точни, можеби вашиот провајдер бара метод за автетика што не е поддржан од Zitadel"
+    CouldNotAuth: "не можев да додадам smtp auth, проверете дали и корисникот и лозинката се точни, дали се точни, можеби вашиот провајдер бара метод за автетика што не е поддржан од Rightful ID"
     CouldNotSetSender: "не може да се постави испраќач"
     CouldNotSetRecipient: "не може да се постави примач"
   SMTPConfig:
@@ -208,7 +208,7 @@ Errors:
     NotActive: "Организацијата не е активна"
     NotChanged: "Организацијата не е променета"
     DefaultOrgNotDeletable: "Стандардната организација не смее да биде избришана"
-    ZitadelOrgNotDeletable: "Организацијата со Zitadel проект не смее да биде избришана"
+    ZitadelOrgNotDeletable: "Организацијата со Rightful ID проект не смее да биде избришана"
     InvalidDomain: "Невалиден домен"
     DomainMissing: "Недостасува домен"
     DomainNotOnOrg: "Доменот не постои во организацијата"
@@ -1115,20 +1115,20 @@ EventTypes:
         changed: "Променета политика за заклучување на лозинка"
   iam:
     setup:
-      started: "Започнато Zitadel поставување"
-      done: "Завршено Zitadel поставување"
+      started: "Започнато Rightful ID поставување"
+      done: "Завршено Rightful ID поставување"
     global:
       org:
         set: "Поставена глобална организација"
     project:
       iam:
-        set: "Поставен Zitadel проект"
+        set: "Поставен Rightful ID проект"
     member:
-      added: "Додаден Zitadel член"
-      changed: "Променет Zitadel член"
-      removed: "Отстранет Zitadel член"
+      added: "Додаден Rightful ID член"
+      changed: "Променет Rightful ID член"
+      removed: "Отстранет Rightful ID член"
       cascade:
-        removed: "Отстранети Zitadel членови"
+        removed: "Отстранети Rightful ID членови"
     idp:
       config:
         added: "Додадена IDP конфигурација"
@@ -1241,9 +1241,9 @@ EventTypes:
       removed: "Отстранет домен"
     iam:
       console:
-        set: "Комплет на апликација за управувачка конзола Zitadel"
+        set: "Комплет на апликација за управувачка конзола Rightful ID"
       project:
-        set: "Поставен проект на Zitadel"
+        set: "Поставен проект на Rightful ID"
     mail:
       template:
         added: "Додаден е-пошта шаблон"

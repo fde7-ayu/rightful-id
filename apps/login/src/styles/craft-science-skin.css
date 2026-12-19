@@ -72,6 +72,14 @@
   --theme-light-warn-contrast-500: #ffffff;
 }
 
+/*
+ * Dark values are declared on :root (not only :root.dark) so the dark-first
+ * auth shell (src/components/auth/auth-shell.tsx) renders correctly before
+ * the theme class is applied and on every page. The org label policy still
+ * wins: setTheme() writes these variables as inline styles on <html>, which
+ * override any stylesheet rule.
+ */
+:root,
 :root.dark {
   /* background: near-black #0c0c0b, surfaces #141413/#1a1a18 */
   --theme-dark-background-50: #1a1a18;
@@ -140,6 +148,7 @@
   --theme-light-text-secondary-400: #56554f;
   --theme-light-text-secondary-500: #56554f;
 }
+:root,
 :root.dark {
   --theme-dark-background-secondary-400: #212120;
   --theme-dark-background-secondary-500: #212120;
@@ -165,19 +174,98 @@ h1, .ztdl-h1 {
 }
 :root.dark .ztdl-p { color: #b5b3ad !important; }
 
-/* ---- The page shell: ink panel left, form column right (side-by-side) ---- */
-@media (min-width: 768px) {
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 52%;
-    background: var(--color-background-inverted, #161615);
-    border-right: 1px solid #2a2a2a;
-    z-index: 0;
-  }
+/* ---- The page shell ----
+ * The old fixed ink panel (body::before) is superseded by the AuthShell
+ * component's own brand panel (src/components/auth/auth-shell.tsx). */
+
+/* ---- Rightful ID sign-in shell (src/components/auth/auth-shell.tsx) ---- */
+/* Neutral shell-only colors: the near-black brand panel, its circuit trace
+   lines/nodes and the shell border. These are NOT brand palette colors, so
+   they do not bypass the label policy — brand colors keep flowing through the
+   --theme-* variables. */
+:root {
+  --auth-panel-black: #0a0a0a;
+  --auth-panel-border: #ecebe614;
+  --auth-circuit-line: rgba(236, 235, 230, 0.13);
+  --auth-circuit-node: rgba(236, 235, 230, 0.5);
+}
+
+/* The shell forces dark mode inside its own subtree: `dark` on an ancestor
+   makes every dark: variant and --theme-dark-* usage inside the shell resolve
+   to the dark values, whatever the visitor's system theme is. */
+.auth-shell {
+  color-scheme: dark;
+  background-color: var(--theme-dark-background-500, #0c0c0b);
+}
+.auth-shell :is(h1) {
+  color: var(--theme-dark-text-100, #ecebe6);
+  text-align: left;
+  font-size: 1.875rem; /* 30px — the reference heading scale */
+  line-height: 2.25rem;
+  letter-spacing: -0.022em;
+}
+.auth-shell :is(p) {
+  text-align: left;
+}
+/* The skin's .ztdl-p rule keys off :root.dark, but the shell carries the
+   `dark` class on its own subtree — re-map the muted paragraph color here so
+   secondary text stays readable on the near-black shell. */
+.auth-shell .ztdl-p,
+.auth-shell p.ztdl-p {
+  color: var(--theme-dark-text-secondary-500, #b5b3ad) !important;
+}
+
+/* Primary button: Apple-ID-style light fill with dark text inside the shell.
+   The primary button uses --theme-dark-primary-500 (brand color from the label
+   policy), so target that exact class; a later label-policy primary still wins
+   because setTheme() rewrites the variable itself. */
+.auth-shell button.bg-primary-dark-500 {
+  width: 100%;
+  justify-content: center;
+  background-color: var(--theme-dark-background-contrast-50, #ecebe6) !important;
+  color: var(--auth-panel-black, #0a0a0a) !important;
+  border-color: transparent;
+  font-weight: 500;
+}
+.auth-shell button.bg-primary-dark-500:hover {
+  background-color: #d3d2cb !important;
+}
+.auth-shell button.bg-primary-dark-500:disabled {
+  background-color: var(--theme-dark-background-400, #1a1a18) !important;
+  color: var(--theme-dark-text-700, #7c7b75) !important;
+}
+
+/* Inputs inside the shell: transparent field, subtle border, no italic */
+.auth-shell input[type="text"],
+.auth-shell input[type="email"],
+.auth-shell input[type="password"],
+.auth-shell input[type="tel"],
+.auth-shell input[type="number"] {
+  background-color: transparent;
+  color: var(--theme-dark-text-100, #ecebe6);
+  border-color: var(--auth-panel-border, #ecebe614);
+}
+.auth-shell input::placeholder {
+  font-style: normal;
+  color: var(--theme-dark-text-700, #7c7b75);
+}
+.auth-shell input:hover {
+  border-color: #ecebe633;
+}
+.auth-shell input:focus {
+  border-color: var(--theme-dark-primary-500, #4cc38a);
+  outline: none;
+}
+
+/* IdP (secondary) buttons inside the shell */
+.auth-shell button.bg-background-light-400 {
+  background-color: transparent;
+  color: var(--theme-dark-text-100, #ecebe6);
+  border-color: var(--auth-panel-border, #ecebe614);
+}
+.auth-shell button.bg-background-light-400:hover {
+  background-color: #ffffff0d;
+  border-color: #ecebe633;
 }
 
 /* ---- Buttons: solid ink, 8px radius ---- */

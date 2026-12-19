@@ -62,7 +62,7 @@ Errors:
     CouldNotDialTLS: "Nu s-a putut contacta serverul SMTP folosind TLS, verificați portul, probleme de firewall..."
     CouldNotCreateClient: "Nu s-a putut crea clientul smtp"
     CouldNotStartTLS: "Nu s-a putut porni tls"
-    CouldNotAuth: "Nu s-a putut adăuga autentificare smtp, verificați dacă numele de utilizator și parola sunt corecte, dacă sunt corecte, poate furnizorul dvs. necesită o metodă de autentificare nesuportată de Zitadel"
+    CouldNotAuth: "Nu s-a putut adăuga autentificare smtp, verificați dacă numele de utilizator și parola sunt corecte, dacă sunt corecte, poate furnizorul dvs. necesită o metodă de autentificare nesuportată de Rightful ID"
     CouldNotSetSender: "Nu s-a putut seta expeditorul"
     CouldNotSetRecipient: "Nu s-a putut seta destinatarul"
   SMTPConfig:
@@ -210,7 +210,7 @@ Errors:
     NotActive: "Organizația nu este activă"
     NotChanged: "Organizația nu a fost schimbată"
     DefaultOrgNotDeletable: "Organizația implicită nu trebuie să fie ștearsă"
-    ZitadelOrgNotDeletable: "Organizația cu proiectul Zitadel nu trebuie să fie ștearsă"
+    ZitadelOrgNotDeletable: "Organizația cu proiectul Rightful ID nu trebuie să fie ștearsă"
     InvalidDomain: "Domeniu invalid"
     DomainMissing: "Domeniu lipsă"
     DomainNotOnOrg: "Domeniul nu există în organizație"
@@ -1111,20 +1111,20 @@ Errors:
             changed: "Politică de blocare a parolei schimbată"
       iam:
         setup:
-          started: "Configurarea Zitadel a început"
-          done: "Configurarea Zitadel a fost finalizată"
+          started: "Configurarea Rightful ID a început"
+          done: "Configurarea Rightful ID a fost finalizată"
         global:
           org:
             set: "Organizație globală setată"
         project:
           iam:
-            set: "Proiect Zitadel setat"
+            set: "Proiect Rightful ID setat"
         member:
-          added: "Membru Zitadel adăugat"
-          changed: "Membru Zitadel schimbat"
-          removed: "Membru Zitadel șters"
+          added: "Membru Rightful ID adăugat"
+          changed: "Membru Rightful ID schimbat"
+          removed: "Membru Rightful ID șters"
           cascade:
-            removed: "Membru Zitadel cascadă șters"
+            removed: "Membru Rightful ID cascadă șters"
         idp:
           config:
             added: "Configurație IDP adăugată"
@@ -1237,9 +1237,9 @@ Errors:
               removed: "Domeniu șters"
             iam:
               console:
-                set: "Aplicație Consolă de Gestionare Zitadel configurată"
+                set: "Aplicație Consolă de Gestionare Rightful ID configurată"
               project:
-                set: "Proiectul Zitadel setat"
+                set: "Proiectul Rightful ID setat"
             mail:
               template:
                 added: "Șablon de e-mail adăugat"

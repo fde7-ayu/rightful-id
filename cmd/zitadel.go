@@ -36,8 +36,8 @@ var (
 func New(out io.Writer, in io.Reader, args []string, server chan<- *start.Server) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "zitadel",
-		Short: "The ZITADEL CLI lets you interact with ZITADEL",
-		Long:  `The ZITADEL CLI lets you interact with ZITADEL`,
+		Short: "The Rightful ID CLI lets you interact with Rightful ID",
+		Long:  `The Rightful ID CLI lets you interact with Rightful ID`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return errors.New("no additional command provided")
 		},

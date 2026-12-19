@@ -89,3 +89,40 @@ locales/public. Keep every edit listed here so update-day merges stay small.
 - Sign-in direction: `kit/sign-in/` in that repo — monochrome ink panel +
   white form column ("Split ink", approved 4 Dec 2026). Current skin is the
   first pass: token mapping + panel; a full SignInShell port is a later step.
+
+## Apple-ID-style sign-in shell (2026-12-19)
+
+Full redesign of the sign-in experience per the mockup at
+`local/brand-assets/design-reference-login.webp` (actually a PNG; the .webp
+extension is mislabeled). Split-screen, dark-first, full viewport height.
+
+### Files added
+
+| File | Purpose |
+|---|---|
+| `src/components/auth/auth-shell.tsx` | The split-screen shell: LEFT ~52% near-black brand panel (`--auth-panel-black` #0a0a0a) with circuit pattern + `rightful-logo-dark.svg` pinned bottom-left; RIGHT dark content column, vertically centered, max-w 380px left-aligned. Mobile: single column, logo on top. Forces the `dark` class on its own subtree so all `dark:` utilities and `--theme-dark-*` variables apply regardless of system theme; brand colors still come from the label policy via ThemeWrapper. |
+| `src/components/auth/circuit-pattern.tsx` | Hand-written subtle PCB/circuit SVG (right-angle traces + node dots), colored by new neutral vars `--auth-circuit-line` / `--auth-circuit-node`. |
+
+### Files changed (presentation only)
+
+| File | Change |
+|---|---|
+| `src/components/dynamic-theme.tsx` | Rewritten as a thin adapter: `DynamicTheme` now delegates to `AuthShell` (keeps ThemeWrapper for branding). Every `(login)` page gets the new shell without per-page edits; the two page unit tests that mock `dynamic-theme` are unaffected. The old NEXT_PUBLIC_THEME_LAYOUT side-by-side/card logic is gone. |
+| `src/app/(login)/layout.tsx` | Full-bleed dark page (no centered card wrapper), language/theme switchers moved to a fixed bottom-right cluster; BackgroundWrapper kept for the optional NEXT_PUBLIC_THEME_BACKGROUND_IMAGE. |
+| `src/styles/craft-science-skin.css` | Dark `--theme-dark-*` values now declared on `:root` too (SSR-safe; label policy inline styles still win). New neutral shell vars (`--auth-panel-black`, `--auth-panel-border`, `--auth-circuit-line`, `--auth-circuit-node`). `.auth-shell` scoped rules: left-aligned headings/paragraphs, Apple-style light-fill primary button (dark text), dark transparent inputs, outline IdP buttons. |
+| `src/components/sign-in-with-idp.tsx` | "or sign in with" text replaced by the reference's centered "or" divider (new key `authShell.or` in en.json). |
+| `src/components/idps/base-button.tsx` + `idps/sign-in-with-*.tsx` | IdP buttons: icon+label centered, icons shrunk 48px→20px boxes to match the reference. |
+| `src/components/username-form.tsx` | Full-width Continue button, tighter spacing, muted register link. |
+| `src/app/(login)/loginname/page.tsx` | Hero heading scale (30px), footer note ("Access is by invitation…", new key `loginname.footerNote`). en.json values rebranded: title "Sign in to Rightful ID", description "Use your work email…", label "Work email". |
+| `src/app/(login)/error.tsx` | Replaced debug Boundary box with AuthShell + heading ("Something went wrong", new key `error.title`) + full-width Try Again. |
+| `src/app/(login)/authenticator/set/page.tsx` | Session-expired early return wrapped in AuthShell so it keeps the shell. |
+
+### Notes
+
+- No server actions, allowlist, routing, redirect logic or next.config touched.
+- No `/ui/v2/login/` hardcoded paths introduced; no visible "Zitadel" strings
+  added (remaining matches are `@zitadel/*` import paths, internal style ids
+  like `ZitadelCustomFont`, and locale KEYS whose VALUES are rebranded).
+- Build prerequisite: workspace packages must be built first
+  (`pnpm nx run @zitadel/proto:generate` + `pnpm nx run @zitadel/client:build`),
+  then `NEXT_PUBLIC_BASE_PATH= pnpm run build` in apps/login.

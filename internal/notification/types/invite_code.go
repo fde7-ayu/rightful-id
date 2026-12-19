@@ -13,7 +13,7 @@ import (
 func (notify Notify) SendInviteCode(ctx context.Context, user *query.NotifyUser, code, applicationName, urlTmpl, authRequestID string) error {
 	var url string
 	if applicationName == "" {
-		applicationName = "ZITADEL"
+		applicationName = "Rightful ID"
 	}
 	if urlTmpl == "" {
 		url = login.InviteUserLink(http_utils.DomainContext(ctx).Origin(), user.ID, user.PreferredLoginName, code, user.ResourceOwner, authRequestID)

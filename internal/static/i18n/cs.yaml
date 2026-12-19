@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "nelze se spojit se serverem SMTP pomocí TLS, zkontrolovat port, problémy s firewallem..."
     CouldNotCreateClient: "nelze vytvořit smtp klienta"
     CouldNotStartTLS: "nelze spustit tls"
-    CouldNotAuth: "nemohlo se přidat smtp auth, zkontrolujte, zda je váš uživatel i heslo správné, pokud jsou správné, možná váš poskytovatel vyžaduje metodu auth, kterou Zitadel nepodporuje"
+    CouldNotAuth: "nemohlo se přidat smtp auth, zkontrolujte, zda je váš uživatel i heslo správné, pokud jsou správné, možná váš poskytovatel vyžaduje metodu auth, kterou Rightful ID nepodporuje"
     CouldNotSetSender: "nelze nastavit odesílatele"
     CouldNotSetRecipient: "nelze nastavit příjemce"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "Organizace není aktivní"
     NotChanged: "Organizace nezměněna"
     DefaultOrgNotDeletable: "Výchozí organizace nesmí být smazána"
-    ZitadelOrgNotDeletable: "Organizaci s projektem Zitadel nelze smazat"
+    ZitadelOrgNotDeletable: "Organizaci s projektem Rightful ID nelze smazat"
     InvalidDomain: "Neplatná doména"
     DomainMissing: "Doména chybí"
     DomainNotOnOrg: "Doména v organizaci neexistuje"
@@ -1114,20 +1114,20 @@ EventTypes:
         changed: "Politika uzamčení hesla změněna"
   iam:
     setup:
-      started: "Nastavení Zitadel zahájeno"
-      done: "Nastavení Zitadel dokončeno"
+      started: "Nastavení Rightful ID zahájeno"
+      done: "Nastavení Rightful ID dokončeno"
     global:
       org:
         set: "Globální organizace nastavena"
     project:
       iam:
-        set: "Projekt Zitadel nastaven"
+        set: "Projekt Rightful ID nastaven"
     member:
-      added: "Člen Zitadel přidán"
-      changed: "Člen Zitadel změněn"
-      removed: "Člen Zitadel odstraněn"
+      added: "Člen Rightful ID přidán"
+      changed: "Člen Rightful ID změněn"
+      removed: "Člen Rightful ID odstraněn"
       cascade:
-        removed: "Člen Zitadel kaskádově odstraněn"
+        removed: "Člen Rightful ID kaskádově odstraněn"
     idp:
       config:
         added: "Konfigurace IDP přidána"
@@ -1240,9 +1240,9 @@ EventTypes:
       removed: "Doména odstraněna"
     iam:
       console:
-        set: "Aplikace Zitadel Konzole pro správu nastavena"
+        set: "Aplikace Rightful ID Konzole pro správu nastavena"
       project:
-        set: "Projekt Zitadel nastaven"
+        set: "Projekt Rightful ID nastaven"
     mail:
       template:
         added: "Šablona e-mailu přidána"

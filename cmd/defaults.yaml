@@ -1,5 +1,5 @@
 Instrumentation:
-  ServiceName: "zitadel" # ZITADEL_INSTRUMENTATION_SERVICENAME
+  ServiceName: "Rightful ID" # ZITADEL_INSTRUMENTATION_SERVICENAME
   # Resource detectors describe the platform ZITADEL runs on. Their attributes
   # are attached to every exported trace, metric and log, and telemetry backends
   # use them to tell instances apart instead of merging them into one series.
@@ -170,7 +170,7 @@ Tracing:
   # The endpoint of the otel collector endpoint
   Endpoint: "" #ZITADEL_TRACING_ENDPOINT
   # The name of the service in traces
-  ServiceName: "ZITADEL" #ZITADEL_TRACING_SERVICENAME
+  ServiceName: "Rightful ID" #ZITADEL_TRACING_SERVICENAME
 
 # Profiler enables capturing profiling data (CPU, Memory, ...) for performance analysis
 Profiler:
@@ -791,7 +791,7 @@ SAML:
 SCIM:
   DocumentationUrl: https://zitadel.com/docs/guides/manage/user/scim2
   AuthenticationSchemes:
-    - Name: Zitadel authentication token
+    - Name: Rightful ID authentication token
       Description: Authentication scheme using the OAuth Bearer Token Standard
       SpecUri: https://www.rfc-editor.org/info/rfc6750
       DocumentationUri: https://zitadel.com/docs/guides/integrate/service-accounts/authenticate-service-accounts
@@ -1201,10 +1201,10 @@ HTTPClient:
 # However, you might want to have your first instance created by the setup job to have a different configuration.
 # To overwrite the default values for the initial setup, configure the FirstInstance yaml section and pass it using the --steps flag.
 DefaultInstance:
-  InstanceName: ZITADEL # ZITADEL_DEFAULTINSTANCE_INSTANCENAME
+  InstanceName: Rightful ID # ZITADEL_DEFAULTINSTANCE_INSTANCENAME
   DefaultLanguage: en # ZITADEL_DEFAULTINSTANCE_DEFAULTLANGUAGE
   Org:
-    Name: ZITADEL # ZITADEL_DEFAULTINSTANCE_ORG_NAME
+    Name: Rightful # ZITADEL_DEFAULTINSTANCE_ORG_NAME
     # In the DefaultInstance.Org.Human section, the initial organization's admin user with the role IAM_OWNER is defined.
     # If DefaultInstance.Org.Machine.Machine is defined, a service account is created with the IAM_OWNER role.
     Human:
@@ -1212,7 +1212,7 @@ DefaultInstance:
       # it will be suffixed by the Organization Domain (org-name + domain from config).
       # for example zitadel-admin in org `My Org` on domain.tld -> zitadel-admin@my-org.domain.tld
       UserName: zitadel-admin # ZITADEL_DEFAULTINSTANCE_ORG_HUMAN_USERNAME
-      FirstName: ZITADEL # ZITADEL_DEFAULTINSTANCE_ORG_HUMAN_FIRSTNAME
+      FirstName: Rightful # ZITADEL_DEFAULTINSTANCE_ORG_HUMAN_FIRSTNAME
       LastName: Admin # ZITADEL_DEFAULTINSTANCE_ORG_HUMAN_LASTNAME
       NickName: # ZITADEL_DEFAULTINSTANCE_ORG_HUMAN_NICKNAME
       DisplayName: # ZITADEL_DEFAULTINSTANCE_ORG_HUMAN_DISPLAYNAME
@@ -1423,15 +1423,15 @@ DefaultInstance:
   MessageTexts:
     - MessageTextType: InitCode
       Language: de
-      Title: Zitadel - User initialisieren
+      Title: Rightful ID - User initialisieren
       PreHeader: User initialisieren
       Subject: User initialisieren
       Greeting: Hallo {{.DisplayName}},
-      Text: Dieser Benutzer wurde soeben im Zitadel erstellt. Mit dem Benutzernamen <br><strong>{{.PreferredLoginName}}</strong><br> kannst du dich anmelden. Nutze den untenstehenden Button, um die Initialisierung abzuschliessen <br>(Code <strong>{{.Code}}</strong>).<br> Falls du dieses Mail nicht angefordert hast, kannst du es einfach ignorieren.
+      Text: Dieser Benutzer wurde soeben in Rightful ID erstellt. Mit dem Benutzernamen <br><strong>{{.PreferredLoginName}}</strong><br> kannst du dich anmelden. Nutze den untenstehenden Button, um die Initialisierung abzuschliessen <br>(Code <strong>{{.Code}}</strong>).<br> Falls du dieses Mail nicht angefordert hast, kannst du es einfach ignorieren.
       ButtonText: Initialisierung abschliessen
     - MessageTextType: PasswordReset
       Language: de
-      Title: Zitadel - Passwort zurücksetzen
+      Title: Rightful ID - Passwort zurücksetzen
       PreHeader: Passwort zurücksetzen
       Subject: Passwort zurücksetzen
       Greeting: Hallo {{.DisplayName}},
@@ -1439,7 +1439,7 @@ DefaultInstance:
       ButtonText: Passwort zurücksetzen
     - MessageTextType: VerifyEmail
       Language: de
-      Title: Zitadel - Email verifizieren
+      Title: Rightful ID - Email verifizieren
       PreHeader: Email verifizieren
       Subject: Email verifizieren
       Greeting: Hallo {{.DisplayName}},
@@ -1447,7 +1447,7 @@ DefaultInstance:
       ButtonText: Email verifizieren
     - MessageTextType: VerifyPhone
       Language: de
-      Title: Zitadel - Telefonnummer verifizieren
+      Title: Rightful ID - Telefonnummer verifizieren
       PreHeader: Telefonnummer verifizieren
       Subject: Telefonnummer verifizieren
       Greeting: Hallo {{.DisplayName}},
@@ -1455,7 +1455,7 @@ DefaultInstance:
       ButtonText: Telefon verifizieren
     - MessageTextType: DomainClaimed
       Language: de
-      Title: Zitadel - Domain wurde beansprucht
+      Title: Rightful ID - Domain wurde beansprucht
       PreHeader: Email / Username ändern
       Subject: Domain wurde beansprucht
       Greeting: Hallo {{.DisplayName}},
@@ -1463,7 +1463,7 @@ DefaultInstance:
       ButtonText: Login
     - MessageTextType: PasswordChange
       Language: de
-      Title: ZITADEL - Passwort von Benutzer wurde geändert
+      Title: Rightful ID - Passwort von Benutzer wurde geändert
       PreHeader: Passwort Änderung
       Subject: Passwort von Benutzer wurde geändert
       Greeting: Hallo {{.DisplayName}},
@@ -1471,15 +1471,15 @@ DefaultInstance:
       ButtonText: Login
     - MessageTextType: InitCode
       Language: en
-      Title: Zitadel - Initialize User
+      Title: Rightful ID - Initialize User
       PreHeader: Initialize User
       Subject: Initialize User
       Greeting: Hello {{.DisplayName}},
-      Text: This user was created in Zitadel. Use the username {{.PreferredLoginName}} to login. Please click the button below to finish the initialization process. (Code {{.Code}}) If you didn't ask for this mail, please ignore it.
+      Text: This user was created in Rightful ID. Use the username {{.PreferredLoginName}} to login. Please click the button below to finish the initialization process. (Code {{.Code}}) If you didn't ask for this mail, please ignore it.
       ButtonText: Finish initialization
     - MessageTextType: PasswordReset
       Language: en
-      Title: Zitadel - Reset password
+      Title: Rightful ID - Reset password
       PreHeader: Reset password
       Subject: Reset password
       Greeting: Hello {{.DisplayName}},
@@ -1487,7 +1487,7 @@ DefaultInstance:
       ButtonText: Reset password
     - MessageTextType: VerifyEmail
       Language: en
-      Title: Zitadel - Verify email
+      Title: Rightful ID - Verify email
       PreHeader: Verify email
       Subject: Verify email
       Greeting: Hello {{.DisplayName}},
@@ -1495,7 +1495,7 @@ DefaultInstance:
       ButtonText: Verify email
     - MessageTextType: VerifyPhone
       Language: en
-      Title: Zitadel - Verify phone
+      Title: Rightful ID - Verify phone
       PreHeader: Verify phone
       Subject: Verify phone
       Greeting: Hello {{.DisplayName}},
@@ -1503,7 +1503,7 @@ DefaultInstance:
       ButtonText: Verify phone
     - MessageTextType: DomainClaimed
       Language: en
-      Title: Zitadel - Domain has been claimed
+      Title: Rightful ID - Domain has been claimed
       PreHeader: Change email/username
       Subject: Domain has been claimed
       Greeting: Hello {{.DisplayName}},
@@ -1511,7 +1511,7 @@ DefaultInstance:
       ButtonText: Login
     - MessageTextType: PasswordChange
       Language: en
-      Title: ZITADEL - Password of user has changed
+      Title: Rightful ID - Password of user has changed
       PreHeader: Change password
       Subject: Password of user has changed
       Greeting: Hello {{.DisplayName}},

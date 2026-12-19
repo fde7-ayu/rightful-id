@@ -23,12 +23,13 @@
     }
   },
   "loginname": {
-    "title": "Welcome back!",
-    "description": "Enter your login details.",
+    "title": "Sign in to Rightful ID",
+    "description": "Use your work email to sign in. You sign in once with Rightful ID, then come straight back here.",
+    "footerNote": "Access is by invitation. If you cannot sign in, ask your Rightful ID admin.",
     "register": "Register new user",
     "submit": "Continue",
     "labels": {
-      "loginname": "Loginname",
+      "loginname": "Work email",
       "username": "Username",
       "usernameOrPhoneNumber": "Username or phone number",
       "usernameOrEmail": "Username or email"
@@ -52,6 +53,9 @@
       "couldNotFindIdentityProvider": "Could not find identity provider.",
       "userNotActive": "User is not active. Contact your administrator for more information."
     }
+  },
+  "authShell": {
+    "or": "or"
   },
   "zitadel": {
     "errors": {
@@ -485,6 +489,7 @@
     }
   },
   "error": {
+    "title": "Something went wrong",
     "noUserCode": "No user code provided!",
     "noDeviceRequest": "No device request found.",
     "unknownContext": "Could not get the context of the user. Make sure to enter the username first or provide a loginName as searchParam.",

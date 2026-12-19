@@ -62,7 +62,7 @@ Errors:
     CouldNotDialTLS: "تعذر الاتصال بخادم SMTP باستخدام TLS، تحقق من المنفذ، مشاكل جدار الحماية..."
     CouldNotCreateClient: "تعذر إنشاء عميل smtp"
     CouldNotStartTLS: "تعذر بدء tls"
-    CouldNotAuth: "تعذر إضافة مصادقة smtp، تحقق مما إذا كان المستخدم وكلمة المرور صحيحين، إذا كانا صحيحين فربما يتطلب مزودك طريقة مصادقة غير مدعومة من ZITADEL"
+    CouldNotAuth: "تعذر إضافة مصادقة smtp، تحقق مما إذا كان المستخدم وكلمة المرور صحيحين، إذا كانا صحيحين فربما يتطلب مزودك طريقة مصادقة غير مدعومة من Rightful ID"
     CouldNotSetSender: "تعذر تعيين المرسل"
     CouldNotSetRecipient: "تعذر تعيين المستلم"
   SMTPConfig:
@@ -210,7 +210,7 @@ Errors:
     NotActive: "المنظمة غير نشطة"
     NotChanged: "المنظمة لم تتغير"
     DefaultOrgNotDeletable: "لا يجب حذف المنظمة الافتراضية"
-    ZitadelOrgNotDeletable: "المنظمة التي تحتوي على مشروع ZITADEL لا يجب حذفها"
+    ZitadelOrgNotDeletable: "المنظمة التي تحتوي على مشروع Rightful ID لا يجب حذفها"
     InvalidDomain: "نطاق غير صالح"
     DomainMissing: "النطاق مفقود"
     DomainNotOnOrg: "النطاق غير موجود في المنظمة"
@@ -1111,20 +1111,20 @@ EventTypes:
         changed: "تم تغيير سياسة قفل كلمة المرور"
   iam:
     setup:
-      started: "بدأ إعداد ZITADEL"
-      done: "تم إعداد ZITADEL"
+      started: "بدأ إعداد Rightful ID"
+      done: "تم إعداد Rightful ID"
     global:
       org:
         set: "تم تعيين المنظمة العالمية"
     project:
       iam:
-        set: "تم تعيين مشروع ZITADEL"
+        set: "تم تعيين مشروع Rightful ID"
     member:
-      added: "تمت إضافة عضو ZITADEL"
-      changed: "تم تغيير عضو ZITADEL"
-      removed: "تمت إزالة عضو ZITADEL"
+      added: "تمت إضافة عضو Rightful ID"
+      changed: "تم تغيير عضو Rightful ID"
+      removed: "تمت إزالة عضو Rightful ID"
       cascade:
-        removed: "تمت إزالة تتابع عضو ZITADEL"
+        removed: "تمت إزالة تتابع عضو Rightful ID"
     idp:
       config:
         added: "تمت إضافة تكوين IDP"
@@ -1237,9 +1237,9 @@ EventTypes:
       removed: "تمت إزالة النطاق"
     iam:
       console:
-        set: "تم تعيين تطبيق ZITADEL Console"
+        set: "تم تعيين تطبيق Rightful ID Console"
       project:
-        set: "تم تعيين مشروع ZITADEL"
+        set: "تم تعيين مشروع Rightful ID"
     mail:
       template:
         added: "تمت إضافة قالب البريد الإلكتروني"

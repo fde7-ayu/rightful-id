@@ -107,7 +107,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/dex/RightFulLabs/id/local/zitadel-src",
+    "outputFileTracingRoot": "/home/dex/RightFulLabs/id/local/zitadel-fresh",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -360,12 +360,12 @@
       "resolveAlias": {
         "next-intl/config": "./src/i18n/request.ts"
       },
-      "root": "/home/dex/RightFulLabs/id/local/zitadel-src"
+      "root": "/home/dex/RightFulLabs/id/local/zitadel-fresh"
     },
-    "repoRoot": "/home/dex/RightFulLabs/id/local/zitadel-src",
+    "repoRoot": "/home/dex/RightFulLabs/id/local/zitadel-fresh",
     "distDirRoot": ".next"
   },
-  "appDir": "/home/dex/RightFulLabs/id/local/zitadel-src/apps/login",
+  "appDir": "/home/dex/RightFulLabs/id/local/zitadel-fresh/apps/login",
   "relativeAppDir": "apps/login",
   "files": [
     ".next/package.json",

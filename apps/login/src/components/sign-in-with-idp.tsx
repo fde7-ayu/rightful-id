@@ -74,14 +74,24 @@ export function SignInWithIdp({
   };
 
   return (
-    <div className="flex w-full flex-col space-y-2 text-sm">
+    <div className="flex w-full flex-col gap-3 text-sm">
       {state?.samlData && <AutoSubmitForm url={state.samlData.url} fields={state.samlData.fields} />}
-      {showLabel && (
-        <p className="ztdl-p text-center">
-          <Translated i18nKey="orSignInWith" namespace="idp" />
-        </p>
-      )}
-      {!!identityProviders?.length && identityProviders?.map(renderIDPButton)}
+      {!!identityProviders?.length &&
+        (showLabel ? (
+          <>
+            {/* Rightful ID fork: "or" divider in the Apple-ID style */}
+            <div className="flex w-full items-center gap-3 py-1" role="separator">
+              <span className="h-px flex-1 bg-divider-light dark:bg-divider-dark" />
+              <span className="text-supporting text-text-light-secondary-500 dark:text-text-dark-secondary-500 whitespace-nowrap">
+                <Translated i18nKey="or" namespace="authShell" />
+              </span>
+              <span className="h-px flex-1 bg-divider-light dark:bg-divider-dark" />
+            </div>
+            {identityProviders.map(renderIDPButton)}
+          </>
+        ) : (
+          identityProviders.map(renderIDPButton)
+        ))}
       {state?.error && (
         <div className="py-4">
           <Alert>{state?.error}</Alert>

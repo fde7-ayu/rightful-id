@@ -102,7 +102,7 @@ export function UsernameForm({
 
   return (
     <>
-      <form className="w-full">
+      <form className="flex w-full flex-col gap-3">
         <div className="">
           <TextInput
             type="text"
@@ -131,6 +131,7 @@ export function UsernameForm({
               }}
               disabled={loading}
               data-testid="register-button"
+              className="text-supporting text-text-light-secondary-500 hover:text-primary-light-500 dark:text-text-dark-secondary-500 hover:dark:text-primary-dark-500"
             >
               <Translated i18nKey="register" namespace="loginname" />
             </TextButton>
@@ -138,17 +139,16 @@ export function UsernameForm({
         </div>
 
         {error && (
-          <div className="py-4" data-testid="error">
+          <div className="" data-testid="error">
             <Alert>{error}</Alert>
           </div>
         )}
-        <div className="mt-4 flex w-full flex-row items-center">
+        <div className="flex w-full flex-row items-center gap-3">
           <BackButton data-testid="back-button" />
-          <span className="flex-grow"></span>
           <Button
             data-testid="submit-button"
             type="submit"
-            className="self-end"
+            className="w-full flex-1"
             variant={ButtonVariants.Primary}
             disabled={loading || !formState.isValid}
             onClick={handleSubmit((e) => submitLoginName(e, organization))}

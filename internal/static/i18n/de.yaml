@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "Es konnte keine Verbindung zum SMTP-Server über TLS hergestellt werden, überprüfen Sie den Port, Firewall-Probleme ..."
     CouldNotCreateClient: "Der SMTP-Client konnte nicht erstellt werden"
     CouldNotStartTLS: "TLS konnte nicht gestartet werden"
-    CouldNotAuth: "Die SMTP-Authentifizierung konnte nicht hinzugefügt werden. Überprüfen Sie, ob sowohl Ihr Benutzername als auch Ihr Passwort korrekt sind. Wenn sie korrekt sind, erfordert Ihr Anbieter möglicherweise eine Authentifizierungsmethode, die von Zitadel nicht unterstützt wird"
+    CouldNotAuth: "Die SMTP-Authentifizierung konnte nicht hinzugefügt werden. Überprüfen Sie, ob sowohl Ihr Benutzername als auch Ihr Passwort korrekt sind. Wenn sie korrekt sind, erfordert Ihr Anbieter möglicherweise eine Authentifizierungsmethode, die von Rightful ID nicht unterstützt wird"
     CouldNotSetSender: "Absender konnte nicht eingestellt werden"
     CouldNotSetRecipient: "Der Empfänger konnte nicht festgelegt werden"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "Organisation ist nicht aktiv"
     NotChanged: "Organisation wurde nicht verändert"
     DefaultOrgNotDeletable: "Default Organisation kann nicht gelöscht werden"
-    ZitadelOrgNotDeletable: "Organisation mit Zitadel Projekt kann nicht gelöscht werden"
+    ZitadelOrgNotDeletable: "Organisation mit Rightful ID Projekt kann nicht gelöscht werden"
     InvalidDomain: "Domäne ist ungültig"
     DomainMissing: "Domäne fehlt"
     DomainNotOnOrg: "Domäne fehlt auf Organisation"
@@ -1116,20 +1116,20 @@ EventTypes:
         changed: "Passwortaussperrrichtlinie geändert"
   iam:
     setup:
-      started: "Zitadel Initialisierung gestartet"
-      done: "Zitadel Initialisierung abgeschlossen"
+      started: "Rightful ID Initialisierung gestartet"
+      done: "Rightful ID Initialisierung abgeschlossen"
     global:
       org:
-        set: "Globale Organisation von Zitadel gesetzt"
+        set: "Globale Organisation von Rightful ID gesetzt"
     project:
       iam:
-        set: "Zitadel Projekt gesetzt"
+        set: "Rightful ID Projekt gesetzt"
     member:
-      added: "Zitadel Mitglied hinzugefügt"
-      changed: "Zitadel Mitglied geändert"
-      removed: "Zitadel Mitglied entfernt"
+      added: "Rightful ID Mitglied hinzugefügt"
+      changed: "Rightful ID Mitglied geändert"
+      removed: "Rightful ID Mitglied entfernt"
       cascade:
-        removed: "Zitadel Mitglied kaskadiert entfernt"
+        removed: "Rightful ID Mitglied kaskadiert entfernt"
     idp:
       config:
         added: "IDP Konfiguration hinzugefügt"
@@ -1242,9 +1242,9 @@ EventTypes:
       removed: "Domain gelöscht"
     iam:
       console:
-        set: "Zitadel Management Console Applikation gesetzt"
+        set: "Rightful ID Management Console Applikation gesetzt"
       project:
-        set: "Zitadel Projekt gesetzt"
+        set: "Rightful ID Projekt gesetzt"
     mail:
       template:
         added: "E-Mail Vorlage hinzugefügt"

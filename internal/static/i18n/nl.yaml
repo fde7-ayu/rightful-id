@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "kon geen contact maken met de SMTP-server via TLS, controleer de poort, firewallproblemen..."
     CouldNotCreateClient: "kan geen smtp-client maken"
     CouldNotStartTLS: "kon tls niet starten"
-    CouldNotAuth: "kon geen smtp-authenticatie toevoegen, controleer of zowel uw gebruiker als uw wachtwoord correct zijn. Als ze correct zijn, vereist uw provider misschien een auth-methode die niet door Zitadel wordt ondersteund"
+    CouldNotAuth: "kon geen smtp-authenticatie toevoegen, controleer of zowel uw gebruiker als uw wachtwoord correct zijn. Als ze correct zijn, vereist uw provider misschien een auth-methode die niet door Rightful ID wordt ondersteund"
     CouldNotSetSender: "kon de afzender niet instellen"
     CouldNotSetRecipient: "Kan de ontvanger niet instellen"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "Organisatie is niet actief"
     NotChanged: "Organisatie is niet veranderd"
     DefaultOrgNotDeletable: "Standaard organisatie kan niet worden verwijderd"
-    ZitadelOrgNotDeletable: "Organisatie met Zitadel-project kan niet worden verwijderd"
+    ZitadelOrgNotDeletable: "Organisatie met Rightful ID-project kan niet worden verwijderd"
     InvalidDomain: "Ongeldig domein"
     DomainMissing: "Domein ontbreekt"
     DomainNotOnOrg: "Domein bestaat niet op organisatie"
@@ -1116,20 +1116,20 @@ EventTypes:
         changed: "Wachtwoord lockout beleid gewijzigd"
   iam:
     setup:
-      started: "Zitadel setup gestart"
-      done: "Zitadel setup voltooid"
+      started: "Rightful ID setup gestart"
+      done: "Rightful ID setup voltooid"
     global:
       org:
         set: "Globale organisatie ingesteld"
     project:
       iam:
-        set: "Zitadel project ingesteld"
+        set: "Rightful ID project ingesteld"
     member:
-      added: "Zitadel lid toegevoegd"
-      changed: "Zitadel lid gewijzigd"
-      removed: "Zitadel lid verwijderd"
+      added: "Rightful ID lid toegevoegd"
+      changed: "Rightful ID lid gewijzigd"
+      removed: "Rightful ID lid verwijderd"
       cascade:
-        removed: "Zitadel lid cascade verwijderd"
+        removed: "Rightful ID lid cascade verwijderd"
     idp:
       config:
         added: "IDP-configuratie toegevoegd"
@@ -1239,9 +1239,9 @@ EventTypes:
       removed: "Domein verwijderd"
     iam:
       console:
-        set: "Zitadel Management Console-applicatie ingesteld"
+        set: "Rightful ID Management Console-applicatie ingesteld"
       project:
-        set: "Zitadel project ingesteld"
+        set: "Rightful ID project ingesteld"
     mail:
       template:
         added: "E-Mail sjabloon toegevoegd"
