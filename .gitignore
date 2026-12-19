@@ -119,3 +119,22 @@ apps/docs/package-lock.json
 next-env.d.ts
 
 .nx/migrate-runs
+
+# --- Rightful ID (rightful-core branch) ---
+# Generated build artifacts are committed so Railway can build this branch
+# directly without running buf/statik/console generation at image build time.
+# Negations must come after the upstream ignore rules above.
+!pkg/grpc/**
+!openapi/**
+!internal/api/ui/console/static/
+!internal/api/ui/console/static/**
+!internal/statik/statik.go
+!internal/notification/statik/statik.go
+!internal/api/ui/login/statik/statik.go
+!internal/api/ui/login/static/resources/themes/zitadel/css/zitadel.css
+!internal/api/ui/login/static/resources/themes/zitadel/css/zitadel.css.map
+!internal/api/assets/authz.go
+!internal/api/assets/router.go
+
+# nx cache
+.nx/

@@ -1,0 +1,130 @@
+import{a as we,b as Ve}from"./chunk-74GQPNNX.js";import{a as xe}from"./chunk-NQ43GDIL.js";import"./chunk-3373CWO4.js";import{a as Ut}from"./chunk-RNZ7SOKY.js";import{a as _e,b as Ee}from"./chunk-M7OE7DVN.js";import{a as xt}from"./chunk-WGVC4W4C.js";import{b as At}from"./chunk-JNQGHTUE.js";import{a as Se,b as Nt}from"./chunk-UYBN22XL.js";import{e as yt,f as E,i as fe,j as Ce,k as ge}from"./chunk-THPXABN5.js";import{a as Ft,b as Tt,c as Vt}from"./chunk-WJQIQTDB.js";import{a as he}from"./chunk-STNTWWW3.js";import"./chunk-GU6OJN73.js";import"./chunk-W2SF476H.js";import{a as Rt}from"./chunk-4XLX36H5.js";import{a as ye,b as It}from"./chunk-K3QFQAQX.js";import{d as mt,e as ct,f as pt}from"./chunk-O2TNDBYG.js";import"./chunk-HSBE6N4C.js";import{h as Pt}from"./chunk-G5VE7N3A.js";import{b as Mt}from"./chunk-B5XAIQQN.js";import{a as _t}from"./chunk-VF6EZKW7.js";import{a as bt}from"./chunk-UGRPOPJU.js";import{a as ve}from"./chunk-FQLI7WF2.js";import{c as Ot}from"./chunk-NL32LUB7.js";import{a as Et,b as St,c as wt}from"./chunk-NMJ3WFP2.js";import{a as vt}from"./chunk-SBHN3K5O.js";import{c as ot}from"./chunk-NJ3MXKNE.js";import{$b as Ze,Ab as Je,B as ke,Bb as Ke,C as $e,Dg as me,F as R,Fc as et,Fg as ce,Gg as pe,H as je,Hc as K,Ia as n,Ib as be,Ic as tt,Ig as A,J as We,Jb as c,K as qe,Kb as p,Lb as x,Ld as X,Na as d,Ne as Z,O as He,Oc as it,Og as ht,Pb as Re,Qa as q,Qb as Oe,Qg as de,R as ze,Ra as H,Rb as Ue,Sd as nt,Se as ee,Te as te,Tf as le,Uf as Ct,Ug as Te,V as U,Vb as V,W as $,Wb as Fe,Xd as rt,Xe as g,Ze as at,Zg as ue,_b as Xe,_e as ie,ab as S,bg as $t,cb as w,dc as l,ea as j,eb as z,ec as m,ef as ne,fb as Q,ff as re,g as Be,gb as Y,hb as h,hf as oe,ib as s,j as D,jb as o,jf as ae,kb as u,l as F,lf as st,mf as lt,na as I,oa as M,p as De,q as G,r as k,rb as T,s as v,sf as se,sg as jt,ta as W,tb as O,uf as dt,vb as y,w as P,x as Ge,xa as Qe,xf as ut,yf as ft,yg as gt,zb as Ye,zc as J}from"./chunk-JJJDZPIN.js";import{h as Le,i as b}from"./chunk-JDX2CRWC.js";var L=Le($t());var B=Le(jt());var Lt=(...r)=>f=>f.pipe(v((e,t)=>[e,t]),je(...r),He(void 0,([[e,t]])=>t),v(([[e],...t])=>[e,...t]));function si(r,f){r&1&&u(0,"mat-progress-bar",2)}function li(r,f){if(r&1&&(s(0,"form",20)(1,"cnsl-form-field")(2,"cnsl-label"),c(3),l(4,"translate"),o(),u(5,"input",22),o(),s(6,"cnsl-form-field")(7,"cnsl-label"),c(8),l(9,"translate"),o(),u(10,"input",23),o(),u(11,"cnsl-password-complexity-view",24),o()),r&2){let e=y();h("formGroup",e.form),n(3),p(m(4,5,"USER.PASSWORD.NEWINITIAL")),n(5),p(m(9,7,"USER.PASSWORD.CONFIRMINITIAL")),n(3),h("policy",e.policy)("password",e.form.controls.password)}}function mi(r,f){if(r&1){let e=T();s(0,"form",4),O("ngSubmit",function(){let a=I(e),i=y();return M(i.createUserV2(a))}),s(1,"cnsl-form-field",5)(2,"cnsl-label"),c(3),l(4,"translate"),o(),u(5,"input",6),o(),s(6,"div",7)(7,"mat-checkbox",8),c(8),l(9,"translate"),o()(),s(10,"cnsl-form-field",9)(11,"cnsl-label"),c(12),l(13,"translate"),o(),u(14,"input",10),o(),s(15,"cnsl-form-field",11)(16,"cnsl-label"),c(17),l(18,"translate"),o(),u(19,"input",12),o(),s(20,"cnsl-form-field",13)(21,"cnsl-label"),c(22),l(23,"translate"),o(),u(24,"input",14),o(),s(25,"div",15)(26,"mat-radio-group",16)(27,"mat-radio-button",17),c(28),l(29,"translate"),o(),s(30,"mat-radio-button",18),c(31),l(32,"translate"),o(),s(33,"mat-radio-button",19),c(34),l(35,"translate"),o()(),S(36,li,12,9,"form",20),o(),s(37,"div")(38,"button",21),c(39),l(40,"translate"),o()()()}if(r&2){let e=f,t=y();h("formGroup",t.userForm),n(3),p(m(4,13,"USER.PROFILE.EMAIL")),n(4),h("disabled",e.factor==="invitation"),n(),x(" ",m(9,15,"USER.LOGINMETHODS.EMAIL.ISVERIFIED")," "),n(4),p(m(13,17,"USER.PROFILE.USERNAME")),n(5),p(m(18,19,"USER.PROFILE.FIRSTNAME")),n(5),p(m(23,21,"USER.PROFILE.LASTNAME")),n(6),p(m(29,23,"USER.CREATE.SETUPAUTHENTICATIONLATER")),n(3),p(m(32,25,"USER.CREATE.INVITATION")),n(3),p(m(35,27,"USER.CREATE.INITIALPASSWORD")),n(2),w(e.factor==="initialPassword"?36:-1),n(2),h("disabled",t.userForm.invalid||e.factor==="initialPassword"&&e.form.invalid),n(),x(" ",m(40,29,"ACTIONS.CREATE")," ")}}var Bt=(()=>{class r{constructor(e,t,a,i,_,C,N,Pe,Ie,Me,Ne){this.router=e,this.toast=t,this.fb=a,this.userService=i,this.newMgmtService=_,this.passwordComplexityValidatorFactory=C,this.featureService=N,this.destroyRef=Pe,this.route=Ie,this.location=Me,this.authService=Ne,this.loading=Qe(!1),this.userForm=this.buildUserForm(),this.passwordComplexityPolicy$=this.getPasswordComplexityPolicy().pipe(U({refCount:!0,bufferSize:1})),this.authenticationFactor$=this.getAuthenticationFactor(this.userForm,this.passwordComplexityPolicy$),this.useLoginV2$=this.getUseLoginV2().pipe(U({refCount:!0,bufferSize:1}))}ngOnInit(){this.useLoginV2$.pipe(A(this.destroyRef)).subscribe(),this.authenticationFactor$.pipe(A(this.destroyRef)).subscribe(t=>b(this,[t],function*({factor:e}){yield this.router.navigate([],{relativeTo:this.route,queryParams:{factor:e},queryParamsHandling:"merge"})}))}buildUserForm(){let e=this.route.snapshot.queryParamMap.get("factor"),t=e==="none"||e==="initialPassword"||e==="invitation"?e:"none";return this.fb.group({email:new g("",{nonNullable:!0,validators:[E,fe]}),userName:new g("",{nonNullable:!0,validators:[E,Ce(2)]}),firstName:new g("",{nonNullable:!0,validators:[E]}),lastName:new g("",{nonNullable:!0,validators:[E]}),emailVerified:new g(!1,{nonNullable:!0}),authenticationFactor:new g(t,{nonNullable:!0})})}getPasswordComplexityPolicy(){return P(()=>this.newMgmtService.getPasswordComplexityPolicy()).pipe(v(({policy:e})=>e),$e(Boolean),R(e=>(this.toast.showError(e),D)))}getAuthenticationFactor(e,t){let a=t.pipe(qe(void 0),v(i=>this.buildPwdForm(i)));return e.controls.authenticationFactor.valueChanges.pipe($(e.controls.authenticationFactor.value),Lt(a,t),v(([i,_,C])=>i==="initialPassword"?{factor:i,form:_,policy:C}:(i==="invitation"&&e.controls.emailVerified.setValue(!1),{factor:i})))}buildPwdForm(e){return this.fb.group({password:new g("",{nonNullable:!0,validators:this.passwordComplexityValidatorFactory.buildValidators(e)}),confirmPassword:new g("",{nonNullable:!0,validators:[E,ge()]})})}getUseLoginV2(){return P(()=>this.featureService.getInstanceFeatures()).pipe(v(({loginV2:e})=>e),k(1e3),R(e=>(e instanceof G||this.toast.showError(e),F(void 0))),ze(ke))}createUserV2(e){return b(this,null,function*(){try{yield this.createUserV2Try(e)}catch(t){this.toast.showError(t)}finally{this.loading.set(!1)}})}createUserV2Try(e){return b(this,null,function*(){this.loading.set(!0);let t=yield this.authService.getActiveOrg();if(!t){console.log("No active organization found. Cannot create user.");return}let a=this.userForm.getRawValue(),i={organization:{org:{case:"orgId",value:t.id}},username:a.userName,profile:{givenName:a.firstName,familyName:a.lastName},email:{email:a.email,verification:{case:"isVerified",value:a.emailVerified}}};if(e.factor==="initialPassword"){let{password:C}=e.form.getRawValue();i.passwordType={case:"password",value:{password:C}}}let _=yield this.userService.addHumanUser(i);if(e.factor==="invitation"){let C=yield this.getUrlTemplate();yield this.userService.createInviteCode({userId:_.userId,verification:{case:"sendCode",value:C?{urlTemplate:`${C}verify?code={{.Code}}&userId={{.UserID}}&organization={{.OrgID}}&invite=true`}:{}}})}this.toast.showInfo("USER.TOAST.CREATED",!0),yield this.router.navigate(["users",_.userId],{queryParams:{new:!0}})})}getUrlTemplate(){return b(this,null,function*(){let e=yield De(this.useLoginV2$);if(!e?.required)return;let{baseUri:t}=e;if(!t)return new URL(location.origin+"/ui/v2/login/");let a=t.endsWith("/")?t:`${t}/`;try{return new URL(a)}catch(i){let _=a.startsWith("/")?a:`/${a}`;return new URL(location.origin+_)}})}static{this.\u0275fac=function(t){return new(t||r)(d(de),d(ue),d(ae),d(Pt),d(he),d(_e),d(xe),d(W),d(ht),d(J),d(_t))}}static{this.\u0275cmp=q({type:r,selectors:[["cnsl-user-create-v2"]],standalone:!1,decls:6,vars:10,consts:[[3,"closed","title","createSteps","currentCreateStep"],[1,"content"],["color","primary","mode","indeterminate"],[1,"form-grid",3,"formGroup"],[1,"form-grid",3,"ngSubmit","formGroup"],[1,"email"],["cnslInput","","matRipple","","formControlName","email","required","",1,"stretchInput"],[1,"emailVerified"],["formControlName","emailVerified",3,"disabled"],[1,"username"],["cnslInput","","formControlName","userName","required","",1,"stretchInput"],[1,"givenName"],["cnslInput","","formControlName","firstName","required",""],[1,"familyName"],["cnslInput","","formControlName","lastName","required",""],[1,"authenticationFactor"],["aria-label","Select an option","formControlName","authenticationFactor",1,"authenticationFactorRadioGroup"],["value","none"],["value","invitation"],["value","initialPassword"],[3,"formGroup"],["data-e2e","create-button","color","primary","type","submit","mat-raised-button","",1,"create-button",3,"disabled"],["cnslInput","","autocomplete","off","name","firstpassword","formControlName","password","type","password",1,"stretchInput"],["cnslInput","","autocomplete","off","name","confirmPassword","formControlName","confirmPassword","type","password",1,"stretchInput"],[1,"complexity-view",3,"policy","password"]],template:function(t,a){if(t&1&&(s(0,"cnsl-create-layout",0),l(1,"translate"),O("closed",function(){return a.location.back()}),s(2,"div",1),S(3,si,1,0,"mat-progress-bar",2),S(4,mi,41,31,"form",3),l(5,"async"),o()()),t&2){let i;h("title",V(m(1,6,"USER.CREATE.TITLE")))("createSteps",1)("currentCreateStep",1),n(3),w(a.loading()?3:-1),n(),w((i=m(5,8,a.authenticationFactor$))?4:-1,i)}},dependencies:[ie,Z,ee,te,oe,re,ne,ve,se,Se,Ee,ye,me,ce,pe,X,Ft,Tt,K,le],styles:[`
+.content[_ngcontent-%COMP%] {
+  max-width: 45rem;
+}
+@media only screen and (max-width: 500px) {
+  .content[_ngcontent-%COMP%] {
+    padding: 0 0.5rem;
+  }
+}
+.form-grid[_ngcontent-%COMP%] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
+  grid-template-areas: "email email" "emailVerified emailVerified" "username username" "givenName familyName" "authenticationFactor authenticationFactor";
+  column-gap: 1rem;
+}
+.email[_ngcontent-%COMP%] {
+  grid-area: email;
+}
+.emailVerified[_ngcontent-%COMP%] {
+  grid-area: emailVerified;
+}
+.givenName[_ngcontent-%COMP%] {
+  grid-area: givenName;
+}
+.familyName[_ngcontent-%COMP%] {
+  grid-area: familyName;
+}
+.username[_ngcontent-%COMP%] {
+  grid-area: username;
+}
+.authenticationFactor[_ngcontent-%COMP%] {
+  grid-area: authenticationFactor;
+  margin-bottom: 1rem;
+}
+.authenticationFactorRadioGroup[_ngcontent-%COMP%]    > mat-radio-button[_ngcontent-%COMP%] {
+  display: block;
+}
+.authenticationFactorButton[_ngcontent-%COMP%] {
+  margin-top: 1rem;
+}
+.stretchInput[_ngcontent-%COMP%] {
+  max-width: unset;
+}`],changeDetection:0})}}return r})();var pi=["suffix"],di=()=>({standalone:!0}),ui=r=>({"padding-right":r});function fi(r,f){r&1&&u(0,"cnsl-user-create-v2")}function Ci(r,f){r&1&&u(0,"mat-progress-bar",4)}function gi(r,f){r&1&&u(0,"input",11),r&2&&h("ngStyle",Ze(1,ui,f))}function hi(r,f){r&1&&(s(0,"span",12,0),c(2),o()),r&2&&(n(2),p(f))}function _i(r,f){if(r&1&&(s(0,"div",20),u(1,"cnsl-password-complexity-view",32),s(2,"form",33)(3,"div",9)(4,"cnsl-form-field")(5,"cnsl-label"),c(6),l(7,"translate"),o(),u(8,"input",34),o(),s(9,"cnsl-form-field")(10,"cnsl-label"),c(11),l(12,"translate"),o(),u(13,"input",35),o()()()()),r&2){let e=y();n(),h("policy",f)("password",e.controls.password),n(),h("formGroup",e),n(4),p(m(7,5,"USER.PASSWORD.NEWINITIAL")),n(5),p(m(12,7,"USER.PASSWORD.CONFIRMINITIAL"))}}function vi(r,f){if(r&1&&(s(0,"mat-option",22),c(1),l(2,"translate"),o()),r&2){let e=f.$implicit;h("value",e),n(),x(" ",m(2,2,"GENDERS."+e)," ")}}function yi(r,f){if(r&1&&(s(0,"mat-option",22),c(1),l(2,"translate"),o()),r&2){let e=f.$implicit;h("value",e),n(),x(" ",m(2,2,"LANGUAGES."+e)," ")}}function Ei(r,f){if(r&1&&(s(0,"mat-option",28)(1,"span",36),u(2,"span"),l(3,"lowercase"),s(4,"span",37),c(5),o(),u(6,"span",38),s(7,"small",39),c(8),o()()()),r&2){let e=f.$implicit;h("value",e),n(2),be(Fe("phone-country-flag fi fi-",m(3,6,e.countryCode))),n(3),p(e.countryName),n(3),x("+",e.countryCallingCode)}}function Si(r,f){if(r&1){let e=T();s(0,"form",6),O("ngSubmit",function(){let a=I(e),i=y(2);return M(i.createUser(a))}),s(1,"div",7)(2,"p",8),c(3),l(4,"translate"),o(),s(5,"div",9)(6,"cnsl-form-field")(7,"cnsl-label"),c(8),l(9,"translate"),o(),u(10,"input",10),o(),s(11,"cnsl-form-field")(12,"cnsl-label"),c(13),l(14,"translate"),o(),S(15,gi,1,3,"input",11),l(16,"async"),S(17,hi,3,1,"span",12),l(18,"async"),o(),s(19,"cnsl-form-field")(20,"cnsl-label"),c(21),l(22,"translate"),o(),u(23,"input",13),o(),s(24,"cnsl-form-field")(25,"cnsl-label"),c(26),l(27,"translate"),o(),u(28,"input",14),o(),s(29,"cnsl-form-field")(30,"cnsl-label"),c(31),l(32,"translate"),o(),u(33,"input",15),o()(),s(34,"div",16)(35,"mat-checkbox",17),c(36),l(37,"translate"),o(),s(38,"mat-checkbox",18),Ue("ngModelChange",function(a){I(e);let i=y(2);return Oe(i.usePassword,a)||(i.usePassword=a),M(a)}),c(39),l(40,"translate"),o(),s(41,"cnsl-info-section",19)(42,"span"),c(43),l(44,"translate"),o()()(),S(45,_i,14,9,"div",20),l(46,"async"),s(47,"p",8),c(48),l(49,"translate"),o(),s(50,"div",9)(51,"cnsl-form-field")(52,"cnsl-label"),c(53),l(54,"translate"),o(),s(55,"mat-select",21),Q(56,vi,3,4,"mat-option",22,z),o()(),s(58,"cnsl-form-field")(59,"cnsl-label"),c(60),l(61,"translate"),o(),s(62,"mat-select",23),Q(63,yi,3,4,"mat-option",22,z),l(65,"async"),o()()(),s(66,"p",8),c(67),l(68,"translate"),o(),s(69,"div",24)(70,"cnsl-form-field",25)(71,"cnsl-label"),c(72),l(73,"translate"),o(),s(74,"mat-select",26),Ue("valueChange",function(a){I(e);let i=y(2);return Oe(i.selected,a)||(i.selected=a),M(a)}),O("selectionChange",function(){I(e);let a=y(2);return M(a.setCountryCallingCode())}),s(75,"mat-select-trigger"),u(76,"span"),l(77,"lowercase"),s(78,"span",27),c(79),o()(),Q(80,Ei,9,8,"mat-option",28,z),o()(),s(82,"cnsl-form-field")(83,"cnsl-label"),c(84),l(85,"translate"),o(),u(86,"input",29),l(87,"translate"),o()()(),s(88,"div",30)(89,"button",31),c(90),l(91,"translate"),o()()()}if(r&2){let e,t,a,i=y(2);h("formGroup",i.userForm),n(3),p(m(4,31,"USER.CREATE.NAMEANDEMAILSECTION")),n(5),p(m(9,33,"USER.PROFILE.EMAIL")),n(5),p(m(14,35,"USER.PROFILE.USERNAME")),n(2),w((e=m(16,37,i.suffixPadding$))?15:-1,e),n(2),w((t=m(18,39,i.envSuffix$))?17:-1,t),n(4),p(m(22,41,"USER.PROFILE.FIRSTNAME")),n(5),p(m(27,43,"USER.PROFILE.LASTNAME")),n(5),p(m(32,45,"USER.PROFILE.NICKNAME")),n(5),x(" ",m(37,47,"USER.LOGINMETHODS.EMAIL.ISVERIFIED")," "),n(2),Re("ngModel",i.usePassword),h("ngModelOptions",Xe(75,di)),n(),x(" ",m(40,49,"ORG.PAGES.USEPASSWORD")," "),n(4),p(m(44,51,"USER.CREATE.INITMAILDESCRIPTION")),n(2),w((a=i.usePassword&&m(46,53,i.passwordComplexityPolicy$))?45:-1,a),n(3),p(m(49,55,"USER.CREATE.GENDERLANGSECTION")),n(5),p(m(54,57,"USER.PROFILE.GENDER")),n(3),Y(i.genders),n(4),p(m(61,59,"USER.PROFILE.PREFERRED_LANGUAGE")),n(3),Y(m(65,61,i.langSvc.supported$)),n(4),p(m(68,63,"USER.CREATE.ADDRESSANDPHONESECTION")),n(5),p(m(73,65,"USER.PROFILE.COUNTRY")),n(2),Re("value",i.selected),h("compareWith",i.compareCountries),n(2),be(Fe("fi fi-",m(77,67,i.selected==null?null:i.selected.countryCode))),n(3),p(i.selected==null?null:i.selected.countryName),n(),Y(i.countryPhoneCodes),n(4),p(m(85,69,"USER.PROFILE.PHONE")),n(2),h("matTooltip",V(m(87,71,"USER.PROFILE.PHONE_HINT"))),n(3),h("disabled",i.userForm.invalid||i.usePassword&&f.invalid),n(),x(" ",m(91,73,"ACTIONS.CREATE")," ")}}function wi(r,f){if(r&1){let e=T();s(0,"cnsl-create-layout",2),l(1,"translate"),O("closed",function(){I(e);let a=y();return M(a.location.back())}),s(2,"div",3),S(3,Ci,1,0,"mat-progress-bar",4),S(4,Si,92,76,"form",5),l(5,"async"),o()()}if(r&2){let e,t=y();h("title",V(m(1,6,"USER.CREATE.TITLE")))("createSteps",1)("currentCreateStep",1),n(3),w(t.loading?3:-1),n(),w((e=m(5,8,t.pwdForm$))?4:-1,e)}}var Dt=(()=>{class r{set suffix(e){e?.nativeElement&&this.suffix$.next(e.nativeElement)}constructor(e,t,a,i,_,C,N,Pe,Ie,Me,Ne,kt){this.router=e,this.toast=t,this.fb=a,this.mgmtService=i,this.newMgmtService=_,this.destroyRef=C,this.breadcrumbService=N,this.location=Pe,this.langSvc=Ie,this.featureService=Me,this.passwordComplexityValidatorFactory=Ne,this.genders=[L.Gender.GENDER_FEMALE,L.Gender.GENDER_MALE,L.Gender.GENDER_UNSPECIFIED],this.selected={countryCallingCode:"1",countryCode:"US",countryName:"United States of America"},this.loading=!1,this.suffix$=new Be(1),this.usePassword=!1,this.envSuffix$=this.getEnvSuffix(),this.suffixPadding$=this.getSuffixPadding(),this.passwordComplexityPolicy$=this.getPasswordComplexityPolicy().pipe(U({refCount:!0,bufferSize:1})),this.useV2Api$=this.getUseV2Api().pipe(U({refCount:!0,bufferSize:1})),this.userForm=this.buildUserForm(),this.pwdForm$=this.buildPwdForm(this.passwordComplexityPolicy$),this.countryPhoneCodes=kt.getCountryCallingCodes(),this.breadcrumbService.setBreadcrumb([new St({type:Et.ORG,routerLink:["/org"]})])}ngOnInit(){this.watchPhoneChanges()}getEnvSuffix(){let e=P(()=>this.mgmtService.getDomainPolicy()),t=P(()=>this.mgmtService.listOrgDomains());return Ge([e,t]).pipe(v(([a,i])=>{let _=a.policy?.userLoginMustBeDomain,C=i.resultList.find(N=>N.isPrimary);return _&&C?`@${C.domainName}`:""}),R(()=>F("")))}getSuffixPadding(){return this.suffix$.pipe(v(e=>`${e.offsetWidth+10}px`),$("10px"))}getPasswordComplexityPolicy(){return P(()=>this.newMgmtService.getPasswordComplexityPolicy()).pipe(v(({policy:e})=>e),R(e=>(this.toast.showError(e),D)))}getUseV2Api(){return P(()=>this.featureService.getInstanceFeatures()).pipe(v(e=>e.consoleUseV2UserApi?.enabled??!1),k(5e3),R(e=>(e instanceof G||this.toast.showError(e),F(!1))))}buildUserForm(){return this.fb.group({email:new g("",{nonNullable:!0,validators:[E,fe]}),userName:new g("",{nonNullable:!0,validators:[E,Ce(2)]}),firstName:new g("",{nonNullable:!0,validators:[E]}),lastName:new g("",{nonNullable:!0,validators:[E]}),nickName:new g("",{nonNullable:!0}),gender:new g(L.Gender.GENDER_UNSPECIFIED,{nonNullable:!0,validators:[E]}),preferredLanguage:new g("",{nonNullable:!0}),phone:new g("",{nonNullable:!0,validators:[yt]}),emailVerified:new g(!1,{nonNullable:!0})})}buildPwdForm(e){return e.pipe(v(t=>this.fb.group({password:new g("",{nonNullable:!0,validators:this.passwordComplexityValidatorFactory.buildValidators(t)}),confirmPassword:new g("",{nonNullable:!0,validators:[E,ge()]})})))}watchPhoneChanges(){let e=this.userForm.controls.phone;e.valueChanges.pipe(We(200),A(this.destroyRef)).subscribe(t=>{let a=Ve(t);a&&(this.selected=this.countryPhoneCodes.find(i=>i.countryCode===a.country),e.setValue(a.phone))})}createUser(e){return b(this,null,function*(){this.loading=!0;let t=this.userForm.controls,a=new B.AddHumanUserRequest.Profile;a.setFirstName(t.firstName.value),a.setLastName(t.lastName.value),a.setNickName(t.nickName.value),a.setPreferredLanguage(t.preferredLanguage.value),a.setGender(t.gender.value);let i=new B.AddHumanUserRequest;i.setUserName(t.userName.value),i.setProfile(a);let _=new B.AddHumanUserRequest.Email;if(_.setEmail(t.email.value),_.setIsEmailVerified(t.emailVerified.value),i.setEmail(_),this.usePassword&&i.setInitialPassword(e.controls.password.value),t.phone.value){let C=Ve(t.phone.value);C&&(this.selected=this.countryPhoneCodes.find(N=>N.countryCode===C.country),i.setPhone(new B.AddHumanUserRequest.Phone().setPhone(C.phone)))}try{let C=yield this.mgmtService.addHumanUser(i);this.toast.showInfo("USER.TOAST.CREATED",!0),yield this.router.navigate(["users",C.userId],{queryParams:{new:!0}})}catch(C){this.toast.showError(C)}finally{this.loading=!1}})}setCountryCallingCode(){let e=this.userForm.controls.phone.value;this.countryPhoneCodes.forEach(t=>e=e.replace(`+${t.countryCallingCode}`,"")),e=e.trim(),this.userForm.controls.phone.setValue("+"+this.selected?.countryCallingCode+" "+e)}compareCountries(e,t){return e&&t&&e.countryCallingCode===t.countryCallingCode&&e.countryCode==t.countryCode&&e.countryName==t.countryName}static{this.\u0275fac=function(t){return new(t||r)(d(de),d(ue),d(ae),d(vt),d(he),d(W),d(wt),d(J),d(xt),d(xe),d(_e),d(we))}}static{this.\u0275cmp=q({type:r,selectors:[["cnsl-user-create"]],viewQuery:function(t,a){if(t&1&&Ye(pi,5),t&2){let i;Je(i=Ke())&&(a.suffix=i.first)}},standalone:!1,decls:4,vars:6,consts:[["suffix",""],[3,"title","createSteps","currentCreateStep"],[3,"closed","title","createSteps","currentCreateStep"],[1,"user-create-main-content"],["color","primary","mode","indeterminate"],[1,"user-create-form",3,"formGroup"],[1,"user-create-form",3,"ngSubmit","formGroup"],[1,"user-create-content"],[1,"user-create-section"],[1,"user-create-grid"],["cnslInput","","matRipple","","formControlName","email","required",""],["cnslInput","","formControlName","userName","required","",3,"ngStyle"],["cnslSuffix",""],["cnslInput","","formControlName","firstName","required",""],["cnslInput","","formControlName","lastName","required",""],["cnslInput","","formControlName","nickName"],[1,"email-is-verified"],["formControlName","emailVerified",1,"block-checkbox"],[1,"block-checkbox",3,"ngModelChange","ngModel","ngModelOptions"],[1,"full-width","desc"],[1,"pwd-section"],["formControlName","gender"],[3,"value"],["formControlName","preferredLanguage"],[1,"phone-grid"],[1,"phone-country"],["data-cy","country-calling-code",3,"valueChange","selectionChange","value","compareWith"],[1,"trigger-name"],[1,"phone-country-option",3,"value"],["cnslInput","","formControlName","phone",3,"matTooltip"],[1,"user-create-btn-container"],["data-e2e","create-button","color","primary","type","submit","mat-raised-button","",1,"create-button",3,"disabled"],[1,"complexity-view",3,"policy","password"],[3,"formGroup"],["cnslInput","","autocomplete","off","name","firstpassword","formControlName","password","type","password"],["cnslInput","","autocomplete","off","name","confirmPassword","formControlName","confirmPassword","type","password"],[1,"phone-country-row"],[1,"phone-country-name"],[1,"fill-space"],[1,"phone-country-code"]],template:function(t,a){t&1&&(S(0,fi,1,0,"cnsl-user-create-v2"),l(1,"async"),S(2,wi,6,10,"cnsl-create-layout",1),l(3,"async")),t&2&&(w(m(1,2,a.useV2Api$)===!0?0:-1),n(2),w(m(3,4,a.useV2Api$)===!1?2:-1))},dependencies:[et,ie,Z,ee,te,oe,at,re,ne,mt,ct,nt,ve,se,Se,Ee,ye,ut,gt,me,ce,pe,X,Bt,K,tt,le],styles:[`
+.user-create-main-content[_ngcontent-%COMP%] {
+  max-width: 45rem;
+}
+@media only screen and (max-width: 500px) {
+  .user-create-main-content[_ngcontent-%COMP%] {
+    padding: 0 0.5rem;
+  }
+}
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .user-create-section[_ngcontent-%COMP%] {
+  padding: 1rem 0 0 0;
+  flex-basis: 100%;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .user-create-grid[_ngcontent-%COMP%] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1rem;
+}
+@media only screen and (max-width: 500px) {
+  .user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .user-create-grid[_ngcontent-%COMP%] {
+    grid-template-columns: 1fr;
+  }
+}
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .email-is-verified[_ngcontent-%COMP%], 
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .use-password-block[_ngcontent-%COMP%] {
+  flex-basis: 100%;
+  margin-top: 1.5rem;
+}
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .email-is-verified[_ngcontent-%COMP%]   .block-checkbox[_ngcontent-%COMP%], 
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-content[_ngcontent-%COMP%]   .use-password-block[_ngcontent-%COMP%]   .block-checkbox[_ngcontent-%COMP%] {
+  display: block;
+  margin: 0.25rem 0;
+}
+.user-create-main-content[_ngcontent-%COMP%]   .user-create-form[_ngcontent-%COMP%]   .user-create-btn-container[_ngcontent-%COMP%]   button[_ngcontent-%COMP%] {
+  margin-top: 3rem;
+  display: block;
+  padding: 0.5rem 4rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+}
+.user-create-main-content[_ngcontent-%COMP%]   .pwd-section[_ngcontent-%COMP%]   .section[_ngcontent-%COMP%] {
+  padding: 0.5rem 0;
+}
+.phone-grid[_ngcontent-%COMP%] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+}
+.phone-grid[_ngcontent-%COMP%]   .phone-country[_ngcontent-%COMP%] {
+  min-width: 200px;
+}
+@media only screen and (max-width: 500px) {
+  .phone-grid[_ngcontent-%COMP%] {
+    grid-template-columns: 1fr;
+  }
+}
+.trigger-name[_ngcontent-%COMP%] {
+  font-size: 14px;
+  margin-left: 0.5rem;
+}
+.phone-country-flag[_ngcontent-%COMP%] {
+  margin-right: 0.5rem;
+  min-width: 22px;
+}
+.phone-country-row[_ngcontent-%COMP%] {
+  display: flex;
+  align-items: center;
+}
+.phone-country-row[_ngcontent-%COMP%]   .phone-country-flag[_ngcontent-%COMP%] {
+  margin-right: 0.5rem;
+}
+.phone-country-row[_ngcontent-%COMP%]   .phone-country-name[_ngcontent-%COMP%] {
+  padding: 0 0.5em;
+}
+.phone-country-row[_ngcontent-%COMP%]   .phone-country-code[_ngcontent-%COMP%] {
+  color: darkgrey;
+}
+.phone-country-row[_ngcontent-%COMP%]   .fill-space[_ngcontent-%COMP%] {
+  flex: 1;
+}
+.create-button[_ngcontent-%COMP%] {
+  padding: 0.5rem 4rem;
+  height: 3.5rem;
+}`]})}}return r})();var xi=[{path:"",component:Dt,data:{animation:"DetailPage"}}],Gt=(()=>{class r{static{this.\u0275fac=function(t){return new(t||r)}}static{this.\u0275mod=H({type:r})}static{this.\u0275inj=j({imports:[Te.forChild(xi),Te]})}}return r})();var Rn=(()=>{class r{static{this.\u0275fac=function(t){return new(t||r)}}static{this.\u0275mod=H({type:r})}static{this.\u0275inj=j({providers:[we],imports:[Gt,it,st,lt,pt,bt,dt,ot,Mt,Nt,Ut,It,ft,Ct,Rt,At,Ot,rt,Vt]})}}return r})();export{Rn as default};

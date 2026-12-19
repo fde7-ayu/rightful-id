@@ -1,0 +1,27 @@
+import{a as f}from"./chunk-YIKLJRYM.js";import{a as ee,b as te}from"./chunk-273K3LYL.js";import{a as Z}from"./chunk-B5XAIQQN.js";import{a as V}from"./chunk-SBHN3K5O.js";import{$f as ie,Ab as E,Bb as g,Dg as H,Eb as Q,Fg as z,Gg as K,Ia as r,J as R,Jb as d,Kb as h,Na as A,Ne as F,Qa as D,Sd as W,Se as k,Te as U,Tf as X,We as Y,X as v,Y as M,Ye as $,Z as C,_e as q,ab as w,cb as b,dc as _,df as B,e as N,eb as G,ec as O,fb as I,gb as J,hb as p,ib as a,jb as l,k as m,kb as u,pg as oe,tb as x,ua as P,x as S,zb as L}from"./chunk-JJJDZPIN.js";import{h as y}from"./chunk-JDX2CRWC.js";var T=y(ie()),c=y(oe());var re=["nameInput"],se=["auto"];function ae(i,j){i&1&&(a(0,"mat-option",5),u(1,"mat-spinner",7),l())}function le(i,j){if(i&1&&(a(0,"mat-option",6)(1,"div",8)(2,"div",9)(3,"span"),d(4),l(),u(5,"span",10),a(6,"span",11),d(7),_(8,"translate"),l()()()()),i&2){let e=j.$implicit;p("value",e),r(4),h(e!=null&&e.name?e==null?null:e.name:e!=null&&e.projectName?e==null?null:e.projectName:""),r(3),h(O(8,3,e.name?"USER.GRANTS.PROJECT-OWNED":e!=null&&e.projectName?"USER.GRANTS.PROJECT-GRANTED":""))}}var s=(function(i){return i[i.PROJECT_OWNED=0]="PROJECT_OWNED",i[i.PROJECT_GRANTED=1]="PROJECT_GRANTED",i})(s||{}),Ae=(()=>{class i{constructor(e){this.mgmtService=e,this.removable=!0,this.addOnBlur=!0,this.separatorKeysCodes=[13,188],this.myControl=new $,this.names=[],this.projects=[],this.filteredProjects=[],this.isLoading=!1,this.selectionChanged=new P,this.valueChanged=new P,this.unsubscribed$=new N,this.myControl.valueChanges.pipe(M(this.unsubscribed$),C(t=>{let n=typeof t=="string"?t:t.name?t.name:"";this.valueChanged.emit(n)}),R(200),C(()=>this.isLoading=!0),v(t=>{let n=new c.ProjectQuery,o=new c.ProjectNameQuery;switch(o.setName(t),o.setMethod(T.TextQueryMethod.TEXT_QUERY_METHOD_CONTAINS_IGNORE_CASE),n.setNameQuery(o),this.autocompleteType){case s.PROJECT_GRANTED:return m(this.mgmtService.listGrantedProjects(10,0,[n]));case s.PROJECT_OWNED:return m(this.mgmtService.listProjects(10,0,[n]));default:return S([m(this.mgmtService.listGrantedProjects(10,0,[n])),m(this.mgmtService.listProjects(10,0,[n]))])}})).subscribe(t=>{switch(this.autocompleteType){case s.PROJECT_GRANTED:this.isLoading=!1,this.filteredProjects=[...t.resultList];break;case s.PROJECT_OWNED:this.isLoading=!1,this.filteredProjects=[...t.resultList];break;default:this.isLoading=!1,this.filteredProjects=[...t[0].resultList,...t[1].resultList];break}})}ngOnInit(){let e=new c.ProjectQuery,t=new c.ProjectNameQuery;switch(t.setMethod(T.TextQueryMethod.TEXT_QUERY_METHOD_CONTAINS_IGNORE_CASE),e.setNameQuery(t),this.autocompleteType){case s.PROJECT_GRANTED:this.mgmtService.listGrantedProjects(10,0,[e]).then(n=>{this.filteredProjects=n.resultList});break;case s.PROJECT_OWNED:this.mgmtService.listProjects(10,0,[e]).then(n=>{this.filteredProjects=n.resultList});break;default:Promise.all([this.mgmtService.listGrantedProjects(10,0,[e]),this.mgmtService.listProjects(10,0,[e])]).then(n=>{this.filteredProjects=n[0].resultList,this.filteredProjects=this.filteredProjects.concat(n[1].resultList)})}}ngOnDestroy(){this.unsubscribed$.next()}displayFn(e){return e&&e.projectName?`${e.projectName}`:e&&e.name?`${e.name}`:""}selected(e){let t=e.option.value,n=t.id?f.PROJECTTYPE_OWNED:t.projectId?f.PROJECTTYPE_GRANTED:f.PROJECTTYPE_OWNED,o=t.name?t.name:t.projectName?t.projectName:"";console.log(o),this.selectionChanged.emit({project:t,name:o,type:n})}static{this.\u0275fac=function(t){return new(t||i)(A(V))}}static{this.\u0275cmp=D({type:i,selectors:[["cnsl-search-project-autocomplete"]],viewQuery:function(t,n){if(t&1&&L(re,5)(se,5),t&2){let o;E(o=g())&&(n.nameInput=o.first),E(o=g())&&(n.matAutocomplete=o.first)}},inputs:{autocompleteType:"autocompleteType"},outputs:{selectionChanged:"selectionChanged",valueChanged:"valueChanged"},standalone:!1,decls:12,vars:7,consts:[["nameInput",""],["auto","matAutocomplete"],[1,"full-width"],["cnslInput","","type","text","placeholder","Project XY",3,"formControl","matAutocomplete"],[3,"optionSelected","displayWith"],[1,"is-loading"],[3,"value"],["diameter","30"],[1,"project-option"],[1,"project-option-column"],[1,"fill-space"],[1,"smaller","cnsl-secondary-text"]],template:function(t,n){if(t&1&&(a(0,"form")(1,"cnsl-form-field",2)(2,"cnsl-label"),d(3),_(4,"translate"),l(),u(5,"input",3,0),a(7,"mat-autocomplete",4,1),x("optionSelected",function(ne){return n.selected(ne)}),w(9,ae,2,0,"mat-option",5),I(10,le,9,5,"mat-option",6,G),l()()()),t&2){let o=Q(8);r(3),h(O(4,5,"USER.GRANTS.PROJECTNAME")),r(2),p("formControl",n.myControl)("matAutocomplete",o),r(2),p("displayWith",n.displayFn),r(2),b(n.isLoading?9:-1),r(),J(n.filteredProjects)}},dependencies:[ee,W,te,H,z,K,q,F,k,U,B,Z,Y,X],styles:[`
+.full-width[_ngcontent-%COMP%] {
+  width: 100%;
+}
+input[_ngcontent-%COMP%] {
+  max-width: 500px;
+}
+.project-option[_ngcontent-%COMP%] {
+  display: flex;
+  align-items: center;
+}
+.project-option[_ngcontent-%COMP%]   .project-option-column[_ngcontent-%COMP%] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+.project-option[_ngcontent-%COMP%]   .project-option-column[_ngcontent-%COMP%]   span[_ngcontent-%COMP%] {
+  line-height: normal;
+}
+.project-option[_ngcontent-%COMP%]   .project-option-column[_ngcontent-%COMP%]   .fill-space[_ngcontent-%COMP%] {
+  flex: 1;
+}
+.project-option[_ngcontent-%COMP%]   .project-option-column[_ngcontent-%COMP%]   .smaller[_ngcontent-%COMP%] {
+  font-size: 13px;
+}`]})}}return i})();export{s as a,Ae as b};

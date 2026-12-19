@@ -1,0 +1,12 @@
+# Keep the Railway/Docker build context small.
+# The Go build only needs source + committed generated artifacts
+# (pkg/grpc stubs, openapi swagger, statik, embedded console static).
+.git
+.nx
+.artifacts
+**/node_modules
+console/dist
+console/.angular
+console/src/app/proto/generated
+apps/login/.next
+*.log

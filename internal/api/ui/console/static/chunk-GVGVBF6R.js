@@ -1,0 +1,1 @@
+import{c as n}from"./chunk-NL32LUB7.js";import{Le as m,Oc as i,Ra as r,Uf as l,ea as t,lf as e,uf as a}from"./chunk-JJJDZPIN.js";var j=(()=>{class o{static{this.\u0275fac=function(p){return new(p||o)}}static{this.\u0275mod=r({type:o})}static{this.\u0275inj=t({imports:[i,m,a,l,n,e]})}}return o})();export{j as a};
