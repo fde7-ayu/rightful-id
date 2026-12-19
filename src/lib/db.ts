@@ -133,3 +133,42 @@ export async function orgName(orgId: string): Promise<string> {
   );
   return res.rows[0]?.name ?? orgId;
 }
+
+// ---------------------------------------------------------------------------
+// Login support (email lookup + second-factor detection)
+// ---------------------------------------------------------------------------
+
+/**
+ * Resolve a human user's id from their (verified or not) email address.
+ * Returns null when no human user carries that email.
+ */
+export async function findUserIdByEmail(email: string): Promise<string | null> {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized) return null;
+  const res = await getPool().query(
+    `SELECT user_id FROM projections.users14_humans WHERE lower(email) = $1 LIMIT 1`,
+    [normalized],
+  );
+  return res.rows[0]?.user_id ?? null;
+}
+
+/**
+ * Whether a user is protected by a second authentication factor (TOTP, OTP via
+ * SMS/email, passkey/U2F). Used to decide whether a password-only sign-in is
+ * acceptable: users with a second factor are always sent to the hosted login
+ * so their MFA challenge is enforced there. Fails closed — any uncertainty is
+ * reported as "has a second factor".
+ */
+export async function userHasSecondFactor(userId: string): Promise<boolean> {
+  // method_type values (domain.UserAuthMethodType):
+  //   1 = password, 2 = passkey/U2F, 4 = TOTP, 5 = U2F, 6 = OTP SMS, 7 = OTP email
+  // Any of 2/4/5/6/7 present means the user must complete a second factor.
+  const res = await getPool().query(
+    `SELECT 1 FROM projections.user_auth_methods5
+      WHERE user_id = $1 AND method_type IN (2, 4, 5, 6, 7)
+      LIMIT 1`,
+    [userId],
+  );
+  return (res.rowCount ?? 0) > 0;
+}
+
