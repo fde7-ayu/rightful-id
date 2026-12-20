@@ -10,8 +10,15 @@
 @import "tailwindcss";
 @import "../styles/craft-science/tokens.css";
 
-/* Theme selection: [data-theme] is set before paint by the script in
-   layout.tsx from the operating system preference. */
+/* Tailwind's dark: variant follows the chosen theme (html.dark, set for both
+   dark and AMOLED), not only the operating system. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme selection: the inline script from lib/theme.ts sets, before paint,
+   data-theme="light|dark|amoled" and the classes .dark / .amoled on <html>
+   from the saved choice (cookie/localStorage `rid_theme`, default: follow
+   the operating system). AMOLED reuses every dark token (tokens.css) and
+   overrides the surfaces below (html.amoled). */
 
 /* Tailwind colour names mapped onto Craft Science tokens. Utilities such as
    bg-surface, text-fg-muted or border-line follow the active theme. */
@@ -65,6 +72,7 @@
 
   /* App frame (reference look: soft canvas, one framed white panel). */
   --color-frame: var(--rid-frame);
+  --color-input: var(--rid-input);
   --color-rail: var(--rid-rail);
   --color-thead: var(--rid-thead);
   --color-toast: var(--rid-toast-bg);
@@ -85,6 +93,7 @@
 :root,
 [data-theme="light"] {
   --rid-frame: #ffffff;
+  --rid-input: #ffffff;
   --rid-rail: #fbfbf9;
   --rid-thead: #f7f6f3;
   --rid-toast-bg: #161615;
@@ -93,14 +102,48 @@
   --rid-toast-err: #f47a6b;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-theme="amoled"] {
   --rid-frame: #141413;
+  --rid-input: #141413;
   --rid-rail: #111110;
   --rid-thead: #1a1a18;
   --rid-toast-bg: #ecebe6;
   --rid-toast-fg: #0c0c0b;
   --rid-toast-ok: #13694b;
   --rid-toast-err: #b32b22;
+}
+
+/* AMOLED black: true-black page, sidebar and cards, separated only by
+   hairline borders, so OLED pixels stay off. Overrides the dark tokens. */
+html.amoled {
+  --color-background-body: #000000;
+  --color-background-surface: #000000;
+  --color-background-card: #000000;
+  --color-background-popover: #0d0d0d;
+  --color-background-muted: #0a0a0a;
+  --color-text-primary: #ecebe6;
+  --color-text-secondary: #a3a29b;
+  --color-text-disabled: #7a7973;
+  --color-icon-primary: #ecebe6;
+  --color-icon-secondary: #a3a29b;
+  --color-icon-disabled: #7a7973;
+  --color-border: #ffffff1a;
+  --color-accent: #4cc38a;
+  --color-text-accent: #4cc38a;
+  --color-overlay-hover: #0d0d0d;
+  --color-overlay-pressed: #161616;
+  --color-track: #1a1a1a;
+  --color-background-gray: #0d0d0d;
+  --color-border-gray: #ffffff1a;
+  --shadow-low: 0 0 #0000;
+  --shadow-med: 0 0 0 1px #ffffff1a;
+  --shadow-high: 0 0 0 1px #ffffff1f, 0 16px 40px #000000;
+  --focus-ring: 0 0 0 3px #000000, 0 0 0 5px #4cc38a;
+  --rid-frame: #000000;
+  --rid-input: #0a0a0a;
+  --rid-rail: #000000;
+  --rid-thead: #0a0a0a;
 }
 
 @layer base {
@@ -112,7 +155,8 @@
     color-scheme: light;
   }
 
-  html[data-theme="dark"] {
+  html[data-theme="dark"],
+  html[data-theme="amoled"] {
     color-scheme: dark;
   }
 

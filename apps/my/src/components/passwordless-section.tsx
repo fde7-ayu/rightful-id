@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import type { PasswordlessEntry } from "@/lib/zitadel-types";
 import { ConfirmDialog, RowMenu, useToast } from "./feedback";
 import { CheckIcon, CopyIcon, ExternalLinkIcon, MailIcon, TrashIcon, ZapIcon } from "./icons";
-import { brandText, buttonCls, Card, CardHeader, IconChip, SettingsRow, StatusPill } from "./ui";
+import { brandText, buttonCls, Card, CardHeader, EmptyState, IconChip, SettingsRow, StatusPill } from "./ui";
 
 /** Passwordless (magic link) section: create / email a one-time sign-in link
  *  and manage existing passwordless methods. The link is served by the
@@ -106,7 +106,7 @@ export function PasswordlessSection() {
   }
 
   return (
-    <Card padded={false} labelledBy={`${uid}-title`}>
+    <Card id="passwordless" padded={false} labelledBy={`${uid}-title`}>
       <CardHeader
         id={`${uid}-title`}
         icon={<ZapIcon className="h-[18px] w-[18px]" />}
@@ -154,9 +154,11 @@ export function PasswordlessSection() {
 
       <SettingsRow label="Registered methods" description="Devices and links set up for passwordless sign-in.">
         {entries.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-line px-4 py-5 text-center text-[13px] text-fg-muted">
-            No passwordless methods yet.
-          </p>
+          <div className="rounded-xl border border-dashed border-line">
+            <EmptyState icon={<ZapIcon className="h-5 w-5" />} title="No passwordless methods yet" className="!py-7">
+              Create a link above and open it on your device to add one.
+            </EmptyState>
+          </div>
         ) : (
           <ul className="divide-y divide-line rounded-xl border border-line">
             {entries.map((e) => {

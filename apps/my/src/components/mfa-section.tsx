@@ -252,7 +252,7 @@ export function MfaSection() {
           : false;
 
   return (
-    <Card padded={false} labelledBy={`${uid}-title`}>
+    <Card id="two-factor" padded={false} labelledBy={`${uid}-title`}>
       <CardHeader
         id={`${uid}-title`}
         icon={<ShieldCheckIcon className="h-[18px] w-[18px]" />}
@@ -351,7 +351,7 @@ export function MfaSection() {
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  className={buttonCls.accent}
+                  className={buttonCls.primary}
                   disabled={busy === "totp-verify" || totpCode.length < 6}
                   onClick={confirmTotp}
                 >

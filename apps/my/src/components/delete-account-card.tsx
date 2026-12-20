@@ -104,7 +104,7 @@ export function DeleteAccountCard() {
           autoFocus
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "delete-error" : "delete-hint"}
-          className="mt-2 h-10 w-full rounded-lg border border-danger-line bg-surface px-3 font-mono text-sm text-fg transition-colors placeholder:text-fg-subtle focus:border-danger focus:outline-none"
+          className="mt-2 h-10 w-full rounded-lg border border-danger-line bg-input px-3 font-mono text-sm text-fg transition-colors placeholder:text-fg-subtle focus:border-danger focus:outline-none"
         />
         <p id="delete-hint" className="mt-2 text-xs text-fg-muted">
           For your security you may be asked to sign in again first.

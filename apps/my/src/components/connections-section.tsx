@@ -4,7 +4,7 @@ import { apiFetch } from "@/lib/client-api";
 import { useCallback, useEffect, useState } from "react";
 import type { IdpLink } from "@/lib/zitadel-types";
 import { ConfirmDialog, RowMenu, useToast } from "./feedback";
-import { LinkIcon, RefreshIcon, TrashIcon } from "./icons";
+import { InfoIcon, LinkIcon, RefreshIcon, TrashIcon } from "./icons";
 import { ProviderGlyph, providerDisplayName } from "./provider-icons";
 import { brandText, buttonCls, Card, CardHeader, EmptyState, Notice, StatusPill, tableCls } from "./ui";
 
@@ -171,6 +171,16 @@ export function ConnectionsSection() {
             })}
           </tbody>
         </table>
+      )}
+
+      {!loading && !loadError && (
+        <div className="flex items-start gap-2 rounded-b-xl border-t border-line bg-thead px-5 py-3 text-xs leading-5 text-fg-muted sm:px-6">
+          <InfoIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <p>
+            Unlinking only stops that provider from signing you in here. Your account with the provider itself is not
+            changed.
+          </p>
+        </div>
       )}
 
       <ConfirmDialog

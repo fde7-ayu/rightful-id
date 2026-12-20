@@ -200,7 +200,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               {initial.emailVerified ? (
                 <StatusPill tone="ok">Verified</StatusPill>
               ) : (
-                <StatusPill tone="warn">Not verified</StatusPill>
+                <StatusPill tone="warn">Pending</StatusPill>
               )}
             </div>
             <p className="mt-2 text-xs text-fg-subtle">JPG or PNG. It is cropped to a square and resized for you.</p>

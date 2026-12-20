@@ -5,7 +5,7 @@ import { DeleteAccountCard } from "@/components/delete-account-card";
 import { ProfileForm, type ProfileData } from "@/components/profile-form";
 import Link from "next/link";
 import { CalendarIcon, KeyIcon, MailIcon, PhoneIcon, ShieldIcon } from "@/components/icons";
-import { buttonCls, Notice, StatTile } from "@/components/ui";
+import { buttonCls, Notice, StatTile, StatusPill } from "@/components/ui";
 import { getSessionUser } from "@/lib/session";
 import { getUser, getMetadata } from "@/lib/zitadel";
 
@@ -15,6 +15,7 @@ export const metadata = { title: "Profile" };
 const HEADER = {
   title: "Profile",
   description: "Your name, photo and contact details, shared with every app you sign in to with Rightful ID.",
+  breadcrumb: [{ label: "My account" }, { label: "Profile" }],
 };
 
 function formatDate(value: string): string {
@@ -68,7 +69,7 @@ export default async function AccountPage() {
       <PanelHeader
         {...HEADER}
         actions={
-          <Link href="/account/security" className={buttonCls.primary}>
+          <Link href="/account/security" className={buttonCls.secondary}>
             <ShieldIcon className="h-4 w-4" />
             Security settings
           </Link>
@@ -76,27 +77,47 @@ export default async function AccountPage() {
       >
         <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4">
           <StatTile
-            icon={<MailIcon className="h-[18px] w-[18px]" />}
+            icon={<MailIcon className="h-4 w-4" />}
             tone={contact.emailVerified ? "accent" : "warn"}
             label="Email"
-            value={contact.emailVerified ? "Verified" : "Not verified"}
-            hint={contact.email || "No email"}
+            value={
+              contact.email ? (
+                contact.emailVerified ? (
+                  <StatusPill tone="ok">Verified</StatusPill>
+                ) : (
+                  <StatusPill tone="warn">Pending</StatusPill>
+                )
+              ) : (
+                <StatusPill>Not added</StatusPill>
+              )
+            }
+            hint={contact.email ? (contact.emailVerified ? contact.email : `Verify ${contact.email}`) : "No email"}
           />
           <StatTile
-            icon={<PhoneIcon className="h-[18px] w-[18px]" />}
+            icon={<PhoneIcon className="h-4 w-4" />}
             tone={contact.phone ? (contact.phoneVerified ? "accent" : "warn") : "neutral"}
             label="Phone"
-            value={contact.phone ? (contact.phoneVerified ? "Verified" : "Not verified") : "Not added"}
+            value={
+              contact.phone ? (
+                contact.phoneVerified ? (
+                  <StatusPill tone="ok">Verified</StatusPill>
+                ) : (
+                  <StatusPill tone="warn">Pending</StatusPill>
+                )
+              ) : (
+                <StatusPill>Off</StatusPill>
+              )
+            }
             hint={contact.phone || "Optional, for SMS codes"}
           />
           <StatTile
-            icon={<KeyIcon className="h-[18px] w-[18px]" />}
+            icon={<KeyIcon className="h-4 w-4" />}
             label="Password"
             value={data.passwordChanged ? formatDate(data.passwordChanged) : "Never changed"}
             hint="Last changed"
           />
           <StatTile
-            icon={<CalendarIcon className="h-[18px] w-[18px]" />}
+            icon={<CalendarIcon className="h-4 w-4" />}
             label="Member since"
             value={data.createdAt ? formatDate(data.createdAt) : "—"}
             hint="Account created"

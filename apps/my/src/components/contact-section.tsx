@@ -151,7 +151,7 @@ export function ContactSection({ initial }: { initial: ContactData }) {
   }
 
   function VerifiedBadge({ ok }: { ok: boolean }) {
-    return ok ? <StatusPill tone="ok">Verified</StatusPill> : <StatusPill tone="warn">Unverified</StatusPill>;
+    return ok ? <StatusPill tone="ok">Verified</StatusPill> : <StatusPill tone="warn">Pending</StatusPill>;
   }
 
   return (
@@ -229,7 +229,7 @@ export function ContactSection({ initial }: { initial: ContactData }) {
               <button type="button" className={buttonCls.ghost} disabled={busy} onClick={resendEmail}>
                 Resend code
               </button>
-              <button type="button" className={buttonCls.accent} disabled={busy || !emailCode} onClick={verifyEmail}>
+              <button type="button" className={buttonCls.primary} disabled={busy || !emailCode} onClick={verifyEmail}>
                 Verify
               </button>
             </div>
@@ -313,7 +313,7 @@ export function ContactSection({ initial }: { initial: ContactData }) {
               <button type="button" className={buttonCls.ghost} disabled={busy} onClick={resendPhone}>
                 Resend code
               </button>
-              <button type="button" className={buttonCls.accent} disabled={busy || !phoneCode} onClick={verifyPhone}>
+              <button type="button" className={buttonCls.primary} disabled={busy || !phoneCode} onClick={verifyPhone}>
                 Verify
               </button>
             </div>
