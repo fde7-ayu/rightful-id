@@ -8,7 +8,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { combineLatest, EMPTY, from, Observable, of } from 'rxjs';
-import { distinctUntilChanged, filter, map, startWith, switchMap, tap } from 'rxjs/operators';
+import { distinctUntilChanged, filter, map, switchMap, tap } from 'rxjs/operators';
 
 import { accountCard, adminLineAnimation, navAnimations, routeAnimations, toolbarAnimation } from './animations';
 import { PrivacyPolicy } from './proto/generated/zitadel/policy_pb';
@@ -306,26 +306,9 @@ export class AppComponent {
     });
   }
 
-  private setFavicon(theme: string): void {
-    this.authService.labelpolicy$.pipe(startWith(undefined), takeUntilDestroyed(this.destroyRef)).subscribe((lP) => {
-      if (theme === 'dark-theme' && lP?.iconUrlDark) {
-        // Check if asset url is stable, maybe it was deleted but still wasn't applied
-        fetch(lP.iconUrlDark).then((response) => {
-          if (response.ok) {
-            this.document.getElementById('appFavicon')?.setAttribute('href', lP.iconUrlDark);
-          }
-        });
-      } else if (theme === 'light-theme' && lP?.iconUrl) {
-        // Check if asset url is stable, maybe it was deleted but still wasn't applied
-        fetch(lP.iconUrl).then((response) => {
-          if (response.ok) {
-            this.document.getElementById('appFavicon')?.setAttribute('href', lP.iconUrl);
-          }
-        });
-      } else {
-        // Default Zitadel favicon
-        this.document.getElementById('appFavicon')?.setAttribute('href', 'favicon.ico');
-      }
-    });
+  private setFavicon(_theme: string): void {
+    // Rightful ID: the tab icon is always the bundled R mark on a transparent background,
+    // so an uploaded label-policy icon with a white tile never shows up as the favicon.
+    this.document.getElementById('appFavicon')?.setAttribute('href', './assets/brand/favicon.ico');
   }
 }
