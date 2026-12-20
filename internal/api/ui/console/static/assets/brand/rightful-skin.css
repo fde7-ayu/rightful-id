@@ -625,15 +625,38 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
    ============================================================================ */
 
 /* ---- 17. App shell: sidebar + top bar (desktop) ---- */
+/* shell tokens per theme */
+:root {
+  --rid-canvas: #f1f1f3;
+  --rid-shell-surface: #ffffff;
+  --rid-shell-text: var(--rid-ink);
+  --rid-shell-muted: var(--rid-muted);
+  --rid-shell-hover: rgba(22, 22, 21, 0.05);
+  --rid-shell-active-bg: var(--rid-green-tint-2);
+  --rid-shell-active-fg: var(--rid-green);
+  --rid-shell-header: rgba(255, 255, 255, 0.92);
+}
+cnsl-root.dark-theme,
+.dark-theme {
+  --rid-canvas: #0a0a0a;
+  --rid-shell-surface: #111110;
+  --rid-shell-text: #ecebe6;
+  --rid-shell-muted: rgba(236, 235, 230, 0.6);
+  --rid-shell-hover: rgba(236, 235, 230, 0.06);
+  --rid-shell-active-bg: rgba(19, 105, 75, 0.28);
+  --rid-shell-active-fg: #6fcfab;
+  --rid-shell-header: rgba(17, 17, 16, 0.92);
+}
+
 @media (min-width: 900px) {
-  body { background: #e9e9ec; }
+  body { background: var(--rid-canvas); }
 
   cnsl-nav.nav {
     position: fixed !important;
     top: 0 !important; left: 0; bottom: 0;
     width: 264px;
     z-index: 60;
-    background: var(--rid-surface) !important;
+    background: var(--rid-shell-surface) !important;
     backdrop-filter: none !important;
     border-right: 1px solid var(--rid-hairline);
     overflow-y: auto;
@@ -659,15 +682,15 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
     padding: 9px 12px;
     margin: 1px 0;
     border-radius: 10px;
-    color: var(--rid-ink-2);
+    color: var(--rid-shell-muted);
     font-weight: 500;
     white-space: nowrap;
   }
-  cnsl-nav.nav .nav-item:hover { background: rgba(22, 22, 21, 0.05); }
+  cnsl-nav.nav .nav-item:hover { background: var(--rid-shell-hover); }
   cnsl-nav.nav .nav-item.active,
   cnsl-nav.nav .nav-item[aria-current="page"] {
-    background: var(--rid-green-tint-2);
-    color: var(--rid-green);
+    background: var(--rid-shell-active-bg);
+    color: var(--rid-shell-active-fg);
     font-weight: 600;
   }
   cnsl-nav.nav .nav-item .count {
@@ -683,18 +706,18 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
     z-index: 55;
     height: 60px;
     padding: 0 24px !important;
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: var(--rid-shell-header) !important;
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rid-hairline);
     box-shadow: none !important;
   }
   .header-wrapper .header-content { max-width: none !important; margin: 0 !important; }
 
-  .main-container { background: #f1f1f3; }
+  .main-container { background: var(--rid-canvas); }
   .router-container {
     margin-left: 264px;
     padding: 84px 32px 60px !important;
-    background: #f1f1f3;
+    background: var(--rid-canvas);
     min-height: 100vh;
     box-sizing: border-box;
   }
@@ -705,22 +728,22 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
 @media (min-width: 900px) {
   cnsl-root.dark-theme cnsl-nav.nav,
   cnsl-nav.nav.dark-theme {
-    background: #191917 !important;
-    border-right-color: rgba(236, 235, 230, 0.08);
+    background: var(--rid-shell-surface) !important;
+    border-right-color: var(--rid-hairline);
   }
   cnsl-root.dark-theme .nav-item,
-  cnsl-nav.nav.dark-theme .nav-item { color: rgba(236, 235, 230, 0.72); }
-  cnsl-root.dark-theme .nav-item:hover { background: rgba(236, 235, 230, 0.06); }
+  cnsl-nav.nav.dark-theme .nav-item { color: var(--rid-shell-muted); }
+  cnsl-root.dark-theme .nav-item:hover { background: var(--rid-shell-hover); }
   cnsl-root.dark-theme .nav-item.active {
-    background: rgba(19, 105, 75, 0.22);
-    color: #6fcfab;
+    background: var(--rid-shell-active-bg);
+    color: var(--rid-shell-active-fg);
   }
   cnsl-root.dark-theme .header-wrapper {
-    background: rgba(25, 25, 23, 0.92) !important;
-    border-bottom-color: rgba(236, 235, 230, 0.08);
+    background: var(--rid-shell-header) !important;
+    border-bottom-color: var(--rid-hairline);
   }
   cnsl-root.dark-theme .main-container,
-  cnsl-root.dark-theme .router-container { background: #141412; }
+  cnsl-root.dark-theme .router-container { background: var(--rid-canvas); }
 }
 
 /* ---- 18. Controls: pill buttons, search, paginator, toasts, tables ---- */
@@ -781,4 +804,24 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
   border-radius: var(--rid-radius-card);
   border: 1px solid var(--rid-hairline);
   box-shadow: var(--rid-shadow-card);
+}
+
+/* ---- 19. Force brand green on active nav/toggle (beats compiled SCSS) ---- */
+cnsl-root .nav-item.active,
+cnsl-root .nav-toggle.active,
+cnsl-nav .nav-item.active,
+cnsl-nav .nav-toggle.active,
+.main-container .nav-item.active,
+.main-container .nav-toggle.active {
+  background-color: var(--rid-shell-active-bg) !important;
+  color: var(--rid-shell-active-fg) !important;
+}
+cnsl-root .nav-item.active .c_label .count,
+cnsl-root .nav-toggle.active .c_label .count {
+  background: rgba(255, 255, 255, 0.35) !important;
+  color: inherit;
+}
+cnsl-root.dark-theme .nav-item.active .c_label .count,
+cnsl-root.dark-theme .nav-toggle.active .c_label .count {
+  background: rgba(0, 0, 0, 0.3) !important;
 }
