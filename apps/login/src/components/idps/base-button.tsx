@@ -33,10 +33,12 @@ export const BaseButton = forwardRef<HTMLButtonElement, SignInWithIdentityProvid
       ref={ref}
       disabled={formStatus.pending}
       className={clsx(
-        `text-text-light-500 focus:border-primary-light-500 dark:text-text-dark-500 focus:dark:border-primary-dark-500 flex min-h-11 w-full cursor-pointer flex-row items-center px-4 py-2.5 text-sm font-medium transition-all outline-none hover:border-[#161615]/40 hover:dark:border-white/40 disabled:cursor-wait disabled:opacity-70`,
+        `flex min-h-11 w-full cursor-pointer flex-row items-center px-4 py-2.5 text-sm font-medium text-[#161615] transition-colors outline-none disabled:cursor-wait disabled:opacity-70 dark:text-[#ecebe6]`,
         buttonRoundness,
         idpButtonAppearance,
-        `bg-background-light-400 dark:bg-background-dark-500`, // Keep background as fallback for non-glass themes
+        // Rightful ID fork: the same white, hairline-bordered control as the
+        // secondary buttons (see craft-science-skin.css).
+        `border-[#e2e1dc] bg-white shadow-[0_1px_2px_#1616150d] hover:border-[#c9c8c2] hover:bg-[#f7f7f4] dark:border-white/[0.12] dark:bg-white/[0.04] dark:shadow-none hover:dark:border-white/25 hover:dark:bg-white/[0.08]`,
         props.className,
       )}
     >
