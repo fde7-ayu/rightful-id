@@ -8,10 +8,14 @@ import { clsx } from "clsx";
 export function BrandMark({ className }: { className?: string }) {
   return (
     <span className={clsx("inline-flex items-center gap-2.5", className)}>
-      <svg viewBox="0 0 48 48" className="h-8 w-8 shrink-0 text-[#16161a] dark:text-[#ecebe6]" fill="none" aria-hidden="true">
-        <rect x="2.5" y="2.5" width="43" height="43" rx="12" stroke="currentColor" strokeWidth="4" />
-        <circle cx="24" cy="18.5" r="6.5" fill="currentColor" />
-        <path d="M20.9 23.5 L18.2 37.5 L29.8 37.5 L27.1 23.5 Z" fill="currentColor" />
+      <svg
+        viewBox="0 0 1600 1298"
+        className="h-7 w-[2.15rem] shrink-0 text-[#16161a] dark:text-[#ecebe6]"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M163 0H1013A472 472 0 0 1 1242 884L1600 1298H1425Q1287 1298 1197 1193L777 708H1013A236 236 0 0 0 1249 472A236 236 0 0 0 1013 236H507Q367 236 276 129Z" />
+        <path d="M0 354H643Q783 354 874 459L987 590H517L1130 1298H960Q817 1298 726 1193Z" />
       </svg>
       <span className="text-lg font-semibold tracking-tight text-[#16161a] dark:text-[#ecebe6]">
         Rightful <span className="text-[#13694b] dark:text-[#4cc38a]">ID</span>

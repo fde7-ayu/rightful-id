@@ -269,6 +269,28 @@ h1, .ztdl-h1 {
   .auth-float-slow {
     animation: auth-float 8.5s ease-in-out infinite;
   }
+  /* Cute-panel motion: drifting blobs, twinkles, bobbing mascot, blinking eyes. */
+  .auth-blob {
+    animation: auth-blob 18s ease-in-out infinite;
+  }
+  .auth-blob-2 {
+    animation: auth-blob 23s ease-in-out infinite reverse;
+  }
+  .auth-blob-3 {
+    animation: auth-blob 27s ease-in-out infinite;
+    animation-delay: -7s;
+  }
+  .auth-twinkle {
+    animation: auth-twinkle 3.4s ease-in-out infinite;
+  }
+  .auth-bob {
+    animation: auth-bob 5s ease-in-out infinite;
+  }
+  .auth-blink {
+    animation: auth-blink 4.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 }
 @keyframes auth-float {
   0%,
@@ -277,6 +299,48 @@ h1, .ztdl-h1 {
   }
   50% {
     transform: translateY(-8px);
+  }
+}
+@keyframes auth-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(26px, -20px) scale(1.12);
+  }
+  66% {
+    transform: translate(-20px, 16px) scale(0.93);
+  }
+}
+@keyframes auth-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+@keyframes auth-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(1.6deg);
+  }
+}
+@keyframes auth-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94.5% {
+    transform: scaleY(0.08);
   }
 }
 
