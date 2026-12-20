@@ -1,0 +1,35 @@
+{
+  "node": {
+    "4055118c2f39e6697abd101373aa2630594c575a42": {
+      "workers": {
+        "app/(login)/passkey/set/page": {
+          "moduleId": 10690,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "src/lib/actions/language.ts"
+    },
+    "406ae9528c3ee8584fd1827ce2ad21285bf5ec7e6b": {
+      "workers": {
+        "app/(login)/passkey/set/page": {
+          "moduleId": 10690,
+          "async": false
+        }
+      },
+      "exportedName": "registerPasskeyLink",
+      "filename": "src/lib/actions/passkeys.ts"
+    },
+    "40a7ca1028a4b9da559649cfd42c591ed4f8682777": {
+      "workers": {
+        "app/(login)/passkey/set/page": {
+          "moduleId": 10690,
+          "async": false
+        }
+      },
+      "exportedName": "verifyPasskeyRegistration",
+      "filename": "src/lib/actions/passkeys.ts"
+    }
+  },
+  "edge": {}
+}

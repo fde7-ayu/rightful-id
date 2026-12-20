@@ -1,0 +1,3 @@
+{
+  "/(login)/otp/[method]/page": "app/(login)/otp/[method]/page.js"
+}

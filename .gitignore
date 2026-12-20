@@ -121,5 +121,6 @@ next-env.d.ts
 .nx/migrate-runs
 
 # build artifacts
-.next/
 *.tsbuildinfo
+
+.next/cache/

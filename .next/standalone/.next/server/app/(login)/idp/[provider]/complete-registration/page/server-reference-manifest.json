@@ -1,0 +1,25 @@
+{
+  "node": {
+    "4055118c2f39e6697abd101373aa2630594c575a42": {
+      "workers": {
+        "app/(login)/idp/[provider]/complete-registration/page": {
+          "moduleId": 25764,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "src/lib/actions/language.ts"
+    },
+    "4089da8f23e37da969ad1fc52cce4c4005e72c9950": {
+      "workers": {
+        "app/(login)/idp/[provider]/complete-registration/page": {
+          "moduleId": 25764,
+          "async": false
+        }
+      },
+      "exportedName": "registerUserAndLinkToIDP",
+      "filename": "src/lib/actions/register.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+{
+  "/(login)/idp/[provider]/failure/page": "app/(login)/idp/[provider]/failure/page.js"
+}

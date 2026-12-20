@@ -1,0 +1,3 @@
+{
+  "/(login)/idp/[provider]/account-not-found/page": "app/(login)/idp/[provider]/account-not-found/page.js"
+}

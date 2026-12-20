@@ -1,0 +1,3 @@
+{
+  "/(login)/device/consent/page": "app/(login)/device/consent/page.js"
+}

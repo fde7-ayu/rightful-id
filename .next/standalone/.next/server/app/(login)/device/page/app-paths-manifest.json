@@ -1,0 +1,3 @@
+{
+  "/(login)/device/page": "app/(login)/device/page.js"
+}

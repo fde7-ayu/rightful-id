@@ -1,0 +1,3 @@
+{
+  "/(login)/passkey/set/page": "app/(login)/passkey/set/page.js"
+}

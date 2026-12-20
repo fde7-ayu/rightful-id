@@ -1,0 +1,15 @@
+{
+  "node": {
+    "4055118c2f39e6697abd101373aa2630594c575a42": {
+      "workers": {
+        "app/(login)/idp/[provider]/failure/page": {
+          "moduleId": 93569,
+          "async": false
+        }
+      },
+      "exportedName": "setLanguageCookie",
+      "filename": "src/lib/actions/language.ts"
+    }
+  },
+  "edge": {}
+}

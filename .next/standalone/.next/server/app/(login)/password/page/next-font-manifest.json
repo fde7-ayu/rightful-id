@@ -1,0 +1,12 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/(login)/password/page": [
+      "static/media/278a9fa4a156c562-s.p.27vw08z6_vw0m.woff2",
+      "static/media/0393adb6c4b80dbd-s.p.0zem_9y19rte6.woff2",
+      "static/media/d388bd3e38a4c1a9-s.p.0ig786lf0ff2-.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

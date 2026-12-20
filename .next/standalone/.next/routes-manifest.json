@@ -1,0 +1,317 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "deny"
+        }
+      ],
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/idp/[provider]/account-not-found",
+      "regex": "^/idp/([^/]+?)/account\\-not\\-found(?:/)?$",
+      "routeKeys": {
+        "nxtPprovider": "nxtPprovider"
+      },
+      "namedRegex": "^/idp/(?<nxtPprovider>[^/]+?)/account\\-not\\-found(?:/)?$"
+    },
+    {
+      "page": "/idp/[provider]/complete-registration",
+      "regex": "^/idp/([^/]+?)/complete\\-registration(?:/)?$",
+      "routeKeys": {
+        "nxtPprovider": "nxtPprovider"
+      },
+      "namedRegex": "^/idp/(?<nxtPprovider>[^/]+?)/complete\\-registration(?:/)?$"
+    },
+    {
+      "page": "/idp/[provider]/failure",
+      "regex": "^/idp/([^/]+?)/failure(?:/)?$",
+      "routeKeys": {
+        "nxtPprovider": "nxtPprovider"
+      },
+      "namedRegex": "^/idp/(?<nxtPprovider>[^/]+?)/failure(?:/)?$"
+    },
+    {
+      "page": "/idp/[provider]/linking-failed",
+      "regex": "^/idp/([^/]+?)/linking\\-failed(?:/)?$",
+      "routeKeys": {
+        "nxtPprovider": "nxtPprovider"
+      },
+      "namedRegex": "^/idp/(?<nxtPprovider>[^/]+?)/linking\\-failed(?:/)?$"
+    },
+    {
+      "page": "/idp/[provider]/process",
+      "regex": "^/idp/([^/]+?)/process(?:/)?$",
+      "routeKeys": {
+        "nxtPprovider": "nxtPprovider"
+      },
+      "namedRegex": "^/idp/(?<nxtPprovider>[^/]+?)/process(?:/)?$"
+    },
+    {
+      "page": "/idp/[provider]/registration-failed",
+      "regex": "^/idp/([^/]+?)/registration\\-failed(?:/)?$",
+      "routeKeys": {
+        "nxtPprovider": "nxtPprovider"
+      },
+      "namedRegex": "^/idp/(?<nxtPprovider>[^/]+?)/registration\\-failed(?:/)?$"
+    },
+    {
+      "page": "/otp/[method]",
+      "regex": "^/otp/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPmethod": "nxtPmethod"
+      },
+      "namedRegex": "^/otp/(?<nxtPmethod>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/otp/[method]/set",
+      "regex": "^/otp/([^/]+?)/set(?:/)?$",
+      "routeKeys": {
+        "nxtPmethod": "nxtPmethod"
+      },
+      "namedRegex": "^/otp/(?<nxtPmethod>[^/]+?)/set(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/accounts",
+      "regex": "^/accounts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/accounts(?:/)?$"
+    },
+    {
+      "page": "/authenticator/set",
+      "regex": "^/authenticator/set(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/authenticator/set(?:/)?$"
+    },
+    {
+      "page": "/device",
+      "regex": "^/device(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/device(?:/)?$"
+    },
+    {
+      "page": "/device/consent",
+      "regex": "^/device/consent(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/device/consent(?:/)?$"
+    },
+    {
+      "page": "/healthy",
+      "regex": "^/healthy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/healthy(?:/)?$"
+    },
+    {
+      "page": "/idp",
+      "regex": "^/idp(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/idp(?:/)?$"
+    },
+    {
+      "page": "/idp/ldap",
+      "regex": "^/idp/ldap(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/idp/ldap(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/loginname",
+      "regex": "^/loginname(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/loginname(?:/)?$"
+    },
+    {
+      "page": "/logout",
+      "regex": "^/logout(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/logout(?:/)?$"
+    },
+    {
+      "page": "/logout/done",
+      "regex": "^/logout/done(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/logout/done(?:/)?$"
+    },
+    {
+      "page": "/mfa",
+      "regex": "^/mfa(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mfa(?:/)?$"
+    },
+    {
+      "page": "/mfa/set",
+      "regex": "^/mfa/set(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mfa/set(?:/)?$"
+    },
+    {
+      "page": "/otel-test",
+      "regex": "^/otel\\-test(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/otel\\-test(?:/)?$"
+    },
+    {
+      "page": "/passkey",
+      "regex": "^/passkey(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/passkey(?:/)?$"
+    },
+    {
+      "page": "/passkey/set",
+      "regex": "^/passkey/set(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/passkey/set(?:/)?$"
+    },
+    {
+      "page": "/password",
+      "regex": "^/password(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/password(?:/)?$"
+    },
+    {
+      "page": "/password/change",
+      "regex": "^/password/change(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/password/change(?:/)?$"
+    },
+    {
+      "page": "/password/set",
+      "regex": "^/password/set(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/password/set(?:/)?$"
+    },
+    {
+      "page": "/ready",
+      "regex": "^/ready(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ready(?:/)?$"
+    },
+    {
+      "page": "/register",
+      "regex": "^/register(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/register(?:/)?$"
+    },
+    {
+      "page": "/register/password",
+      "regex": "^/register/password(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/register/password(?:/)?$"
+    },
+    {
+      "page": "/signedin",
+      "regex": "^/signedin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/signedin(?:/)?$"
+    },
+    {
+      "page": "/u2f",
+      "regex": "^/u2f(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/u2f(?:/)?$"
+    },
+    {
+      "page": "/u2f/set",
+      "regex": "^/u2f/set(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/u2f/set(?:/)?$"
+    },
+    {
+      "page": "/verify",
+      "regex": "^/verify(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/verify(?:/)?$"
+    },
+    {
+      "page": "/verify/success",
+      "regex": "^/verify/success(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/verify/success(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
