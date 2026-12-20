@@ -29,11 +29,13 @@ export function AuthenticationMethodRadio({
                 value={method}
                 data-testid={method + "-radio"}
                 className={({ focus, checked }) =>
-                  `${focus ? "ring-primary-light-500/60 ring-2 dark:ring-white/20" : ""} ${
+                  // Rightful ID fork: white hairline tiles; the chosen one gets an
+                  // ink ring (paper in dark mode), keyboard focus a green ring.
+                  `${focus ? "outline-2 outline-offset-2 outline-[#13694b] dark:outline-[#4cc38a]" : ""} ${
                     checked
-                      ? "bg-background-light-400 ring-primary-light-500 dark:bg-background-dark-400 dark:ring-primary-dark-500 ring-2"
-                      : "bg-background-light-400 dark:bg-background-dark-400"
-                  } border-divider-light dark:border-divider-dark relative flex h-full flex-1 cursor-pointer rounded-lg border px-5 py-4 transition-colors hover:border-[#161615]/25 focus:outline-none dark:hover:border-white/25 dark:hover:bg-white/[0.04]`
+                      ? "border-[#161615] bg-white shadow-[0_0_0_1px_#161615] dark:border-[#ecebe6] dark:bg-white/[0.06] dark:shadow-[0_0_0_1px_#ecebe6]"
+                      : "border-[#e2e1dc] bg-white shadow-[0_1px_2px_#1616150d] hover:border-[#c9c8c2] hover:bg-[#f7f7f4] dark:border-white/[0.12] dark:bg-white/[0.04] dark:shadow-none dark:hover:border-white/25"
+                  } relative flex h-full flex-1 cursor-pointer rounded-xl border px-5 py-4 text-[#161615] transition-colors focus:outline-none dark:text-[#ecebe6]`
                 }
               >
                 <div className="flex w-full flex-col items-center text-sm">

@@ -59,9 +59,9 @@ export function SessionClearItem({ session, reload }: { session: Session; reload
             reload();
           }
         }}
-        className="group border-divider-light bg-background-light-400 dark:bg-background-dark-400 flex flex-row items-center rounded-md border px-4 py-2 transition-all hover:shadow-lg dark:hover:bg-white/10"
+        className="auth-row group flex min-h-16 w-full flex-row items-center px-4 py-3 text-left"
       >
-        <div className="pr-4">
+        <div className="shrink-0 pr-3.5">
           <Avatar
             size="small"
             loginName={session.factors?.user?.loginName as string}
@@ -69,11 +69,11 @@ export function SessionClearItem({ session, reload }: { session: Session; reload
           />
         </div>
 
-        <div className="flex flex-col items-start overflow-hidden">
-          <span className="">{session.factors?.user?.displayName}</span>
-          <span className="text-xs text-ellipsis opacity-80">{session.factors?.user?.loginName}</span>
+        <div className="flex min-w-0 flex-col items-start overflow-hidden">
+          <span className="max-w-full truncate text-[14px] font-medium">{session.factors?.user?.displayName}</span>
+          <span className="auth-row-sub max-w-full truncate text-[13px]">{session.factors?.user?.loginName}</span>
           {valid ? (
-            <span className="text-xs text-ellipsis opacity-80">
+            <span className="auth-row-sub mt-0.5 text-[12px]">
               {verifiedAt && (
                 <Translated
                   i18nKey="verifiedAt"
@@ -84,8 +84,9 @@ export function SessionClearItem({ session, reload }: { session: Session; reload
             </span>
           ) : (
             verifiedAt && (
-              <span className="text-xs text-ellipsis opacity-80">
-                expired {session.expirationDate && moment(timestampDate(session.expirationDate)).fromNow()}
+              <span className="auth-row-sub mt-0.5 text-[12px]">
+                <Translated i18nKey="expired" namespace="accounts" />{" "}
+                {session.expirationDate && moment(timestampDate(session.expirationDate)).fromNow()}
               </span>
             )
           )}
@@ -93,14 +94,14 @@ export function SessionClearItem({ session, reload }: { session: Session; reload
 
         <span className="flex-grow"></span>
         <div className="relative flex flex-row items-center">
-          <div className="text-warn-light-500 dark:text-warn-dark-500 mr-6 flex hidden items-center justify-center rounded-full bg-[#ff0000]/10 px-2 py-[2px] text-xs transition-all group-hover:block dark:bg-[#ff0000]/10">
+          <div className="mr-6 hidden items-center justify-center rounded-full border border-[#ebb3ac] bg-[#f8dad6]/60 px-2.5 py-0.5 text-[12px] font-medium text-[#8a1d15] group-hover:flex group-focus-visible:flex dark:border-[#f47a6b]/30 dark:bg-[#f47a6b]/10 dark:text-[#ebb3ac]">
             <Translated i18nKey="clear" namespace="logout" />
           </div>
 
           {valid ? (
-            <div className="absolute right-0 mx-2 h-2 w-2 transform rounded-full bg-green-500 transition-all"></div>
+            <div className="absolute right-0 mx-2 h-2 w-2 transform rounded-full bg-[#13694b] shadow-[0_0_0_3px_#13694b1f] dark:bg-[#4cc38a] dark:shadow-[0_0_0_3px_#4cc38a29]"></div>
           ) : (
-            <div className="absolute right-0 mx-2 h-2 w-2 transform rounded-full bg-red-500 transition-all"></div>
+            <div className="absolute right-0 mx-2 h-2 w-2 transform rounded-full bg-[#c8372d] shadow-[0_0_0_3px_#c8372d1f] dark:bg-[#f47a6b] dark:shadow-[0_0_0_3px_#f47a6b29]"></div>
           )}
         </div>
       </button>

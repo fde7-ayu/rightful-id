@@ -53,6 +53,16 @@
       "userNotActive": "ユーザーはアクティブではありません。詳細については管理者にお問い合わせください。"
     }
   },
+  "authShell": {
+    "or": "または",
+    "secure": "安全なサインイン",
+    "panelTitle": "すべての Rightful アプリに、ひとつの ID",
+    "panelDescription": "一度サインインすれば、同じアカウント・ロール・セキュリティのままツール間を移動できます。",
+    "featureSso": "シングルサインオン",
+    "featureMfa": "パスキーと二要素認証",
+    "featureRoles": "プロジェクトごとのロール",
+    "securedBy": "Rightful ID で保護されています"
+  },
   "password": {
     "verify": {
       "title": "パスワード",

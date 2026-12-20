@@ -53,6 +53,16 @@
       "userNotActive": "A felhasználó nem aktív. További információért fordulj a rendszergazdához."
     }
   },
+  "authShell": {
+    "or": "vagy",
+    "secure": "Biztonságos bejelentkezés",
+    "panelTitle": "Egy identitás minden Rightful alkalmazáshoz",
+    "panelDescription": "Jelentkezzen be egyszer, és ugyanazzal a fiókkal, szerepkörökkel és biztonsággal válthat az eszközei között.",
+    "featureSso": "Egyszeri bejelentkezés",
+    "featureMfa": "Passkey és kétlépcsős azonosítás",
+    "featureRoles": "Projektenkénti szerepkörök",
+    "securedBy": "Védelem: Rightful ID"
+  },
   "zitadel": {
     "errors": {
       "errorOccured": "Hiba történt",

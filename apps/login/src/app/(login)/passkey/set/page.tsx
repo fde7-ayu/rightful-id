@@ -2,7 +2,6 @@ import { Alert, AlertType } from "@/components/alert";
 import { DynamicTheme } from "@/components/dynamic-theme";
 import { RegisterPasskey } from "@/components/register-passkey";
 import { RestartSignIn } from "@/components/restart-sign-in";
-import { textLinkClasses } from "@/components/text-button";
 import { Translated } from "@/components/translated";
 import { UserAvatar } from "@/components/user-avatar";
 import { getSetupAuthorizationError, setupErrorTranslationKey } from "@/lib/server/enrollment-guard";
@@ -103,15 +102,10 @@ export default async function Page(props: { searchParams: Promise<Record<string 
 
       <div className="w-full">
         <Alert type={AlertType.INFO}>
+          {/* Rightful ID fork: the upstream link to the vendor's docs is removed so
+              no third-party brand is shown; the sentence explains passkeys on its own. */}
           <span>
             <Translated i18nKey="set.info.description" namespace="passkey" />
-            <a
-              className={textLinkClasses}
-              target="_blank"
-              href="https://zitadel.com/docs/guides/manage/user/reg-create-user#with-passwordless"
-            >
-              <Translated i18nKey="set.info.link" namespace="passkey" />
-            </a>
           </span>
         </Alert>
 
