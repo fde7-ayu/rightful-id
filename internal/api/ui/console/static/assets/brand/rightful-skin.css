@@ -617,3 +617,168 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
 .mat-mdc-stroked-button.mat-primary {
   color: var(--rid-green) !important;
 }
+
+/* ============================================================================
+   PART 2 — Layout overhaul (reference-style admin shell)
+   Top nav -> fixed LEFT SIDEBAR; header -> offset top bar; content on gray
+   canvas with white cards; pill buttons; dark toasts; rounded paginator.
+   ============================================================================ */
+
+/* ---- 17. App shell: sidebar + top bar (desktop) ---- */
+@media (min-width: 900px) {
+  body { background: #e9e9ec; }
+
+  cnsl-nav.nav {
+    position: fixed !important;
+    top: 0 !important; left: 0; bottom: 0;
+    width: 264px;
+    z-index: 60;
+    background: var(--rid-surface) !important;
+    backdrop-filter: none !important;
+    border-right: 1px solid var(--rid-hairline);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  cnsl-nav.nav .nav-col { height: 100%; }
+  cnsl-nav.nav .nav-row { height: auto; }
+  cnsl-nav.nav .nav-row-abs {
+    position: static !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 16px 12px !important;
+    gap: 2px;
+    overflow: visible !important;
+  }
+  cnsl-nav.nav .nav-row + .nav-row {
+    border-top: 1px solid var(--rid-hairline);
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  cnsl-nav.nav .nav-item {
+    height: auto;
+    padding: 9px 12px;
+    margin: 1px 0;
+    border-radius: 10px;
+    color: var(--rid-ink-2);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  cnsl-nav.nav .nav-item:hover { background: rgba(22, 22, 21, 0.05); }
+  cnsl-nav.nav .nav-item.active,
+  cnsl-nav.nav .nav-item[aria-current="page"] {
+    background: var(--rid-green-tint-2);
+    color: var(--rid-green);
+    font-weight: 600;
+  }
+  cnsl-nav.nav .nav-item .count {
+    display: inline-flex !important;
+    background: rgba(22, 22, 21, 0.08);
+    color: var(--rid-muted);
+  }
+  cnsl-nav.nav .fill-space { display: none !important; }
+
+  .header-wrapper {
+    position: fixed !important;
+    top: 0; left: 264px; right: 0;
+    z-index: 55;
+    height: 60px;
+    padding: 0 24px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rid-hairline);
+    box-shadow: none !important;
+  }
+  .header-wrapper .header-content { max-width: none !important; margin: 0 !important; }
+
+  .main-container { background: #f1f1f3; }
+  .router-container {
+    margin-left: 264px;
+    padding: 84px 32px 60px !important;
+    background: #f1f1f3;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  cnsl-footer { background: transparent; }
+}
+
+/* ---- dark theme shell ---- */
+@media (min-width: 900px) {
+  cnsl-root.dark-theme cnsl-nav.nav,
+  cnsl-nav.nav.dark-theme {
+    background: #191917 !important;
+    border-right-color: rgba(236, 235, 230, 0.08);
+  }
+  cnsl-root.dark-theme .nav-item,
+  cnsl-nav.nav.dark-theme .nav-item { color: rgba(236, 235, 230, 0.72); }
+  cnsl-root.dark-theme .nav-item:hover { background: rgba(236, 235, 230, 0.06); }
+  cnsl-root.dark-theme .nav-item.active {
+    background: rgba(19, 105, 75, 0.22);
+    color: #6fcfab;
+  }
+  cnsl-root.dark-theme .header-wrapper {
+    background: rgba(25, 25, 23, 0.92) !important;
+    border-bottom-color: rgba(236, 235, 230, 0.08);
+  }
+  cnsl-root.dark-theme .main-container,
+  cnsl-root.dark-theme .router-container { background: #141412; }
+}
+
+/* ---- 18. Controls: pill buttons, search, paginator, toasts, tables ---- */
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-stroked-button,
+.mat-mdc-flat-button {
+  border-radius: var(--rid-radius-pill) !important;
+  padding-left: 18px;
+  padding-right: 18px;
+  font-weight: 600;
+}
+.mat-mdc-icon-button { border-radius: var(--rid-radius-pill); }
+
+/* search / filter fields read as soft gray pills */
+.cnsl-filter-wrapper .mat-mdc-text-field-wrapper,
+.router-container .mat-mdc-form-field-hide-placeholder .mat-mdc-text-field-wrapper {
+  background: rgba(22, 22, 21, 0.04);
+  border-radius: var(--rid-radius-pill);
+}
+
+/* paginator: pill page buttons */
+.mat-mdc-paginator .mat-mdc-icon-button,
+.mat-mdc-paginator .mat-mdc-select {
+  border-radius: var(--rid-radius-pill);
+}
+.mat-mdc-paginator {
+  background: transparent;
+  border-top: 1px solid var(--rid-hairline);
+}
+
+/* toasts: dark rounded cards (reference style) */
+.mat-mdc-snack-bar-container,
+.simple-snack-bar,
+.mat-mdc-snack-bar-label {
+  border-radius: 14px !important;
+}
+.mat-mdc-snack-bar-container {
+  background: #171716 !important;
+  color: #fff !important;
+  box-shadow: var(--rid-shadow-pop) !important;
+}
+.mat-mdc-snack-bar-container .mat-mdc-snack-bar-label,
+.mat-mdc-snack-bar-container button {
+  color: #fff !important;
+}
+
+/* tables: airy rows, hairline separators, uppercase micro headers */
+.mat-mdc-table { background: transparent; }
+.mat-mdc-header-row { border-bottom: 1px solid var(--rid-hairline-2); }
+.mat-mdc-row { border-bottom: 1px solid var(--rid-hairline); }
+.mat-mdc-row:last-child { border-bottom: none; }
+.mat-mdc-cell { padding-top: 12px; padding-bottom: 12px; }
+
+/* cards: softer, floating */
+.cnsl-app-card, .mat-mdc-card {
+  border-radius: var(--rid-radius-card);
+  border: 1px solid var(--rid-hairline);
+  box-shadow: var(--rid-shadow-card);
+}
