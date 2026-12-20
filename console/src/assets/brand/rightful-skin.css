@@ -24,7 +24,14 @@
      3  Console tokens     10  Cards and stat tiles    17 Settings side list
      4  Typography         11  Tables and pagination   18 Logos
      5  Base               12  Forms                   19 Code blocks
-     6  Focus              13  Buttons
+     6  Focus              13  Buttons                 20 Theme switcher
+                                                       21 AMOLED black theme
+                                                       22 Page refinements
+
+   Theme classes: the console puts .light-theme / .dark-theme on <cnsl-root>
+   and on the overlay container. ThemeService (and rid-theme-boot.js before the
+   app starts) also puts .dark and .amoled on <html>; AMOLED is the dark theme
+   with the html.amoled overrides of section 21.
    ========================================================================== */
 
 /* ---------------------------------------------------------------------------
@@ -69,6 +76,7 @@
   --rid-surface-3:    #f1f0ec;   /* pressed, chips, disabled */
   --rid-hairline:     #e9e8e3;
   --rid-hairline-2:   #dcdbd5;
+  --rid-field:        #ffffff;   /* text inputs and selects */
 
   --rid-error:        #b32b22;
   --rid-error-tint:   #fbe9e7;
@@ -117,6 +125,7 @@
   --rid-surface-3:    #232321;
   --rid-hairline:     rgba(236, 235, 230, 0.09);
   --rid-hairline-2:   rgba(236, 235, 230, 0.16);
+  --rid-field:        #151514;
 
   --rid-error:        #f47a6b;
   --rid-error-tint:   rgba(244, 122, 107, 0.12);
@@ -439,8 +448,16 @@ body {
   background: var(--rid-canvas);
 }
 html:has(cnsl-root.dark-theme),
-body:has(cnsl-root.dark-theme) {
+body:has(cnsl-root.dark-theme),
+html.dark,
+html.dark body {
   background: #0c0c0b;
+}
+html.dark {
+  color-scheme: dark;
+}
+html:not(.dark) {
+  color-scheme: light;
 }
 cnsl-root:is(.light-theme, .dark-theme) .main-container {
   background: var(--rid-canvas);
@@ -1253,7 +1270,7 @@ button:focus-visible,
   padding: 0 12px;
   border: 1px solid var(--rid-hairline-2);
   border-radius: var(--rid-radius-ctl);
-  background: var(--rid-surface);
+  background: var(--rid-field);
   color: var(--rid-ink);
   font-size: 14px;
   box-shadow: 0 1px 1px rgba(22, 22, 21, 0.03);
@@ -1306,7 +1323,7 @@ button:focus-visible,
   border-radius: var(--rid-radius-ctl);
 }
 :is(.light-theme, .dark-theme) .mdc-text-field--filled:not(.mdc-text-field--disabled) {
-  background: var(--rid-surface);
+  background: var(--rid-field);
 }
 
 /* ---------------------------------------------------------------------------
@@ -1596,4 +1613,347 @@ button:focus-visible,
 :is(.light-theme, .dark-theme) .CodeMirror-gutter-filler {
   background: transparent !important;
   border-right: 1px solid var(--rid-hairline) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   20. Theme switcher: four icon buttons (system, light, dark, AMOLED black)
+       in one segmented control. Sits at the bottom of the sidebar on desktop,
+       in the account menu under 900px, and in the footer when signed out.
+   ------------------------------------------------------------------------ */
+.rid-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rid-hairline);
+  border-radius: 10px;
+  background: var(--rid-surface-2);
+}
+.rid-theme-switch .rid-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rid-muted);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.rid-theme-switch .rid-theme-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rid-theme-switch .rid-theme-btn svg .fill {
+  fill: currentColor;
+}
+.rid-theme-switch .rid-theme-btn:hover {
+  color: var(--rid-ink);
+}
+.rid-theme-switch .rid-theme-btn.active {
+  background: var(--rid-surface);
+  color: var(--rid-ink);
+  box-shadow: 0 1px 2px rgba(22, 22, 21, 0.1), 0 0 0 1px var(--rid-hairline);
+}
+.rid-theme-switch .rid-theme-btn.active[data-mode="amoled"] {
+  background: #000000;
+  color: #ffffff;
+}
+.rid-theme-switch .rid-theme-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--rid-focus-ring) !important;
+}
+
+/* sidebar (desktop only, the sidebar's extra block is hidden under 900px) */
+@media (min-width: 900px) {
+  cnsl-nav.nav .rid-side-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0 0;
+    padding: 12px 2px 0 10px;
+    border-top: 1px solid var(--rid-hairline);
+  }
+  cnsl-nav.nav .rid-side-theme-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--rid-muted);
+  }
+}
+
+/* account menu: only where the sidebar is hidden */
+.rid-account-theme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 12px;
+  padding: 10px 2px 0;
+  border-top: 1px solid var(--rid-hairline);
+}
+.rid-account-theme-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rid-ink-2);
+}
+@media (min-width: 900px) {
+  .rid-account-theme {
+    display: none;
+  }
+}
+
+/* footer: keep it only while signed out (no sidebar), so there is one control */
+cnsl-root .main-container:has(> cnsl-nav) cnsl-footer .theme {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   21. AMOLED black theme: the dark theme on pure black.
+       Same structure as the dark palette; only the values change.
+   ------------------------------------------------------------------------ */
+html.amoled .dark-theme,
+html.amoled.dark-theme {
+  --rid-green:        #4cc38a;
+  --rid-green-tint:   rgba(76, 195, 138, 0.16);
+  --rid-green-soft:   rgba(76, 195, 138, 0.09);
+
+  --rid-ink:          #ecebe6;
+  --rid-ink-2:        #a3a29b;
+  --rid-muted:        #7a7973;
+  --rid-faint:        #5f5e59;
+  --rid-on-ink:       #000000;
+
+  --rid-canvas:       #000000;
+  --rid-surface:      #000000;
+  --rid-surface-2:    #0a0a0a;   /* table header row, inset fills */
+  --rid-surface-3:    #0d0d0d;   /* raised, pressed, chips */
+  --rid-hairline:     #ffffff1a;
+  --rid-hairline-2:   #ffffff29;
+  --rid-field:        #0a0a0a;   /* inputs */
+
+  --rid-shell-active-bg: rgba(76, 195, 138, 0.13);
+  --rid-shell-hover:     #0d0d0d;
+
+  --rid-shadow-card:  none;
+  --rid-shadow-pop:   0 0 0 1px #ffffff1a, 0 16px 40px rgba(0, 0, 0, 0.8);
+  --rid-shadow-frame: none;
+  --rid-focus-ring:   0 0 0 2px #000000, 0 0 0 4px rgba(76, 195, 138, 0.7);
+  --rid-scrim:        rgba(0, 0, 0, 0.72);
+
+  /* console ramps read by the console's own SCSS */
+  --theme-dark-background-50:  #1a1a1a;
+  --theme-dark-background-100: #141414;
+  --theme-dark-background-200: #0d0d0d;
+  --theme-dark-background-300: #0a0a0a;
+  --theme-dark-background-400: #0a0a0a;
+  --theme-dark-background-500: #000000;
+  --theme-dark-background-600: #000000;
+  --theme-dark-background-700: #0d0d0d;
+  --theme-dark-background-800: #141414;
+  --theme-dark-background-900: #1a1a1a;
+  --theme-dark-text:           #ecebe6;
+  --theme-dark-secondary-text: #a3a29b;
+}
+html.amoled,
+html.amoled body,
+html.amoled:has(cnsl-root.dark-theme),
+html.amoled body:has(cnsl-root.dark-theme) {
+  background: #000000;
+}
+/* raised and hover surfaces stay a step above black */
+html.amoled .dark-theme tr.mat-mdc-row:hover td,
+html.amoled .dark-theme tr.highlight:hover td,
+html.amoled .dark-theme .mat-mdc-menu-item:hover,
+html.amoled .dark-theme .mat-mdc-option.mdc-list-item:hover,
+html.amoled .dark-theme a.card:hover,
+html.amoled .dark-theme .mat-mdc-outlined-button:not(:disabled):hover {
+  background: #0d0d0d !important;
+}
+html.amoled .dark-theme th.mat-mdc-header-cell,
+html.amoled .dark-theme tr.mat-mdc-header-row {
+  background: #0a0a0a;
+}
+html.amoled .dark-theme .mat-mdc-dialog-container .mat-mdc-dialog-surface,
+html.amoled .dark-theme .mat-mdc-dialog-container .mdc-dialog__surface,
+html.amoled .dark-theme .mat-mdc-menu-panel,
+html.amoled .dark-theme .mat-mdc-select-panel,
+html.amoled .dark-theme .mat-mdc-autocomplete-panel,
+html.amoled .dark-theme .context_card,
+html.amoled .dark-theme .a_card,
+html.amoled .dark-theme .onboarding_card {
+  background: #000000 !important;
+  border-color: #ffffff1a !important;
+}
+html.amoled .dark-theme .rid-theme-switch .rid-theme-btn.active {
+  background: #141414;
+  color: #ecebe6;
+}
+html.amoled .dark-theme .rid-theme-switch .rid-theme-btn.active[data-mode="amoled"] {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px #ffffff33;
+}
+
+/* ---------------------------------------------------------------------------
+   22. Page refinements: page head, home stat cards, user cell, red pills,
+       danger menu items
+   ------------------------------------------------------------------------ */
+.rid-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+.rid-page-head-text {
+  min-width: 0;
+}
+.rid-page-head .home-title {
+  margin: 0 0 4px !important;
+  font-size: 24px !important;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.rid-page-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--rid-muted);
+}
+
+/* page titles and their one-line descriptions on list pages */
+.users-title-row h1,
+.project-title-row h1,
+[class$="-title-row"] > h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.user-list-sub,
+.max-width-description.sub {
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+
+/* home stat cards */
+.rid-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+:is(.light-theme, .dark-theme) .rid-stat.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 16px !important;
+  min-width: 0;
+}
+.rid-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--rid-green-soft);
+  border: 1px solid var(--rid-green-tint);
+  color: var(--rid-green);
+  font-size: 18px;
+}
+.rid-stat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rid-stat-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--rid-muted);
+}
+.rid-stat-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--rid-ink);
+}
+.rid-stat-value .state {
+  vertical-align: middle;
+}
+.rid-stat-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--rid-muted);
+}
+
+/* users table: avatar column hugs the name; name over email in one cell */
+:is(.light-theme, .dark-theme) td.mat-column-select,
+:is(.light-theme, .dark-theme) th.mat-column-select {
+  width: 1%;
+  padding-right: 0 !important;
+  white-space: nowrap;
+}
+.rid-user-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 18px;
+}
+.rid-user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rid-ink);
+}
+.rid-user-sub {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--rid-muted);
+}
+
+/* red pills: locked and deleted */
+:is(.light-theme, .dark-theme) .state.danger,
+:is(.light-theme, .dark-theme) .bg-state.danger {
+  color: var(--rid-error) !important;
+  background: var(--rid-error-tint) !important;
+  border-color: var(--rid-error-line) !important;
+}
+
+/* row menus: icon + label, destructive item in red */
+:is(.light-theme, .dark-theme) .table-actions-menu .mat-mdc-menu-item .mat-mdc-menu-item-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+:is(.light-theme, .dark-theme) .mat-mdc-menu-item.rid-menu-danger:not([disabled]),
+:is(.light-theme, .dark-theme) .mat-mdc-menu-item.rid-menu-danger:not([disabled]) i {
+  color: var(--rid-error) !important;
 }

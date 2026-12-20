@@ -7,11 +7,21 @@ import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { AvatarModule } from '../avatar/avatar.module';
+import { ThemeSettingModule } from '../theme-setting/theme-setting.module';
 import { AccountsCardComponent } from './accounts-card.component';
 
 @NgModule({
   declarations: [AccountsCardComponent],
-  imports: [CommonModule, MatIconModule, MatButtonModule, MatProgressBarModule, RouterModule, AvatarModule, TranslateModule],
+  imports: [
+    CommonModule,
+    MatIconModule,
+    MatButtonModule,
+    MatProgressBarModule,
+    RouterModule,
+    AvatarModule,
+    TranslateModule,
+    ThemeSettingModule,
+  ],
   exports: [AccountsCardComponent],
 })
 export class AccountsCardModule {}

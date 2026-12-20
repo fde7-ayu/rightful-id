@@ -338,8 +338,26 @@
       "LIGHT": "Light"
     }
   },
+  "THEME": {
+    "LABEL": "Theme",
+    "SYSTEM": "System theme",
+    "LIGHT": "Light theme",
+    "DARK": "Dark theme",
+    "AMOLED": "AMOLED black theme"
+  },
   "HOME": {
     "WELCOME": "Get started with Rightful ID",
+    "OVERVIEW": "Manage organizations, users, projects and sign-in settings in one place.",
+    "STATS": {
+      "ACCOUNT": "Signed in as",
+      "ACCESS": "Your access",
+      "ACCESS_INSTANCE": "Instance administrator",
+      "ACCESS_INSTANCE_DESC": "All organizations and default settings",
+      "ACCESS_ORG": "Organization",
+      "ACCESS_ORG_DESC": "Users, projects and settings of your organization",
+      "STATUS": "Account status",
+      "STATUS_DESC": "Your own account in Rightful ID"
+    },
     "DISCLAIMER": "Rightful ID treats your data confidentially and securely.",
     "DISCLAIMERLINK": "Further information",
     "DOCUMENTATION": {

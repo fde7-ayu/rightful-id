@@ -141,12 +141,22 @@
               {{ 'USER.PROFILE.DISPLAYNAME' | translate }}
             </th>
             <td mat-cell *matCellDef="let user" [routerLink]="user.userId ? ['/users', user.userId] : null">
-              @if (user.type.case === 'human') {
-                <span>{{ user.type.value?.profile?.displayName }}</span>
-              }
-              @if (user.type.case === 'machine') {
-                <span>{{ user.type.value.name }}</span>
-              }
+              <div class="rid-user-cell">
+                @if (user.type.case === 'human') {
+                  <span class="rid-user-name">{{ user.type.value?.profile?.displayName }}</span>
+                  @if (user.type.value?.email?.email) {
+                    <span class="rid-user-sub">{{ user.type.value.email.email }}</span>
+                  } @else if (user.preferredLoginName) {
+                    <span class="rid-user-sub">{{ user.preferredLoginName }}</span>
+                  }
+                }
+                @if (user.type.case === 'machine') {
+                  <span class="rid-user-name">{{ user.type.value.name }}</span>
+                  @if (user.username) {
+                    <span class="rid-user-sub">{{ user.username }}</span>
+                  }
+                }
+              </div>
             </td>
           </ng-container>
           <ng-container matColumnDef="preferredLoginName">
@@ -185,6 +195,7 @@
                 [ngClass]="{
                   active: user.state === UserState.ACTIVE,
                   inactive: user.state === UserState.INACTIVE,
+                  danger: user.state === UserState.LOCKED || user.state === UserState.DELETED,
                 }"
               >
                 {{ 'USER.STATEV2.' + user.state | translate }}
@@ -206,11 +217,15 @@
           <ng-container matColumnDef="actions" stickyEnd>
             <th mat-header-cell *matHeaderCellDef class="user-tr-actions"></th>
             <td mat-cell *matCellDef="let user" class="user-tr-actions">
-              <cnsl-table-actions>
+              <cnsl-table-actions [hasActions]="true">
+                <button menuActions mat-menu-item [routerLink]="['/users', user.userId]" [disabled]="!user.userId">
+                  <i class="las la-user" aria-hidden="true"></i>
+                  <span>{{ 'ACTIONS.SHOW' | translate }}</span>
+                </button>
                 <button
-                  actions
-                  matTooltip="{{ 'ACTIONS.REMOVE' | translate }}"
-                  color="warn"
+                  menuActions
+                  mat-menu-item
+                  class="rid-menu-danger"
                   (click)="deleteUser(user, authUser)"
                   [disabled]="(canWrite$ | async) === false || (canDelete$ | async) === false"
                   [attr.data-e2e]="
@@ -218,9 +233,9 @@
                       ? 'disabled-delete-button'
                       : 'enabled-delete-button'
                   "
-                  mat-icon-button
                 >
-                  <i class="las la-trash"></i>
+                  <i class="las la-trash" aria-hidden="true"></i>
+                  <span>{{ 'ACTIONS.REMOVE' | translate }}</span>
                 </button>
               </cnsl-table-actions>
             </td>
