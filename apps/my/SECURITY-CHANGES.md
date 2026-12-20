@@ -79,8 +79,9 @@ CSP still allows `'unsafe-inline'` scripts (Next.js bootstrap and the theme scri
 2. The app requests `openid profile email urn:zitadel:iam:org:project:id:zitadel:aud`. No app setting is needed for this
    scope, but the user's access token must be accepted by the API (bearer or JWT token type both work).
 3. `post_logout_redirect_uri` `https://my.rightfulstack.com/` must stay registered.
-4. Service user behind `ZITADEL_PAT`: needs `user.write` and `user.delete` on the users' organizations, `policy.read`, and
-   `project.app.read`. `IAM_USER_MANAGER` plus a read role for projects is enough; avoid `IAM_OWNER`.
+4. Service user behind `ZITADEL_PAT`: needs `user.write`, `user.delete` and `project.app.read` (all in the instance role
+   `IAM_USER_MANAGER`, checked in `cmd/defaults.yaml`) and, for provider branding only, `policy.read` (for example
+   `IAM_OWNER_VIEWER`; without it the Connections page falls back to the link's own name). Avoid `IAM_OWNER`.
 5. Optional: to let users delete themselves without the PAT, grant `ORG_USER_SELF_MANAGER` and switch `deleteAccount` to
    `DELETE /auth/v1/users/me`.
 
