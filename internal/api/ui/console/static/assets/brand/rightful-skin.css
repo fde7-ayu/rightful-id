@@ -946,12 +946,20 @@ body:has(cnsl-root.dark-theme) { background: #0a0a0a; }
 
 /* ---- 21. Content as floating rounded card on the canvas ---- */
 @media (min-width: 900px) {
-  .router-container .outlet {
+  .router-container > div.outlet {
     background: var(--rid-surface);
     border-radius: var(--rid-radius-card);
     box-shadow: var(--rid-shadow-card);
     overflow: hidden;
     min-height: calc(100vh - 148px);
+  }
+  /* the <router-outlet> element also carries .outlet — keep it invisible */
+  .router-container router-outlet.outlet {
+    background: transparent !important;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 0;
+    overflow: visible;
   }
 }
 
