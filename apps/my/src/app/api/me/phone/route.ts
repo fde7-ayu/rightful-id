@@ -1,84 +1,69 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
+import { guard, json, readJson, upstreamError } from "@/lib/api";
 import { getUser, removePhone, resendPhoneCode, setPhone, verifyPhone } from "@/lib/zitadel";
 
 export const dynamic = "force-dynamic";
 
 /** GET /api/me/phone — current phone + verification state. */
-export async function GET() {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+export async function GET(request: Request) {
+  const g = await guard(request);
+  if (g.response) return g.response;
   try {
-    const res = await getUser(user.sub);
-    const phone = res.user.human?.phone?.phone ?? "";
-    return NextResponse.json({ phone, verified: res.user.human?.phone?.isVerified ?? false });
+    const res = await getUser(g.user);
+    return json({ phone: res.user.human?.phone?.phone ?? "", verified: res.user.human?.phone?.isVerified ?? false });
   } catch (err) {
-    console.error("phone GET failed", err);
-    return NextResponse.json({ error: "failed_to_load" }, { status: 502 });
+    return upstreamError("phone GET", err, "failed_to_load");
   }
 }
 
 /** PUT /api/me/phone — add/change phone. Body: {phone}. Sends a verification
- *  code via SMS. */
+ *  code via SMS. Needs a recent sign-in (the phone can receive sign-in codes). */
 export async function PUT(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: { phone?: string };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  }
-  const phone = (body.phone ?? "").trim();
+  const g = await guard(request, { recentAuth: true });
+  if (g.response) return g.response;
+  const body = await readJson<{ phone: string }>(request);
+  const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
   if (!phone || !/^\+?[0-9\s-]{6,20}$/.test(phone)) {
-    return NextResponse.json({ error: "invalid_phone" }, { status: 400 });
+    return json({ error: "invalid_phone" }, 400);
   }
   try {
-    await setPhone(user.sub, phone);
-    return NextResponse.json({ ok: true });
+    await setPhone(g.user, phone);
+    return json({ ok: true });
   } catch (err) {
-    console.error("phone PUT failed", err);
-    return NextResponse.json({ error: "failed_to_save" }, { status: 502 });
+    return upstreamError("phone PUT", err, "failed_to_save");
   }
 }
 
-/** DELETE /api/me/phone — remove phone number. */
-export async function DELETE() {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+/** DELETE /api/me/phone — remove phone number. Needs a recent sign-in. */
+export async function DELETE(request: Request) {
+  const g = await guard(request, { recentAuth: true });
+  if (g.response) return g.response;
   try {
-    await removePhone(user.sub);
-    return NextResponse.json({ ok: true });
+    await removePhone(g.user);
+    return json({ ok: true });
   } catch (err) {
-    console.error("phone DELETE failed", err);
-    return NextResponse.json({ error: "failed" }, { status: 502 });
+    return upstreamError("phone DELETE", err);
   }
 }
 
 /** POST /api/me/phone — action: {action:"verify", code} | {action:"resend"}. */
 export async function POST(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: { action?: string; code?: string };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  }
+  const g = await guard(request);
+  if (g.response) return g.response;
+  const body = await readJson<{ action: string; code: string }>(request);
+  if (!body) return json({ error: "invalid_body" }, 400);
   try {
     if (body.action === "verify") {
-      const code = (body.code ?? "").trim();
-      if (!code) return NextResponse.json({ error: "code_required" }, { status: 400 });
-      await verifyPhone(user.sub, code);
-      return NextResponse.json({ ok: true });
+      const code = typeof body.code === "string" ? body.code.trim() : "";
+      if (!code || code.length > 64) return json({ error: "code_required" }, 400);
+      await verifyPhone(g.user, code);
+      return json({ ok: true });
     }
     if (body.action === "resend") {
-      await resendPhoneCode(user.sub);
-      return NextResponse.json({ ok: true });
+      await resendPhoneCode(g.user);
+      return json({ ok: true });
     }
-    return NextResponse.json({ error: "unknown_action" }, { status: 400 });
+    return json({ error: "unknown_action" }, 400);
   } catch (err) {
-    console.error("phone POST failed", err);
-    return NextResponse.json({ error: "failed" }, { status: 502 });
+    return upstreamError("phone POST", err);
   }
 }

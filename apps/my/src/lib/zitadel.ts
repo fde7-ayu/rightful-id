@@ -1,102 +1,104 @@
 /**
- * Server-side Zitadel core API client (PAT-based).
+ * Server-side ZITADEL client that acts AS THE SIGNED-IN USER.
  *
- * The portal never exposes the PAT to the browser: every call goes through
- * the portal's own /api/me/* route handlers, which authenticate the user via
- * the session cookie first and then talk to the Zitadel core with the
- * service-user PAT held server-side.
+ * Every call here sends the user's own OIDC access token (requested with the
+ * ZITADEL audience scope). ZITADEL itself then decides what the caller may do:
+ * the v2 user service only lets a caller without admin permissions act on
+ * their own user id (see internal/command/permission_checks.go,
+ * checkPermissionOnUser with allowSelfManagement), and the auth API
+ * (/auth/v1/users/me/...) takes the user id from the token alone. So even if a
+ * wrong user id ever reached one of these functions, ZITADEL would refuse it.
+ *
+ * The few things a normal user may not do on themselves live in
+ * zitadel-admin.ts, which uses the service-user token (ZITADEL_PAT).
  */
+import { config } from "./config";
+import type { SessionUser } from "./session";
+import type {
+  IdpLink,
+  OrgMembership,
+  PasskeyInfo,
+  PasswordlessEntry,
+  PasswordlessLink,
+  ProjectMembership,
+  RecoveryCodes,
+  RoleAssignment,
+  TotpSecret,
+  UpdateProfileInput,
+  UserAccess,
+  UserChange,
+  UserSession,
+  ZitadelUser,
+} from "./zitadel-types";
 
-function coreUrl(): string {
-  return (process.env.ZITADEL_CORE_URL ?? "https://id.rightfulstack.com").replace(/\/+$/, "");
+export * from "./zitadel-types";
+
+/** Error from the ZITADEL API. `message` is for server logs only. */
+export class ZitadelError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly body: string,
+  ) {
+    super(message);
+  }
 }
 
-function pat(): string {
-  const value = process.env.ZITADEL_PAT;
-  if (!value) throw new Error("Missing required environment variable: ZITADEL_PAT");
-  return value;
+/**
+ * Encode one path segment. ZITADEL ids are short opaque strings; anything with
+ * a slash, a dot segment or control characters is refused so a value can never
+ * change which endpoint is called.
+ */
+export function seg(value: string): string {
+  if (typeof value !== "string" || !value || value.length > 256 || value === "." || value === "..") {
+    throw new ZitadelError("invalid path segment", 400, "");
+  }
+  if (/[\u0000-\u001f/\\?#%]/.test(value)) throw new ZitadelError("invalid path segment", 400, "");
+  return encodeURIComponent(value);
 }
 
-async function core<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${coreUrl()}${path}`, {
+export async function zitadelFetch<T>(token: string, method: string, path: string, body?: unknown): Promise<T> {
+  const res = await fetch(`${config.coreUrl}${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${pat()}`,
-      "x-zitadel-instance-host": "id.rightfulstack.com",
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json",
+      "x-zitadel-instance-host": config.instanceHost,
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     cache: "no-store",
+    redirect: "error",
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Zitadel ${method} ${path} failed (${res.status}): ${text.slice(0, 300)}`);
+    throw new ZitadelError(`ZITADEL ${method} ${path.split("?")[0]} failed (${res.status})`, res.status, text.slice(0, 500));
   }
   if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+  const text = await res.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 }
 
-// ---------------------------------------------------------------------------
-// Types (subset of the Zitadel v2 API we actually use)
-// ---------------------------------------------------------------------------
-
-export interface ZitadelUserProfile {
-  givenName?: string;
-  familyName?: string;
-  nickName?: string;
-  displayName?: string;
-  preferredLanguage?: string;
-  gender?: string;
+/** Call ZITADEL with the signed-in user's own access token. */
+function as<T>(user: SessionUser, method: string, path: string, body?: unknown): Promise<T> {
+  return zitadelFetch<T>(user.accessToken, method, path, body);
 }
 
-export interface ZitadelUserEmail {
-  email?: string;
-  isVerified?: boolean;
-}
-
-export interface ZitadelUserPhone {
-  phone?: string;
-  isVerified?: boolean;
-}
-
-export interface ZitadelUser {
-  userId: string;
-  state?: string;
-  username?: string;
-  details?: { creationDate?: string; changeDate?: string };
-  human?: {
-    profile?: ZitadelUserProfile;
-    email?: ZitadelUserEmail;
-    phone?: ZitadelUserPhone;
-    passwordChanged?: string;
-  };
-}
-
-export interface MetadataEntry {
-  key: string;
-  /** base64-encoded value */
-  value?: string;
+/** The signed-in user's id, as a safe path segment. */
+function me(user: SessionUser): string {
+  return seg(user.sub);
 }
 
 // ---------------------------------------------------------------------------
 // User profile
 // ---------------------------------------------------------------------------
 
-export function getUser(userId: string): Promise<{ user: ZitadelUser }> {
-  return core("GET", `/v2/users/${userId}`);
+export function getUser(user: SessionUser): Promise<{ user: ZitadelUser }> {
+  return as(user, "GET", `/v2/users/${me(user)}`);
 }
 
-export interface UpdateProfileInput {
-  givenName: string;
-  familyName: string;
-  nickName?: string;
-  preferredLanguage?: string;
-  /** Gender enum value, e.g. "GENDER_FEMALE". Omit to leave unchanged. */
-  gender?: string;
-}
-
-export function updateHumanProfile(userId: string, input: UpdateProfileInput): Promise<unknown> {
-  return core("PUT", `/v2/users/human/${userId}`, {
+export function updateHumanProfile(user: SessionUser, input: UpdateProfileInput): Promise<unknown> {
+  return as(user, "PUT", `/v2/users/human/${me(user)}`, {
     profile: {
       givenName: input.givenName,
       familyName: input.familyName,
@@ -107,349 +109,267 @@ export function updateHumanProfile(userId: string, input: UpdateProfileInput): P
   });
 }
 
-export function setPassword(userId: string, currentPassword: string, newPassword: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/password`, {
-    new_password: { password: newPassword },
-    current_password: currentPassword,
+/** Change the password; ZITADEL verifies the current password itself. */
+export function setPassword(user: SessionUser, currentPassword: string, newPassword: string): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/password`, {
+    newPassword: { password: newPassword },
+    currentPassword,
   });
 }
 
-// ---------------------------------------------------------------------------
-// Metadata (used for the avatar blob)
-// ---------------------------------------------------------------------------
-
-export function setMetadata(userId: string, entries: MetadataEntry[]): Promise<{ setDate?: string }> {
-  return core("POST", `/v2/users/${userId}/metadata`, { metadata: entries });
-}
-
-export async function getMetadata(userId: string): Promise<Record<string, string>> {
-  const res = await core<{ metadata?: { key: string; value?: string }[] }>(
+/** The user's own metadata (auth API: the user id comes from the token). */
+export async function getMetadata(user: SessionUser): Promise<Record<string, string>> {
+  const res = await as<{ result?: { key: string; value?: string }[] }>(
+    user,
     "POST",
-    `/v2/users/${userId}/metadata/search`,
-    { limit: 100 },
+    "/auth/v1/users/me/metadata/_search",
+    { query: { limit: 100 } },
   );
   const out: Record<string, string> = {};
-  for (const entry of res.metadata ?? []) {
+  for (const entry of res?.result ?? []) {
     if (entry.key && entry.value) out[entry.key] = entry.value;
   }
   return out;
 }
 
 // ---------------------------------------------------------------------------
-// Organizations
-// ---------------------------------------------------------------------------
-
-export interface OrgInfo {
-  id: string;
-  name: string;
-  state?: string;
-  primaryDomain?: string;
-}
-
-export async function listOrganizations(): Promise<OrgInfo[]> {
-  const res = await core<{ organizations?: OrgInfo[] }>("POST", "/v2beta/organizations/search", {});
-  return res.organizations ?? [];
-}
-
-// ---------------------------------------------------------------------------
 // Email (change + verify + resend)
 // ---------------------------------------------------------------------------
 
-export function setEmail(userId: string, email: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/email`, { email });
+export function setEmail(user: SessionUser, email: string): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/email`, { email });
 }
 
-export function verifyEmail(userId: string, code: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/email/verify`, { code });
+export function verifyEmail(user: SessionUser, code: string): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/email/verify`, { verificationCode: code });
 }
 
-export function resendEmailCode(userId: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/email/resend`, {});
+export function resendEmailCode(user: SessionUser): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/email/resend`, {});
 }
 
 // ---------------------------------------------------------------------------
 // Phone (add + verify + resend + remove)
 // ---------------------------------------------------------------------------
 
-export function setPhone(userId: string, phone: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/phone`, { phone });
+export function setPhone(user: SessionUser, phone: string): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/phone`, { phone });
 }
 
-export function verifyPhone(userId: string, code: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/phone/verify`, { code });
+export function verifyPhone(user: SessionUser, code: string): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/phone/verify`, { verificationCode: code });
 }
 
-export function resendPhoneCode(userId: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/phone/resend`, {});
+export function resendPhoneCode(user: SessionUser): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/phone/resend`, {});
 }
 
-export function removePhone(userId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/phone`);
-}
-
-// ---------------------------------------------------------------------------
-// MFA — TOTP
-// ---------------------------------------------------------------------------
-
-export interface TotpSecret {
-  secret?: string;
-  uri?: string;
-}
-
-export function registerTotp(userId: string): Promise<TotpSecret> {
-  return core("POST", `/v2/users/${userId}/totp`, {});
-}
-
-export function verifyTotp(userId: string, code: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/totp/verify`, { code });
-}
-
-export function removeTotp(userId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/totp`);
+export function removePhone(user: SessionUser): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/phone`);
 }
 
 // ---------------------------------------------------------------------------
-// MFA — OTP (email / SMS)
+// MFA — TOTP, OTP (email / SMS), recovery codes
 // ---------------------------------------------------------------------------
 
-export function addOtpEmail(userId: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/otp_email`, {});
+export function registerTotp(user: SessionUser): Promise<TotpSecret> {
+  return as(user, "POST", `/v2/users/${me(user)}/totp`, {});
 }
 
-export function removeOtpEmail(userId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/otp_email`);
+export function verifyTotp(user: SessionUser, code: string): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/totp/verify`, { code });
 }
 
-export function addOtpSms(userId: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/otp_sms`, {});
+export function removeTotp(user: SessionUser): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/totp`);
 }
 
-export function removeOtpSms(userId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/otp_sms`);
+export function addOtpEmail(user: SessionUser): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/otp_email`, {});
 }
 
-// ---------------------------------------------------------------------------
-// MFA — recovery codes
-// ---------------------------------------------------------------------------
-
-export interface RecoveryCodes {
-  recoveryCodes?: string[];
+export function removeOtpEmail(user: SessionUser): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/otp_email`);
 }
 
-export function generateRecoveryCodes(userId: string): Promise<RecoveryCodes> {
-  return core("POST", `/v2/users/${userId}/recovery_codes`, {});
+export function addOtpSms(user: SessionUser): Promise<unknown> {
+  return as(user, "POST", `/v2/users/${me(user)}/otp_sms`, {});
 }
 
-export function removeRecoveryCodes(userId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/recovery_codes`);
+export function removeOtpSms(user: SessionUser): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/otp_sms`);
 }
 
-// ---------------------------------------------------------------------------
-// MFA — passkeys / U2F (list + remove; registration happens via link)
-// ---------------------------------------------------------------------------
-
-export interface PasskeyInfo {
-  id?: string;
-  name?: string;
-  createdAt?: string;
-  publicKey?: string;
+export function generateRecoveryCodes(user: SessionUser): Promise<RecoveryCodes> {
+  return as(user, "POST", `/v2/users/${me(user)}/recovery_codes`, {});
 }
 
-export async function listPasskeys(userId: string): Promise<PasskeyInfo[]> {
-  const res = await core<{ result?: PasskeyInfo[] }>("POST", `/v2/users/${userId}/passkeys/_search`, { limit: 50 });
-  return res.result ?? [];
-}
-
-export function removePasskey(userId: string, passkeyId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/passkeys/${passkeyId}`);
+export function removeRecoveryCodes(user: SessionUser): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/recovery_codes`);
 }
 
 // ---------------------------------------------------------------------------
-// Passwordless (management v1 — list / generate link / send / remove)
+// Passkeys (v2 list + remove)
 // ---------------------------------------------------------------------------
 
-export interface PasswordlessEntry {
-  id?: string;
-  displayName?: string;
-  createdAt?: string;
-  lastSeen?: string;
+export async function listPasskeys(user: SessionUser): Promise<PasskeyInfo[]> {
+  const res = await as<{ result?: PasskeyInfo[] }>(user, "POST", `/v2/users/${me(user)}/passkeys/_search`, {});
+  return res?.result ?? [];
 }
 
-export async function listPasswordless(userId: string): Promise<PasswordlessEntry[]> {
-  const res = await core<{ result?: PasswordlessEntry[] }>(
+export function removePasskey(user: SessionUser, passkeyId: string): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/passkeys/${seg(passkeyId)}`);
+}
+
+// ---------------------------------------------------------------------------
+// Passwordless registration links (auth API, "me" endpoints)
+// ---------------------------------------------------------------------------
+
+export async function listPasswordless(user: SessionUser): Promise<PasswordlessEntry[]> {
+  const res = await as<{ result?: { id?: string; name?: string; state?: string }[] }>(
+    user,
     "POST",
-    `/management/v1/users/${userId}/passwordless/_search`,
-    { limit: 50 },
+    "/auth/v1/users/me/passwordless/_search",
+    {},
   );
-  return res.result ?? [];
+  return (res?.result ?? []).map((t) => ({ id: t.id, displayName: t.name }));
 }
 
-export interface PasswordlessLink {
-  link?: string;
-  expiration?: string;
+export function addPasswordlessRegistration(user: SessionUser): Promise<PasswordlessLink> {
+  return as(user, "POST", "/auth/v1/users/me/passwordless/_link", {});
 }
 
-export function addPasswordlessRegistration(userId: string): Promise<PasswordlessLink> {
-  return core("POST", `/management/v1/users/${userId}/passwordless/_link`, { user_id: userId });
+export function sendPasswordlessRegistration(user: SessionUser): Promise<unknown> {
+  return as(user, "POST", "/auth/v1/users/me/passwordless/_send_link", {});
 }
 
-export function sendPasswordlessRegistration(userId: string): Promise<unknown> {
-  return core("POST", `/management/v1/users/${userId}/passwordless/_send_link`, { user_id: userId });
-}
-
-export function removePasswordless(userId: string, tokenId: string): Promise<unknown> {
-  return core("DELETE", `/management/v1/users/${userId}/passwordless/${tokenId}`);
+export function removePasswordless(user: SessionUser, tokenId: string): Promise<unknown> {
+  return as(user, "DELETE", `/auth/v1/users/me/passwordless/${seg(tokenId)}`);
 }
 
 // ---------------------------------------------------------------------------
 // External identity providers (linked IdPs)
 // ---------------------------------------------------------------------------
 
-export interface IdpLink {
-  idpId?: string;
-  idpName?: string;
-  displayName?: string;
-  idpDisplayName?: string;
-  linkedUserId?: string;
-  externalId?: string;
-  /** Zitadel returns the linked (IdP-side) user id as `userId`. */
-  userId?: string;
-  /** Account name on the IdP side (e.g. the Google email). */
-  userName?: string;
-  /** Enriched server-side from the login IdP catalog (GET /api/me/idps). */
-  idpType?: string;
-  /** Brand key derived from the IdP type, e.g. "google". */
-  idpBrand?: string;
-  /** Friendly provider name resolved from the catalog. */
-  idpResolvedName?: string;
+export async function listIdpLinks(user: SessionUser): Promise<IdpLink[]> {
+  const res = await as<{ result?: IdpLink[] }>(user, "POST", `/v2/users/${me(user)}/links/_search`, {});
+  return res?.result ?? [];
 }
 
-export async function listIdpLinks(userId: string): Promise<IdpLink[]> {
-  const res = await core<{ result?: IdpLink[] }>("POST", `/v2/users/${userId}/links/_search`, { limit: 50 });
-  return res.result ?? [];
-}
-
-/** One entry of the org's active login IdPs (GET /v2/settings/login/idps). */
-export interface LoginIdp {
-  id?: string;
-  name?: string;
-  /** e.g. IDENTITY_PROVIDER_TYPE_GOOGLE — the reliable brand signal. */
-  type?: string;
-}
-
-/** The identity providers offered on the login page (instance + org). */
-export async function listLoginIdps(): Promise<LoginIdp[]> {
-  const res = await core<{ identityProviders?: LoginIdp[] }>("GET", "/v2/settings/login/idps");
-  return res.identityProviders ?? [];
-}
-
-export function removeIdpLink(userId: string, idpId: string, linkedUserId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}/links/${idpId}/${linkedUserId}`);
+export function removeIdpLink(user: SessionUser, idpId: string, linkedUserId: string): Promise<unknown> {
+  return as(user, "DELETE", `/v2/users/${me(user)}/links/${seg(idpId)}/${seg(linkedUserId)}`);
 }
 
 // ---------------------------------------------------------------------------
-// Activity — user changes (account history)
+// Activity — the user's own change history (auth API)
 // ---------------------------------------------------------------------------
 
-export interface UserChange {
-  changeDate?: string;
-  sequence?: string;
-  eventType?: { key?: string; localizedMessage?: string };
-  editorId?: string;
-  editorDisplayName?: string;
-  editorPreferredLoginName?: string;
-}
-
-export async function listUserChanges(userId: string, limit = 25): Promise<UserChange[]> {
-  const res = await core<{ result?: UserChange[] }>(
-    "POST",
-    `/management/v1/users/${userId}/changes/_search`,
-    { user_id: userId, limit },
-  );
-  return res.result ?? [];
+export async function listUserChanges(user: SessionUser, limit = 25): Promise<UserChange[]> {
+  const res = await as<{ result?: UserChange[] }>(user, "POST", "/auth/v1/users/me/changes/_search", {
+    query: { limit, asc: false },
+  });
+  return res?.result ?? [];
 }
 
 // ---------------------------------------------------------------------------
-// Active sessions
+// Sessions (v2 session service; a user sees and ends only their own)
 // ---------------------------------------------------------------------------
 
-export interface UserSession {
-  id: string;
-  creationDate?: string;
-  changeDate?: string;
-  expirationDate?: string;
-  /** Zitadel returns this in camelCase (`userAgent`) — not snake_case. */
-  userAgent?: {
-    description?: string;
-    ip?: string;
-    /** Raw User-Agent header as captured at login, e.g.
-     *  { "user-agent": { values: ["Mozilla/5.0 (X11; ...) ..."] } } */
-    header?: Record<string, { values?: string[] }>;
-  };
-  factors?: {
-    user?: { loginName?: string; displayName?: string };
-    password?: { verifiedAt?: string };
-  };
-}
-
-/**
- * Build a clean device label ("Chrome on Linux", "Safari on iPhone") from a
- * session's user-agent data. Zitadel's `description` is a comma-joined dump
- * ("Chrome Headless, 159.0.0.0, , , Blink, ...") so we prefer the raw header
- * and fall back to tidying the description. Returns "" when nothing usable.
- */
-export function describeUserAgent(ua?: UserSession["userAgent"]): string {
-  const raw = ua?.header?.["user-agent"]?.values?.join(" ");
-  if (raw) {
-    const browser =
-      /Edg\//.test(raw) ? "Edge"
-      : /OPR\//.test(raw) ? "Opera"
-      : /Firefox\//.test(raw) ? "Firefox"
-      : /HeadlessChrome/.test(raw) ? "Chrome Headless"
-      : /Chrome\//.test(raw) ? "Chrome"
-      : /Version\/[\d.]+.*Safari\//.test(raw) ? "Safari"
-      : undefined;
-    const os =
-      // iPhone/iPad UAs contain "like Mac OS X", so check iOS BEFORE macOS.
-      /iPhone|iPad|iPod/.test(raw) ? "iOS"
-      : /Android/.test(raw) ? "Android"
-      : /Windows/.test(raw) ? "Windows"
-      : /Mac OS X|Macintosh/.test(raw) ? "macOS"
-      : /CrOS/.test(raw) ? "ChromeOS"
-      : /Linux|X11/.test(raw) ? "Linux"
-      : undefined;
-    if (browser && os) return `${browser} on ${os}`;
-    if (browser) return browser;
-    if (os) return os;
-  }
-  // Fallback: tidy Zitadel's comma-joined description (drop empty/version-only parts).
-  const parts = (ua?.description ?? "")
-    .split(",")
-    .map((p) => p.trim())
-    .filter((p) => p && !/^[\d.]+$/.test(p) && p.length > 2);
-  return parts.slice(0, 2).join(" · ");
-}
-
-export async function listUserSessions(userId: string, limit = 25): Promise<UserSession[]> {
-  const res = await core<{ sessions?: UserSession[] }>("POST", "/v2/sessions/search", {
-    queries: [{ user_id_query: { id: userId } }],
+export async function listUserSessions(user: SessionUser, limit = 25): Promise<UserSession[]> {
+  const res = await as<{ sessions?: UserSession[] }>(user, "POST", "/v2/sessions/search", {
+    queries: [{ userIdQuery: { id: user.sub } }],
     query: { limit },
   });
-  return res.sessions ?? [];
+  return res?.sessions ?? [];
 }
 
-export function deleteSession(sessionId: string): Promise<unknown> {
-  return core("DELETE", `/v2/sessions/${sessionId}`);
+/** End one session. ZITADEL allows this without extra permissions only when
+ *  the session belongs to the caller (checkSessionTerminationPermission). */
+export function deleteSession(user: SessionUser, sessionId: string): Promise<unknown> {
+  return as(user, "DELETE", `/v2/sessions/${seg(sessionId)}`, {});
 }
 
 // ---------------------------------------------------------------------------
-// Account lifecycle — delete / deactivate
+// Access — memberships and role assignments (auth API, "me" endpoints)
 // ---------------------------------------------------------------------------
 
-export function deleteUser(userId: string): Promise<unknown> {
-  return core("DELETE", `/v2/users/${userId}`);
+interface MembershipPb {
+  roles?: string[];
+  displayName?: string;
+  iam?: boolean;
+  orgId?: string;
+  projectId?: string;
+  projectGrantId?: string;
+  details?: { resourceOwner?: string };
 }
 
-export function deactivateUser(userId: string): Promise<unknown> {
-  return core("POST", `/v2/users/${userId}/deactivate`, {});
+interface UserGrantPb {
+  orgId?: string;
+  orgName?: string;
+  orgDomain?: string;
+  projectId?: string;
+  projectName?: string;
+  roleKeys?: string[];
+  roles?: string[];
+  state?: string;
+}
+
+const toRoles = (keys?: string[]): RoleAssignment[] => (keys ?? []).map((roleKey) => ({ roleKey }));
+
+/**
+ * Everything the user can access: instance and organization administrator
+ * roles, project administrator roles and project role assignments.
+ * Read through the user's own token, so it never needs database access.
+ */
+export async function getUserAccess(user: SessionUser): Promise<UserAccess> {
+  const [memberships, grants] = await Promise.all([
+    as<{ result?: MembershipPb[] }>(user, "POST", "/auth/v1/memberships/me/_search", { query: { limit: 200 } }),
+    as<{ result?: UserGrantPb[] }>(user, "POST", "/auth/v1/usergrants/me/_search", { query: { limit: 200 } }),
+  ]);
+
+  const iamRoles: RoleAssignment[] = [];
+  const orgs = new Map<string, OrgMembership>();
+  const projects = new Map<string, ProjectMembership>();
+  const project = (id: string, name?: string): ProjectMembership => {
+    let p = projects.get(id);
+    if (!p) {
+      p = { projectId: id, projectName: name || id, roles: [], adminRoles: [] };
+      projects.set(id, p);
+    } else if (name && p.projectName === id) {
+      p.projectName = name;
+    }
+    return p;
+  };
+
+  for (const m of memberships?.result ?? []) {
+    if (m.iam) {
+      iamRoles.push(...toRoles(m.roles));
+    } else if (m.orgId) {
+      const existing = orgs.get(m.orgId);
+      if (existing) existing.roles.push(...toRoles(m.roles));
+      else orgs.set(m.orgId, { orgId: m.orgId, orgName: m.displayName || m.orgId, roles: toRoles(m.roles) });
+    } else if (m.projectId) {
+      project(m.projectId, m.displayName).adminRoles.push(...toRoles(m.roles));
+    } else if (m.projectGrantId) {
+      project(`grant:${m.projectGrantId}`, m.displayName).adminRoles.push(...toRoles(m.roles));
+    }
+  }
+
+  for (const g of grants?.result ?? []) {
+    if (!g.projectId) continue;
+    if (g.state && g.state !== "USER_GRANT_STATE_ACTIVE") continue;
+    const p = project(g.projectId, g.projectName);
+    p.orgName = p.orgName ?? g.orgName;
+    const keys = g.roleKeys?.length ? g.roleKeys : g.roles;
+    for (const r of toRoles(keys)) {
+      if (!p.roles.some((x) => x.roleKey === r.roleKey)) p.roles.push(r);
+    }
+  }
+
+  const byName = <T>(key: (v: T) => string) => (a: T, b: T) => key(a).localeCompare(key(b));
+  return {
+    iamRoles,
+    orgMemberships: [...orgs.values()].sort(byName((o) => o.orgName)),
+    projectMemberships: [...projects.values()].sort(byName((p) => p.projectName)),
+  };
 }

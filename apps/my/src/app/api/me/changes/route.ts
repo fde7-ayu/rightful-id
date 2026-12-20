@@ -1,20 +1,19 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
+import { guard, json, upstreamError } from "@/lib/api";
 import { listUserChanges } from "@/lib/zitadel";
 
 export const dynamic = "force-dynamic";
 
 /** GET /api/me/changes — account activity history (user changes). */
 export async function GET(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const g = await guard(request);
+  if (g.response) return g.response;
   const url = new URL(request.url);
-  const limit = Math.min(Math.max(Number(url.searchParams.get("limit") ?? 25), 1), 100);
+  const n = Number(url.searchParams.get("limit") ?? 25);
+  const limit = Number.isFinite(n) ? Math.min(Math.max(Math.trunc(n), 1), 100) : 25;
   try {
-    const changes = await listUserChanges(user.sub, limit);
-    return NextResponse.json({ changes });
+    const changes = await listUserChanges(g.user, limit);
+    return json({ changes });
   } catch (err) {
-    console.error("changes GET failed", err);
-    return NextResponse.json({ error: "failed_to_load" }, { status: 502 });
+    return upstreamError("changes GET", err, "failed_to_load");
   }
 }

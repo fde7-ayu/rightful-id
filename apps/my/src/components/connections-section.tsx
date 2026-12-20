@@ -1,7 +1,9 @@
 "use client";
 
+import { apiFetch } from "@/lib/client-api";
+import { Notice } from "./ui";
 import { useCallback, useEffect, useState } from "react";
-import type { IdpLink } from "@/lib/zitadel";
+import type { IdpLink } from "@/lib/zitadel-types";
 import { ProviderGlyph, providerDisplayName } from "./provider-icons";
 
 type Toast = { kind: "ok" | "err"; text: string } | null;
@@ -14,15 +16,21 @@ export function ConnectionsSection() {
   const [toast, setToast] = useState<Toast>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
     try {
-      const res = await fetch("/api/me/idps");
+      const res = await apiFetch("/api/me/idps");
       if (res.ok) {
         const data = await res.json();
         setLinks(data.links ?? []);
+      } else {
+        setLoadError(true);
       }
+    } catch {
+      setLoadError(true);
     } finally {
       setLoading(false);
     }
@@ -40,7 +48,7 @@ export function ConnectionsSection() {
     setBusy(key);
     setToast(null);
     try {
-      const res = await fetch("/api/me/idps", {
+      const res = await apiFetch("/api/me/idps", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idpId: l.idpId, linkedUserId }),
@@ -57,20 +65,20 @@ export function ConnectionsSection() {
   }
 
   const btnGhost =
-    "rounded-xl border border-black/[0.08] bg-white px-4 py-2 text-sm font-semibold text-[#161615]/70 transition hover:bg-[#f6f6f4] hover:text-[#161615] disabled:opacity-50";
+    "rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-fg-muted transition hover:bg-hover hover:text-fg disabled:opacity-50";
 
   return (
-    <section className="rounded-3xl border border-black/[0.08] bg-white p-6 shadow-[0_1px_2px_rgba(22,22,21,0.05),0_12px_32px_-16px_rgba(22,22,21,0.14)] md:p-8">
+    <section className="rounded-xl border border-line bg-surface p-5 shadow-low sm:p-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a0a0a] to-[#13694b] text-white">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-muted text-accent-fg">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
         </span>
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-[#161615]">Connected providers</h2>
-          <p className="mt-0.5 text-sm text-[#161615]/50">External sign-in providers linked to your account.</p>
+          <h2 className="text-base font-semibold tracking-tight text-fg">Connected providers</h2>
+          <p className="mt-0.5 text-sm text-fg-muted">External sign-in providers linked to your account.</p>
         </div>
       </div>
 
@@ -78,8 +86,8 @@ export function ConnectionsSection() {
         <p
           className={
             toast.kind === "ok"
-              ? "mt-5 rounded-2xl bg-[#e7f3ee] px-4 py-2.5 text-sm font-medium text-[#13694b]"
-              : "mt-5 rounded-2xl bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700"
+              ? "mt-5 rounded-lg bg-ok-muted px-4 py-2.5 text-sm font-medium text-accent-fg"
+              : "mt-5 rounded-lg bg-danger-muted px-4 py-2.5 text-sm font-medium text-danger-fg"
           }
           role="status"
         >
@@ -88,21 +96,27 @@ export function ConnectionsSection() {
       )}
 
       {loading ? (
-        <div className="mt-6 space-y-3">
+        <div className="mt-6 space-y-3" role="status" aria-label="Loading connections">
           {[0, 1].map((i) => (
-            <div key={i} className="h-[72px] animate-pulse rounded-2xl bg-[#f6f6f4]" />
+            <div key={i} className="skeleton h-[72px]" />
           ))}
         </div>
+      ) : loadError ? (
+        <Notice tone="error" title="Could not load your connections" className="mt-6">
+          <button type="button" onClick={load} className="font-semibold underline underline-offset-2">
+            Try again
+          </button>
+        </Notice>
       ) : links.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-black/[0.12] bg-[#f6f6f4]/60 px-6 py-10 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#161615]/40 shadow-sm">
+        <div className="mt-6 flex flex-col items-center gap-3 rounded-lg border border-dashed border-line-strong bg-muted px-6 py-10 text-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface text-fg-muted shadow-low">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
             </svg>
           </span>
-          <p className="text-sm font-semibold text-[#161615]">No social connections yet</p>
-          <p className="max-w-sm text-xs text-[#161615]/50">
+          <p className="text-sm font-semibold text-fg">No social connections yet</p>
+          <p className="max-w-sm text-xs text-fg-muted">
             Link Google, Apple, GitHub and more during sign-in to get into your account in one tap.
           </p>
         </div>
@@ -114,14 +128,14 @@ export function ConnectionsSection() {
             return (
               <li
                 key={i}
-                className="flex items-center gap-4 rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(22,22,21,0.04)] transition hover:border-[#13694b]/30 hover:shadow-md"
+                className="flex items-center gap-4 rounded-lg border border-line bg-surface p-4 shadow-low transition hover:border-accent/30 hover:shadow-low"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] bg-[#f6f6f4] text-[#161615]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-muted text-fg">
                   <ProviderGlyph brand={l.idpBrand} type={l.idpType} idpName={l.idpName} idpDisplayName={l.idpDisplayName} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-[#161615]">{name}</p>
-                  <p className="mt-0.5 truncate text-xs text-[#161615]/45">
+                  <p className="truncate text-sm font-semibold text-fg">{name}</p>
+                  <p className="mt-0.5 truncate text-xs text-fg-muted">
                     {l.displayName || l.userName || l.externalId || "Linked account"}
                   </p>
                 </div>
@@ -129,7 +143,7 @@ export function ConnectionsSection() {
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
-                      className="rounded-xl bg-[#c14b41] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#a83e35] disabled:opacity-50"
+                      className="rounded-xl bg-danger px-3.5 py-2 text-xs font-semibold text-on-danger transition hover:bg-danger-hover disabled:opacity-50"
                       disabled={busy === key}
                       onClick={() => unlink(l)}
                     >
@@ -142,7 +156,7 @@ export function ConnectionsSection() {
                 ) : (
                   <button
                     type="button"
-                    className="shrink-0 rounded-xl border border-black/[0.08] px-3.5 py-2 text-xs font-semibold text-[#161615]/55 transition hover:border-rose-300 hover:bg-rose-50 hover:text-[#c14b41]"
+                    className="shrink-0 rounded-xl border border-line px-3.5 py-2 text-xs font-semibold text-fg-muted transition hover:border-danger-line hover:bg-danger-muted hover:text-danger-fg"
                     onClick={() => setConfirming(key)}
                   >
                     Unlink

@@ -1,46 +1,86 @@
 /* Rightful ID — "My Account" portal styles.
-   MC²-UI-inspired design language: light neutral canvas, white cards with
-   hairline borders and soft shadows, pill buttons, Rightful green accent.
-   Clean, calm, slightly playful — same family as the sign-in UI.
+   Built on Craft Science (the Rightful Labs design system): tokens, Geist
+   font, green accent, light and dark themes. Tokens are copied from
+   apps/login/src/styles/craft-science (Craft Science commit f7ffde7) and are
+   the only source of colour, radius, shadow and motion values here.
 
-   Tailwind v4 note: all custom CSS below is wrapped in @layer base /
-   @layer components so that Tailwind's @layer utilities (declared later in
-   the cascade) win over these rules. Unlayered CSS would otherwise override
-   every utility (e.g. a bare `*{margin:0;padding:0}` resets all spacing). */
+   Tailwind v4 note: custom CSS is wrapped in @layer base so that Tailwind's
+   utilities win over it. */
 
 @import "tailwindcss";
+@import "../styles/craft-science/tokens.css";
 
-:root {
-  /* Rightful ID brand greens */
-  --accent: #13694b;
-  --accent-strong: #0f5a40;
-  --accent-soft: #e7f3ee;
-  --accent-contrast: #ffffff;
+/* Theme selection: [data-theme] is set before paint by the script in
+   layout.tsx from the operating system preference. */
 
-  /* MC²-style neutrals */
-  --canvas: #f6f6f4;
-  --surface: #ffffff;
-  --surface-2: #fafaf9;
-  --card-border: rgba(22, 22, 21, 0.08);
-  --card-border-strong: rgba(22, 22, 21, 0.14);
-  --text-primary: #161615;
-  --text-secondary: rgba(22, 22, 21, 0.6);
-  --text-tertiary: rgba(22, 22, 21, 0.42);
-  --ink: #0a0a0a;
-  --danger: #c14b41;
-  --danger-soft: #fdf1f0;
-  --ok: #157f4d;
-  --ok-soft: #e9f6ef;
-  --warn: #9a6b12;
-  --warn-soft: #fbf3e2;
+/* Tailwind colour names mapped onto Craft Science tokens. Utilities such as
+   bg-surface, text-fg-muted or border-line follow the active theme. */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
 
-  --shadow-card: 0 1px 2px rgba(22, 22, 21, 0.05), 0 8px 24px -12px rgba(22, 22, 21, 0.12);
-  --shadow-pop: 0 2px 4px rgba(22, 22, 21, 0.06), 0 16px 40px -16px rgba(22, 22, 21, 0.2);
+  --color-canvas: var(--color-background-body);
+  --color-surface: var(--color-background-surface);
+  --color-card: var(--color-background-card);
+  --color-popover: var(--color-background-popover);
+  --color-muted: var(--color-background-muted);
+  --color-hover: var(--color-overlay-hover);
+  --color-pressed: var(--color-overlay-pressed);
+  --color-overlay: var(--color-overlay);
+  --color-track: var(--color-track);
+
+  --color-fg: var(--color-text-primary);
+  --color-fg-muted: var(--color-text-secondary);
+  --color-fg-subtle: var(--color-text-disabled);
+
+  --color-line: var(--color-border);
+  --color-line-strong: var(--color-border-emphasized);
+
+  --color-inverted: var(--color-background-inverted);
+  --color-on-inverted: var(--color-text-inverted);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-muted: var(--color-accent-muted);
+  --color-accent-fg: var(--color-text-accent);
+  --color-on-accent: var(--color-on-accent);
+
+  --color-ok-muted: var(--color-success-muted);
+  --color-ok-fg: var(--color-on-success-muted);
+
+  --color-danger: var(--color-error);
+  --color-danger-hover: var(--color-error-hover);
+  --color-danger-muted: var(--color-error-muted);
+  --color-danger-fg: var(--color-text-error);
+  --color-on-danger: var(--color-on-error);
+  --color-danger-line: var(--color-border-red);
+
+  --color-warn: var(--color-warning);
+  --color-warn-muted: var(--color-warning-muted);
+  --color-warn-fg: var(--color-text-warning);
+
+  --color-info-muted: var(--color-info-muted);
+  --color-info-fg: var(--color-on-info-muted);
+
+  --shadow-low: var(--shadow-low);
+  --shadow-med: var(--shadow-med);
+  --shadow-high: var(--shadow-high);
+
+  --radius-element: var(--radius-element);
+  --radius-container: var(--radius-container);
 }
 
 @layer base {
   * {
     box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
   }
 
   html,
@@ -49,272 +89,57 @@
   }
 
   body {
-    background: var(--canvas);
-    color: var(--text-primary);
-    font-family:
-      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--color-background-body);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   a {
     color: inherit;
   }
+
+  /* One visible focus ring for every interactive element (keyboard only). */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-element);
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    border-radius: inherit;
+  }
+
+  ::selection {
+    background: var(--color-accent-muted);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-disabled);
+  }
+}
+
+/* Skeleton shimmer for loading states; stops under reduced motion (tokens.css). */
+@keyframes rid-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }
 
 @layer components {
-  /* ---- split-screen shell (landing) ---- */
-
-  .shell {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-    width: 100%;
-  }
-
-  .shell-panel {
-    position: relative;
-    display: none;
-    overflow: hidden;
-    background: var(--ink);
-    width: 52%;
-    flex-shrink: 0;
-  }
-
-  .shell-main {
-    position: relative;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 1.5rem;
-    background: var(--canvas);
-  }
-
-  .shell-content {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .shell-mobile-logo {
-    margin-bottom: 2.5rem;
-  }
-
-  .shell-panel-logo {
-    position: absolute;
-    bottom: 3rem;
-    left: 3rem;
-    z-index: 10;
-  }
-
-  .shell-panel-logo img {
-    width: 11rem;
-    max-width: 55%;
-  }
-
-  @media (min-width: 768px) {
-    .shell {
-      flex-direction: row;
-    }
-    .shell-panel {
-      display: block;
-    }
-    .shell-main {
-      padding: 3rem;
-    }
-    .shell-mobile-logo {
-      display: none;
-    }
-  }
-
-  /* ---- cards & typography ---- */
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: var(--shadow-card);
-  }
-
-  .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-  }
-
-  h1.title {
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  p.tagline {
-    margin-top: 0.75rem;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-
-  .footnote {
-    color: var(--text-tertiary);
-    font-size: 0.78rem;
-    line-height: 1.5;
-  }
-
-  /* ---- buttons (MC² pill style) ---- */
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.8rem 1.25rem;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    transition:
-      background 0.15s ease,
-      border-color 0.15s ease,
-      color 0.15s ease,
-      box-shadow 0.15s ease,
-      transform 0.15s ease;
-  }
-
-  .btn:active {
-    transform: translateY(1px);
-  }
-
-  .btn-primary {
-    background: var(--ink);
-    color: #ffffff;
-    box-shadow: 0 1px 2px rgba(22, 22, 21, 0.2);
-  }
-
-  .btn-primary:hover {
-    background: #2a2a28;
-    box-shadow: 0 2px 6px rgba(22, 22, 21, 0.25);
-  }
-
-  .btn-accent {
-    background: var(--accent);
-    color: var(--accent-contrast);
-    box-shadow: 0 1px 2px rgba(19, 105, 75, 0.3);
-  }
-
-  .btn-accent:hover {
-    background: var(--accent-strong);
-  }
-
-  .btn-ghost {
-    background: var(--surface);
-    border-color: var(--card-border-strong);
-    color: var(--text-secondary);
-  }
-
-  .btn-ghost:hover {
-    border-color: rgba(22, 22, 21, 0.3);
-    color: var(--text-primary);
-    background: var(--surface-2);
-  }
-
-  .btn-danger {
-    background: var(--danger-soft);
-    border-color: rgba(193, 75, 65, 0.25);
-    color: var(--danger);
-  }
-
-  .btn-danger:hover {
-    background: #fbe4e2;
-    border-color: rgba(193, 75, 65, 0.4);
-  }
-
-  /* ---- profile ---- */
-
-  .profile-avatar {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-contrast);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 1.25rem;
-  }
-
-  .profile-list {
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--card-border);
-  }
-
-  .profile-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--card-border);
-    font-size: 0.9rem;
-  }
-
-  .profile-row dt {
-    color: var(--text-secondary);
-    white-space: nowrap;
-  }
-
-  .profile-row dd {
-    text-align: right;
-    word-break: break-all;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .badge-ok {
-    background: var(--ok-soft);
-    color: var(--ok);
-  }
-
-  .badge-warn {
-    background: var(--warn-soft);
-    color: var(--warn);
-  }
-
-  .actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 1.75rem;
-  }
-
-  /* ---- error page ---- */
-
-  .error-box {
-    border-color: rgba(193, 75, 65, 0.35);
-  }
-
-  .error-box .title {
-    color: var(--danger);
+  .skeleton {
+    background: var(--color-skeleton);
+    border-radius: var(--radius-element);
+    animation: rid-pulse 1.4s var(--ease-in-out) infinite;
   }
 }

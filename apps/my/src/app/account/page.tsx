@@ -3,6 +3,7 @@ import { PanelHeader } from "@/components/account-shell";
 import { ContactSection } from "@/components/contact-section";
 import { DeleteAccountCard } from "@/components/delete-account-card";
 import { ProfileForm, type ProfileData } from "@/components/profile-form";
+import { Notice } from "@/components/ui";
 import { getSessionUser } from "@/lib/session";
 import { getUser, getMetadata } from "@/lib/zitadel";
 
@@ -17,7 +18,7 @@ export default async function AccountPage() {
   let data: ProfileData;
   let contact = { email: "", emailVerified: false, phone: "", phoneVerified: false };
   try {
-    const [res, meta] = await Promise.all([getUser(session.sub), getMetadata(session.sub)]);
+    const [res, meta] = await Promise.all([getUser(session), getMetadata(session).catch(() => ({}) as Record<string, string>)]);
     const u = res.user;
     data = {
       givenName: u.human?.profile?.givenName ?? "",
@@ -39,21 +40,21 @@ export default async function AccountPage() {
       phoneVerified: u.human?.phone?.isVerified ?? false,
     };
   } catch (err) {
-    console.error("account page: failed to load profile", err);
+    console.error("account page: failed to load profile:", err instanceof Error ? err.message : err);
     return (
       <>
-        <PanelHeader title="Account Settings" backHref="/" />
-        <p className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
-          Could not load your profile. Please try again later.
-        </p>
+        <PanelHeader title="Account Settings" description="Your name, photo and contact details." />
+        <Notice tone="error" title="Could not load your profile">
+          Please reload the page in a moment. If this keeps happening, sign out and sign in again.
+        </Notice>
       </>
     );
   }
 
   return (
     <>
-      <PanelHeader title="Account Settings" backHref="/" />
-      <div className="space-y-8">
+      <PanelHeader title="Account Settings" description="Your name, photo and contact details." />
+      <div className="space-y-6">
         <ProfileForm initial={data} />
         <ContactSection initial={contact} />
         <DeleteAccountCard />

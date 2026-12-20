@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { apiFetch } from "@/lib/client-api";
 import { AlertTriangleIcon, TrashIcon, XIcon } from "./icons";
+import { buttonCls } from "./ui";
 
 /** Danger-zone card: permanently delete the signed-in account. Requires the
- *  user to type DELETE as a confirmation guard. */
+ *  user to type DELETE and to have signed in within the last few minutes
+ *  (otherwise they are sent through sign-in again first). */
 export function DeleteAccountCard() {
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState("");
@@ -15,48 +18,49 @@ export function DeleteAccountCard() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/me/delete", {
+      const res = await apiFetch("/api/me/delete", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ confirm }),
       });
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(data.error ?? "failed");
       }
-      // Account gone — kick the user out to the login page.
+      // Account gone — the session was cleared server-side.
       window.location.href = "/login?deleted=1";
-    } catch {
-      setError("Could not delete the account. Type DELETE exactly, then try again.");
+    } catch (err) {
+      const code = (err as Error).message;
+      setError(
+        code === "confirmation_required"
+          ? "Type DELETE exactly, then try again."
+          : code === "reauth_required"
+            ? "Please confirm it is you by signing in again, then delete the account."
+            : "Could not delete the account right now. Please try again later.",
+      );
       setBusy(false);
     }
   }
 
   return (
-    <section
-      aria-label="Danger zone"
-      className="rounded-3xl border border-[#c14b41]/20 bg-gradient-to-br from-[#fdf1f0] to-white p-6 shadow-[0_1px_2px_rgba(22,22,21,0.04)]"
-    >
+    <section aria-labelledby="danger-zone-title" className="rounded-xl border border-danger-line bg-surface p-5 shadow-low sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex min-w-0 items-start gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#c14b41]/10 text-[#c14b41]">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-danger-muted text-danger-fg">
             <AlertTriangleIcon className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h3 className="text-base font-bold tracking-tight text-[#0a0a0a]">Delete account</h3>
-            <p className="mt-1 max-w-lg text-sm leading-relaxed text-[#161615]/60">
-              Permanently removes your account, profile and all associated data.
-              This cannot be undone.
+            <h2 id="danger-zone-title" className="text-base font-semibold tracking-tight text-fg">
+              Delete account
+            </h2>
+            <p className="mt-0.5 max-w-lg text-sm leading-relaxed text-fg-muted">
+              Permanently removes your account, profile and all associated data. This cannot be undone.
             </p>
           </div>
         </div>
 
         {!open && (
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#c14b41]/30 bg-white px-4 py-2.5 text-sm font-semibold text-[#c14b41] transition hover:border-[#c14b41]/55 hover:bg-[#c14b41] hover:text-white hover:shadow-[0_4px_14px_rgba(193,75,65,0.35)]"
-          >
+          <button type="button" onClick={() => setOpen(true)} className={`${buttonCls.danger} shrink-0`}>
             <TrashIcon className="h-4 w-4" />
             Delete my account
           </button>
@@ -64,11 +68,10 @@ export function DeleteAccountCard() {
       </div>
 
       {open && (
-        <div className="mt-6 rounded-2xl border border-[#c14b41]/15 bg-white p-5 shadow-[0_1px_2px_rgba(22,22,21,0.04)]">
+        <div className="mt-5 rounded-lg border border-danger-line bg-danger-muted p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
-            <label htmlFor="confirm-delete" className="text-sm font-semibold text-[#0a0a0a]">
-              Type <span className="rounded-md bg-[#fdf1f0] px-1.5 py-0.5 font-mono font-bold text-[#c14b41]">DELETE</span>{" "}
-              to confirm
+            <label htmlFor="confirm-delete" className="text-sm font-semibold text-fg">
+              Type <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-danger-fg">DELETE</span> to confirm
             </label>
             <button
               type="button"
@@ -78,12 +81,15 @@ export function DeleteAccountCard() {
                 setError(null);
               }}
               disabled={busy}
-              aria-label="Cancel"
-              className="shrink-0 rounded-full p-1.5 text-[#161615]/40 transition hover:bg-black/[0.05] hover:text-[#161615] disabled:opacity-50"
+              aria-label="Cancel account deletion"
+              className="shrink-0 rounded-lg p-1.5 text-fg-muted transition hover:bg-hover hover:text-fg disabled:opacity-50"
             >
               <XIcon className="h-4 w-4" />
             </button>
           </div>
+          <p className="mt-1 text-xs text-fg-muted">
+            For your security you may be asked to sign in again first.
+          </p>
 
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <input
@@ -91,23 +97,23 @@ export function DeleteAccountCard() {
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               placeholder="DELETE"
+              autoComplete="off"
               autoFocus
-              className="w-full flex-1 rounded-2xl border border-[#c14b41]/30 bg-white px-4 py-2.5 text-sm font-medium text-[#0a0a0a] placeholder:text-[#161615]/30 transition focus:border-[#c14b41] focus:outline-none focus:ring-4 focus:ring-[#c14b41]/10"
+              aria-describedby={error ? "delete-error" : undefined}
+              className="w-full flex-1 rounded-lg border border-danger-line bg-surface px-3.5 py-2.5 text-sm font-medium text-fg transition placeholder:text-fg-subtle focus:border-danger focus:outline-none"
             />
-            <div className="flex gap-2">
-              <button
-                type="button"
-                disabled={busy || confirm !== "DELETE"}
-                onClick={doDelete}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#c14b41] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(193,75,65,0.35)] transition hover:bg-[#a83e35] active:translate-y-px disabled:opacity-50 sm:flex-none"
-              >
-                <TrashIcon className="h-4 w-4" />
-                {busy ? "Deleting…" : "Permanently delete"}
-              </button>
-            </div>
+            <button
+              type="button"
+              disabled={busy || confirm !== "DELETE"}
+              onClick={doDelete}
+              className={buttonCls.dangerSolid}
+            >
+              <TrashIcon className="h-4 w-4" />
+              {busy ? "Deleting…" : "Permanently delete"}
+            </button>
           </div>
           {error && (
-            <p className="mt-2.5 text-sm font-medium text-[#c14b41]" role="alert">
+            <p id="delete-error" className="mt-2.5 text-sm font-medium text-danger-fg" role="alert">
               {error}
             </p>
           )}
