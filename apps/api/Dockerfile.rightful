@@ -66,8 +66,9 @@ RUN go generate internal/api/ui/login/static/resources/generate.go \
  && go generate internal/statik/generate.go
 
 # 4. Management Console with the Rightful ID skin (upstream: console generate + build + build-console).
-#    The console imports the generated @zitadel/proto package, so build that first.
+#    The console imports @zitadel/proto and @zitadel/client, so generate and build those first.
 RUN cd packages/zitadel-proto && pnpm exec buf generate ../../proto
+RUN pnpm --filter @zitadel/client run build
 RUN bash console/scripts/install-proto-plugins.sh
 RUN cd console \
  && export PATH="/src/.artifacts/bin/$(go env GOOS)/$(go env GOARCH):$PATH" \
