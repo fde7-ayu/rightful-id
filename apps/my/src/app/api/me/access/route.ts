@@ -1,19 +1,16 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
-import { getUserAccess } from "@/lib/db";
+import { guard, json, upstreamError } from "@/lib/api";
+import { getUserAccess } from "@/lib/zitadel";
 
 export const dynamic = "force-dynamic";
 
-/** GET /api/me/access — organizations, projects and roles the signed-in user
- *  belongs to (read from the Zitadel projections database). */
-export async function GET() {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+/** GET /api/me/access — organizations, projects and roles of the signed-in
+ *  user, read with the user's own token from the ZITADEL auth API. */
+export async function GET(request: Request) {
+  const g = await guard(request);
+  if (g.response) return g.response;
   try {
-    const access = await getUserAccess(user.sub);
-    return NextResponse.json(access);
+    return json(await getUserAccess(g.user));
   } catch (err) {
-    console.error("access GET failed", err);
-    return NextResponse.json({ error: "failed_to_load" }, { status: 502 });
+    return upstreamError("access GET", err, "failed_to_load");
   }
 }

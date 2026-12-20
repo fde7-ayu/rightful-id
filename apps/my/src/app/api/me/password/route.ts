@@ -1,46 +1,30 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
-import { setPassword } from "@/lib/zitadel";
+import { guard, json, readJson, upstreamError } from "@/lib/api";
+import { setPassword, ZitadelError } from "@/lib/zitadel";
 
 export const dynamic = "force-dynamic";
 
 /** POST /api/me/password — change the password. The current password is
- *  verified by the Zitadel core itself (failed attempts are tracked there).
+ *  verified by ZITADEL itself (failed attempts are counted and locked there).
  *  Body: { currentPassword, newPassword } */
 export async function POST(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: { currentPassword?: string; newPassword?: string };
+  const g = await guard(request);
+  if (g.response) return g.response;
+  const body = await readJson<{ currentPassword: string; newPassword: string }>(request);
+  const currentPassword = typeof body?.currentPassword === "string" ? body.currentPassword : "";
+  const newPassword = typeof body?.newPassword === "string" ? body.newPassword : "";
+  if (!currentPassword || !newPassword) return json({ error: "missing_fields" }, 400);
+  if (newPassword.length < 8 || newPassword.length > 200) return json({ error: "password_too_short" }, 400);
+  if (newPassword === currentPassword) return json({ error: "same_password" }, 400);
   try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  }
-  const currentPassword = body.currentPassword ?? "";
-  const newPassword = body.newPassword ?? "";
-  if (!currentPassword || !newPassword) {
-    return NextResponse.json({ error: "missing_fields" }, { status: 400 });
-  }
-  if (newPassword.length < 8 || newPassword.length > 200) {
-    return NextResponse.json({ error: "password_too_short" }, { status: 400 });
-  }
-  if (newPassword === currentPassword) {
-    return NextResponse.json({ error: "same_password" }, { status: 400 });
-  }
-  try {
-    await setPassword(user.sub, currentPassword, newPassword);
-    return NextResponse.json({ ok: true });
+    await setPassword(g.user, currentPassword, newPassword);
+    return json({ ok: true });
   } catch (err) {
-    const message = String(err);
-    const lower = message.toLowerCase();
-    if (lower.includes("complexity") || lower.includes("policy")) {
-      return NextResponse.json({ error: "password_policy" }, { status: 400 });
+    if (err instanceof ZitadelError && (err.status === 400 || err.status === 412)) {
+      const lower = err.body.toLowerCase();
+      console.error(`password POST: ${err.message}`);
+      if (lower.includes("complexity") || lower.includes("policy")) return json({ error: "password_policy" }, 400);
+      return json({ error: "wrong_current_password" }, 400);
     }
-    // Wrong current password surfaces as a CredentialsCheckError from the core.
-    if (message.includes("Password is invalid") || message.includes("(400)")) {
-      return NextResponse.json({ error: "wrong_current_password" }, { status: 400 });
-    }
-    console.error("password POST failed", err);
-    return NextResponse.json({ error: "failed_to_change" }, { status: 502 });
+    return upstreamError("password POST", err, "failed_to_change");
   }
 }

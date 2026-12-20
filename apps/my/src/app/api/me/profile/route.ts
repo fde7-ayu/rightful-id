@@ -1,18 +1,19 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
-import { getUser, getMetadata, updateHumanProfile } from "@/lib/zitadel";
+import { guard, json, readJson, upstreamError } from "@/lib/api";
+import { getMetadata, getUser, updateHumanProfile } from "@/lib/zitadel";
 
 export const dynamic = "force-dynamic";
 
+const GENDERS = new Set(["GENDER_UNSPECIFIED", "GENDER_FEMALE", "GENDER_MALE", "GENDER_DIVERSE"]);
+
 /** GET /api/me/profile — full profile of the signed-in user (name, email,
  *  avatar from metadata). */
-export async function GET() {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+export async function GET(request: Request) {
+  const g = await guard(request);
+  if (g.response) return g.response;
   try {
-    const [res, meta] = await Promise.all([getUser(user.sub), getMetadata(user.sub)]);
+    const [res, meta] = await Promise.all([getUser(g.user), getMetadata(g.user).catch(() => ({}) as Record<string, string>)]);
     const u = res.user;
-    return NextResponse.json({
+    return json({
       userId: u.userId,
       givenName: u.human?.profile?.givenName ?? "",
       familyName: u.human?.profile?.familyName ?? "",
@@ -31,47 +32,47 @@ export async function GET() {
       avatar: meta["avatar"] ?? null, // base64 jpeg
     });
   } catch (err) {
-    console.error("profile GET failed", err);
-    return NextResponse.json({ error: "failed_to_load" }, { status: 502 });
+    return upstreamError("profile GET", err, "failed_to_load");
   }
 }
 
 /** PUT /api/me/profile — update name fields. Body: {givenName, familyName,
- *  nickName?, preferredLanguage?} */
+ *  nickName?, preferredLanguage?, gender?} */
 export async function PUT(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: {
-    givenName?: string;
-    familyName?: string;
-    nickName?: string;
-    preferredLanguage?: string;
-    gender?: string;
-  };
+  const g = await guard(request);
+  if (g.response) return g.response;
+  const body = await readJson<{
+    givenName: string;
+    familyName: string;
+    nickName: string;
+    preferredLanguage: string;
+    gender: string;
+  }>(request);
+  if (!body) return json({ error: "invalid_body" }, 400);
+  const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const givenName = str(body.givenName);
+  const familyName = str(body.familyName);
+  const nickName = str(body.nickName);
+  const preferredLanguage = str(body.preferredLanguage);
+  const gender = str(body.gender);
+  if (!givenName || !familyName) return json({ error: "name_required" }, 400);
+  if (givenName.length > 200 || familyName.length > 200 || nickName.length > 200) {
+    return json({ error: "name_too_long" }, 400);
+  }
+  if (preferredLanguage && !/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(preferredLanguage)) {
+    return json({ error: "invalid_language" }, 400);
+  }
+  if (gender && !GENDERS.has(gender)) return json({ error: "invalid_gender" }, 400);
   try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  }
-  const givenName = (body.givenName ?? "").trim();
-  const familyName = (body.familyName ?? "").trim();
-  if (!givenName || !familyName) {
-    return NextResponse.json({ error: "name_required" }, { status: 400 });
-  }
-  if (givenName.length > 200 || familyName.length > 200) {
-    return NextResponse.json({ error: "name_too_long" }, { status: 400 });
-  }
-  try {
-    await updateHumanProfile(user.sub, {
+    await updateHumanProfile(g.user, {
       givenName,
       familyName,
-      nickName: body.nickName?.trim() || undefined,
-      preferredLanguage: body.preferredLanguage?.trim() || undefined,
-      gender: body.gender?.trim() || undefined,
+      nickName: nickName || undefined,
+      preferredLanguage: preferredLanguage || undefined,
+      gender: gender || undefined,
     });
-    return NextResponse.json({ ok: true });
+    return json({ ok: true });
   } catch (err) {
-    console.error("profile PUT failed", err);
-    return NextResponse.json({ error: "failed_to_save" }, { status: 502 });
+    return upstreamError("profile PUT", err, "failed_to_save");
   }
 }

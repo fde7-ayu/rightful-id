@@ -16,7 +16,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
   let name = session.name ?? "";
   let avatar: string | null = null;
   try {
-    const [userRes, meta] = await Promise.all([getUser(session.sub), getMetadata(session.sub)]);
+    const [userRes, meta] = await Promise.all([getUser(session), getMetadata(session).catch(() => ({}) as Record<string, string>)]);
     const profile = userRes.user.human?.profile;
     name = [profile?.givenName, profile?.familyName].filter(Boolean).join(" ") || name;
     avatar = meta["avatar"] ?? null;

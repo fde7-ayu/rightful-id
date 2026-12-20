@@ -1,28 +1,23 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
-import { deleteUser } from "@/lib/zitadel";
+import { guard, json, readJson, upstreamError } from "@/lib/api";
+import { clearSession } from "@/lib/session";
+import { deleteAccount } from "@/lib/zitadel-admin";
 
 export const dynamic = "force-dynamic";
 
 /** DELETE /api/me/delete — permanently delete the signed-in account.
- *  Body: {confirm: "DELETE"} required as a safety guard. */
+ *  Needs a sign-in within the last few minutes (otherwise 403
+ *  reauth_required) and the body {confirm: "DELETE"}. The admin token is used
+ *  (see lib/zitadel-admin.ts); the target is always the session's own user. */
 export async function DELETE(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: { confirm?: string };
+  const g = await guard(request, { recentAuth: true });
+  if (g.response) return g.response;
+  const body = await readJson<{ confirm: string }>(request);
+  if (body?.confirm !== "DELETE") return json({ error: "confirmation_required" }, 400);
   try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  }
-  if (body.confirm !== "DELETE") {
-    return NextResponse.json({ error: "confirmation_required" }, { status: 400 });
-  }
-  try {
-    await deleteUser(user.sub);
-    return NextResponse.json({ ok: true });
+    await deleteAccount(g.user);
+    await clearSession();
+    return json({ ok: true });
   } catch (err) {
-    console.error("delete failed", err);
-    return NextResponse.json({ error: "failed_to_delete" }, { status: 502 });
+    return upstreamError("delete", err, "failed_to_delete");
   }
 }

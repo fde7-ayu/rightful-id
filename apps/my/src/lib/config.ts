@@ -15,6 +15,13 @@ function required(name: string, fallback?: string): string {
   return value;
 }
 
+/** Minimum length of SESSION_SECRET. The session key is derived from it with
+ *  HKDF, so the secret itself must carry enough entropy (32+ random chars). */
+export const MIN_SESSION_SECRET_LENGTH = 32;
+
+/** How long a sign-in counts as "recent" for sensitive actions (seconds). */
+export const RECENT_AUTH_SECONDS = 5 * 60;
+
 export const config = {
   /** OIDC issuer, e.g. https://id.rightfulstack.com */
   get issuer(): string {
@@ -35,14 +42,32 @@ export const config = {
   get publicOrigin(): string {
     return new URL(config.redirectUri).origin;
   },
-  get port(): number {
-    return Number(process.env.PORT ?? 3000);
+  /** Base URL of the ZITADEL core API. Defaults to the issuer. */
+  get coreUrl(): string {
+    return (process.env.ZITADEL_CORE_URL ?? config.issuer).replace(/\/+$/, "");
   },
-  /** Secret used to sign the session cookie (HMAC-SHA256). */
+  /** Host ZITADEL uses to pick the instance (the issuer's host). */
+  get instanceHost(): string {
+    return new URL(config.issuer).host;
+  },
+  /**
+   * Secret the session encryption key is derived from. Throws when missing or
+   * too short, which makes every session operation fail closed (no cookie is
+   * ever written or accepted with a weak key).
+   */
   get sessionSecret(): string {
-    return required("SESSION_SECRET");
+    const value = required("SESSION_SECRET");
+    if (value.length < MIN_SESSION_SECRET_LENGTH) {
+      throw new Error(`SESSION_SECRET must be at least ${MIN_SESSION_SECRET_LENGTH} characters`);
+    }
+    return value;
   },
-  scopes: "openid profile email",
+  /**
+   * Scopes requested at sign-in. The ZITADEL audience scope puts the ZITADEL
+   * project into the access token's audience, so the user's own token can call
+   * the ZITADEL APIs for self-service (no admin token involved).
+   */
+  scopes: "openid profile email urn:zitadel:iam:org:project:id:zitadel:aud",
 } as const;
 
 export const endpoints = {
@@ -59,5 +84,8 @@ export const endpoints = {
   },
   get endSession(): string {
     return `${config.issuer}/oidc/v1/end_session`;
+  },
+  get discovery(): string {
+    return `${config.issuer}/.well-known/openid-configuration`;
   },
 } as const;

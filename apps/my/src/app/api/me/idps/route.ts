@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
-import { getSessionUser } from "@/lib/session";
-import { listIdpLinks, listLoginIdps, removeIdpLink } from "@/lib/zitadel";
+import { guard, json, readJson, upstreamError } from "@/lib/api";
+import { listIdpLinks, removeIdpLink } from "@/lib/zitadel";
+import { listLoginIdps } from "@/lib/zitadel-admin";
 
 export const dynamic = "force-dynamic";
 
@@ -58,12 +58,16 @@ function nameFromIdp(entry: { name?: string; type?: string }): string {
 /** GET /api/me/idps — list linked external identity providers.
  *  Links are enriched with the login IdP catalog (name + type) so the UI can
  *  show the real provider brand even when the admin gave the IdP a custom
- *  name (e.g. a Google IdP literally called "Rightful ID"). */
-export async function GET() {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+ *  name (e.g. a Google IdP literally called "Rightful ID"). The catalog is
+ *  optional: without it the link's own name is shown. */
+export async function GET(request: Request) {
+  const g = await guard(request);
+  if (g.response) return g.response;
   try {
-    const [links, catalog] = await Promise.all([listIdpLinks(user.sub), listLoginIdps().catch(() => [])]);
+    const [links, catalog] = await Promise.all([
+      listIdpLinks(g.user),
+      listLoginIdps().catch(() => []),
+    ]);
     const byId = new Map(catalog.map((c) => [c.id, c]));
     const enriched = links.map((l) => {
       const cat = l.idpId ? byId.get(l.idpId) : undefined;
@@ -74,31 +78,25 @@ export async function GET() {
         idpResolvedName: cat ? nameFromIdp(cat) : (l.idpDisplayName || l.idpName || ""),
       };
     });
-    return NextResponse.json({ links: enriched });
+    return json({ links: enriched });
   } catch (err) {
-    console.error("idps GET failed", err);
-    return NextResponse.json({ error: "failed_to_load" }, { status: 502 });
+    return upstreamError("idps GET", err, "failed_to_load");
   }
 }
 
-/** DELETE /api/me/idps — unlink an IdP. Body: {idpId, linkedUserId}. */
+/** DELETE /api/me/idps — unlink one of the user's own IdPs.
+ *  Body: {idpId, linkedUserId}. Needs a recent sign-in. */
 export async function DELETE(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  let body: { idpId?: string; linkedUserId?: string };
+  const g = await guard(request, { recentAuth: true });
+  if (g.response) return g.response;
+  const body = await readJson<{ idpId: string; linkedUserId: string }>(request);
+  const idpId = typeof body?.idpId === "string" ? body.idpId : "";
+  const linkedUserId = typeof body?.linkedUserId === "string" ? body.linkedUserId : "";
+  if (!idpId || !linkedUserId) return json({ error: "idp_id_and_linked_user_id_required" }, 400);
   try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "invalid_body" }, { status: 400 });
-  }
-  if (!body.idpId || !body.linkedUserId) {
-    return NextResponse.json({ error: "idp_id_and_linked_user_id_required" }, { status: 400 });
-  }
-  try {
-    await removeIdpLink(user.sub, body.idpId, body.linkedUserId);
-    return NextResponse.json({ ok: true });
+    await removeIdpLink(g.user, idpId, linkedUserId);
+    return json({ ok: true });
   } catch (err) {
-    console.error("idps DELETE failed", err);
-    return NextResponse.json({ error: "failed" }, { status: 502 });
+    return upstreamError("idps DELETE", err);
   }
 }
