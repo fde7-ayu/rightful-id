@@ -14,7 +14,7 @@ const btnBase =
 export const buttonCls = {
   /** Main action: solid ink (inverts in dark mode). */
   primary: `${btnBase} bg-inverted text-on-inverted hover:opacity-90`,
-  /** Positive confirm (verify, save): brand green. */
+  /** Brand green. Kept for older call sites; prefer primary for main actions. */
   accent: `${btnBase} bg-accent text-on-accent hover:bg-accent-hover`,
   /** Secondary action: outlined. */
   secondary: `${btnBase} border border-line bg-surface text-fg shadow-[0_1px_0_var(--color-border)] hover:bg-hover`,
@@ -31,7 +31,7 @@ export const iconButtonCls =
   "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-fg-muted transition-colors hover:bg-hover hover:text-fg disabled:cursor-not-allowed disabled:opacity-50";
 
 export const inputCls =
-  "h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-fg shadow-[0_1px_0_var(--color-border)] transition-colors placeholder:text-fg-subtle hover:border-line-strong focus:border-accent focus:outline-none disabled:opacity-60";
+  "h-10 w-full rounded-lg border border-line bg-input px-3 text-sm text-fg shadow-[0_1px_0_var(--color-border)] transition-colors placeholder:text-fg-subtle hover:border-line-strong focus:border-accent focus:outline-none disabled:opacity-60";
 
 export const selectCls = `${inputCls} appearance-none pr-9`;
 
@@ -49,21 +49,25 @@ export function brandText(value: string | undefined | null): string {
 export function Card({
   children,
   className = "",
+  id,
   label,
   labelledBy,
   padded = true,
 }: {
   children: ReactNode;
   className?: string;
+  /** Anchor for in-page links (scroll-margin keeps it clear of the top). */
+  id?: string;
   label?: string;
   labelledBy?: string;
   padded?: boolean;
 }) {
   return (
     <section
+      id={id}
       aria-label={label}
       aria-labelledby={labelledBy}
-      className={`rounded-xl border border-line bg-surface ${padded ? "p-5 sm:p-6" : ""} ${className}`}
+      className={`scroll-mt-6 rounded-xl border border-line bg-surface ${padded ? "p-5 sm:p-6" : ""} ${className}`}
     >
       {children}
     </section>
@@ -209,7 +213,8 @@ export function StatusPill({
   );
 }
 
-/** Overview tile: icon chip, muted label, big value and an optional hint. */
+/** Overview tile: icon chip and muted label on top, the value below (text or
+ *  a status pill) and an optional one-line hint, as in the reference stat rows. */
 export function StatTile({
   icon,
   label,
@@ -224,11 +229,15 @@ export function StatTile({
   tone?: "neutral" | "accent" | "danger" | "warn" | "info";
 }) {
   return (
-    <div className="flex min-w-0 items-start gap-3 rounded-xl border border-line bg-surface p-4">
-      <IconChip tone={tone}>{icon}</IconChip>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-fg-muted">{label}</p>
-        <div className="mt-0.5 truncate text-lg font-semibold tracking-tight text-fg">{value}</div>
+    <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-4">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <IconChip tone={tone} size="sm">
+          {icon}
+        </IconChip>
+        <p className="truncate text-[13px] font-medium text-fg-muted">{label}</p>
+      </div>
+      <div className="min-w-0">
+        <div className="flex min-h-7 items-center truncate text-lg font-semibold tracking-tight text-fg">{value}</div>
         {hint && <div className="mt-0.5 truncate text-xs text-fg-muted">{hint}</div>}
       </div>
     </div>

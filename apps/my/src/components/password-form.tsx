@@ -79,7 +79,7 @@ export function PasswordForm() {
   ];
 
   return (
-    <Card padded={false} labelledBy={`${uid}-title`}>
+    <Card id="password" padded={false} labelledBy={`${uid}-title`}>
       <CardHeader
         id={`${uid}-title`}
         icon={<KeyIcon className="h-[18px] w-[18px]" />}

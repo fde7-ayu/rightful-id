@@ -27,21 +27,21 @@ export function AccessView({ access, apps }: { access: UserAccess; apps: AppAcce
     <div className="space-y-6">
       {/* overview tiles */}
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4">
-        <StatTile icon={<GridIcon className="h-[18px] w-[18px]" />} tone="accent" label="Apps" value={apps.length} hint="Ready to open" />
+        <StatTile icon={<GridIcon className="h-4 w-4" />} tone="accent" label="Apps" value={apps.length} hint="Ready to open" />
         <StatTile
-          icon={<FolderIcon className="h-[18px] w-[18px]" />}
+          icon={<FolderIcon className="h-4 w-4" />}
           label="Projects"
           value={access.projectMemberships.length}
           hint="With a role for you"
         />
         <StatTile
-          icon={<BuildingIcon className="h-[18px] w-[18px]" />}
+          icon={<BuildingIcon className="h-4 w-4" />}
           label="Organizations"
           value={access.orgMemberships.length}
           hint="You belong to"
         />
         <StatTile
-          icon={<CrownIcon className="h-[18px] w-[18px]" />}
+          icon={<CrownIcon className="h-4 w-4" />}
           tone={access.iamRoles.length > 0 ? "warn" : "neutral"}
           label="Instance roles"
           value={access.iamRoles.length > 0 ? access.iamRoles.length : "None"}
