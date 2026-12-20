@@ -55,7 +55,14 @@
     }
   },
   "authShell": {
-    "or": "or"
+    "or": "or",
+    "secure": "Secure sign-in",
+    "panelTitle": "One identity for every Rightful app",
+    "panelDescription": "Sign in once and move between your tools with the same account, the same roles and the same security.",
+    "featureSso": "Single sign-on",
+    "featureMfa": "Passkeys and two-factor",
+    "featureRoles": "Roles for each project",
+    "securedBy": "Secured by Rightful ID"
   },
   "zitadel": {
     "errors": {

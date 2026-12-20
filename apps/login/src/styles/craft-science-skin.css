@@ -1,8 +1,8 @@
 /*
  * Rightful ID — Craft Science skin (fork file, see CHANGES.md).
- * Maps the Craft Science design system onto the Zitadel login theme
- * variables, and applies the monochrome sign-in direction:
- * ink panel on the left, white form column on the right.
+ * Maps the Craft Science design system onto the upstream login theme
+ * variables, and styles the Rightful ID sign-in shell: soft paper canvas,
+ * one white split panel (form left, branded panel right on desktop).
  * Tokens come from craft-science/tokens.css (commit f7ffde7), copied to
  * src/styles/craft-science/tokens.css.
  */
@@ -174,36 +174,67 @@ h1, .ztdl-h1 {
 }
 :root.dark .ztdl-p { color: #b5b3ad !important; }
 
-/* ---- The page shell ----
- * The old fixed ink panel (body::before) is superseded by the AuthShell
- * component's own brand panel (src/components/auth/auth-shell.tsx). */
-
 /* ---- Rightful ID sign-in shell (src/components/auth/auth-shell.tsx) ----
- * Craft Science split card: paper canvas, one calm white card, a soft
- * green-tinted decorative panel on the right (lg and up). All shell colours
- * live in these variables so light and dark mode are defined in one place.
- * The shell follows the theme class on <html> (light by default). */
+ * Style taken from the owner's admin references: a soft paper canvas, one
+ * white rounded panel with hairline borders and almost no shadow, Geist type,
+ * soft pills, ink primary buttons, green only for focus and small accents.
+ * Every colour of the shell lives in these variables, so light and dark mode
+ * are defined in one place. The variables sit on :root, so the floating
+ * language/theme switcher (outside the shell) can use them too. */
 :root {
-  --auth-canvas: #ecebe6;
+  --auth-canvas: #efeee9;
   --auth-card: #ffffff;
-  --auth-card-border: #16161514;
-  --auth-card-shadow: 0 1px 2px #1616150f, 0 24px 60px -30px #16161547;
-  --auth-panel: linear-gradient(135deg, #e3eee7 0%, #eef0ea 55%, #dbe8e0 100%);
+  --auth-border: #1616151a;
+  --auth-hairline: #16161512;
+  --auth-card-shadow: 0 1px 2px #1616150a, 0 16px 40px -28px #16161538;
+  --auth-panel: #f4f3ef;
+  --auth-grid: #1616150d;
+  --auth-mark: #161615;
   --auth-text: #161615;
   --auth-text-secondary: #56554f;
+  --auth-text-muted: #7c7b75;
+  --auth-accent: #13694b;
+  --auth-accent-soft: #13694b14;
   --auth-focus: #13694b;
+  --auth-ink: #161615;
+  --auth-ink-hover: #2e2e2c;
+  --auth-on-ink: #ffffff;
+  --auth-ink-shadow: 0 1px 2px #16161529, inset 0 1px 0 #ffffff1f;
+  --auth-control: #ffffff;
+  --auth-control-hover: #f7f7f4;
+  --auth-control-border: #e2e1dc;
+  --auth-control-border-hover: #c9c8c2;
+  --auth-shadow-xs: 0 1px 2px #1616150d;
+  --auth-row-hover: #1616150a;
 }
 :root.dark {
   --auth-canvas: #0c0c0b;
   --auth-card: #141413;
-  --auth-card-border: #ecebe61a;
-  --auth-card-shadow: 0 1px 2px #00000066, 0 30px 80px -30px #000000cc;
-  --auth-panel: linear-gradient(135deg, #12211b 0%, #121513 55%, #0e1a15 100%);
+  --auth-border: #ecebe61a;
+  --auth-hairline: #ecebe614;
+  --auth-card-shadow: 0 1px 2px #00000066, 0 24px 60px -32px #000000cc;
+  --auth-panel: #1a1a18;
+  --auth-grid: #ecebe60c;
+  --auth-mark: #ecebe6;
   --auth-text: #ecebe6;
   --auth-text-secondary: #b5b3ad;
+  --auth-text-muted: #8a8983;
+  --auth-accent: #4cc38a;
+  --auth-accent-soft: #4cc38a1f;
   --auth-focus: #4cc38a;
+  --auth-ink: #ecebe6;
+  --auth-ink-hover: #ffffff;
+  --auth-on-ink: #0c0c0b;
+  --auth-ink-shadow: none;
+  --auth-control: #ecebe60a;
+  --auth-control-hover: #ecebe614;
+  --auth-control-border: #ecebe61f;
+  --auth-control-border-hover: #ecebe63d;
+  --auth-shadow-xs: none;
+  --auth-row-hover: #ecebe60d;
 }
 
+/* -- Canvas and frame -- */
 .auth-shell {
   background-color: var(--auth-canvas);
   color: var(--auth-text);
@@ -213,17 +244,66 @@ h1, .ztdl-h1 {
 }
 @media (min-width: 640px) {
   .auth-card {
-    border: 1px solid var(--auth-card-border);
+    border: 1px solid var(--auth-border);
+    border-radius: 16px;
     box-shadow: var(--auth-card-shadow);
   }
 }
-.auth-panel {
-  background: var(--auth-panel);
-  border-left: 1px solid var(--auth-card-border);
+.auth-footer {
+  color: var(--auth-text-muted);
+}
+.auth-accent {
+  color: var(--auth-accent);
+}
+.auth-muted {
+  color: var(--auth-text-secondary);
 }
 
-/* Content column: long login names, emails and codes wrap instead of
-   pushing the card wider than a 360px screen. */
+/* -- Branded side panel (src/components/auth/brand-panel.tsx) -- */
+.auth-panel-inner {
+  background-color: var(--auth-panel);
+  border: 1px solid var(--auth-hairline);
+  border-radius: 10px;
+  color: var(--auth-text);
+}
+.auth-panel-grid {
+  background-image:
+    linear-gradient(to right, var(--auth-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--auth-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 45%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 45%, #000 25%, transparent 80%);
+}
+/* The R mark sits straight on the panel: no tile, no box, no white fill. */
+.auth-panel-mark {
+  color: var(--auth-mark);
+}
+.auth-pill {
+  background-color: var(--auth-card);
+  border: 1px solid var(--auth-hairline);
+  color: var(--auth-text-secondary);
+  box-shadow: var(--auth-shadow-xs);
+}
+.auth-pill-dot {
+  background-color: var(--auth-accent);
+  box-shadow: 0 0 0 3px var(--auth-accent-soft);
+}
+.auth-feature-list {
+  background-color: var(--auth-card);
+  border: 1px solid var(--auth-hairline);
+  box-shadow: var(--auth-shadow-xs);
+}
+.auth-feature + .auth-feature {
+  border-top: 1px solid var(--auth-hairline);
+}
+.auth-feature-icon {
+  background-color: var(--auth-accent-soft);
+  color: var(--auth-accent);
+}
+
+/* -- Content column: long login names, emails and codes wrap instead of
+   pushing the card wider than a 360px screen. -- */
 .auth-content {
   overflow-wrap: break-word;
 }
@@ -231,15 +311,22 @@ h1, .ztdl-h1 {
   max-width: 100%;
 }
 
-/* Type hierarchy: one clear title, calm secondary text. */
+/* Upstream centres some page headers (items-center); the shell reads left to
+   right, so their blocks stretch to the column like every other screen. */
+.auth-content > .items-center {
+  align-items: stretch;
+}
+
+/* -- Type hierarchy: one clear title, calm secondary text. -- */
 .auth-shell :is(h1) {
   text-align: left;
-  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem); /* 24px on phones, 30px on desktop */
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.75rem); /* 24px on phones, 28px on desktop */
   line-height: 1.2;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.025em;
+  font-weight: 600;
   color: var(--auth-text);
 }
-.auth-shell :is(h2) {
+.auth-shell :is(h2, h3) {
   color: var(--auth-text);
   letter-spacing: -0.011em;
 }
@@ -252,12 +339,82 @@ h1, .ztdl-h1 {
   line-height: 1.5rem;
 }
 
-/* Buttons from components/button.tsx (they all carry .leading-36px): a
-   comfortable 44px touch target, centred label. */
+/* -- Buttons from components/button.tsx (they all carry .leading-36px) --
+   A 44px touch target, 10px radius, centred label. */
 .auth-shell button.leading-36px {
   min-height: 2.75rem;
   justify-content: center;
-  padding-inline: 1rem;
+  padding-inline: 1.125rem;
+  border-radius: 10px;
+  font-size: 0.90625rem;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+/* Primary: solid ink (paper in dark mode), like the references' main action. */
+.auth-shell button.bg-primary-light-500 {
+  width: 100%;
+  background-color: var(--auth-ink);
+  border: 1px solid var(--auth-ink);
+  color: var(--auth-on-ink);
+  box-shadow: var(--auth-ink-shadow);
+}
+.auth-shell button.bg-primary-light-500:hover:not(:disabled) {
+  background-color: var(--auth-ink-hover);
+  border-color: var(--auth-ink-hover);
+}
+.auth-shell button.bg-primary-light-500:disabled {
+  background-color: var(--auth-ink);
+  border-color: var(--auth-ink);
+  color: var(--auth-on-ink);
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+/* Spinner inside the ink button: track and arc in the button's text colour. */
+.auth-shell button.bg-primary-light-500 svg[role="status"] {
+  color: color-mix(in srgb, var(--auth-on-ink) 30%, transparent);
+  fill: var(--auth-on-ink);
+}
+
+/* Destructive primary keeps its warn colour, with the same shape. */
+.auth-shell button.bg-warn-light-500 {
+  border: 1px solid transparent;
+}
+
+/* Secondary (Back, Skip, Cancel ...): white control, hairline border. */
+.auth-shell button.leading-36px:not(.bg-primary-light-500):not(.bg-warn-light-500):not(.text-warn-light-500) {
+  background-color: var(--auth-control);
+  border: 1px solid var(--auth-control-border);
+  color: var(--auth-text);
+  box-shadow: var(--auth-shadow-xs);
+}
+.auth-shell button.leading-36px:not(.bg-primary-light-500):not(.bg-warn-light-500):not(.text-warn-light-500):hover:not(:disabled) {
+  background-color: var(--auth-control-hover);
+  border-color: var(--auth-control-border-hover);
+}
+.auth-shell button.leading-36px:not(.bg-primary-light-500):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Button rows ("Back ........ Continue"): the main action takes the rest of
+   the row instead of a spacer, with an even 12px gap. */
+.auth-shell .flex-row:has(> button.bg-primary-light-500) {
+  gap: 0.75rem;
+}
+.auth-shell .flex-row:has(> button.bg-primary-light-500) > span.flex-grow:empty {
+  display: none;
+}
+.auth-shell .flex-row > button.bg-primary-light-500 {
+  flex: 1 1 0%;
+  width: auto;
+  min-width: 0;
 }
 
 /* Keyboard focus: one visible ring for every interactive element in the
@@ -269,36 +426,41 @@ h1, .ztdl-h1 {
   outline-offset: 2px;
 }
 
-/* Primary CTA: full-width, tall, solid — the reference "Sign in" button */
-.auth-shell button.bg-primary-light-500,
-.auth-shell button.bg-primary-dark-500 {
-  width: 100%;
-  justify-content: center;
+/* "Register new user": the same secondary control as Back/Skip. */
+.auth-shell .auth-register {
+  min-height: 2.75rem;
+  border-radius: 10px;
+  background-color: var(--auth-control);
+  border-color: var(--auth-control-border);
+  color: var(--auth-text);
   font-weight: 500;
+  box-shadow: var(--auth-shadow-xs);
+}
+.auth-shell .auth-register:hover:not(:disabled) {
+  background-color: var(--auth-control-hover);
+  border-color: var(--auth-control-border-hover);
+  color: var(--auth-text);
 }
 
-/* Google IdP button: official "Sign in with Google" branding — white,
-   hairline #dadce0 border, soft elevation (light) / dark surface (dark).
-   Rounded like every other button in the shell (8px) so the form reads as
-   one set of controls.
-   Unlayered rules win over the base-button's theme background utilities. */
+/* Google IdP button: official "Sign in with Google" branding (white, #dadce0
+   hairline, soft elevation; dark surface in dark mode), same 10px radius as
+   every other button so the form reads as one set of controls. Unlayered
+   rules win over the base-button's utilities. */
 .auth-shell button[data-idp="google"] {
   min-height: 2.75rem;
   background-color: #ffffff;
   border-color: #dadce0;
   color: #3c4043;
-  border-radius: var(--radius-element, 8px);
+  border-radius: 10px;
   font-weight: 500;
-  box-shadow:
-    0 1px 2px 0 rgba(60, 64, 67, 0.3),
-    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.16);
 }
 .auth-shell button[data-idp="google"]:hover {
   background-color: #f8fafd;
   border-color: #d2d2d2;
   box-shadow:
     0 1px 2px 0 rgba(60, 64, 67, 0.3),
-    0 1px 3px 1px rgba(60, 64, 67, 0.3);
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
 :root.dark .auth-shell button[data-idp="google"] {
   background-color: #1f1f1f;
@@ -311,119 +473,153 @@ h1, .ztdl-h1 {
   border-color: #7a7f85;
 }
 
-/* "Register new user" secondary action: hairline outline button, same
-   height and radius as the primary button so the pair reads as
-   primary / secondary. */
-.auth-shell .auth-register {
-  min-height: 2.75rem;
-  border-radius: var(--radius-element, 8px);
-  box-shadow: 0 1px 2px rgba(22, 22, 21, 0.04);
+/* List rows (account picker, logout list, self-service links, method cards):
+   the white, hairline-bordered row of the references, with a quiet hover. */
+.auth-row {
+  background-color: var(--auth-control);
+  border: 1px solid var(--auth-control-border);
+  border-radius: 12px;
+  box-shadow: var(--auth-shadow-xs);
+  color: var(--auth-text);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
-:root.dark .auth-shell .auth-register {
-  background-color: rgba(255, 255, 255, 0.05);
+a.auth-row:hover,
+button.auth-row:hover:not(:disabled) {
+  background-color: var(--auth-control-hover);
+  border-color: var(--auth-control-border-hover);
+}
+.auth-row-sub {
+  color: var(--auth-text-secondary);
 }
 
-/* Gentle float for the decorative dashboard chips (MC² motion language). */
+/* Method cards (auth-methods.tsx): the leading icon becomes a soft green
+   icon chip, like the stat cards of the references. */
+.auth-method-card > div:first-child > svg:first-child {
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+  margin-right: 0.875rem;
+  transform: none;
+  border-radius: 10px;
+  background-color: var(--auth-accent-soft);
+  color: var(--auth-accent);
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.auth-method-card > div:first-child > svg:first-child[fill="none"] {
+  fill: none;
+}
+
+/* Identity-provider buttons (idps/base-button.tsx) share the 10px radius. */
+.auth-shell button.min-h-11 {
+  border-radius: 10px;
+}
+
+/* Floating language + theme switcher (layout.tsx): one soft pill. */
+.auth-switchers {
+  padding: 4px;
+  border-radius: 9999px;
+  background-color: var(--auth-card);
+  border: 1px solid var(--auth-border);
+  box-shadow:
+    0 1px 2px #1616150d,
+    0 10px 30px -16px #16161540;
+}
+.auth-switchers .w-32 button {
+  height: 2rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--auth-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+.auth-switchers .w-32 button:hover {
+  background-color: var(--auth-row-hover);
+}
+.auth-switchers .w-32 button svg {
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--auth-text-muted);
+}
+.auth-switchers .space-x-1 {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.auth-switchers .space-x-1 > button {
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--auth-text-muted);
+}
+.auth-switchers .space-x-1 > button.bg-white {
+  background-color: var(--auth-panel);
+  border-color: var(--auth-hairline);
+  color: var(--auth-text);
+}
+.auth-switchers .space-x-1 > button:hover {
+  color: var(--auth-text);
+}
+.auth-switchers :is(button):focus-visible {
+  outline: 2px solid var(--auth-focus);
+  outline-offset: 1px;
+}
+
+/* -- Motion: the form fades up once when a screen opens. Only under
+   "no-preference"; nothing moves for "reduce". -- */
 @media (prefers-reduced-motion: no-preference) {
-  .auth-float {
-    animation: auth-float 6s ease-in-out infinite;
+  .auth-content > * {
+    animation: auth-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .auth-float-slow {
-    animation: auth-float 8.5s ease-in-out infinite;
+  .auth-content > *:nth-child(2) {
+    animation-delay: 60ms;
   }
-  /* Cute-panel motion: drifting blobs, twinkles, bobbing mascot, blinking eyes. */
-  .auth-blob {
-    animation: auth-blob 18s ease-in-out infinite;
+  .auth-content > *:nth-child(n + 3) {
+    animation-delay: 110ms;
   }
-  .auth-blob-2 {
-    animation: auth-blob 23s ease-in-out infinite reverse;
-  }
-  .auth-blob-3 {
-    animation: auth-blob 27s ease-in-out infinite;
-    animation-delay: -7s;
-  }
-  .auth-twinkle {
-    animation: auth-twinkle 3.4s ease-in-out infinite;
-  }
-  .auth-bob {
-    animation: auth-bob 5s ease-in-out infinite;
-  }
-  .auth-blink {
-    animation: auth-blink 4.6s ease-in-out infinite;
-    transform-box: fill-box;
-    transform-origin: center;
+  .auth-panel-hero {
+    animation: auth-rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
   }
 }
-@keyframes auth-float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@keyframes auth-blob {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(26px, -20px) scale(1.12);
-  }
-  66% {
-    transform: translate(-20px, 16px) scale(0.93);
-  }
-}
-@keyframes auth-twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.65);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.2);
-  }
-}
-@keyframes auth-bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-1.6deg);
-  }
-  50% {
-    transform: translateY(-11px) rotate(1.6deg);
-  }
-}
-@keyframes auth-blink {
-  0%,
-  91%,
-  100% {
-    transform: scaleY(1);
-  }
-  94.5% {
-    transform: scaleY(0.08);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* ---- Buttons: solid ink, 8px radius ---- */
+/* ---- Buttons and inputs outside the shell: Craft Science radii ---- */
 button, [type="submit"] {
   border-radius: var(--radius-element, 8px);
 }
-
-/* ---- Inputs ---- */
 input:not([type="checkbox"]):not([type="radio"]), select {
   border-radius: var(--radius-element, 8px);
 }
 input[type="checkbox"] {
   border-radius: var(--radius-inner, 4px);
 }
+.auth-shell input:not([type="checkbox"]):not([type="radio"]) {
+  border-radius: 10px;
+}
 
-/* Reduced motion: the decorative panel never moves (its animations are only
-   declared under "no-preference" above; this also stops anything added later). */
+/* Reduced motion: nothing in the shell animates (progress spinners, marked
+   data-keeps-moving, still turn so a wait stays visible). */
 @media (prefers-reduced-motion: reduce) {
-  .auth-panel,
-  .auth-panel * {
+  .auth-shell *:not([data-keeps-moving]) {
     animation: none !important;
     transition: none !important;
   }

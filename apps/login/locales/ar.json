@@ -53,6 +53,16 @@
       "userNotActive": "المستخدم غير نشط. اتصل بالمسؤول لمزيد من المعلومات."
     }
   },
+  "authShell": {
+    "or": "أو",
+    "secure": "تسجيل دخول آمن",
+    "panelTitle": "هوية واحدة لكل تطبيقات Rightful",
+    "panelDescription": "سجّل الدخول مرة واحدة وتنقّل بين أدواتك بالحساب نفسه والأدوار نفسها والحماية نفسها.",
+    "featureSso": "تسجيل دخول موحّد",
+    "featureMfa": "مفاتيح المرور والتحقق بخطوتين",
+    "featureRoles": "أدوار لكل مشروع",
+    "securedBy": "محمي بواسطة Rightful ID"
+  },
   "zitadel": {
     "errors": {
       "errorOccured": "حدث خطأ",

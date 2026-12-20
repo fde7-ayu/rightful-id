@@ -53,6 +53,16 @@
       "userNotActive": "Das Benutzerkonto ist inaktiv. Wenden Sie sich für weitere Informationen an Ihren Administrator."
     }
   },
+  "authShell": {
+    "or": "oder",
+    "secure": "Sichere Anmeldung",
+    "panelTitle": "Eine Identität für alle Rightful-Apps",
+    "panelDescription": "Melden Sie sich einmal an und wechseln Sie mit demselben Konto, denselben Rollen und derselben Sicherheit zwischen Ihren Tools.",
+    "featureSso": "Single Sign-on",
+    "featureMfa": "Passkeys und Zwei-Faktor",
+    "featureRoles": "Rollen pro Projekt",
+    "securedBy": "Geschützt durch Rightful ID"
+  },
   "zitadel": {
     "errors": {
       "errorOccured": "Ein Fehler ist aufgetreten",

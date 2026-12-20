@@ -57,7 +57,7 @@ export function LanguageSwitcher({ languages }: { languages: Lang[] }) {
           anchor="bottom"
           transition
           className={clsx(
-            `bg-background-light-500 dark:bg-background-dark-500 w-[var(--button-width)] rounded-md border border-black/5 p-1 [--anchor-gap:var(--spacing-1)] focus:outline-none dark:border-white/5`,
+            `z-50 w-[var(--button-width)] min-w-40 rounded-xl border border-[#16161514] bg-white p-1 shadow-[0_16px_40px_-16px_#16161547] [--anchor-gap:var(--spacing-2)] focus:outline-none dark:border-white/10 dark:bg-[#212120] dark:shadow-[0_16px_40px_-16px_#000000cc]`,
             "transition duration-100 ease-in data-[leave]:data-[closed]:opacity-0",
           )}
         >
@@ -65,10 +65,10 @@ export function LanguageSwitcher({ languages }: { languages: Lang[] }) {
             <ListboxOption
               key={lang.code}
               value={lang}
-              className={`group flex cursor-default items-center gap-2 px-3 py-1.5 select-none data-[focus]:bg-black/10 dark:data-[focus]:bg-white/10 ${switcherRoundness}`}
+              className={`group flex cursor-default items-center gap-2 px-3 py-1.5 select-none data-[focus]:bg-[#1616150a] dark:data-[focus]:bg-white/[0.08] ${switcherRoundness}`}
             >
-              <CheckIcon className="invisible size-4 group-data-[selected]:visible" />
-              <div className="text-sm/6 text-black dark:text-white">{lang.name}</div>
+              <CheckIcon className="invisible size-4 text-[#13694b] group-data-[selected]:visible dark:text-[#4cc38a]" />
+              <div className="text-sm/6 text-[#161615] dark:text-[#ecebe6]">{lang.name}</div>
             </ListboxOption>
           ))}
         </ListboxOptions>

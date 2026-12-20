@@ -62,8 +62,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Tooltip.Provider>
             <Suspense
               fallback={
-                <div className="relative flex min-h-dvh w-full items-center justify-center bg-[#ecebe6] px-4 dark:bg-[#0c0c0b]">
-                  <div className="w-full max-w-[400px] rounded-2xl border border-black/[0.06] bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#141413]">
+                <div className="relative flex min-h-dvh w-full items-center justify-center bg-[#efeee9] px-4 dark:bg-[#0c0c0b]">
+                  <div className="w-full max-w-[480px] rounded-2xl border border-[#1616151a] bg-white p-8 shadow-[0_1px_2px_#1616150a] dark:border-white/10 dark:bg-[#141413]">
                     <Skeleton>
                       <div className="h-40"></div>
                     </Skeleton>
@@ -73,7 +73,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             >
               <LanguageProvider>
                 <BackgroundWrapper className="relative min-h-dvh w-full">{children}</BackgroundWrapper>
-                <div className="fixed right-4 bottom-4 z-50 flex flex-row items-center gap-4 md:right-6 md:bottom-6">
+                {/* Rightful ID fork: one soft pill holding language + theme (styled in craft-science-skin.css) */}
+                <div className="auth-switchers fixed right-4 bottom-4 z-50 flex flex-row items-center gap-1 md:right-6 md:bottom-6">
                   <LanguageSwitcher languages={languages} />
                   <ThemeSwitch />
                 </div>

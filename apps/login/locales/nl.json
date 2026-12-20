@@ -53,6 +53,16 @@
       "userNotActive": "Gebruiker is niet actief. Neem contact op met jouw beheerder voor meer informatie."
     }
   },
+  "authShell": {
+    "or": "of",
+    "secure": "Veilig aanmelden",
+    "panelTitle": "Eén identiteit voor elke Rightful-app",
+    "panelDescription": "Meld je één keer aan en wissel tussen je tools met hetzelfde account, dezelfde rollen en dezelfde beveiliging.",
+    "featureSso": "Single sign-on",
+    "featureMfa": "Passkeys en tweestapsverificatie",
+    "featureRoles": "Rollen per project",
+    "securedBy": "Beveiligd door Rightful ID"
+  },
   "zitadel": {
     "errors": {
       "errorOccured": "Er is een fout opgetreden",

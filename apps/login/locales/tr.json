@@ -53,6 +53,16 @@
       "userNotActive": "Kullanıcı aktif değil. Daha fazla bilgi için yöneticinizle iletişime geçin."
     }
   },
+  "authShell": {
+    "or": "veya",
+    "secure": "Güvenli giriş",
+    "panelTitle": "Tüm Rightful uygulamaları için tek kimlik",
+    "panelDescription": "Bir kez giriş yapın; aynı hesap, aynı roller ve aynı güvenlikle araçlarınız arasında geçiş yapın.",
+    "featureSso": "Tek oturum açma",
+    "featureMfa": "Geçiş anahtarları ve iki adımlı doğrulama",
+    "featureRoles": "Proje bazında roller",
+    "securedBy": "Rightful ID ile korunur"
+  },
   "zitadel": {
     "errors": {
       "errorOccured": "Bir hata oluştu",

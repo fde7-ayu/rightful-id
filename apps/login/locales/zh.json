@@ -53,6 +53,16 @@
       "userNotActive": "用户未激活。请联系管理员了解更多信息。"
     }
   },
+  "authShell": {
+    "or": "或",
+    "secure": "安全登录",
+    "panelTitle": "一个身份，畅用所有 Rightful 应用",
+    "panelDescription": "登录一次，即可在各个工具之间切换，账号、角色和安全设置保持一致。",
+    "featureSso": "单点登录",
+    "featureMfa": "通行密钥与双重验证",
+    "featureRoles": "按项目分配角色",
+    "securedBy": "由 Rightful ID 提供保护"
+  },
   "zitadel": {
     "errors": {
       "errorOccured": "发生错误",
