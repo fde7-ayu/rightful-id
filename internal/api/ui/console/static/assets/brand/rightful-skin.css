@@ -954,3 +954,22 @@ body:has(cnsl-root.dark-theme) { background: #0a0a0a; }
     min-height: calc(100vh - 148px);
   }
 }
+
+/* ---- 22. Card inner padding + pill selects in paginator ---- */
+@media (min-width: 900px) {
+  .router-container .outlet > * { padding: 8px 32px 24px; }
+}
+.paginator-select,
+.paginator-select .mat-mdc-select-trigger,
+.paginator-select .mat-mdc-select-value,
+.paginator-select .mat-mdc-select-arrow {
+  color: var(--rid-ink-2);
+}
+.mat-mdc-form-field.paginator-select .mat-mdc-text-field-wrapper,
+.paginator-select.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: rgba(22, 22, 21, 0.04);
+  border-radius: var(--rid-radius-pill);
+}
+cnsl-root.dark-theme .paginator-select.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: rgba(236, 235, 230, 0.06);
+}
