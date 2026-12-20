@@ -3,17 +3,16 @@
 import { sendLoginname } from "@/lib/actions/loginname";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { useSettledAction } from "@/lib/settled-action";
+import { UserIcon, UserPlusIcon } from "@heroicons/react/24/outline";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Alert } from "./alert";
-import { BackButton } from "./back-button";
 import { Button, ButtonVariants } from "./button";
 import { TextInput } from "./input";
 import { Spinner } from "./spinner";
-import { TextButton } from "./text-button";
 import { Translated } from "./translated";
 
 type Inputs = {
@@ -102,7 +101,7 @@ export function UsernameForm({
 
   return (
     <>
-      <form className="flex w-full flex-col gap-3">
+      <form className="flex w-full flex-col gap-4">
         <div className="">
           <TextInput
             type="text"
@@ -114,28 +113,9 @@ export function UsernameForm({
             {...register("loginName", { required: t("required.loginName") })}
             label={inputLabel}
             data-testid="username-text-input"
+            icon={<UserIcon className="h-[18px] w-[18px]" />}
             suffix={hideSuffix ? undefined : suffix}
           />
-          {allowRegister && (
-            <TextButton
-              onClick={() => {
-                const registerParams = new URLSearchParams();
-                if (organization) {
-                  registerParams.append("organization", organization);
-                }
-                if (requestId) {
-                  registerParams.append("requestId", requestId);
-                }
-
-                router.push("/register?" + registerParams);
-              }}
-              disabled={loading}
-              data-testid="register-button"
-              className="text-supporting text-text-light-secondary-500 hover:text-primary-light-500 dark:text-text-dark-secondary-500 hover:dark:text-primary-dark-500"
-            >
-              <Translated i18nKey="register" namespace="loginname" />
-            </TextButton>
-          )}
         </div>
 
         {error && (
@@ -144,11 +124,10 @@ export function UsernameForm({
           </div>
         )}
         <div className="flex w-full flex-row items-center gap-3">
-          <BackButton data-testid="back-button" />
           <Button
             data-testid="submit-button"
             type="submit"
-            className="w-full flex-1"
+            className="h-11 w-full flex-1 text-[15px] font-medium"
             variant={ButtonVariants.Primary}
             disabled={loading || !formState.isValid}
             onClick={handleSubmit((e) => submitLoginName(e, organization))}
@@ -157,6 +136,28 @@ export function UsernameForm({
             <Translated i18nKey="submit" namespace="loginname" />
           </Button>
         </div>
+        {allowRegister && (
+          <button
+            type="button"
+            onClick={() => {
+              const registerParams = new URLSearchParams();
+              if (organization) {
+                registerParams.append("organization", organization);
+              }
+              if (requestId) {
+                registerParams.append("requestId", requestId);
+              }
+
+              router.push("/register?" + registerParams);
+            }}
+            disabled={loading}
+            data-testid="register-button"
+            className="auth-register flex w-full items-center justify-center gap-2 border border-[#161615]/10 bg-white px-4 py-2.5 text-sm font-semibold text-[#161615] transition-colors hover:border-[#13694b]/40 hover:text-[#13694b] disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-[#ecebe6] dark:hover:border-[#4cc38a]/40 dark:hover:text-[#4cc38a]"
+          >
+            <UserPlusIcon className="h-[18px] w-[18px]" />
+            <Translated i18nKey="register" namespace="loginname" />
+          </button>
+        )}
       </form>
     </>
   );

@@ -126,7 +126,10 @@ const gotoLoginname = ({
   organization?: string;
   orgDomain?: string;
 }): NextResponse<unknown> => {
-  const loginNameUrl = constructUrl(request, "/loginname");
+  // Rightful ID fork: the sign-in form lives at the domain root ("/"); the old
+  // "/loginname" screen was replaced by it (see (login)/page.tsx). Redirect
+  // straight to the root so the OIDC entry never lands on a /loginname URL.
+  const loginNameUrl = constructUrl(request, "/");
   loginNameUrl.searchParams.set("requestId", requestId);
 
   // Prefill only, no auto-submit: see resolveLoginHint.
@@ -617,7 +620,8 @@ export async function handleSAMLFlowInitiation(params: FlowInitiationParams): Pr
 
   // Early return: No sessions available - redirect to login
   if (sessions.length === 0) {
-    const loginNameUrl = constructUrl(request, "/loginname");
+    // Rightful ID fork: sign-in form is at the domain root ("/").
+    const loginNameUrl = constructUrl(request, "/");
     loginNameUrl.searchParams.set("requestId", requestId);
     return NextResponse.redirect(loginNameUrl);
   }

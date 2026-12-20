@@ -1,6 +1,5 @@
 "use client";
 
-import { setTheme } from "@/helpers/colors";
 import { BrandingSettings, ThemeMode } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import { useTheme } from "next-themes";
 import { ReactNode, useEffect, useLayoutEffect } from "react";
@@ -14,9 +13,11 @@ type Props = {
 export const ThemeWrapper = ({ children, branding }: Props) => {
   const { setTheme: setNextTheme } = useTheme();
 
-  useEffect(() => {
-    setTheme(document, branding);
-  }, [branding]);
+  // Rightful ID fork: setTheme() is intentionally NOT called here. It writes
+  // Zitadel default theme variables as inline styles on <html>, which would
+  // override the fork's Craft Science palette (src/styles/craft-science-skin.css)
+  // and break the fixed Dribbble-reference design. Theme mode (light/dark)
+  // and custom fonts below still respect the org branding policy.
 
   // Apply custom font from branding settings before paint to avoid FOUC.
   // When a custom font is uploaded via the label/branding policy, fontUrl

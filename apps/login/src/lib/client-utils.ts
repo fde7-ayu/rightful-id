@@ -95,8 +95,10 @@ const SANITIZE_BLANK = "about:blank";
 const EXTRA_BLOCKED = new Set(["file:", "blob:", "about:"]);
 
 /** Allowlist for the back link on the IdP error pages. */
-export function isAllowedPostErrorRedirectUrl(url: string | undefined): url is "/loginname" | "/idp" {
-  return url === "/loginname" || url === "/idp";
+export function isAllowedPostErrorRedirectUrl(url: string | undefined): url is "/" | "/loginname" | "/idp" {
+  // "/" is the sign-in form (Rightful ID fork moved it off /loginname);
+  // "/loginname" is kept for backward compatibility (it redirects to "/").
+  return url === "/" || url === "/loginname" || url === "/idp";
 }
 
 /**

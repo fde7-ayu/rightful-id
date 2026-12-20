@@ -42,10 +42,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     console.error("Failed to load supported languages", e);
   }
 
-  // Rightful ID fork: full-bleed dark shell. The pages themselves render the
-  // split-screen AuthShell (src/components/auth/auth-shell.tsx); this layout
-  // only provides the dark page background, the providers and a floating
-  // language/theme switcher in the top-right corner.
+  // Rightful ID fork: full-bleed shell. The pages themselves render the
+  // light split-card AuthShell (src/components/auth/auth-shell.tsx); this
+  // layout only provides the page background, the providers and a floating
+  // language/theme switcher in the bottom-right corner.
   return (
     <html className={`${lato.className}`} suppressHydrationWarning>
       <head />
@@ -54,8 +54,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Tooltip.Provider>
             <Suspense
               fallback={
-                <div className="dark relative flex min-h-dvh w-full items-center justify-center">
-                  <div className="w-full max-w-[380px] px-6">
+                <div className="relative flex min-h-dvh w-full items-center justify-center bg-[#e8eaf0] dark:bg-[#0a0a0c]">
+                  <div className="w-full max-w-[400px] rounded-[28px] bg-white p-8 shadow-xl dark:bg-[#141416]">
                     <Skeleton>
                       <div className="h-40"></div>
                     </Skeleton>
@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               }
             >
               <LanguageProvider>
-                <BackgroundWrapper className="dark relative min-h-dvh w-full">{children}</BackgroundWrapper>
+                <BackgroundWrapper className="relative min-h-dvh w-full">{children}</BackgroundWrapper>
                 <div className="fixed right-4 bottom-4 z-50 flex flex-row items-center gap-4 md:right-6 md:bottom-6">
                   <LanguageSwitcher languages={languages} />
                   <ThemeSwitch />

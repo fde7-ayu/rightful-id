@@ -178,27 +178,25 @@ h1, .ztdl-h1 {
  * The old fixed ink panel (body::before) is superseded by the AuthShell
  * component's own brand panel (src/components/auth/auth-shell.tsx). */
 
-/* ---- Rightful ID sign-in shell (src/components/auth/auth-shell.tsx) ---- */
-/* Neutral shell-only colors: the near-black brand panel, its circuit trace
-   lines/nodes and the shell border. These are NOT brand palette colors, so
-   they do not bypass the label policy — brand colors keep flowing through the
-   --theme-* variables. */
+/* ---- Rightful ID sign-in shell (src/components/auth/auth-shell.tsx) ----
+ * Light-first split-card shell (Dribbble-reference redesign): soft blue-grey
+ * canvas, one large white rounded card, indigo visual panel on the right.
+ * The shell follows the active theme class on <html> (light by default), so
+ * these rules only fine-tune what the theme variables cannot express. */
 :root {
-  --auth-panel-black: #0a0a0a;
-  --auth-panel-border: #ecebe614;
-  --auth-circuit-line: rgba(236, 235, 230, 0.13);
-  --auth-circuit-node: rgba(236, 235, 230, 0.5);
+  --auth-canvas-light: #e8eaf0;
+  --auth-canvas-dark: #0a0a0c;
+  --auth-card-light: #ffffff;
+  --auth-card-dark: #141416;
 }
 
-/* The shell forces dark mode inside its own subtree: `dark` on an ancestor
-   makes every dark: variant and --theme-dark-* usage inside the shell resolve
-   to the dark values, whatever the visitor's system theme is. */
 .auth-shell {
-  color-scheme: dark;
-  background-color: var(--theme-dark-background-500, #0c0c0b);
+  background-color: var(--auth-canvas-light);
+}
+:root.dark .auth-shell {
+  background-color: var(--auth-canvas-dark);
 }
 .auth-shell :is(h1) {
-  color: var(--theme-dark-text-100, #ecebe6);
   text-align: left;
   font-size: 1.875rem; /* 30px — the reference heading scale */
   line-height: 2.25rem;
@@ -207,65 +205,143 @@ h1, .ztdl-h1 {
 .auth-shell :is(p) {
   text-align: left;
 }
-/* The skin's .ztdl-p rule keys off :root.dark, but the shell carries the
-   `dark` class on its own subtree — re-map the muted paragraph color here so
-   secondary text stays readable on the near-black shell. */
-.auth-shell .ztdl-p,
-.auth-shell p.ztdl-p {
-  color: var(--theme-dark-text-secondary-500, #b5b3ad) !important;
-}
 
-/* Primary button: Apple-ID-style light fill with dark text inside the shell.
-   The primary button uses --theme-dark-primary-500 (brand color from the label
-   policy), so target that exact class; a later label-policy primary still wins
-   because setTheme() rewrites the variable itself. */
+/* Primary CTA: full-width, tall, solid — the reference "Sign in" button */
+.auth-shell button.bg-primary-light-500,
 .auth-shell button.bg-primary-dark-500 {
   width: 100%;
   justify-content: center;
-  background-color: var(--theme-dark-background-contrast-50, #ecebe6) !important;
-  color: var(--auth-panel-black, #0a0a0a) !important;
-  border-color: transparent;
   font-weight: 500;
 }
-.auth-shell button.bg-primary-dark-500:hover {
-  background-color: #d3d2cb !important;
+
+/* Google IdP button: official "Sign in with Google" branding — white pill,
+   hairline #dadce0 border, soft elevation (light) / dark surface (dark).
+   Unlayered rules win over the base-button's theme background utilities. */
+.auth-shell button[data-idp="google"] {
+  height: 2.75rem;
+  background-color: #ffffff;
+  border-color: #dadce0;
+  color: #3c4043;
+  border-radius: 9999px;
+  font-weight: 500;
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
 }
-.auth-shell button.bg-primary-dark-500:disabled {
-  background-color: var(--theme-dark-background-400, #1a1a18) !important;
-  color: var(--theme-dark-text-700, #7c7b75) !important;
+.auth-shell button[data-idp="google"]:hover {
+  background-color: #f8fafd;
+  border-color: #d2d2d2;
+  box-shadow:
+    0 1px 2px 0 rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.3);
+}
+.auth-shell button[data-idp="google"]:focus-visible {
+  border-color: #a1a1a1;
+  outline: 2px solid #185abc33;
+  outline-offset: 1px;
+}
+:root.dark .auth-shell button[data-idp="google"] {
+  background-color: #1f1f1f;
+  border-color: #5f6368;
+  color: #e8eaed;
+  box-shadow: none;
+}
+:root.dark .auth-shell button[data-idp="google"]:hover {
+  background-color: #2a2a2a;
+  border-color: #7a7f85;
 }
 
-/* Inputs inside the shell: transparent field, subtle border, no italic */
-.auth-shell input[type="text"],
-.auth-shell input[type="email"],
-.auth-shell input[type="password"],
-.auth-shell input[type="tel"],
-.auth-shell input[type="number"] {
-  background-color: transparent;
-  color: var(--theme-dark-text-100, #ecebe6);
-  border-color: var(--auth-panel-border, #ecebe614);
+/* "Register new user" secondary action: MC²-style hairline pill so the
+   account-creation entry point is clearly visible and theme-matched. */
+.auth-shell .auth-register {
+  border-radius: 9999px;
+  box-shadow: 0 1px 2px rgba(22, 22, 21, 0.04);
 }
-.auth-shell input::placeholder {
-  font-style: normal;
-  color: var(--theme-dark-text-700, #7c7b75);
-}
-.auth-shell input:hover {
-  border-color: #ecebe633;
-}
-.auth-shell input:focus {
-  border-color: var(--theme-dark-primary-500, #4cc38a);
-  outline: none;
+:root.dark .auth-shell .auth-register {
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* IdP (secondary) buttons inside the shell */
-.auth-shell button.bg-background-light-400 {
-  background-color: transparent;
-  color: var(--theme-dark-text-100, #ecebe6);
-  border-color: var(--auth-panel-border, #ecebe614);
+/* Gentle float for the decorative dashboard chips (MC² motion language). */
+@media (prefers-reduced-motion: no-preference) {
+  .auth-float {
+    animation: auth-float 6s ease-in-out infinite;
+  }
+  .auth-float-slow {
+    animation: auth-float 8.5s ease-in-out infinite;
+  }
+  /* Cute-panel motion: drifting blobs, twinkles, bobbing mascot, blinking eyes. */
+  .auth-blob {
+    animation: auth-blob 18s ease-in-out infinite;
+  }
+  .auth-blob-2 {
+    animation: auth-blob 23s ease-in-out infinite reverse;
+  }
+  .auth-blob-3 {
+    animation: auth-blob 27s ease-in-out infinite;
+    animation-delay: -7s;
+  }
+  .auth-twinkle {
+    animation: auth-twinkle 3.4s ease-in-out infinite;
+  }
+  .auth-bob {
+    animation: auth-bob 5s ease-in-out infinite;
+  }
+  .auth-blink {
+    animation: auth-blink 4.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 }
-.auth-shell button.bg-background-light-400:hover {
-  background-color: #ffffff0d;
-  border-color: #ecebe633;
+@keyframes auth-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes auth-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(26px, -20px) scale(1.12);
+  }
+  66% {
+    transform: translate(-20px, 16px) scale(0.93);
+  }
+}
+@keyframes auth-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+@keyframes auth-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(1.6deg);
+  }
+}
+@keyframes auth-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  94.5% {
+    transform: scaleY(0.08);
+  }
 }
 
 /* ---- Buttons: solid ink, 8px radius ---- */

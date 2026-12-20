@@ -16,17 +16,19 @@ export type TextInputProps = DetailedHTMLProps<InputHTMLAttributes<HTMLInputElem
   onChange?: (value: ChangeEvent<HTMLInputElement>) => void;
   onBlur?: (value: ChangeEvent<HTMLInputElement>) => void;
   roundness?: string; // Allow override via props
+  /** Rightful ID fork: leading icon rendered inside the field (Dribbble-ref style). */
+  icon?: ReactNode;
 };
 
 const styles = (error: boolean, disabled: boolean, roundnessClasses: string = "rounded-md") =>
   clsx(
     {
-      "h-[40px] mb-[2px] p-[7px] bg-input-light-background dark:bg-input-dark-background transition-colors duration-300 grow": true,
-      "border border-input-light-border dark:border-input-dark-border hover:border-black hover:dark:border-white focus:border-primary-light-500 focus:dark:border-primary-dark-500": true,
-      "focus:outline-none focus:ring-0 text-base text-black dark:text-white placeholder:italic placeholder-gray-700 dark:placeholder-gray-700": true,
+      "h-11 mb-[2px] px-3.5 bg-input-light-background dark:bg-input-dark-background transition-colors duration-300 grow": true,
+      "border border-[#e4e3de] dark:border-white/15 hover:border-[#c2c1bb] dark:hover:border-white/30 focus:border-primary-light-500 focus:dark:border-primary-dark-500": true,
+      "focus:outline-none focus:ring-0 text-base text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500": true,
       "border border-warn-light-500 dark:border-warn-dark-500 hover:border-warn-light-500 hover:dark:border-warn-dark-500 focus:border-warn-light-500 focus:dark:border-warn-dark-500":
         error,
-      "pointer-events-none text-gray-500 dark:text-gray-800 border border-input-light-border dark:border-input-dark-border hover:border-light-hoverborder hover:dark:border-hoverborder cursor-default":
+      "pointer-events-none text-gray-500 dark:text-gray-800 border border-[#e4e3de] dark:border-white/15 hover:border-[#c2c1bb] hover:dark:border-white/30 cursor-default":
         disabled,
     },
     roundnessClasses, // Apply the full roundness classes directly
@@ -51,6 +53,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       onChange,
       onBlur,
       roundness,
+      icon,
       ...props
     },
     ref,
@@ -63,31 +66,41 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
         <span className={`mb-1 leading-3 ${error ? "text-warn-light-500 dark:text-warn-dark-500" : ""}`}>
           {label} {required && "*"}
         </span>
-        <input
-          suppressHydrationWarning
-          ref={ref}
-          className={styles(!!error, !!disabled, actualRoundness)}
-          defaultValue={defaultValue}
-          required={required}
-          disabled={disabled}
-          placeholder={placeholder}
-          autoComplete={props.autoComplete ?? "off"}
-          onChange={(e) => onChange && onChange(e)}
-          onBlur={(e) => onBlur && onBlur(e)}
-          {...props}
-        />
+        <span className="relative flex w-full items-center">
+          {icon && (
+            <span
+              className="pointer-events-none absolute left-3.5 z-10 flex items-center text-gray-400 dark:text-gray-500"
+              aria-hidden="true"
+            >
+              {icon}
+            </span>
+          )}
+          <input
+            suppressHydrationWarning
+            ref={ref}
+            className={clsx(styles(!!error, !!disabled, actualRoundness), icon && "pl-11")}
+            defaultValue={defaultValue}
+            required={required}
+            disabled={disabled}
+            placeholder={placeholder}
+            autoComplete={props.autoComplete ?? "off"}
+            onChange={(e) => onChange && onChange(e)}
+            onBlur={(e) => onBlur && onBlur(e)}
+            {...props}
+          />
 
-        {suffix && (
-          <span
-            className={clsx(
-              "bg-background-light-500 dark:bg-background-dark-500 absolute right-[3px] bottom-[22px] z-30 translate-y-1/2 transform p-2",
-              // Extract just the roundness part for the suffix (no padding)
-              actualRoundness.split(" ")[0], // Take only the first part (rounded-full, rounded-md, etc.)
-            )}
-          >
-            @{suffix}
-          </span>
-        )}
+          {suffix && (
+            <span
+              className={clsx(
+                "bg-background-light-500 dark:bg-background-dark-500 absolute right-[3px] top-1/2 z-30 -translate-y-1/2 transform p-2",
+                // Extract just the roundness part for the suffix (no padding)
+                actualRoundness.split(" ")[0], // Take only the first part (rounded-full, rounded-md, etc.)
+              )}
+            >
+              @{suffix}
+            </span>
+          )}
+        </span>
 
         <div className="leading-14.5px h-14.5px text-12px text-warn-light-500 dark:text-warn-dark-500 flex flex-row items-center">
           <span>{error ? error : " "}</span>

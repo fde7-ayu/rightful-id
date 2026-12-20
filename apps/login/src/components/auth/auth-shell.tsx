@@ -1,59 +1,50 @@
 import { ThemeWrapper } from "@/components/theme-wrapper";
 import { BrandingSettings } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import { ReactNode } from "react";
-import { CircuitPattern } from "./circuit-pattern";
+import { BrandMark } from "./brand-mark";
+import { DashboardMockup } from "./dashboard-mockup";
 
 /**
- * Rightful ID fork — Apple-ID-style split-screen shell for the sign-in pages
- * (see CHANGES.md and the design reference in local/brand-assets).
+ * Rightful ID fork — light split-card shell for the sign-in pages, rebuilt
+ * from the Dribbble references (local/design-refs + chat attachments):
  *
- * Layout:
- * - LEFT (~52%, hidden on mobile): near-black brand panel with a subtle
- *   circuit-board pattern and the Rightful ID logo + wordmark pinned to the
- *   bottom-left corner.
- * - RIGHT (~48%): the page content, vertically centered in a left-aligned
- *   ~380px column on the dark surface.
- * - MOBILE: single column, logo on top, full-width content.
+ * - PAGE: soft blue-grey canvas, one large white rounded card centred on it
+ *   (near-black canvas in dark mode).
+ * - LEFT (~54%): the form column — brand lockup on top, page content
+ *   vertically centred in a ~400px column.
+ * - RIGHT (~46%, hidden on mobile): soft indigo gradient panel with a
+ *   floating dashboard mockup + chips (see dashboard-mockup.tsx).
+ * - MOBILE: single column, card fills the viewport padding.
  *
- * Theming: the shell is dark-first — it forces the `dark` class on its own
- * subtree, so every `dark:` utility and `--theme-dark-*` variable applies
- * inside it regardless of the visitor's system theme. The variables still
- * come from the org label policy (set via ThemeWrapper → setTheme), so the
- * branding configuration keeps working; only the neutral panel/circuit
- * colors are new shell-local variables (see craft-science-skin.css).
- *
- * ThemeWrapper is kept as the outermost layer so branding (colors, themeMode,
- * custom font) behaves exactly as it did with DynamicTheme.
+ * Theming: light-first. The org label policy (set via ThemeWrapper →
+ * setTheme) still writes the theme variables as inline styles on <html>, so
+ * branding configuration keeps working; dark mode flips the canvas/card and
+ * the shared Zitadel theme variables follow automatically.
  */
 export function AuthShell({ branding, children }: { branding?: BrandingSettings; children: ReactNode }) {
   return (
     <ThemeWrapper branding={branding}>
-      <div className="auth-shell dark relative flex min-h-dvh w-full flex-col md:flex-row" data-testid="auth-shell">
-        {/* LEFT — brand panel (desktop only) */}
-        <aside
-          className="relative hidden overflow-hidden md:block md:w-[52%] md:shrink-0"
-          style={{ backgroundColor: "var(--auth-panel-black, #0a0a0a)" }}
-          aria-hidden="true"
-        >
-          <CircuitPattern />
-          <div className="absolute bottom-10 left-10 z-10 md:bottom-12 md:left-12">
-            <img src="/rightful-logo-dark.svg" alt="" className="w-44 max-w-[55%]" draggable={false} />
-          </div>
-        </aside>
-
-        {/* RIGHT — content column */}
-        <main
-          className="relative flex flex-1 flex-col items-center justify-center px-6 py-12 md:px-12"
-          style={{ backgroundColor: "var(--theme-dark-background-500, #0c0c0b)" }}
-        >
-          <div className="w-full max-w-[380px]">
-            {/* Mobile: logo on top */}
-            <div className="mb-10 md:hidden">
-              <img src="/rightful-logo-dark.svg" alt="Rightful ID" className="h-9 w-auto" draggable={false} />
+      <div
+        className="auth-shell relative flex min-h-dvh w-full items-center justify-center bg-[#e8eaf0] px-4 py-6 dark:bg-[#0a0a0c] sm:px-6 md:py-10"
+        data-testid="auth-shell"
+      >
+        <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_30px_90px_-25px_rgba(25,30,70,0.35)] md:flex-row dark:bg-[#141416] dark:shadow-[0_30px_90px_-25px_rgba(0,0,0,0.8)]">
+          {/* LEFT — form panel */}
+          <div className="flex flex-1 flex-col px-6 py-8 sm:px-10 md:min-h-[600px] md:px-12 md:py-10">
+            <BrandMark className="shrink-0" />
+            <div className="flex flex-1 flex-col justify-center py-10">
+              <div className="mx-auto flex w-full max-w-[400px] flex-col gap-6">{children}</div>
             </div>
-            <div className="flex w-full flex-col gap-6">{children}</div>
           </div>
-        </main>
+
+          {/* RIGHT — visual panel (desktop only) */}
+          <aside
+            className="relative hidden overflow-hidden bg-gradient-to-br from-[#dfe4fb] via-[#e7e5f8] to-[#c9d2f2] md:block md:w-[46%] dark:from-[#161a30] dark:via-[#141628] dark:to-[#0f1120]"
+            aria-hidden="true"
+          >
+            <DashboardMockup />
+          </aside>
+        </div>
       </div>
     </ThemeWrapper>
   );

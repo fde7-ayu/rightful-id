@@ -3,6 +3,7 @@
 import { resetPassword, sendPassword } from "@/lib/actions/password";
 import { handleServerActionResponse } from "@/lib/client-utils";
 import { useSettledAction } from "@/lib/settled-action";
+import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { create } from "@zitadel/client";
 import { ChecksSchema } from "@zitadel/proto/zitadel/session/v2/session_service_pb";
 import { LoginSettings } from "@zitadel/proto/zitadel/settings/v2/login_settings_pb";
@@ -122,6 +123,7 @@ export function PasswordForm({ loginSettings, loginName, organization, defaultOr
             {...register("password", { required: t("verify.required.password") })}
             label={t("verify.labels.password")}
             data-testid="password-text-input"
+            icon={<LockClosedIcon className="h-[18px] w-[18px]" />}
           />
           {!loginSettings?.hidePasswordReset && (
             <TextButton onClick={() => resetPasswordAndContinue()} disabled={loading} data-testid="reset-button">
