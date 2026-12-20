@@ -33,7 +33,7 @@ export const BaseButton = forwardRef<HTMLButtonElement, SignInWithIdentityProvid
       ref={ref}
       disabled={formStatus.pending}
       className={clsx(
-        `text-text-light-500 focus:border-primary-light-500 dark:text-text-dark-500 focus:dark:border-primary-dark-500 flex w-full cursor-pointer flex-row items-center px-4 text-sm transition-all outline-none hover:border-black hover:dark:border-white`,
+        `text-text-light-500 focus:border-primary-light-500 dark:text-text-dark-500 focus:dark:border-primary-dark-500 flex min-h-11 w-full cursor-pointer flex-row items-center px-4 py-2.5 text-sm font-medium transition-all outline-none hover:border-[#161615]/40 hover:dark:border-white/40 disabled:cursor-wait disabled:opacity-70`,
         buttonRoundness,
         idpButtonAppearance,
         `bg-background-light-400 dark:bg-background-dark-500`, // Keep background as fallback for non-glass themes
@@ -43,7 +43,7 @@ export const BaseButton = forwardRef<HTMLButtonElement, SignInWithIdentityProvid
       {/* Rightful ID fork: icon + label centered (Apple-ID style), spinner on the right */}
       <div className="flex w-full items-center justify-center gap-3">
         <div className="flex flex-row items-center justify-center gap-3">{props.children}</div>
-        {formStatus.pending && <Loader2Icon className="h-4 w-4 shrink-0 animate-spin" />}
+        {formStatus.pending && <Loader2Icon className="h-4 w-4 shrink-0 animate-spin" data-keeps-moving="" aria-hidden="true" />}
       </div>
     </button>
   );

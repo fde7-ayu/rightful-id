@@ -36,11 +36,13 @@ export function UserAvatar({ loginName, displayName, showDropdown, searchParams 
   }
 
   return (
-    <div className={`flex h-full flex-row items-center border p-[1px] dark:border-white/20 ${userAvatarRoundness}`}>
+    <div
+      className={`flex h-full max-w-full min-w-0 flex-row items-center border border-[#161615]/10 p-[1px] dark:border-white/15 ${userAvatarRoundness}`}
+    >
       <div>
         <Avatar size="small" name={displayName ?? loginName ?? ""} loginName={loginName ?? ""} />
       </div>
-      <span className="text-14px ml-4 max-w-[250px] overflow-hidden pr-4 text-ellipsis">{loginName}</span>
+      <span className="text-14px ml-3 max-w-[250px] min-w-0 overflow-hidden pr-4 text-ellipsis whitespace-nowrap">{loginName}</span>
       <span className="flex-grow"></span>
       {showDropdown && (
         <Link

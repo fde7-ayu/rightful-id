@@ -12,18 +12,26 @@ import { getAllowedLanguages } from "@/lib/server/zitadel";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { Lato } from "next/font/google";
 import { headers } from "next/headers";
 import React, { Suspense } from "react";
 
-const lato = Lato({
-  weight: ["400", "700", "900"],
-  subsets: ["latin"],
-});
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
-  return { title: t("title") };
+  // Rightful ID fork: the R mark on a transparent background. The SVG adapts
+  // to light/dark browser chrome; the .ico/PNGs are transparent fallbacks.
+  // Root-relative paths, like site.webmanifest: assumes an empty basePath.
+  return {
+    title: t("title"),
+    icons: {
+      icon: [
+        { url: "/favicon/rightful-mark.svg", type: "image/svg+xml" },
+        { url: "/favicon/favicon.ico", sizes: "16x16 32x32" },
+      ],
+      shortcut: "/favicon/favicon.ico",
+      apple: { url: "/favicon/apple-touch-icon.png", sizes: "180x180" },
+    },
+    manifest: "/favicon/site.webmanifest",
+  };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -47,15 +55,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // layout only provides the page background, the providers and a floating
   // language/theme switcher in the bottom-right corner.
   return (
-    <html className={`${lato.className}`} suppressHydrationWarning>
+    <html suppressHydrationWarning>
       <head />
       <body className="bg-background-light-600 dark:bg-background-dark-600">
         <ThemeProvider>
           <Tooltip.Provider>
             <Suspense
               fallback={
-                <div className="relative flex min-h-dvh w-full items-center justify-center bg-[#e8eaf0] dark:bg-[#0a0a0c]">
-                  <div className="w-full max-w-[400px] rounded-[28px] bg-white p-8 shadow-xl dark:bg-[#141416]">
+                <div className="relative flex min-h-dvh w-full items-center justify-center bg-[#ecebe6] px-4 dark:bg-[#0c0c0b]">
+                  <div className="w-full max-w-[400px] rounded-2xl border border-black/[0.06] bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#141413]">
                     <Skeleton>
                       <div className="h-40"></div>
                     </Skeleton>

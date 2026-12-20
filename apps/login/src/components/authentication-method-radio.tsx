@@ -22,7 +22,7 @@ export function AuthenticationMethodRadio({
       <div className="mx-auto w-full max-w-md">
         <RadioGroup value={selected} onChange={selectionChanged}>
           <Label className="sr-only">Server size</Label>
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row gap-3">
             {methods.map((method) => (
               <Radio
                 key={method}
@@ -33,7 +33,7 @@ export function AuthenticationMethodRadio({
                     checked
                       ? "bg-background-light-400 ring-primary-light-500 dark:bg-background-dark-400 dark:ring-primary-dark-500 ring-2"
                       : "bg-background-light-400 dark:bg-background-dark-400"
-                  } boder-divider-light dark:border-divider-dark relative flex h-full flex-1 cursor-pointer rounded-lg border px-5 py-4 hover:shadow-lg focus:outline-none dark:hover:bg-white/10`
+                  } border-divider-light dark:border-divider-dark relative flex h-full flex-1 cursor-pointer rounded-lg border px-5 py-4 transition-colors hover:border-[#161615]/25 focus:outline-none dark:hover:border-white/25 dark:hover:bg-white/[0.04]`
                 }
               >
                 <div className="flex w-full flex-col items-center text-sm">

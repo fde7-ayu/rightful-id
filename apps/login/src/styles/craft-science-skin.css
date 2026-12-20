@@ -179,31 +179,94 @@ h1, .ztdl-h1 {
  * component's own brand panel (src/components/auth/auth-shell.tsx). */
 
 /* ---- Rightful ID sign-in shell (src/components/auth/auth-shell.tsx) ----
- * Light-first split-card shell (Dribbble-reference redesign): soft blue-grey
- * canvas, one large white rounded card, indigo visual panel on the right.
- * The shell follows the active theme class on <html> (light by default), so
- * these rules only fine-tune what the theme variables cannot express. */
+ * Craft Science split card: paper canvas, one calm white card, a soft
+ * green-tinted decorative panel on the right (lg and up). All shell colours
+ * live in these variables so light and dark mode are defined in one place.
+ * The shell follows the theme class on <html> (light by default). */
 :root {
-  --auth-canvas-light: #e8eaf0;
-  --auth-canvas-dark: #0a0a0c;
-  --auth-card-light: #ffffff;
-  --auth-card-dark: #141416;
+  --auth-canvas: #ecebe6;
+  --auth-card: #ffffff;
+  --auth-card-border: #16161514;
+  --auth-card-shadow: 0 1px 2px #1616150f, 0 24px 60px -30px #16161547;
+  --auth-panel: linear-gradient(135deg, #e3eee7 0%, #eef0ea 55%, #dbe8e0 100%);
+  --auth-text: #161615;
+  --auth-text-secondary: #56554f;
+  --auth-focus: #13694b;
+}
+:root.dark {
+  --auth-canvas: #0c0c0b;
+  --auth-card: #141413;
+  --auth-card-border: #ecebe61a;
+  --auth-card-shadow: 0 1px 2px #00000066, 0 30px 80px -30px #000000cc;
+  --auth-panel: linear-gradient(135deg, #12211b 0%, #121513 55%, #0e1a15 100%);
+  --auth-text: #ecebe6;
+  --auth-text-secondary: #b5b3ad;
+  --auth-focus: #4cc38a;
 }
 
 .auth-shell {
-  background-color: var(--auth-canvas-light);
+  background-color: var(--auth-canvas);
+  color: var(--auth-text);
 }
-:root.dark .auth-shell {
-  background-color: var(--auth-canvas-dark);
+.auth-card {
+  background-color: var(--auth-card);
 }
+@media (min-width: 640px) {
+  .auth-card {
+    border: 1px solid var(--auth-card-border);
+    box-shadow: var(--auth-card-shadow);
+  }
+}
+.auth-panel {
+  background: var(--auth-panel);
+  border-left: 1px solid var(--auth-card-border);
+}
+
+/* Content column: long login names, emails and codes wrap instead of
+   pushing the card wider than a 360px screen. */
+.auth-content {
+  overflow-wrap: break-word;
+}
+.auth-content :is(img, svg, video, canvas) {
+  max-width: 100%;
+}
+
+/* Type hierarchy: one clear title, calm secondary text. */
 .auth-shell :is(h1) {
   text-align: left;
-  font-size: 1.875rem; /* 30px — the reference heading scale */
-  line-height: 2.25rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem); /* 24px on phones, 30px on desktop */
+  line-height: 1.2;
   letter-spacing: -0.022em;
+  color: var(--auth-text);
+}
+.auth-shell :is(h2) {
+  color: var(--auth-text);
+  letter-spacing: -0.011em;
 }
 .auth-shell :is(p) {
   text-align: left;
+}
+.auth-shell .ztdl-p {
+  color: var(--auth-text-secondary) !important;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+/* Buttons from components/button.tsx (they all carry .leading-36px): a
+   comfortable 44px touch target, centred label. */
+.auth-shell button.leading-36px {
+  min-height: 2.75rem;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+
+/* Keyboard focus: one visible ring for every interactive element in the
+   shell (upstream removes outlines with focus:outline-none). Text fields get
+   their ring from input.tsx, so they are left out here. */
+.auth-shell
+  :is(a, button, summary, select, [role="button"], [role="radio"], [role="tab"], [role="checkbox"], [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: 2px solid var(--auth-focus);
+  outline-offset: 2px;
 }
 
 /* Primary CTA: full-width, tall, solid — the reference "Sign in" button */
@@ -214,15 +277,17 @@ h1, .ztdl-h1 {
   font-weight: 500;
 }
 
-/* Google IdP button: official "Sign in with Google" branding — white pill,
+/* Google IdP button: official "Sign in with Google" branding — white,
    hairline #dadce0 border, soft elevation (light) / dark surface (dark).
+   Rounded like every other button in the shell (8px) so the form reads as
+   one set of controls.
    Unlayered rules win over the base-button's theme background utilities. */
 .auth-shell button[data-idp="google"] {
-  height: 2.75rem;
+  min-height: 2.75rem;
   background-color: #ffffff;
   border-color: #dadce0;
   color: #3c4043;
-  border-radius: 9999px;
+  border-radius: var(--radius-element, 8px);
   font-weight: 500;
   box-shadow:
     0 1px 2px 0 rgba(60, 64, 67, 0.3),
@@ -235,11 +300,6 @@ h1, .ztdl-h1 {
     0 1px 2px 0 rgba(60, 64, 67, 0.3),
     0 1px 3px 1px rgba(60, 64, 67, 0.3);
 }
-.auth-shell button[data-idp="google"]:focus-visible {
-  border-color: #a1a1a1;
-  outline: 2px solid #185abc33;
-  outline-offset: 1px;
-}
 :root.dark .auth-shell button[data-idp="google"] {
   background-color: #1f1f1f;
   border-color: #5f6368;
@@ -251,10 +311,12 @@ h1, .ztdl-h1 {
   border-color: #7a7f85;
 }
 
-/* "Register new user" secondary action: MC²-style hairline pill so the
-   account-creation entry point is clearly visible and theme-matched. */
+/* "Register new user" secondary action: hairline outline button, same
+   height and radius as the primary button so the pair reads as
+   primary / secondary. */
 .auth-shell .auth-register {
-  border-radius: 9999px;
+  min-height: 2.75rem;
+  border-radius: var(--radius-element, 8px);
   box-shadow: 0 1px 2px rgba(22, 22, 21, 0.04);
 }
 :root.dark .auth-shell .auth-register {
@@ -350,6 +412,19 @@ button, [type="submit"] {
 }
 
 /* ---- Inputs ---- */
-input, select {
+input:not([type="checkbox"]):not([type="radio"]), select {
   border-radius: var(--radius-element, 8px);
+}
+input[type="checkbox"] {
+  border-radius: var(--radius-inner, 4px);
+}
+
+/* Reduced motion: the decorative panel never moves (its animations are only
+   declared under "no-preference" above; this also stops anything added later). */
+@media (prefers-reduced-motion: reduce) {
+  .auth-panel,
+  .auth-panel * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
