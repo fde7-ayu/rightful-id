@@ -1,0 +1,22 @@
+# Build context for apps/api and apps/login (repo root). apps/my builds from its own folder.
+.git
+.github
+.nx
+.artifacts
+**/node_modules
+**/.next
+**/.turbo
+console/dist
+console/.angular
+console/src/app/proto/generated
+apps/my
+benchmark
+**/*.log
+**/.env.local
+**/.env.*.local
+# The docs site is large; the build only needs its package manifest (pnpm
+# workspace) and the framework logos the console copies in.
+apps/docs/**
+!apps/docs/package.json
+!apps/docs/project.json
+!apps/docs/public/img/tech/**

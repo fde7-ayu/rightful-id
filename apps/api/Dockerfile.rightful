@@ -1,0 +1,96 @@
+# syntax=docker/dockerfile:1.7
+# Rightful ID core (ZITADEL API + embedded Management Console), built from source.
+#
+# Railway: service root directory = repo root, config file = apps/api/railway.json.
+# Nothing generated is committed: gRPC/OpenAPI stubs, statik files, asset routes
+# and the Angular console are all produced here, the same way upstream's Nx
+# targets (apps/api/project.json, console/project.json) produce them.
+#
+# The binary is the same ZITADEL version the database already runs, so this
+# image brings no new database migrations. No secrets are baked in: all runtime
+# config comes from ZITADEL_* variables set on the Railway service.
+
+ARG GO_VERSION=1.26.10
+ARG NODE_VERSION=22
+
+FROM golang:${GO_VERSION}-bookworm AS go
+
+# ---------- builder: Node 22 + Go in one image ----------
+FROM node:${NODE_VERSION}-bookworm AS builder
+COPY --from=go /usr/local/go /usr/local/go
+ENV PATH=/tools:/usr/local/go/bin:$PATH \
+    GOBIN=/tools \
+    CGO_ENABLED=0 \
+    NX_DAEMON=false \
+    NX_NO_CLOUD=true \
+    CI=true
+RUN corepack enable && apt-get update \
+    && apt-get install -y --no-install-recommends unzip ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+
+# Go modules and code generators (versions match apps/api/project.json "generate-install").
+COPY go.mod go.sum ./
+RUN go mod download
+RUN go install github.com/rakyll/statik@v0.1.8 \
+ && go install github.com/bufbuild/buf/cmd/buf@v1.67.0 \
+ && go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.11 \
+ && go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.6.1 \
+ && go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.28.0 \
+ && go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@v2.28.0 \
+ && go install github.com/envoyproxy/protoc-gen-validate@v1.3.3 \
+ && go install connectrpc.com/connect/cmd/protoc-gen-connect-go@v1.19.1
+
+COPY . .
+
+# JS dependencies for the console and for sass (login v1 theme css).
+RUN pnpm install --frozen-lockfile --filter @zitadel/zitadel --filter @zitadel/console
+
+# 1. gRPC, gateway, validation and OpenAPI stubs (upstream: generate-stubs).
+RUN go install ./internal/protoc/protoc-gen-authoption ./internal/protoc/protoc-gen-zitadel \
+ && buf generate \
+ && mkdir -p pkg/grpc openapi/v2/zitadel \
+ && cp -r .artifacts/grpc/github.com/zitadel/zitadel/pkg/grpc/. pkg/grpc/ \
+ && cp -r .artifacts/grpc/zitadel/. openapi/v2/zitadel/
+
+# 2. Asset routes (upstream: generate-assets).
+RUN mkdir -p apps/docs/content/apis/assets \
+ && go run internal/api/assets/generator/asset_generator.go \
+      -directory=internal/api/assets/generator/ \
+      -assets=apps/docs/content/apis/assets/assets.mdx
+
+# 3. Login v1 theme css and statik bundles (upstream: generate-statik).
+RUN go generate internal/api/ui/login/static/resources/generate.go \
+ && go generate internal/api/ui/login/statik/generate.go \
+ && go generate internal/notification/statik/generate.go \
+ && go generate internal/statik/generate.go
+
+# 4. Management Console with the Rightful ID skin (upstream: console generate + build + build-console).
+RUN bash console/scripts/install-proto-plugins.sh
+RUN cd console \
+ && export PATH="/src/.artifacts/bin/$(go env GOOS)/$(go env GOARCH):$PATH" \
+ && pnpm exec buf generate ../proto --include-imports --include-wkt \
+ && NODE_OPTIONS=--max-old-space-size=6144 pnpm run build
+RUN find internal/api/ui/console/static -mindepth 1 ! -name gitkeep -delete \
+ && cp -r console/dist/console/. internal/api/ui/console/static/ \
+ && test -f internal/api/ui/console/static/index.html
+
+# 5. The binary. Railway passes the commit as a build argument.
+ARG RAILWAY_GIT_COMMIT_SHA=local
+RUN go build -trimpath \
+      -ldflags "-s -w -X github.com/zitadel/zitadel/cmd/build.version=rightful-${RAILWAY_GIT_COMMIT_SHA} -X github.com/zitadel/zitadel/cmd/build.commit=${RAILWAY_GIT_COMMIT_SHA} -X github.com/zitadel/zitadel/cmd/build.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+      -o /out/zitadel . \
+ && printf 'zitadel:x:10001:10001:zitadel:/app:/sbin/nologin\n' > /out/passwd
+
+# ---------- runtime: same shape as the official image ----------
+FROM scratch
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=builder /out/passwd /etc/passwd
+COPY --from=builder /out/zitadel /app/zitadel
+WORKDIR /app
+ENV PATH="/app:${PATH}"
+EXPOSE 8080
+USER zitadel
+# Same command the service runs today. start-from-init is idempotent: on an
+# existing database it finds init and setup already done and only starts.
+CMD ["/app/zitadel", "start-from-init", "--masterkeyFromEnv"]
