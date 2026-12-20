@@ -1,0 +1,25 @@
+Rightful ID console brand injection report
+generated: 2026-12-20T19:08:53.758Z
+staticDir: /home/dex/RightFulLabs/id/local/zitadel-core-wt/internal/api/ui/console/static
+scanned: 152 bundle file(s) (chunk-*.js, main-*.js)
+
+Logo asset references found in JS bundles (recorded only; bundles NOT modified):
+chunk-AWSYB3PQ.js:
+  ./assets/images/zitadel-logo-solo-dark.svg
+  ./assets/images/zitadel-logo-solo-light.svg
+chunk-WXXXNIEP.js:
+  ./assets/images/zitadel-logo-dark.svg
+  ./assets/images/zitadel-logo-light.svg
+chunk-YXJ2Q5J7.js:
+  ./assets/images/zitadel-logo-solo-dark.svg
+  ./assets/images/zitadel-logo-solo-light.svg
+main-JL7VXRIF.js:
+  ./assets/images/zitadel-logo-solo-dark.svg
+  ./assets/images/zitadel-logo-solo-light.svg
+
+NOTE: a bundle references #appFavicon and rewrites the favicon <link> href at runtime (theme-driven iconUrl/iconUrlDark, falling back to "favicon.ico"). The static patch sets the initial favicon; runtime theme logic may replace it.
+
+Changes applied by this run:
+  - copied skin css: /home/dex/RightFulLabs/id/local/console-redesign/skin/rightful-skin.css -> /home/dex/RightFulLabs/id/local/zitadel-core-wt/internal/api/ui/console/static/assets/brand/rightful-skin.css
+  - copied favicon.ico -> /home/dex/RightFulLabs/id/local/zitadel-core-wt/internal/api/ui/console/static/assets/brand/favicon.ico
+  - copied console-logo.svg -> /home/dex/RightFulLabs/id/local/zitadel-core-wt/internal/api/ui/console/static/assets/brand/console-logo.svg
