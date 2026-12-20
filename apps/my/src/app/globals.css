@@ -169,6 +169,12 @@
   }
 }
 
+/* A settings row straight under a card header: the header already draws the
+   line. Unlayered on purpose so it wins over the border-t utility. */
+.rid-card-head + .rid-row {
+  border-top-width: 0;
+}
+
 /* Toast entrance and dialog entrance; both stop under reduced motion. */
 @keyframes rid-toast-in {
   from {

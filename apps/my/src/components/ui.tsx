@@ -87,7 +87,7 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap items-start gap-3 border-b border-line px-5 py-4 sm:px-6 ${className}`}>
+    <div className={`rid-card-head flex flex-wrap items-start gap-3 border-b border-line px-5 py-4 sm:px-6 ${className}`}>
       {icon && <IconChip>{icon}</IconChip>}
       <div className="min-w-0 flex-1">
         <h2 id={id} className="text-[15px] font-semibold tracking-tight text-fg">
@@ -131,7 +131,7 @@ export function SettingsRow({
 }) {
   return (
     <div
-      className={`grid gap-3 border-t border-line px-5 py-5 first:border-t-0 sm:px-6 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:gap-8 ${className}`}
+      className={`rid-row grid gap-3 border-t border-line px-5 py-5 first:border-t-0 sm:px-6 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:gap-8 ${className}`}
     >
       <div className="min-w-0">
         {htmlFor ? (
@@ -305,7 +305,7 @@ export const tableCls = {
   table: "w-full border-separate border-spacing-0 text-left text-sm",
   th: "h-10 border-b border-line bg-thead px-4 text-xs font-medium text-fg-muted first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6",
   td: "h-14 border-b border-line px-4 align-middle first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6",
-  row: "transition-colors hover:bg-hover [&:last-child>td]:border-b-0",
+  row: "transition-colors hover:bg-hover [&:last-child>td]:border-b-0 [&:last-child>td:first-child]:rounded-bl-xl [&:last-child>td:last-child]:rounded-br-xl",
 } as const;
 
 /** Humanize role keys: IAM_OWNER -> "Instance Owner", ORG_USER_MANAGER -> "Org User Manager". */
