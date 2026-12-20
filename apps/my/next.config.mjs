@@ -18,8 +18,10 @@ const csp = [
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
-  // Sign-out posts to /logout, which redirects to the IdP's end_session page.
-  "form-action 'self'",
+  // Sign-out posts to /logout, which redirects to the IdP's end_session page on
+  // another origin. Chrome applies form-action to redirects too, so the IdP
+  // origin must be allowed or sign-out is blocked.
+  `form-action 'self' ${process.env.OIDC_ISSUER ? new URL(process.env.OIDC_ISSUER).origin : "https:"}`,
   "frame-ancestors 'none'",
   "manifest-src 'self'",
   ...(isDev ? [] : ["upgrade-insecure-requests"]),

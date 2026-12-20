@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <g transform="translate(3.84 9.155199999999997) scale(0.0352)" fill="#ffffff">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Rightful ID">
+  <!-- Rightful R mark on a transparent background. Ink on light screens, paper on dark ones. -->
+  <style>
+    path { fill: #161615; }
+    @media (prefers-color-scheme: dark) { path { fill: #ecebe6; } }
+  </style>
+  <g transform="translate(3.84 9.1552) scale(0.0352)">
     <path d="M163 0H1013A472 472 0 0 1 1242 884L1600 1298H1425Q1287 1298 1197 1193L777 708H1013A236 236 0 0 0 1249 472A236 236 0 0 0 1013 236H507Q367 236 276 129Z"/>
     <path d="M0 354H643Q783 354 874 459L987 590H517L1130 1298H960Q817 1298 726 1193Z"/>
   </g>

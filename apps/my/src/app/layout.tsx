@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   },
   description: "Your account, securely managed with Rightful ID.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/rightful-mark.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
