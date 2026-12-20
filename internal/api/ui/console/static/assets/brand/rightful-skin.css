@@ -26,32 +26,33 @@
    0. Palette tokens (single source of truth)
    -------------------------------------------------------------------------- */
 :root {
-  --rid-green:        #13694b;
-  --rid-green-hover:  #0f5a40;
-  --rid-green-press:  #0c4a34;
-  --rid-green-tint:   #d9efe6;   /* primary-container */
-  --rid-green-tint-2: #eaf6f0;
+  --rid-green:        #13694b;   /* craft-science --color-accent */
+  --rid-green-hover:  #105840;   /* --color-accent-hover */
+  --rid-green-press:  #0d4a35;   /* --color-accent-pressed */
+  --rid-green-tint:   #d6e9e0;   /* --color-success-muted */
+  --rid-green-tint-2: #e5efe9;   /* accent-muted on white */
   --rid-purple:       #5b4bd6;
   --rid-purple-tint:  #e8e5fb;   /* secondary-container */
-  --rid-bg:           #f6f6f4;
-  --rid-surface:      #ffffff;
-  --rid-ink:          #161615;
-  --rid-ink-2:        rgba(22, 22, 21, 0.72);
-  --rid-muted:        rgba(22, 22, 21, 0.55);
-  --rid-faint:        rgba(22, 22, 21, 0.38);
-  --rid-hairline:     rgba(22, 22, 21, 0.08);
-  --rid-hairline-2:   rgba(22, 22, 21, 0.14);
-  --rid-error:        #b42318;
-  --rid-error-tint:   #fdecea;
-  --rid-warn:         #b45309;
-  --rid-success:      #157f4f;
-  --rid-radius-card:  20px;
-  --rid-radius-panel: 16px;
-  --rid-radius-ctl:   12px;
-  --rid-radius-pill:  999px;
-  --rid-shadow-card:  0 1px 2px rgba(22, 22, 21, 0.05), 0 8px 24px -12px rgba(22, 22, 21, 0.12);
-  --rid-shadow-pop:   0 2px 6px rgba(22, 22, 21, 0.08), 0 16px 40px -16px rgba(22, 22, 21, 0.22);
-  --rid-font: "Inter", "Inter var", system-ui, -apple-system, "Segoe UI", Roboto,
+  --rid-bg:           #f4f3ef;   /* --color-background-body */
+  --rid-surface:      #ffffff;   /* --color-background-card */
+  --rid-ink:          #161615;   /* --color-text-primary */
+  --rid-ink-2:        #56554f;   /* --color-text-secondary */
+  --rid-muted:        #56554f;
+  --rid-faint:        #a3a29b;   /* --color-text-disabled */
+  --rid-hairline:     rgba(22, 22, 21, 0.09);   /* --color-border */
+  --rid-hairline-2:   rgba(22, 22, 21, 0.18);
+  --rid-error:        #b32b22;   /* --color-text-error */
+  --rid-error-tint:   #f8dad6;   /* --color-error-muted */
+  --rid-warn:         #9a5b00;   /* --color-warning */
+  --rid-success:      #13694b;
+  --rid-radius-card:  12px;      /* --radius-container */
+  --rid-radius-panel: 12px;
+  --rid-radius-ctl:   8px;       /* --radius-element */
+  --rid-radius-pill:  999px;     /* --radius-full */
+  --rid-shadow-card:  0 1px 1px rgba(22,22,21,0.05), 0 2px 6px rgba(22,22,21,0.04);  /* --shadow-low */
+  --rid-shadow-pop:   0 1px 2px rgba(22,22,21,0.06), 0 8px 24px rgba(22,22,21,0.08); /* --shadow-med */
+  --rid-focus-ring:   0 0 0 3px #ffffff, 0 0 0 5px #13694b;
+  --rid-font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
               "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -627,55 +628,56 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
 /* ---- 17. App shell: sidebar + top bar (desktop) ---- */
 /* shell tokens per theme */
 :root {
-  --rid-canvas: #f1f1f3;
-  --rid-shell-surface: #ffffff;
+  --rid-canvas: #f4f3ef;
+  --rid-shell-surface: #f4f3ef;   /* side menu on body bg per craft-science */
   --rid-shell-text: var(--rid-ink);
-  --rid-shell-muted: var(--rid-muted);
+  --rid-shell-muted: var(--rid-ink-2);
   --rid-shell-hover: rgba(22, 22, 21, 0.05);
-  --rid-shell-active-bg: var(--rid-green-tint-2);
-  --rid-shell-active-fg: var(--rid-green);
-  --rid-shell-header: rgba(255, 255, 255, 0.92);
+  --rid-shell-active-bg: #e5efe9;   /* accent-muted on white */
+  --rid-shell-active-fg: #13694b;
+  --rid-shell-header: #ffffff;
 }
 cnsl-root.dark-theme,
 .dark-theme {
   /* amoled dark palette — mirrors the light :root block */
-  --rid-green:        #35a077;
-  --rid-green-hover:  #43b588;
-  --rid-green-press:  #2b8663;
-  --rid-green-tint:   #143829;
-  --rid-green-tint-2: #0f2c20;
+  --rid-green:        #4cc38a;   /* craft dark --color-accent */
+  --rid-green-hover:  #7ccaa5;
+  --rid-green-press:  #a9cfbe;
+  --rid-green-tint:   rgba(76, 195, 138, 0.16);
+  --rid-green-tint-2: rgba(76, 195, 138, 0.10);
   --rid-purple:       #8b7ff0;
   --rid-purple-tint:  #262147;
-  --rid-bg:           #0a0a0a;
-  --rid-surface:      #111110;
+  --rid-bg:           #0c0c0b;   /* craft dark background-body */
+  --rid-surface:      #141413;   /* background-surface */
   --rid-ink:          #ecebe6;
-  --rid-ink-2:        rgba(236, 235, 230, 0.72);
-  --rid-muted:        rgba(236, 235, 230, 0.55);
-  --rid-faint:        rgba(236, 235, 230, 0.38);
-  --rid-hairline:     rgba(236, 235, 230, 0.08);
-  --rid-hairline-2:   rgba(236, 235, 230, 0.14);
-  --rid-error:        #f2685c;
-  --rid-error-tint:   #3a1210;
-  --rid-warn:         #f59e0b;
-  --rid-success:      #35a077;
-  --rid-shadow-card:  0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 24px -12px rgba(0, 0, 0, 0.8);
-  --rid-shadow-pop:   0 2px 6px rgba(0, 0, 0, 0.5), 0 16px 40px -16px rgba(0, 0, 0, 0.9);
-  --rid-canvas: #0a0a0a;
-  --rid-shell-surface: #111110;
+  --rid-ink-2:        #b5b3ad;   /* text-secondary */
+  --rid-muted:        #b5b3ad;
+  --rid-faint:        #7c7b75;
+  --rid-hairline:     rgba(236, 235, 230, 0.12);
+  --rid-hairline-2:   rgba(236, 235, 230, 0.20);
+  --rid-error:        #f47a6b;
+  --rid-error-tint:   rgba(244, 122, 107, 0.16);
+  --rid-warn:         #e9b04a;
+  --rid-success:      #4cc38a;
+  --rid-shadow-card:  0 1px 1px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.25);
+  --rid-shadow-pop:   0 1px 2px rgba(0,0,0,0.40), 0 8px 24px rgba(0,0,0,0.35);
+  --rid-focus-ring:   0 0 0 3px #141413, 0 0 0 5px #4cc38a;
+  --rid-canvas: #0c0c0b;
+  --rid-shell-surface: #0c0c0b;
   --rid-shell-text: #ecebe6;
-  --rid-shell-muted: rgba(236, 235, 230, 0.6);
+  --rid-shell-muted: #b5b3ad;
   --rid-shell-hover: rgba(236, 235, 230, 0.06);
-  --rid-shell-active-bg: rgba(19, 105, 75, 0.28);
-  --rid-shell-active-fg: #6fcfab;
-  --rid-shell-header: rgba(17, 17, 16, 0.92);
+  --rid-shell-active-bg: rgba(76, 195, 138, 0.16);
+  --rid-shell-active-fg: #7ccaa5;
+  --rid-shell-header: #141413;
 
   /* M3 system tokens for dark */
   --mat-sys-primary:                 var(--rid-green);
   --mat-sys-secondary:               var(--rid-purple);
   --mat-sys-tertiary:                var(--rid-purple);
-  --mat-sys-on-primary:              #052015;
+  --mat-sys-on-primary:              #0c0c0b;
   --mat-sys-primary-container:       var(--rid-green-tint);
-  --mat-sys-on-primary-container:    #7fd8b4;
+  --mat-sys-on-primary-container:    #a9cfbe;
   --mat-sys-inverse-primary:         #13694b;
   --mat-sys-on-secondary:            #14102e;
   --mat-sys-secondary-container:     var(--rid-purple-tint);
@@ -688,9 +690,9 @@ cnsl-root.dark-theme,
   --mat-sys-on-surface:              var(--rid-ink);
   --mat-sys-on-surface-variant:      var(--rid-ink-2);
   --mat-sys-inverse-surface:         #ecebe6;
-  --mat-sys-inverse-on-surface:      #0a0a0a;
-  --mat-sys-surface-container:       #161614;
-  --mat-sys-surface-container-high:  #1a1a18;
+  --mat-sys-inverse-on-surface:      #0c0c0b;
+  --mat-sys-surface-container:       #1a1a18;
+  --mat-sys-surface-container-high:  #212120;
   --mat-sys-on-error:                #2d0b08;
   --mat-sys-error-container:         var(--rid-error-tint);
   --mat-sys-on-error-container:      #ffc1c1;
@@ -942,7 +944,7 @@ cnsl-root.dark-theme,
 }
 
 /* body sits outside cnsl-root — mirror dark canvas via :has() */
-body:has(cnsl-root.dark-theme) { background: #0a0a0a; }
+body:has(cnsl-root.dark-theme) { background: #0c0c0b; }
 
 /* ---- 21. Content as floating rounded card on the canvas ---- */
 @media (min-width: 900px) {
@@ -980,4 +982,235 @@ body:has(cnsl-root.dark-theme) { background: #0a0a0a; }
 }
 cnsl-root.dark-theme .paginator-select.mat-mdc-form-field .mat-mdc-text-field-wrapper {
   background: rgba(236, 235, 230, 0.06);
+}
+
+/* ============================================================================
+   PART 3 — Craft Science design system (https://github.com/rightful-labs/craft-science)
+   Tokens copied verbatim from tokens.css; structure per docs/02-layout.md:
+   224px side menu on body bg, 56px app bar, 48px page bar, 16px page margin,
+   12px container radius, 8px element radius, Geist type, 44px table rows.
+   ========================================================================== */
+
+/* ---- 23.0 Geist fonts (self-hosted, copied from craft-science/fonts) ---- */
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+code, kbd, pre, .ls-code { font-family: var(--font-code, "Geist Mono", ui-monospace, monospace); }
+
+/* ---- 23.1 App shell: 224px side menu on body bg + 56px app bar ---- */
+@media (min-width: 900px) {
+  html { background: var(--rid-canvas); }
+  html:has(cnsl-root.dark-theme) { background: #0c0c0b; }
+
+  cnsl-nav.nav {
+    width: 224px !important;
+    background: var(--rid-shell-surface) !important;
+    border-right: 1px solid var(--rid-hairline);
+  }
+  cnsl-nav.nav .nav-row-abs { padding: 12px 8px !important; }
+  cnsl-nav.nav .nav-row + .nav-row { border-top: none; margin-top: 0; padding-top: 0; }
+  cnsl-nav.nav .nav-item,
+  cnsl-nav.nav .nav-toggle {
+    border-radius: var(--rid-radius-ctl);
+    padding: 8px 12px;
+    color: var(--rid-shell-muted);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  cnsl-nav.nav .nav-item:hover,
+  cnsl-nav.nav .nav-toggle:hover { background: var(--rid-shell-hover); color: var(--rid-shell-text); }
+  cnsl-nav.nav .nav-item.active,
+  cnsl-nav.nav .nav-item[aria-current="page"],
+  cnsl-nav.nav .nav-toggle.active {
+    background: var(--rid-shell-active-bg) !important;
+    color: var(--rid-shell-active-fg) !important;
+    font-weight: 600;
+  }
+  cnsl-nav.nav .nav-item .count {
+    border-radius: var(--rid-radius-pill);
+    font-size: 12px;
+    padding: 0 6px;
+  }
+
+  .header-wrapper {
+    left: 224px !important;
+    max-width: calc(100vw - 224px);
+    height: 56px;
+    background: var(--rid-shell-header) !important;
+    border-bottom: 1px solid var(--rid-hairline);
+    padding: 0 16px !important;
+  }
+  cnsl-root.dark-theme .header-wrapper { background: var(--rid-shell-header) !important; }
+
+  .main-container { background: var(--rid-canvas); }
+  .router-container {
+    margin-left: 224px;
+    padding: 72px 16px 40px !important;   /* 56px app bar + 16px page margin */
+    background: var(--rid-canvas);
+  }
+
+  /* content sits on the canvas; craft-science wraps tables/cards, not pages */
+  .router-container > div.outlet {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    min-height: 0;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .router-container .outlet > * { padding: 0; }
+}
+
+/* ---- 23.2 Page title + page bar type ---- */
+h1, .mat-headline-5, .cnsl-title {
+  letter-spacing: -0.022em;
+}
+h1 { font-size: 20px; line-height: 28px; font-weight: 600; }
+
+/* ---- 23.3 Buttons: 8px radius (radius-element), 36px tall, weight 500 ---- */
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-stroked-button,
+.mat-mdc-flat-button {
+  border-radius: var(--rid-radius-ctl) !important;
+  min-height: 36px;
+  padding: 0 16px;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.mat-mdc-icon-button { border-radius: var(--rid-radius-ctl); }
+.mat-mdc-raised-button.mat-primary:not(:disabled):hover,
+.mat-mdc-unelevated-button.mat-primary:not(:disabled):hover {
+  background-color: var(--rid-green-hover) !important;
+}
+
+/* ---- 23.4 Form fields: 8px radius, hairline border, craft focus ring ---- */
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  border-radius: var(--rid-radius-ctl);
+}
+.mat-mdc-form-field:not(.mat-form-field-appearance-fill) .mat-mdc-text-field-wrapper {
+  background: var(--rid-surface);
+  border: 1px solid var(--rid-hairline-2);
+}
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  border-color: var(--rid-green);
+  box-shadow: 0 0 0 1px var(--rid-green);
+}
+.paginator-select.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: var(--color-background-muted, rgba(22, 22, 21, 0.04));
+  border: none;
+  border-radius: var(--rid-radius-ctl);
+}
+cnsl-root.dark-theme .paginator-select.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background: rgba(236, 235, 230, 0.06);
+}
+
+/* ---- 23.5 Tables: flat white sheet, hairline dividers, 44px rows, quiet header ---- */
+.mat-mdc-table {
+  background: var(--rid-surface);
+  border: 1px solid var(--rid-hairline);
+  border-radius: var(--rid-radius-card);
+  box-shadow: var(--rid-shadow-card);
+}
+.mat-mdc-header-row { background: transparent; }
+.mat-mdc-header-row .mat-mdc-cell,
+.mat-mdc-header-row .mat-header-cell {
+  color: var(--rid-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  height: 36px;
+}
+.mat-mdc-row { min-height: 44px; border-bottom: 1px solid var(--rid-hairline); }
+.mat-mdc-row:last-child { border-bottom: none; }
+.mat-mdc-cell { padding: 6px 12px; }
+.mat-mdc-row:hover { background: var(--color-overlay-hover, rgba(22, 22, 21, 0.04)); }
+cnsl-root.dark-theme .mat-mdc-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* ---- 23.6 Cards: 12px container radius, hairline, shadow-low ---- */
+.mat-mdc-card, .cnsl-app-card {
+  border-radius: var(--rid-radius-card);
+  border: 1px solid var(--rid-hairline);
+  box-shadow: var(--rid-shadow-card);
+}
+
+/* ---- 23.7 Tabs: accent indicator, medium labels ---- */
+.mat-mdc-tab-group, .mat-mdc-tab-nav-bar { --mat-tab-active-indicator-color: var(--rid-green); }
+.mat-mdc-tab .mdc-tab__text-label { font-weight: 500; }
+
+/* ---- 23.8 Toasts: inverted surface per theme (craft --color-background-inverted) ---- */
+.mat-mdc-snack-bar-container {
+  background: #161615 !important;
+  color: #ffffff !important;
+}
+cnsl-root.dark-theme .mat-mdc-snack-bar-container {
+  background: #ecebe6 !important;
+  color: #0c0c0b !important;
+}
+cnsl-root.dark-theme .mat-mdc-snack-bar-container .mat-mdc-snack-bar-label,
+cnsl-root.dark-theme .mat-mdc-snack-bar-container button {
+  color: #0c0c0b !important;
+}
+
+/* ---- 23.9 Focus ring always visible (craft accessibility rule) ---- */
+a:focus-visible,
+button:focus-visible,
+.mat-mdc-focus-visible,
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  outline: none;
+}
+a:focus-visible,
+button:focus-visible {
+  box-shadow: var(--rid-focus-ring) !important;
+  border-radius: var(--rid-radius-ctl);
+}
+
+/* ---- 23.10 Scrollbar + selection per theme ---- */
+* { scrollbar-color: rgba(22, 22, 21, 0.25) transparent; }
+cnsl-root.dark-theme * { scrollbar-color: rgba(236, 235, 230, 0.25) transparent; }
+::selection { background: var(--color-accent-muted, #13694b1f); color: inherit; }
+
+/* ---- 23.11 Specificity overrides: beat part-6 !important light rules ---- */
+@media (min-width: 900px) {
+  cnsl-root.light-theme cnsl-nav.nav,
+  cnsl-root.light-theme .nav,
+  cnsl-root.light-theme .nav {
+    background: var(--rid-shell-surface) !important;
+    backdrop-filter: none !important;
+    border-bottom: none !important;
+  }
+  cnsl-root.light-theme .header-wrapper,
+  cnsl-root.light-theme header.header-wrapper {
+    background: var(--rid-shell-header) !important;
+    border-bottom: 1px solid var(--rid-hairline) !important;
+  }
+  cnsl-root.light-theme cnsl-nav.nav .nav-item,
+  cnsl-root.light-theme cnsl-nav.nav .nav-toggle { color: var(--rid-shell-muted); }
+  cnsl-root.light-theme cnsl-nav.nav .nav-item.active,
+  cnsl-root.light-theme cnsl-nav.nav .nav-toggle.active {
+    background: var(--rid-shell-active-bg) !important;
+    color: var(--rid-shell-active-fg) !important;
+  }
+}
+
+/* page title: craft text-page-title (20/28, 600, -0.022em) */
+.mat-typography h1, h1 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
 }
