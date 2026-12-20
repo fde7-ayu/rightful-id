@@ -2,7 +2,7 @@
   "de": {
     "common": {
       "back": "Zurück",
-      "title": "Anmelden mit Zitadel"
+      "title": "Anmelden mit Rightful ID"
     },
     "accounts": {
       "title": "Konten",
@@ -336,7 +336,7 @@
         "description": "Einige Daten fehlen. Bitte überprüfen Sie Ihre Eingaben."
       },
       "title": "Registrieren",
-      "description": "Erstellen Sie Ihr Zitadel-Konto.",
+      "description": "Erstellen Sie Ihr Rightful ID-Konto.",
       "noMethodAvailableWarning": "Keine Authentifizierungsmethode verfügbar. Bitte wenden Sie sich an den Administrator.",
       "selectMethod": "Wählen Sie die Methode, mit der Sie sich authentifizieren möchten",
       "agreeTo": "Um sich zu registrieren, müssen Sie den Nutzungsbedingungen zustimmen",
@@ -463,7 +463,7 @@
       },
       "request": {
         "title": "{appName} möchte eine Verbindung herstellen:",
-        "description": "Durch Klicken auf Zulassen erlauben Sie {appName} und Zitadel, Ihre Informationen gemäß ihren jeweiligen Nutzungsbedingungen und Datenschutzrichtlinien zu verwenden. Sie können diesen Zugriff jederzeit widerrufen.",
+        "description": "Durch Klicken auf Zulassen erlauben Sie {appName} und Rightful ID, Ihre Informationen gemäß ihren jeweiligen Nutzungsbedingungen und Datenschutzrichtlinien zu verwenden. Sie können diesen Zugriff jederzeit widerrufen.",
         "disclaimer": "{appName} hat Zugriff auf:",
         "submit": "Zulassen",
         "deny": "Ablehnen"
@@ -479,7 +479,7 @@
       "noUserCode": "Kein Benutzercode angegeben!",
       "noDeviceRequest": " Es wurde keine Geräteanforderung gefunden. Bitte überprüfen Sie die URL.",
       "unknownContext": "Der Kontext des Benutzers konnte nicht ermittelt werden. Stellen Sie sicher, dass Sie zuerst den Benutzernamen eingeben oder einen loginName als Suchparameter angeben.",
-      "sessionExpired": "Ihre aktuelle Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+      "sessionExpired": "Ihre Sitzung ist abgelaufen oder erfordert eine erneute Authentifizierung. Bitte melden Sie sich erneut an.",
       "failedLoading": "Daten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
       "tryagain": "Erneut versuchen",
       "couldNotContinueSession": "Sitzung konnte nicht fortgesetzt werden - fehlende Benutzerinformationen"
@@ -488,7 +488,7 @@
   "en": {
     "common": {
       "back": "Back",
-      "title": "Login with Zitadel"
+      "title": "Login with Rightful ID"
     },
     "accounts": {
       "title": "Accounts",
@@ -510,12 +510,12 @@
       }
     },
     "loginname": {
-      "title": "Welcome back!",
-      "description": "Enter your login details.",
+      "title": "Sign in to Rightful ID",
+      "description": "Use your work email to sign in. You sign in once with Rightful ID, then come straight back here.",
       "register": "Register new user",
       "submit": "Continue",
       "labels": {
-        "loginname": "Loginname",
+        "loginname": "Work email",
         "username": "Username",
         "usernameOrPhoneNumber": "Username or phone number",
         "usernameOrEmail": "Username or email"
@@ -822,7 +822,7 @@
         "description": "Provide email, first and last name to register."
       },
       "title": "Register",
-      "description": "Create your Zitadel account.",
+      "description": "Create your Rightful ID account.",
       "noMethodAvailableWarning": "No authentication method available. Please contact your administrator.",
       "selectMethod": "Select the method you would like to authenticate",
       "agreeTo": "To register you must agree to the terms and conditions",
@@ -950,7 +950,7 @@
       "request": {
         "title": "{appName} would like to connect",
         "description": "{appName} will have access to:",
-        "disclaimer": "By clicking Allow, you allow {appName} and Zitadel to use your information in accordance with their respective terms of service and privacy policies. You can revoke this access at any time.",
+        "disclaimer": "By clicking Allow, you allow {appName} and Rightful ID to use your information in accordance with their respective terms of service and privacy policies. You can revoke this access at any time.",
         "submit": "Allow",
         "deny": "Deny"
       },
@@ -965,7 +965,7 @@
       "noUserCode": "No user code provided!",
       "noDeviceRequest": "No device request found.",
       "unknownContext": "Could not get the context of the user. Make sure to enter the username first or provide a loginName as searchParam.",
-      "sessionExpired": "Your current session has expired. Please login again.",
+      "sessionExpired": "Your session has expired or requires re-authentication. Please sign in again.",
       "failedLoading": "Failed to load data. Please try again.",
       "tryagain": "Try Again",
       "couldNotContinueSession": "Could not continue with session - missing user information"
@@ -974,7 +974,7 @@
   "es": {
     "common": {
       "back": "Atrás",
-      "title": "Iniciar sesión con Zitadel"
+      "title": "Iniciar sesión con Rightful ID"
     },
     "accounts": {
       "title": "Cuentas",
@@ -1308,7 +1308,7 @@
         "description": "No se proporcionaron datos suficientes para el registro."
       },
       "title": "Registrarse",
-      "description": "Crea tu cuenta Zitadel.",
+      "description": "Crea tu cuenta Rightful ID.",
       "noMethodAvailableWarning": "No hay métodos de autenticación disponibles. Por favor, contacta a tu administrador.",
       "selectMethod": "Selecciona el método con el que deseas autenticarte",
       "agreeTo": "Para registrarte debes aceptar los términos y condiciones",
@@ -1436,7 +1436,7 @@
       "request": {
         "title": "{appName} desea conectarse:",
         "description": "{appName} tendrá acceso a:",
-        "disclaimer": "Al hacer clic en Permitir, autorizas a {appName} y a Zitadel a usar tu información de acuerdo con sus respectivos términos de servicio y políticas de privacidad. Puedes revocar este acceso en cualquier momento.",
+        "disclaimer": "Al hacer clic en Permitir, autorizas a {appName} y a Rightful ID a usar tu información de acuerdo con sus respectivos términos de servicio y políticas de privacidad. Puedes revocar este acceso en cualquier momento.",
         "submit": "Permitir",
         "deny": "Denegar"
       },
@@ -1451,7 +1451,7 @@
       "noUserCode": "¡No se proporcionó código de usuario!",
       "noDeviceRequest": "No se encontró ninguna solicitud de dispositivo.",
       "unknownContext": "No se pudo obtener el contexto del usuario. Asegúrate de ingresar primero el nombre de usuario o proporcionar un loginName como parámetro de búsqueda.",
-      "sessionExpired": "Tu sesión actual ha expirado. Por favor, inicia sesión de nuevo.",
+      "sessionExpired": "Tu sesión ha expirado o requiere una nueva autenticación. Por favor, inicia sesión de nuevo.",
       "failedLoading": "No se pudieron cargar los datos. Por favor, inténtalo de nuevo.",
       "tryagain": "Intentar de nuevo",
       "couldNotContinueSession": "No se pudo continuar con la sesión - falta información del usuario"
@@ -1460,7 +1460,7 @@
   "it": {
     "common": {
       "back": "Indietro",
-      "title": "Accedi con Zitadel"
+      "title": "Accedi con Rightful ID"
     },
     "accounts": {
       "title": "Account",
@@ -1794,7 +1794,7 @@
         "description": "Inserisci i tuoi dati per registrarti."
       },
       "title": "Registrati",
-      "description": "Crea il tuo account Zitadel.",
+      "description": "Crea il tuo account Rightful ID.",
       "noMethodAvailableWarning": "Nessun metodo di autenticazione disponibile. Contatta l'amministratore di sistema per assistenza.",
       "selectMethod": "Seleziona il metodo con cui desideri autenticarti",
       "agreeTo": "Per registrarti devi accettare i termini e le condizioni",
@@ -1922,7 +1922,7 @@
       "request": {
         "title": "{appName} desidera connettersi:",
         "description": "{appName} avrà accesso a:",
-        "disclaimer": "Cliccando su Consenti, autorizzi {appName} e Zitadel a utilizzare le tue informazioni in conformità con i rispettivi termini di servizio e politiche sulla privacy. Puoi revocare questo accesso in qualsiasi momento.",
+        "disclaimer": "Cliccando su Consenti, autorizzi {appName} e Rightful ID a utilizzare le tue informazioni in conformità con i rispettivi termini di servizio e politiche sulla privacy. Puoi revocare questo accesso in qualsiasi momento.",
         "submit": "Consenti",
         "deny": "Nega"
       },
@@ -1937,7 +1937,7 @@
       "noUserCode": "Nessun codice utente fornito!",
       "noDeviceRequest": "Nessuna richiesta di dispositivo trovata.",
       "unknownContext": "Impossibile ottenere il contesto dell'utente. Assicurati di inserire prima il nome utente o di fornire un loginName come parametro di ricerca.",
-      "sessionExpired": "La tua sessione attuale è scaduta. Effettua nuovamente l'accesso.",
+      "sessionExpired": "La tua sessione è scaduta o richiede una nuova autenticazione. Effettua nuovamente l'accesso.",
       "failedLoading": "Impossibile caricare i dati. Riprova.",
       "tryagain": "Riprova",
       "couldNotContinueSession": "Impossibile continuare con la sessione - informazioni utente mancanti"
@@ -1946,7 +1946,7 @@
   "nl": {
     "common": {
       "back": "Terug",
-      "title": "Inloggen met Zitadel"
+      "title": "Inloggen met Rightful ID"
     },
     "accounts": {
       "title": "Accounts",
@@ -2280,7 +2280,7 @@
         "description": "Geef e-mail, voornaam en achternaam op om te registreren."
       },
       "title": "Registreren",
-      "description": "Maak jouw Zitadel-account aan.",
+      "description": "Maak jouw Rightful ID-account aan.",
       "noMethodAvailableWarning": "Geen authenticatiemethode beschikbaar. Neem contact op met jouw beheerder.",
       "selectMethod": "Selecteer de methode waarmee u wilt verifiëren",
       "agreeTo": "Om te registreren moet u akkoord gaan met de voorwaarden",
@@ -2408,7 +2408,7 @@
       "request": {
         "title": "{appName} wil verbinding maken",
         "description": "{appName} krijgt toegang tot:",
-        "disclaimer": "Door op Toestaan te klikken geeft u {appName} en Zitadel toestemming om jouw informatie te gebruiken overeenkomstig hun respectieve servicevoorwaarden en privacybeleid. U kunt deze toegang op elk moment intrekken.",
+        "disclaimer": "Door op Toestaan te klikken geeft u {appName} en Rightful ID toestemming om jouw informatie te gebruiken overeenkomstig hun respectieve servicevoorwaarden en privacybeleid. U kunt deze toegang op elk moment intrekken.",
         "submit": "Toestaan",
         "deny": "Weigeren"
       },
@@ -2423,7 +2423,7 @@
       "noUserCode": "Geen gebruikerscode opgegeven!",
       "noDeviceRequest": "Geen apparaatverzoek gevonden.",
       "unknownContext": "Kon de context van de gebruiker niet ophalen. Zorg ervoor dat u eerst de gebruikersnaam invoert of een loginName als zoekparameter opgeeft.",
-      "sessionExpired": "Uw huidige sessie is verlopen. Log opnieuw in.",
+      "sessionExpired": "Uw sessie is verlopen of vereist opnieuw authenticatie. Log opnieuw in.",
       "failedLoading": "Gegevens laden mislukt. Probeer het opnieuw.",
       "tryagain": "Opnieuw proberen",
       "couldNotContinueSession": "Kon de sessie niet voortzetten - ontbrekende gebruikersinformatie"
@@ -2432,7 +2432,7 @@
   "pl": {
     "common": {
       "back": "Powrót",
-      "title": "Zaloguj się za pomocą Zitadel"
+      "title": "Zaloguj się za pomocą Rightful ID"
     },
     "accounts": {
       "title": "Konta",
@@ -2766,7 +2766,7 @@
         "description": "Podaj e-mail, imię i nazwisko, aby się zarejestrować."
       },
       "title": "Rejestracja",
-      "description": "Utwórz konto Zitadel.",
+      "description": "Utwórz konto Rightful ID.",
       "noMethodAvailableWarning": "Brak dostępnych metod uwierzytelniania. Skontaktuj się z administratorem.",
       "selectMethod": "Wybierz metodę uwierzytelniania, której chcesz użyć",
       "agreeTo": "Aby się zarejestrować, musisz zaakceptować warunki korzystania",
@@ -2894,7 +2894,7 @@
       "request": {
         "title": "{appName} chce się połączyć:",
         "description": "{appName} będzie miało dostęp do:",
-        "disclaimer": "Klikając Zezwól, pozwalasz tej aplikacji i Zitadel na korzystanie z Twoich informacji zgodnie z ich odpowiednimi warunkami użytkowania i politykami prywatności. Możesz cofnąć ten dostęp w dowolnym momencie.",
+        "disclaimer": "Klikając Zezwól, pozwalasz tej aplikacji i Rightful ID na korzystanie z Twoich informacji zgodnie z ich odpowiednimi warunkami użytkowania i politykami prywatności. Możesz cofnąć ten dostęp w dowolnym momencie.",
         "submit": "Zezwól",
         "deny": "Odmów"
       },
@@ -2909,7 +2909,7 @@
       "noUserCode": "Nie podano kodu użytkownika!",
       "noDeviceRequest": "Nie znaleziono żądania urządzenia.",
       "unknownContext": "Nie udało się pobrać kontekstu użytkownika. Upewnij się, że najpierw wprowadziłeś nazwę użytkownika lub podałeś login jako parametr wyszukiwania.",
-      "sessionExpired": "Twoja sesja wygasła. Zaloguj się ponownie.",
+      "sessionExpired": "Twoja sesja wygasła lub wymaga ponownego uwierzytelnienia. Zaloguj się ponownie.",
       "failedLoading": "Nie udało się załadować danych. Spróbuj ponownie.",
       "tryagain": "Spróbuj ponownie",
       "couldNotContinueSession": "Nie udało się kontynuować sesji - brak informacji o użytkowniku"
@@ -2918,7 +2918,7 @@
   "ru": {
     "common": {
       "back": "Назад",
-      "title": "Войти с Zitadel"
+      "title": "Войти с Rightful ID"
     },
     "accounts": {
       "title": "Аккаунты",
@@ -3252,7 +3252,7 @@
         "description": "Укажите email, имя и фамилию для регистрации."
       },
       "title": "Регистрация",
-      "description": "Создайте свой аккаунт Zitadel.",
+      "description": "Создайте свой аккаунт Rightful ID.",
       "noMethodAvailableWarning": "Нет доступных методов аутентификации. Обратитесь к администратору.",
       "selectMethod": "Выберите метод аутентификации",
       "agreeTo": "Для регистрации необходимо принять условия:",
@@ -3380,7 +3380,7 @@
       "request": {
         "title": "{appName} хочет подключиться:",
         "description": "{appName} получит доступ к:",
-        "disclaimer": "Нажимая «Разрешить», вы разрешаете этому приложению и Zitadel использовать вашу информацию в соответствии с их условиями использования и политиками конфиденциальности. Вы можете отозвать этот доступ в любое время.",
+        "disclaimer": "Нажимая «Разрешить», вы разрешаете этому приложению и Rightful ID использовать вашу информацию в соответствии с их условиями использования и политиками конфиденциальности. Вы можете отозвать этот доступ в любое время.",
         "submit": "Разрешить",
         "deny": "Запретить"
       },
@@ -3395,7 +3395,7 @@
       "noUserCode": "Не указан код пользователя!",
       "noDeviceRequest": "Не найдена ни одна заявка на устройство.",
       "unknownContext": "Не удалось получить контекст пользователя. Укажите имя пользователя или loginName в параметрах поиска.",
-      "sessionExpired": "Ваша сессия истекла. Войдите снова.",
+      "sessionExpired": "Ваша сессия истекла или требует повторной аутентификации. Войдите снова.",
       "failedLoading": "Ошибка загрузки данных. Попробуйте ещё раз.",
       "tryagain": "Попробовать снова",
       "couldNotContinueSession": "Не удалось продолжить сеанс - отсутствует информация о пользователе"
@@ -3404,7 +3404,7 @@
   "zh": {
     "common": {
       "back": "返回",
-      "title": "使用 Zitadel 登录"
+      "title": "使用 Rightful ID 登录"
     },
     "accounts": {
       "title": "账户",
@@ -3738,7 +3738,7 @@
         "description": "请提供所有必需的数据。"
       },
       "title": "注册",
-      "description": "创建您的 Zitadel 账户。",
+      "description": "创建您的 Rightful ID 账户。",
       "noMethodAvailableWarning": "没有可用的认证方法。请联系您的系统管理员。",
       "selectMethod": "选择您想使用的认证方法",
       "agreeTo": "注册即表示您同意条款和条件",
@@ -3866,7 +3866,7 @@
       "request": {
         "title": "{appName} 想要连接：",
         "description": "{appName} 将访问：",
-        "disclaimer": "点击“允许”即表示您允许此应用程序和 Zitadel 根据其各自的服务条款和隐私政策使用您的信息。您可以随时撤销此访问权限。",
+        "disclaimer": "点击“允许”即表示您允许此应用程序和 Rightful ID 根据其各自的服务条款和隐私政策使用您的信息。您可以随时撤销此访问权限。",
         "submit": "允许",
         "deny": "拒绝"
       },
@@ -3881,7 +3881,7 @@
       "noUserCode": "未提供用户代码！",
       "noDeviceRequest": "没有找到设备请求。",
       "unknownContext": "无法获取用户的上下文。请先输入用户名或提供 loginName 作为搜索参数。",
-      "sessionExpired": "当前会话已过期，请重新登录。",
+      "sessionExpired": "会话已过期或需要重新验证身份，请重新登录。",
       "failedLoading": "加载数据失败，请再试一次。",
       "tryagain": "重试",
       "couldNotContinueSession": "无法继续会话 - 缺少用户信息"
@@ -3890,7 +3890,7 @@
   "tr": {
     "common": {
       "back": "Geri",
-      "title": "Zitadel ile Giriş"
+      "title": "Rightful ID ile Giriş"
     },
     "accounts": {
       "title": "Hesaplar",
@@ -4224,7 +4224,7 @@
         "description": "Kayıt olmak için e-posta, ad ve soyadı sağlayın."
       },
       "title": "Kayıt",
-      "description": "Zitadel hesabınızı oluşturun.",
+      "description": "Rightful ID hesabınızı oluşturun.",
       "noMethodAvailableWarning": "Kullanılabilir kimlik doğrulama yöntemi yok. Lütfen yöneticinizle iletişime geçin.",
       "selectMethod": "Kimlik doğrulaması yapmak istediğiniz yöntemi seçin",
       "agreeTo": "Kayıt olmak için şartları ve koşulları kabul etmelisiniz",
@@ -4352,7 +4352,7 @@
       "request": {
         "title": "{appName} bağlanmak istiyor",
         "description": "{appName} şunlara erişim sahibi olacak:",
-        "disclaimer": "İzin Ver'e tıklayarak, {appName} ve Zitadel'in bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş olursunuz. Bu erişimi istediğiniz zaman iptal edebilirsiniz.",
+        "disclaimer": "İzin Ver'e tıklayarak, {appName} ve Rightful ID'in bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş olursunuz. Bu erişimi istediğiniz zaman iptal edebilirsiniz.",
         "submit": "İzin Ver",
         "deny": "Reddet"
       },
@@ -4367,7 +4367,7 @@
       "noUserCode": "Kullanıcı kodu sağlanmadı!",
       "noDeviceRequest": "Cihaz isteği bulunamadı.",
       "unknownContext": "Kullanıcının bağlamı alınamadı. Önce kullanıcı adını girdiğinizden emin olun veya searchParam olarak bir loginName sağlayın.",
-      "sessionExpired": "Mevcut oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.",
+      "sessionExpired": "Oturumunuzun süresi doldu veya yeniden kimlik doğrulaması gerekiyor. Lütfen tekrar giriş yapın.",
       "failedLoading": "Veri yüklenemedi. Lütfen tekrar deneyin.",
       "tryagain": "Tekrar Dene",
       "couldNotContinueSession": "Oturuma devam edilemedi - kullanıcı bilgileri eksik"
@@ -4376,7 +4376,7 @@
   "uk": {
     "common": {
       "back": "Назад",
-      "title": "Вхід через Zitadel"
+      "title": "Вхід через Rightful ID"
     },
     "accounts": {
       "title": "Облікові записи",
@@ -4710,7 +4710,7 @@
         "description": "Вкажіть електронну пошту, ім'я та прізвище для реєстрації."
       },
       "title": "Реєстрація",
-      "description": "Створіть свій обліковий запис Zitadel.",
+      "description": "Створіть свій обліковий запис Rightful ID.",
       "noMethodAvailableWarning": "Немає доступного методу автентифікації. Будь ласка, зверніться до адміністратора.",
       "selectMethod": "Виберіть метод автентифікації",
       "agreeTo": "Для реєстрації ви повинні погодитися з умовами та положеннями",
@@ -4838,7 +4838,7 @@
       "request": {
         "title": "{appName} хоче підключитися",
         "description": "{appName} матиме доступ до:",
-        "disclaimer": "Натискаючи Дозволити, ви дозволяєте {appName} та Zitadel використовувати вашу інформацію відповідно до їхніх умов надання послуг та політик конфіденційності. Ви можете скасувати цей доступ у будь-який час.",
+        "disclaimer": "Натискаючи Дозволити, ви дозволяєте {appName} та Rightful ID використовувати вашу інформацію відповідно до їхніх умов надання послуг та політик конфіденційності. Ви можете скасувати цей доступ у будь-який час.",
         "submit": "Дозволити",
         "deny": "Відхилити"
       },
@@ -4853,7 +4853,7 @@
       "noUserCode": "Код користувача не надано!",
       "noDeviceRequest": "Запит пристрою не знайдено.",
       "unknownContext": "Не вдалося отримати контекст користувача. Переконайтеся, що спочатку ввели ім'я користувача або вкажіть loginName як параметр пошуку.",
-      "sessionExpired": "Ваш поточний сеанс закінчився. Будь ласка, увійдіть знову.",
+      "sessionExpired": "Ваш сеанс закінчився або потребує повторної автентифікації. Будь ласка, увійдіть знову.",
       "failedLoading": "Не вдалося завантажити дані. Будь ласка, спробуйте ще раз.",
       "tryagain": "Спробувати ще раз",
       "couldNotContinueSession": "Не вдалося продовжити сеанс - відсутня інформація про користувача"
@@ -4862,7 +4862,7 @@
   "ar": {
     "common": {
       "back": "رجوع",
-      "title": "تسجيل الدخول باستخدام Zitadel"
+      "title": "تسجيل الدخول باستخدام Rightful ID"
     },
     "accounts": {
       "title": "الحسابات",
@@ -5196,7 +5196,7 @@
         "description": "قدم البريد الإلكتروني والاسم الأول والأخير للتسجيل."
       },
       "title": "تسجيل",
-      "description": "أنشئ حساب ZITADEL الخاص بك.",
+      "description": "أنشئ حساب Rightful ID الخاص بك.",
       "noMethodAvailableWarning": "لا توجد طريقة مصادقة متاحة. يرجى الاتصال بالمسؤول.",
       "selectMethod": "حدد الطريقة التي ترغب في المصادقة بها",
       "agreeTo": "للتسجيل يجب عليك الموافقة على الشروط والأحكام",
@@ -5324,7 +5324,7 @@
       "request": {
         "title": "{appName} يود الاتصال",
         "description": "{appName} سيكون لديه حق الوصول إلى:",
-        "disclaimer": "بالنقر فوق سماح، فإنك تسمح لـ {appName} و Zitadel استخدام معلوماتك وفقاً لشروط الخدمة وسياسات الخصوصية الخاصة بكل منهما. يمكنك إلغاء هذا الوصول في أي وقت.",
+        "disclaimer": "بالنقر فوق سماح، فإنك تسمح لـ {appName} و Rightful ID استخدام معلوماتك وفقاً لشروط الخدمة وسياسات الخصوصية الخاصة بكل منهما. يمكنك إلغاء هذا الوصول في أي وقت.",
         "submit": "سماح",
         "deny": "رفض"
       },
@@ -5339,7 +5339,7 @@
       "noUserCode": "لم يتم تقديم رمز مستخدم!",
       "noDeviceRequest": "لم يتم العثور على طلب جهاز.",
       "unknownContext": "تعذر الحصول على سياق المستخدم. تأكد من إدخال اسم المستخدم أولاً أو تقديم loginName كمعلمة بحث.",
-      "sessionExpired": "انتهت صلاحية جلستك الحالية. يرجى تسجيل الدخول مرة أخرى.",
+      "sessionExpired": "انتهت صلاحية جلستك أو تتطلب إعادة المصادقة. يرجى تسجيل الدخول مرة أخرى.",
       "failedLoading": "فشل تحميل البيانات. يرجى المحاولة مرة أخرى.",
       "tryagain": "حاول مرة أخرى",
       "couldNotContinueSession": "تعذر المتابعة مع الجلسة - معلومات المستخدم مفقودة"
@@ -5348,7 +5348,7 @@
   "hu": {
     "common": {
       "back": "Vissza",
-      "title": "Bejelentkezés a Zitadel-lel"
+      "title": "Bejelentkezés a Rightful ID-lel"
     },
     "accounts": {
       "title": "Fiókok",
@@ -5682,7 +5682,7 @@
         "description": "A regisztrációhoz add meg az e-mail címedet, keresztneved és vezetékneved."
       },
       "title": "Regisztráció",
-      "description": "Hozd létre a Zitadel fiókodat.",
+      "description": "Hozd létre a Rightful ID fiókodat.",
       "noMethodAvailableWarning": "Nincs elérhető hitelesítési módszer. Fordulj a rendszergazdához.",
       "selectMethod": "Válaszd ki, milyen módszerrel szeretnél hitelesíteni",
       "agreeTo": "A regisztrációhoz el kell fogadnod a felhasználási feltételeket",
@@ -5810,7 +5810,7 @@
       "request": {
         "title": "A(z) {appName} kapcsolódni szeretne",
         "description": "A(z) {appName} hozzáférést kap a következőkhöz:",
-        "disclaimer": "Az Engedélyezés gombra kattintva engedélyezed, hogy a(z) {appName} és a Zitadel a saját felhasználási feltételeik és adatvédelmi irányelveik szerint használja az adataidat. Ezt a hozzáférést bármikor visszavonhatod.",
+        "disclaimer": "Az Engedélyezés gombra kattintva engedélyezed, hogy a(z) {appName} és a Rightful ID a saját felhasználási feltételeik és adatvédelmi irányelveik szerint használja az adataidat. Ezt a hozzáférést bármikor visszavonhatod.",
         "submit": "Engedélyezés",
         "deny": "Elutasítás"
       },
@@ -5825,7 +5825,7 @@
       "noUserCode": "Nincs megadva felhasználói kód!",
       "noDeviceRequest": "Nem található eszközkérés.",
       "unknownContext": "Nem sikerült meghatározni a felhasználó kontextusát. Győződj meg róla, hogy előbb megadtad a felhasználónevet, vagy add meg a bejelentkezési nevet keresési paraméterként.",
-      "sessionExpired": "A munkameneted lejárt. Kérjük, jelentkezz be újra.",
+      "sessionExpired": "A munkameneted lejárt, vagy újbóli hitelesítést igényel. Kérjük, jelentkezz be újra.",
       "failedLoading": "Nem sikerült betölteni az adatokat. Kérjük, próbáld újra.",
       "tryagain": "Próbáld újra",
       "couldNotContinueSession": "Nem sikerült folytatni a munkamenetet - hiányzó felhasználói információk"
@@ -5834,7 +5834,7 @@
   "fr": {
     "common": {
       "back": "Retour",
-      "title": "Connexion avec Zitadel"
+      "title": "Connexion avec Rightful ID"
     },
     "accounts": {
       "title": "Comptes",
@@ -6168,7 +6168,7 @@
         "description": "Fournissez un e-mail, un prénom et un nom pour vous inscrire."
       },
       "title": "S'inscrire",
-      "description": "Créez votre compte Zitadel.",
+      "description": "Créez votre compte Rightful ID.",
       "noMethodAvailableWarning": "Aucune méthode d'authentification disponible. Veuillez contacter votre administrateur.",
       "selectMethod": "Sélectionnez la méthode que vous souhaitez utiliser pour vous authentifier",
       "agreeTo": "Pour vous inscrire, vous devez accepter les conditions d'utilisation",
@@ -6296,7 +6296,7 @@
       "request": {
         "title": "{appName} souhaite se connecter",
         "description": "{appName} aura accès à :",
-        "disclaimer": "En cliquant sur Autoriser, vous permettez à {appName} et à Zitadel d'utiliser vos informations conformément à leurs conditions d'utilisation et politiques de confidentialité respectives. Vous pouvez révoquer cet accès à tout moment.",
+        "disclaimer": "En cliquant sur Autoriser, vous permettez à {appName} et à Rightful ID d'utiliser vos informations conformément à leurs conditions d'utilisation et politiques de confidentialité respectives. Vous pouvez révoquer cet accès à tout moment.",
         "submit": "Autoriser",
         "deny": "Refuser"
       },
@@ -6311,7 +6311,7 @@
       "noUserCode": "Aucun code utilisateur fourni !",
       "noDeviceRequest": "Aucune demande d'appareil trouvée.",
       "unknownContext": "Impossible d'obtenir le contexte de l'utilisateur. Assurez-vous d'abord de saisir le nom d'utilisateur ou de fournir un loginName comme paramètre de recherche.",
-      "sessionExpired": "Votre session actuelle a expiré. Veuillez vous reconnecter.",
+      "sessionExpired": "Votre session a expiré ou nécessite une nouvelle authentification. Veuillez vous reconnecter.",
       "failedLoading": "Échec du chargement des données. Veuillez réessayer.",
       "tryagain": "Réessayer",
       "couldNotContinueSession": "Impossible de continuer la session - informations utilisateur manquantes"
@@ -6320,7 +6320,7 @@
   "ja": {
     "common": {
       "back": "戻る",
-      "title": "Zitadelでログイン"
+      "title": "Rightful IDでログイン"
     },
     "accounts": {
       "title": "アカウント",
@@ -6654,7 +6654,7 @@
         "description": "登録するにはメールアドレス、姓、名を入力してください。"
       },
       "title": "登録",
-      "description": "Zitadelアカウントを作成します。",
+      "description": "Rightful IDアカウントを作成します。",
       "noMethodAvailableWarning": "使用可能な認証方法がありません。管理者にお問い合わせください。",
       "selectMethod": "認証に使用する方法を選択してください",
       "agreeTo": "登録するには利用規約に同意する必要があります",
@@ -6782,7 +6782,7 @@
       "request": {
         "title": "{appName}が接続を要求しています",
         "description": "{appName}は以下にアクセスします：",
-        "disclaimer": "「許可」をクリックすることで、{appName}とZitadelがそれぞれの利用規約およびプライバシーポリシーに従ってあなたの情報を使用することを許可します。このアクセスはいつでも取り消すことができます。",
+        "disclaimer": "「許可」をクリックすることで、{appName}とRightful IDがそれぞれの利用規約およびプライバシーポリシーに従ってあなたの情報を使用することを許可します。このアクセスはいつでも取り消すことができます。",
         "submit": "許可",
         "deny": "拒否"
       },
@@ -6797,7 +6797,7 @@
       "noUserCode": "ユーザーコードが指定されていません！",
       "noDeviceRequest": "デバイスリクエストが見つかりません。",
       "unknownContext": "ユーザーのコンテキストを取得できませんでした。最初にユーザー名を入力するか、検索パラメータとしてloginNameを指定してください。",
-      "sessionExpired": "現在のセッションが期限切れです。再度ログインしてください。",
+      "sessionExpired": "セッションが期限切れか、再認証が必要です。再度ログインしてください。",
       "failedLoading": "データの読み込みに失敗しました。再試行してください。",
       "tryagain": "再試行",
       "couldNotContinueSession": "セッションを継続できませんでした - ユーザー情報が不足しています"
@@ -6806,7 +6806,7 @@
   "pt": {
     "common": {
       "back": "Voltar",
-      "title": "Entrar com Zitadel"
+      "title": "Entrar com Rightful ID"
     },
     "accounts": {
       "title": "Contas",
@@ -7140,7 +7140,7 @@
         "description": "Forneça e-mail, nome e sobrenome para se cadastrar."
       },
       "title": "Cadastrar",
-      "description": "Crie sua conta Zitadel.",
+      "description": "Crie sua conta Rightful ID.",
       "noMethodAvailableWarning": "Nenhum método de autenticação disponível. Por favor, entre em contato com o administrador.",
       "selectMethod": "Selecione o método de autenticação desejado",
       "agreeTo": "Para se cadastrar, você deve concordar com os termos e condições",
@@ -7268,7 +7268,7 @@
       "request": {
         "title": "{appName} deseja se conectar",
         "description": "{appName} terá acesso a:",
-        "disclaimer": "Ao clicar em Permitir, você autoriza {appName} e Zitadel a usar suas informações de acordo com seus respectivos termos de serviço e políticas de privacidade. Você pode revogar este acesso a qualquer momento.",
+        "disclaimer": "Ao clicar em Permitir, você autoriza {appName} e Rightful ID a usar suas informações de acordo com seus respectivos termos de serviço e políticas de privacidade. Você pode revogar este acesso a qualquer momento.",
         "submit": "Permitir",
         "deny": "Negar"
       },
@@ -7283,7 +7283,7 @@
       "noUserCode": "Nenhum código de usuário fornecido!",
       "noDeviceRequest": "Nenhuma solicitação de dispositivo encontrada.",
       "unknownContext": "Não foi possível obter o contexto do usuário. Certifique-se de inserir o nome de usuário primeiro ou forneça um loginName como parâmetro de busca.",
-      "sessionExpired": "Sua sessão atual expirou. Por favor, faça login novamente.",
+      "sessionExpired": "Sua sessão expirou ou requer uma nova autenticação. Por favor, faça login novamente.",
       "failedLoading": "Falha ao carregar dados. Por favor, tente novamente.",
       "tryagain": "Tentar Novamente",
       "couldNotContinueSession": "Não foi possível continuar a sessão — informações do usuário ausentes"
