@@ -831,7 +831,7 @@ func shutdownServer(ctx context.Context, server *http.Server) error {
 }
 
 func showBasicInformation(startConfig *Config) {
-	fmt.Println(color.MagentaString(figure.NewFigure("ZITADEL", "", true).String()))
+	fmt.Println(color.MagentaString(figure.NewFigure("RIGHTFUL ID", "", true).String()))
 	http := "http"
 	if startConfig.TLS.Enabled || startConfig.ExternalSecure {
 		http = "https"

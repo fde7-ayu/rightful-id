@@ -13,11 +13,11 @@ export const SignInWithZitadel = forwardRef<HTMLButtonElement, SignInWithIdentit
 
     return (
       <BaseButton {...restProps} ref={ref}>
-        <div className="flex h-12 w-12 items-center justify-center">
+        <div className="flex h-5 w-5 shrink-0 items-center justify-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width={24}
-            height={24}
+            width={20}
+            height={20}
             viewBox="0 0 467 467"
             fillRule="evenodd"
             clipRule="evenodd"
@@ -179,7 +179,7 @@ export const SignInWithZitadel = forwardRef<HTMLButtonElement, SignInWithIdentit
         {children ? (
           children
         ) : (
-          <span className="ml-4">{name ? name : <Translated i18nKey="signInWithZitadel" namespace="idp" />}</span>
+          <span>{name ? name : <Translated i18nKey="signInWithZitadel" namespace="idp" />}</span>
         )}
       </BaseButton>
     );

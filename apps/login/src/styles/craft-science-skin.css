@@ -1,0 +1,279 @@
+/*
+ * Rightful ID — Craft Science skin (fork file, see CHANGES.md).
+ * Maps the Craft Science design system onto the Zitadel login theme
+ * variables, and applies the monochrome sign-in direction:
+ * ink panel on the left, white form column on the right.
+ * Tokens come from craft-science/tokens.css (commit f7ffde7), copied to
+ * src/styles/craft-science/tokens.css.
+ */
+
+/* ---- Craft Science palette onto the Zitadel theme variables ---- */
+:root,
+:root:not(.dark) {
+  /* background: light theme = warm paper #f4f3ef, surfaces white */
+  --theme-light-background-50: #ffffff;
+  --theme-light-background-100: #ffffff;
+  --theme-light-background-200: #ffffff;
+  --theme-light-background-300: #ffffff;
+  --theme-light-background-400: #ffffff;
+  --theme-light-background-500: #f4f3ef;
+  --theme-light-background-600: #f4f3ef;
+  --theme-light-background-700: #ecebe6;
+  --theme-light-background-800: #e6e5df;
+  --theme-light-background-900: #d3d2cb;
+
+  /* text: ink #161615, secondary #56554f */
+  --theme-light-text-50: #161615;
+  --theme-light-text-100: #161615;
+  --theme-light-text-200: #161615;
+  --theme-light-text-300: #3a3936;
+  --theme-light-text-400: #56554f;
+  --theme-light-text-500: #56554f;
+  --theme-light-text-600: #56554f;
+  --theme-light-text-700: #7c7b75;
+  --theme-light-text-800: #a3a29b;
+  --theme-light-text-900: #a3a29b;
+
+  /* primary: Craft Science green accent #13694b */
+  --theme-light-primary-50: #d6e9e0;
+  --theme-light-primary-100: #d6e9e0;
+  --theme-light-primary-200: #a9cfbe;
+  --theme-light-primary-300: #7ccaa5;
+  --theme-light-primary-400: #13694b;
+  --theme-light-primary-500: #13694b;
+  --theme-light-primary-600: #105840;
+  --theme-light-primary-700: #0d4a35;
+  --theme-light-primary-800: #0d4a35;
+  --theme-light-primary-900: #0d4a35;
+
+  /* warn keeps Zitadel semantics */
+  --theme-light-warn-50: #f8dad6;
+  --theme-light-warn-500: #c8372d;
+
+  /* link: info blue #2a62b8 */
+  --theme-light-link-50: #dce7f7;
+  --theme-light-link-500: #2a62b8;
+  --theme-light-link-600: #1c4585;
+
+  /* contrast pairs */
+  --theme-light-background-contrast-50: #161615;
+  --theme-light-background-contrast-500: #f4f3ef;
+  --theme-light-text-contrast-50: #ffffff;
+  --theme-light-text-contrast-500: #161615;
+  --theme-light-primary-contrast-50: #ffffff;
+  --theme-light-primary-contrast-500: #ffffff;
+  --theme-light-primary-contrast-400: #ffffff;
+  --theme-light-primary-contrast-600: #ffffff;
+  --theme-light-primary-contrast-700: #ffffff;
+  --theme-light-link-contrast-50: #ffffff;
+  --theme-light-link-contrast-500: #ffffff;
+  --theme-light-link-contrast-600: #ffffff;
+  --theme-light-warn-contrast-50: #ffffff;
+  --theme-light-warn-contrast-500: #ffffff;
+}
+
+/*
+ * Dark values are declared on :root (not only :root.dark) so the dark-first
+ * auth shell (src/components/auth/auth-shell.tsx) renders correctly before
+ * the theme class is applied and on every page. The org label policy still
+ * wins: setTheme() writes these variables as inline styles on <html>, which
+ * override any stylesheet rule.
+ */
+:root,
+:root.dark {
+  /* background: near-black #0c0c0b, surfaces #141413/#1a1a18 */
+  --theme-dark-background-50: #1a1a18;
+  --theme-dark-background-100: #1a1a18;
+  --theme-dark-background-200: #1a1a18;
+  --theme-dark-background-300: #1a1a18;
+  --theme-dark-background-400: #1a1a18;
+  --theme-dark-background-500: #0c0c0b;
+  --theme-dark-background-600: #0c0c0b;
+  --theme-dark-background-700: #0c0c0b;
+  --theme-dark-background-800: #0c0c0b;
+  --theme-dark-background-900: #0c0c0b;
+
+  /* text: #ecebe6, secondary #b5b3ad */
+  --theme-dark-text-50: #ecebe6;
+  --theme-dark-text-100: #ecebe6;
+  --theme-dark-text-200: #ecebe6;
+  --theme-dark-text-300: #d3d2cb;
+  --theme-dark-text-400: #b5b3ad;
+  --theme-dark-text-500: #b5b3ad;
+  --theme-dark-text-600: #b5b3ad;
+  --theme-dark-text-700: #7c7b75;
+  --theme-dark-text-800: #62615c;
+  --theme-dark-text-900: #62615c;
+
+  /* primary: dark accent #4cc38a */
+  --theme-dark-primary-50: #4cc38a29;
+  --theme-dark-primary-100: #4cc38a29;
+  --theme-dark-primary-200: #4cc38a66;
+  --theme-dark-primary-300: #7ccaa5;
+  --theme-dark-primary-400: #4cc38a;
+  --theme-dark-primary-500: #4cc38a;
+  --theme-dark-primary-600: #7ccaa5;
+  --theme-dark-primary-700: #a9cfbe;
+  --theme-dark-primary-800: #a9cfbe;
+  --theme-dark-primary-900: #a9cfbe;
+
+  --theme-dark-warn-50: #f47a6b29;
+  --theme-dark-warn-500: #f47a6b;
+
+  --theme-dark-link-50: #8ab4f829;
+  --theme-dark-link-500: #8ab4f8;
+  --theme-dark-link-600: #b5d0fb;
+
+  --theme-dark-background-contrast-50: #ecebe6;
+  --theme-dark-background-contrast-500: #0c0c0b;
+  --theme-dark-text-contrast-50: #0c0c0b;
+  --theme-dark-text-contrast-500: #ecebe6;
+  --theme-dark-primary-contrast-50: #0c0c0b;
+  --theme-dark-primary-contrast-400: #0c0c0b;
+  --theme-dark-primary-contrast-500: #0c0c0b;
+  --theme-dark-primary-contrast-600: #0c0c0b;
+  --theme-dark-primary-contrast-700: #0c0c0b;
+  --theme-dark-link-contrast-50: #0c0c0b;
+  --theme-dark-link-contrast-500: #0c0c0b;
+  --theme-dark-link-contrast-600: #0c0c0b;
+  --theme-dark-warn-contrast-50: #0c0c0b;
+  --theme-dark-warn-contrast-500: #0c0c0b;
+}
+
+/* secondary shades used by hover states */
+:root, :root:not(.dark) {
+  --theme-light-background-secondary-400: #ecebe6;
+  --theme-light-background-secondary-500: #ecebe6;
+  --theme-light-primary-secondary-500: #13694b1f;
+  --theme-light-text-secondary-400: #56554f;
+  --theme-light-text-secondary-500: #56554f;
+}
+:root,
+:root.dark {
+  --theme-dark-background-secondary-400: #212120;
+  --theme-dark-background-secondary-500: #212120;
+  --theme-dark-primary-secondary-500: #4cc38a29;
+  --theme-dark-text-secondary-400: #b5b3ad;
+  --theme-dark-text-secondary-500: #b5b3ad;
+}
+
+/* ---- Typography: Geist, Craft Science scale ---- */
+html {
+  font-family: var(--font-body, Geist), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+h1, .ztdl-h1 {
+  font-weight: 600 !important;
+  letter-spacing: -0.022em;
+  color: var(--color-text-primary, #161615);
+}
+:root.dark h1, :root.dark .ztdl-h1 { color: #ecebe6; }
+
+.ztdl-p {
+  color: var(--color-text-secondary, #56554f) !important;
+}
+:root.dark .ztdl-p { color: #b5b3ad !important; }
+
+/* ---- The page shell ----
+ * The old fixed ink panel (body::before) is superseded by the AuthShell
+ * component's own brand panel (src/components/auth/auth-shell.tsx). */
+
+/* ---- Rightful ID sign-in shell (src/components/auth/auth-shell.tsx) ---- */
+/* Neutral shell-only colors: the near-black brand panel, its circuit trace
+   lines/nodes and the shell border. These are NOT brand palette colors, so
+   they do not bypass the label policy — brand colors keep flowing through the
+   --theme-* variables. */
+:root {
+  --auth-panel-black: #0a0a0a;
+  --auth-panel-border: #ecebe614;
+  --auth-circuit-line: rgba(236, 235, 230, 0.13);
+  --auth-circuit-node: rgba(236, 235, 230, 0.5);
+}
+
+/* The shell forces dark mode inside its own subtree: `dark` on an ancestor
+   makes every dark: variant and --theme-dark-* usage inside the shell resolve
+   to the dark values, whatever the visitor's system theme is. */
+.auth-shell {
+  color-scheme: dark;
+  background-color: var(--theme-dark-background-500, #0c0c0b);
+}
+.auth-shell :is(h1) {
+  color: var(--theme-dark-text-100, #ecebe6);
+  text-align: left;
+  font-size: 1.875rem; /* 30px — the reference heading scale */
+  line-height: 2.25rem;
+  letter-spacing: -0.022em;
+}
+.auth-shell :is(p) {
+  text-align: left;
+}
+/* The skin's .ztdl-p rule keys off :root.dark, but the shell carries the
+   `dark` class on its own subtree — re-map the muted paragraph color here so
+   secondary text stays readable on the near-black shell. */
+.auth-shell .ztdl-p,
+.auth-shell p.ztdl-p {
+  color: var(--theme-dark-text-secondary-500, #b5b3ad) !important;
+}
+
+/* Primary button: Apple-ID-style light fill with dark text inside the shell.
+   The primary button uses --theme-dark-primary-500 (brand color from the label
+   policy), so target that exact class; a later label-policy primary still wins
+   because setTheme() rewrites the variable itself. */
+.auth-shell button.bg-primary-dark-500 {
+  width: 100%;
+  justify-content: center;
+  background-color: var(--theme-dark-background-contrast-50, #ecebe6) !important;
+  color: var(--auth-panel-black, #0a0a0a) !important;
+  border-color: transparent;
+  font-weight: 500;
+}
+.auth-shell button.bg-primary-dark-500:hover {
+  background-color: #d3d2cb !important;
+}
+.auth-shell button.bg-primary-dark-500:disabled {
+  background-color: var(--theme-dark-background-400, #1a1a18) !important;
+  color: var(--theme-dark-text-700, #7c7b75) !important;
+}
+
+/* Inputs inside the shell: transparent field, subtle border, no italic */
+.auth-shell input[type="text"],
+.auth-shell input[type="email"],
+.auth-shell input[type="password"],
+.auth-shell input[type="tel"],
+.auth-shell input[type="number"] {
+  background-color: transparent;
+  color: var(--theme-dark-text-100, #ecebe6);
+  border-color: var(--auth-panel-border, #ecebe614);
+}
+.auth-shell input::placeholder {
+  font-style: normal;
+  color: var(--theme-dark-text-700, #7c7b75);
+}
+.auth-shell input:hover {
+  border-color: #ecebe633;
+}
+.auth-shell input:focus {
+  border-color: var(--theme-dark-primary-500, #4cc38a);
+  outline: none;
+}
+
+/* IdP (secondary) buttons inside the shell */
+.auth-shell button.bg-background-light-400 {
+  background-color: transparent;
+  color: var(--theme-dark-text-100, #ecebe6);
+  border-color: var(--auth-panel-border, #ecebe614);
+}
+.auth-shell button.bg-background-light-400:hover {
+  background-color: #ffffff0d;
+  border-color: #ecebe633;
+}
+
+/* ---- Buttons: solid ink, 8px radius ---- */
+button, [type="submit"] {
+  border-radius: var(--radius-element, 8px);
+}
+
+/* ---- Inputs ---- */
+input, select {
+  border-radius: var(--radius-element, 8px);
+}

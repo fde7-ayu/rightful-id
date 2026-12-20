@@ -1,7 +1,7 @@
 {
   "common": {
     "back": "Voltar",
-    "title": "Entrar com Zitadel"
+    "title": "Entrar com Rightful ID"
   },
   "accounts": {
     "title": "Contas",
@@ -166,7 +166,7 @@
     "signInWithAzureAD": "Entrar com AzureAD",
     "signInWithGithub": "Entrar com GitHub",
     "signInWithGitlab": "Entrar com GitLab",
-    "signInWithZitadel": "Entrar com Zitadel",
+    "signInWithZitadel": "Entrar com Rightful ID",
     "loginError": {
       "title": "Falha no login",
       "description": "Ocorreu um erro ao tentar fazer login."
@@ -345,7 +345,7 @@
       "description": "Forneça e-mail, nome e sobrenome para se cadastrar."
     },
     "title": "Cadastrar",
-    "description": "Crie sua conta Zitadel.",
+    "description": "Crie sua conta Rightful ID.",
     "noMethodAvailableWarning": "Nenhum método de autenticação disponível. Por favor, entre em contato com o administrador.",
     "selectMethod": "Selecione o método de autenticação desejado",
     "agreeTo": "Para se cadastrar, você deve concordar com os termos e condições",
@@ -472,7 +472,7 @@
     "request": {
       "title": "{appName} deseja se conectar",
       "description": "{appName} terá acesso a:",
-      "disclaimer": "Ao clicar em Permitir, você autoriza {appName} e Zitadel a usar suas informações de acordo com seus respectivos termos de serviço e políticas de privacidade. Você pode revogar este acesso a qualquer momento.",
+      "disclaimer": "Ao clicar em Permitir, você autoriza {appName} e Rightful ID a usar suas informações de acordo com seus respectivos termos de serviço e políticas de privacidade. Você pode revogar este acesso a qualquer momento.",
       "submit": "Permitir",
       "deny": "Negar"
     },

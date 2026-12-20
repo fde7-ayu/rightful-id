@@ -62,7 +62,7 @@ Errors:
     CouldNotDialTLS: "не вдалося зв'язатися з SMTP сервером через TLS, перевірте порт, проблеми з брандмауером..."
     CouldNotCreateClient: "не вдалося створити smtp клієнт"
     CouldNotStartTLS: "не вдалося запустити tls"
-    CouldNotAuth: "не вдалося додати smtp аутентифікацію, перевірте чи правильні ваші користувач та пароль, якщо вони правильні, можливо ваш провайдер вимагає метод аутентифікації, не підтримуваний Zitadel"
+    CouldNotAuth: "не вдалося додати smtp аутентифікацію, перевірте чи правильні ваші користувач та пароль, якщо вони правильні, можливо ваш провайдер вимагає метод аутентифікації, не підтримуваний Rightful ID"
     CouldNotSetSender: "не вдалося встановити відправника"
     CouldNotSetRecipient: "не вдалося встановити отримувача"
   SMTPConfig:
@@ -204,7 +204,7 @@ Errors:
     NotActive: "Організація неактивна"
     NotChanged: "Організація не змінена"
     DefaultOrgNotDeletable: "Організація за замовчуванням не може бути видалена"
-    ZitadelOrgNotDeletable: "Організація з проектом Zitadel не може бути видалена"
+    ZitadelOrgNotDeletable: "Організація з проектом Rightful ID не може бути видалена"
     InvalidDomain: "Недійсний домен"
     DomainMissing: "Відсутній домен"
     DomainNotOnOrg: "Домен не існує в організації"
@@ -1110,20 +1110,20 @@ EventTypes:
         changed: "Політика блокування паролів змінена"
   iam:
     setup:
-      started: "Налаштування Zitadel розпочато"
-      done: "Налаштування Zitadel завершено"
+      started: "Налаштування Rightful ID розпочато"
+      done: "Налаштування Rightful ID завершено"
     global:
       org:
         set: "Глобальна організація встановлена"
     project:
       iam:
-        set: "Проект Zitadel встановлено"
+        set: "Проект Rightful ID встановлено"
     member:
-      added: "Член Zitadel доданий"
-      changed: "Член Zitadel змінений"
-      removed: "Член Zitadel видалений"
+      added: "Член Rightful ID доданий"
+      changed: "Член Rightful ID змінений"
+      removed: "Член Rightful ID видалений"
       cascade:
-        removed: "Член Zitadel каскадно видалений"
+        removed: "Член Rightful ID каскадно видалений"
     idp:
       config:
         added: "Конфігурація IDP додана"
@@ -1236,9 +1236,9 @@ EventTypes:
       removed: "Домен видалений"
     iam:
       console:
-        set: "Програма консолі керування Zitadel налаштована"
+        set: "Програма консолі керування Rightful ID налаштована"
       project:
-        set: "Проект Zitadel встановлено"
+        set: "Проект Rightful ID встановлено"
     mail:
       template:
         added: "Шаблон електронної пошти доданий"

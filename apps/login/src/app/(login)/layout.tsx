@@ -42,40 +42,33 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     console.error("Failed to load supported languages", e);
   }
 
+  // Rightful ID fork: full-bleed dark shell. The pages themselves render the
+  // split-screen AuthShell (src/components/auth/auth-shell.tsx); this layout
+  // only provides the dark page background, the providers and a floating
+  // language/theme switcher in the top-right corner.
   return (
     <html className={`${lato.className}`} suppressHydrationWarning>
       <head />
-      <body>
+      <body className="bg-background-light-600 dark:bg-background-dark-600">
         <ThemeProvider>
           <Tooltip.Provider>
             <Suspense
               fallback={
-                <BackgroundWrapper
-                  className={`bg-background-light-600 dark:bg-background-dark-600 relative flex min-h-screen flex-col justify-center`}
-                >
-                  <div className="relative mx-auto w-full max-w-[440px] py-8">
+                <div className="dark relative flex min-h-dvh w-full items-center justify-center">
+                  <div className="w-full max-w-[380px] px-6">
                     <Skeleton>
                       <div className="h-40"></div>
                     </Skeleton>
-                    <div className="flex flex-row items-center justify-end space-x-4 py-4">
-                      <ThemeSwitch />
-                    </div>
                   </div>
-                </BackgroundWrapper>
+                </div>
               }
             >
               <LanguageProvider>
-                <BackgroundWrapper
-                  className={`bg-background-light-600 dark:bg-background-dark-600 relative flex min-h-screen flex-col justify-center`}
-                >
-                  <div className="relative mx-auto w-full max-w-[1100px] py-8">
-                    <div>{children}</div>
-                    <div className="mx-auto flex max-w-[440px] flex-row items-center justify-end space-x-4 px-4 py-4 md:max-w-full md:px-8">
-                      <LanguageSwitcher languages={languages} />
-                      <ThemeSwitch />
-                    </div>
-                  </div>
-                </BackgroundWrapper>
+                <BackgroundWrapper className="dark relative min-h-dvh w-full">{children}</BackgroundWrapper>
+                <div className="fixed right-4 bottom-4 z-50 flex flex-row items-center gap-4 md:right-6 md:bottom-6">
+                  <LanguageSwitcher languages={languages} />
+                  <ThemeSwitch />
+                </div>
               </LanguageProvider>
             </Suspense>
           </Tooltip.Provider>

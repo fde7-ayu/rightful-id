@@ -52,8 +52,8 @@ export default async function Page(props: { searchParams: Promise<Record<string 
 
   return (
     <DynamicTheme branding={branding}>
-      <div className="flex flex-col space-y-4">
-        <h1>
+      <div className="flex flex-col gap-2">
+        <h1 className="text-3xl font-semibold tracking-tight">
           <Translated i18nKey="title" namespace="loginname" />
         </h1>
         <p className="ztdl-p">
@@ -77,7 +77,7 @@ export default async function Page(props: { searchParams: Promise<Record<string 
         )}
 
         {loginSettings?.allowExternalIdp && !!identityProviders?.length && (
-          <div className="w-full pt-6 pb-4">
+          <div className="w-full">
             <SignInWithIdp
               identityProviders={identityProviders}
               requestId={requestId}
@@ -88,6 +88,11 @@ export default async function Page(props: { searchParams: Promise<Record<string 
             ></SignInWithIdp>
           </div>
         )}
+
+        {/* Rightful ID fork: muted footer note (see design reference) */}
+        <p className="text-supporting text-text-light-secondary-500 dark:text-text-dark-secondary-500 pt-2">
+          <Translated i18nKey="footerNote" namespace="loginname" />
+        </p>
       </div>
     </DynamicTheme>
   );

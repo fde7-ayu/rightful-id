@@ -1,7 +1,7 @@
 {
   "common": {
     "back": "Geri",
-    "title": "Zitadel ile Giriş"
+    "title": "Rightful ID ile Giriş"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -166,7 +166,7 @@
     "signInWithAzureAD": "AzureAD ile Giriş",
     "signInWithGithub": "GitHub ile Giriş",
     "signInWithGitlab": "GitLab ile Giriş",
-    "signInWithZitadel": "Zitadel ile Giriş",
+    "signInWithZitadel": "Rightful ID ile Giriş",
     "loginError": {
       "title": "Giriş başarısız",
       "description": "Giriş yapılmaya çalışılırken bir hata oluştu."
@@ -345,7 +345,7 @@
       "description": "Kayıt olmak için e-posta, ad ve soyadı sağlayın."
     },
     "title": "Kayıt",
-    "description": "Zitadel hesabınızı oluşturun.",
+    "description": "Rightful ID hesabınızı oluşturun.",
     "noMethodAvailableWarning": "Kullanılabilir kimlik doğrulama yöntemi yok. Lütfen yöneticinizle iletişime geçin.",
     "selectMethod": "Kimlik doğrulaması yapmak istediğiniz yöntemi seçin",
     "agreeTo": "Kayıt olmak için şartları ve koşulları kabul etmelisiniz",
@@ -472,7 +472,7 @@
     "request": {
       "title": "{appName} bağlanmak istiyor",
       "description": "{appName} şunlara erişim sahibi olacak:",
-      "disclaimer": "İzin Ver'e tıklayarak, {appName} ve Zitadel'in bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş olursunuz. Bu erişimi istediğiniz zaman iptal edebilirsiniz.",
+      "disclaimer": "İzin Ver'e tıklayarak, {appName} ve Rightful ID'in bilgilerinizi kendi hizmet şartları ve gizlilik politikalarına uygun olarak kullanmasına izin vermiş olursunuz. Bu erişimi istediğiniz zaman iptal edebilirsiniz.",
       "submit": "İzin Ver",
       "deny": "Reddet"
     },

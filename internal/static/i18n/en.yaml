@@ -63,7 +63,7 @@ Errors:
     CouldNotDialTLS: "could not contact with the SMTP server using TLS, check the port, firewall issues..."
     CouldNotCreateClient: "could not create smtp client"
     CouldNotStartTLS: "could not start tls"
-    CouldNotAuth: "could not add smtp auth, check if both your user and password are correct, if they're correct maybe your provider requires an auth method not supported by Zitadel"
+    CouldNotAuth: "could not add smtp auth, check if both your user and password are correct, if they're correct maybe your provider requires an auth method not supported by Rightful ID"
     CouldNotSetSender: "could not set sender"
     CouldNotSetRecipient: "could not set recipient"
   SMTPConfig:
@@ -212,7 +212,7 @@ Errors:
     NotActive: "Organisation is not active"
     NotChanged: "Organisation not changed"
     DefaultOrgNotDeletable: "Default Organisation must not be deleted"
-    ZitadelOrgNotDeletable: "Organisation with Zitadel project must not be deleted"
+    ZitadelOrgNotDeletable: "Organisation with Rightful ID project must not be deleted"
     InvalidDomain: "Invalid domain"
     DomainMissing: "Domain missing"
     DomainNotOnOrg: "Domain doesn't exist on organization"
@@ -1120,20 +1120,20 @@ EventTypes:
         changed: "Password lockout policy changed"
   iam:
     setup:
-      started: "Zitadel setup started"
-      done: "Zitadel setup done"
+      started: "Rightful ID setup started"
+      done: "Rightful ID setup done"
     global:
       org:
         set: "Global org set"
     project:
       iam:
-        set: "Zitadel project set"
+        set: "Rightful ID project set"
     member:
-      added: "Zitadel member added"
-      changed: "Zitadel member changed"
-      removed: "Zitadel member removed"
+      added: "Rightful ID member added"
+      changed: "Rightful ID member changed"
+      removed: "Rightful ID member removed"
       cascade:
-        removed: "Zitadel member cascade removed"
+        removed: "Rightful ID member cascade removed"
     idp:
       config:
         added: "IDP configuration added"
@@ -1246,9 +1246,9 @@ EventTypes:
       removed: "Domain removed"
     iam:
       console:
-        set: "Zitadel Management Console application set"
+        set: "Rightful ID Management Console application set"
       project:
-        set: "Zitadel project set"
+        set: "Rightful ID project set"
     mail:
       template:
         added: "E-Mail template added"

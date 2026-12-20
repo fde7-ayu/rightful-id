@@ -87,7 +87,7 @@ func (t IDPType) DisplayName() string {
 	case IDPTypeApple:
 		return "Apple"
 	case IDPTypeZitadel:
-		return "ZITADEL"
+		return "Rightful ID"
 	case IDPTypeUnspecified,
 		IDPTypeOIDC,
 		IDPTypeJWT,

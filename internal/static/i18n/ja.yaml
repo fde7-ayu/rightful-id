@@ -62,7 +62,7 @@ Errors:
     CouldNotDialTLS: "TLS を使用して SMTP サーバーに接続できませんでした。ポート、ファイアウォールの問題を確認してください..."
     CouldNotCreateClient: "SMTPクライアントを作成できませんでした"
     CouldNotStartTLS: "TLSを開始できませんでした"
-    CouldNotAuth: "smtp 認証を追加できませんでした。ユーザーとパスワードの両方が正しいかどうかを確認してください。正しい場合は、プロバイダーが Zitadel でサポートされていない認証方法を必要としている可能性があります。"
+    CouldNotAuth: "smtp 認証を追加できませんでした。ユーザーとパスワードの両方が正しいかどうかを確認してください。正しい場合は、プロバイダーが Rightful ID でサポートされていない認証方法を必要としている可能性があります。"
     CouldNotSetSender: "送信者を設定できませんでした"
     CouldNotSetRecipient: "受信者を設定できませんでした"
   SMTPConfig:
@@ -210,7 +210,7 @@ Errors:
     NotActive: "組織はアクティブではありません"
     NotChanged: "組織は変更されていません"
     DefaultOrgNotDeletable: "デフォルトの組織は削除できません"
-    ZitadelOrgNotDeletable: "Zitadelプロジェクトの組織は削除できません"
+    ZitadelOrgNotDeletable: "Rightful IDプロジェクトの組織は削除できません"
     InvalidDomain: "無効なドメインです"
     DomainMissing: "ドメインがありません"
     DomainNotOnOrg: "ドメインは組織に存在しません"
@@ -1116,20 +1116,20 @@ EventTypes:
         changed: "パスワードロックアウトポリシーの変更"
   iam:
     setup:
-      started: "Zitadelセットアップの開始"
-      done: "Zitadelセットアップの完了"
+      started: "Rightful IDセットアップの開始"
+      done: "Rightful IDセットアップの完了"
     global:
       org:
         set: "グローバル組織のセット"
     project:
       iam:
-        set: "Zitadelプロジェクトのセット"
+        set: "Rightful IDプロジェクトのセット"
     member:
-      added: "Zitadelメンバーの追加"
-      changed: "Zitadelメンバーの変更"
-      removed: "Zitadelメンバーの削除"
+      added: "Rightful IDメンバーの追加"
+      changed: "Rightful IDメンバーの変更"
+      removed: "Rightful IDメンバーの削除"
       cascade:
-        removed: "Zitadelメンバーカスケードの削除"
+        removed: "Rightful IDメンバーカスケードの削除"
     idp:
       config:
         added: "IDP構成の追加"
@@ -1242,9 +1242,9 @@ EventTypes:
       removed: "ドメインの削除"
     iam:
       console:
-        set: "Zitadel管理コンソールアプリケーションのセット"
+        set: "Rightful ID管理コンソールアプリケーションのセット"
       project:
-        set: "Zitadelプロジェクトのセット"
+        set: "Rightful IDプロジェクトのセット"
     mail:
       template:
         added: "メールテンプレートの追加"

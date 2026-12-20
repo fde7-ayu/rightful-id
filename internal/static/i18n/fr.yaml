@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "Impossible de contacter le serveur SMTP via TLS, vérifiez le port, problèmes de pare-feu..."
     CouldNotCreateClient: "impossible de créer un client SMTP"
     CouldNotStartTLS: "je n'ai pas pu démarrer tls"
-    CouldNotAuth: "Impossible d'ajouter l'authentification SMTP, vérifiez si votre utilisateur et votre mot de passe sont corrects. S'ils sont corrects, votre fournisseur nécessite peut-être une méthode d'authentification non prise en charge par Zitadel."
+    CouldNotAuth: "Impossible d'ajouter l'authentification SMTP, vérifiez si votre utilisateur et votre mot de passe sont corrects. S'ils sont corrects, votre fournisseur nécessite peut-être une méthode d'authentification non prise en charge par Rightful ID."
     CouldNotSetSender: "impossible de définir l'expéditeur"
     CouldNotSetRecipient: "impossible de définir le destinataire"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "L'organisation n'est pas active"
     NotChanged: "L'organisation n'a pas changé"
     DefaultOrgNotDeletable: "L'organisation par défault ne doit pas être supprimée"
-    ZitadelOrgNotDeletable: "L'organisation avec Zitadel project ne doit pas être supprimée"
+    ZitadelOrgNotDeletable: "L'organisation avec Rightful ID project ne doit pas être supprimée"
     InvalidDomain: "Domaine non valide"
     DomainMissing: "Domaine manquant"
     DomainNotOnOrg: "Le domaine n'existe pas dans l'organisation"
@@ -1111,20 +1111,20 @@ EventTypes:
         changed: "Modification de la politique de verrouillage des mots de passe"
   iam:
     setup:
-      started: "L'installation de Zitadel a commencé"
-      done: "Installation de Zitadel terminée"
+      started: "L'installation de Rightful ID a commencé"
+      done: "Installation de Rightful ID terminée"
     global:
       org:
         set: "Global org set"
     lockout:
       iam:
-        set: "set du projet Zitadel"
+        set: "set du projet Rightful ID"
     member:
-      added: "Zitadel membre ajouté"
-      changed: "membre de Zitadel modifié"
-      removed: "membre Zitadel supprimé"
+      added: "Rightful ID membre ajouté"
+      changed: "membre de Rightful ID modifié"
+      removed: "membre Rightful ID supprimé"
       cascade:
-        removed: "Membre Zitadel supprimé en cascade"
+        removed: "Membre Rightful ID supprimé en cascade"
     idp:
       config:
         added: "Ajout de la configuration IDP"
@@ -1237,9 +1237,9 @@ EventTypes:
       removed: "Domaine supprimé"
     iam:
       console:
-        set: "Ensemble d'applications Console de gestion Zitadel"
+        set: "Ensemble d'applications Console de gestion Rightful ID"
       project:
-        set: "Zitadel project set"
+        set: "Rightful ID project set"
     mail:
       template:
         added: "Modèle de e-mail ajouté"

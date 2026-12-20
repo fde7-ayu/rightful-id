@@ -1,4 +1,5 @@
 import { Alert } from "@/components/alert";
+import { AuthShell } from "@/components/auth/auth-shell";
 import { BackButton } from "@/components/back-button";
 import { ChooseAuthenticatorToSetup } from "@/components/choose-authenticator-to-setup";
 import { DynamicTheme } from "@/components/dynamic-theme";
@@ -89,13 +90,13 @@ export default async function Page(props: { searchParams: Promise<Record<string 
 
   if (!sessionWithData || !sessionWithData.factors || !sessionWithData.factors.user) {
     return (
-      <>
+      <AuthShell>
         <Alert>
           {/* context was provided but the session could not be resolved (cookie missing, invalid or expired) */}
           <Translated i18nKey={loginName || sessionId ? "sessionExpired" : "unknownContext"} namespace="error" />
         </Alert>
         <RestartSignIn loginName={loginName} organization={organization} requestId={requestId} />
-      </>
+      </AuthShell>
     );
   }
 

@@ -176,8 +176,8 @@ func DecodeHook(allowCockroach bool) func(from, to reflect.Value) (_ interface{}
 		}
 
 		if !allowCockroach && configuredDialect.Matcher.Type() == dialect.DatabaseTypeCockroach {
-			logging.Info("Cockroach support was removed with Zitadel v3, please refer to https://zitadel.com/docs/self-hosting/manage/cli/mirror to migrate your data to postgres")
-			return nil, zerrors.ThrowPreconditionFailed(nil, "DATAB-0pIWD", "Cockroach support was removed with Zitadel v3")
+			logging.Info("Cockroach support was removed with Rightful ID v3, please refer to https://zitadel.com/docs/self-hosting/manage/cli/mirror to migrate your data to postgres")
+			return nil, zerrors.ThrowPreconditionFailed(nil, "DATAB-0pIWD", "Cockroach support was removed with Rightful ID v3")
 		}
 
 		config.connector, err = configuredDialect.Matcher.Decode(configs)

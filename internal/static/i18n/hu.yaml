@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "nem sikerült TLS használatával kapcsolatba lépni az SMTP szerverrel, ellenőrizd a portot, tűzfal problémák..."
     CouldNotCreateClient: "nem sikerült létrehozni az smtp klienst"
     CouldNotStartTLS: "nem sikerült elindítani a tls-t"
-    CouldNotAuth: "nem sikerült hozzáadni az smtp hitelesítést, ellenőrizd, hogy a felhasználóneved és a jelszavad helyes-e, ha igen, lehet, hogy a szolgáltatód olyan hitelesítési módot kér, amelyet a Zitadel nem támogat"
+    CouldNotAuth: "nem sikerült hozzáadni az smtp hitelesítést, ellenőrizd, hogy a felhasználóneved és a jelszavad helyes-e, ha igen, lehet, hogy a szolgáltatód olyan hitelesítési módot kér, amelyet a Rightful ID nem támogat"
     CouldNotSetSender: "nem sikerült beállítani a feladót"
     CouldNotSetRecipient: "nem sikerült beállítani a címzettet"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "A szervezet nem aktív"
     NotChanged: "A szervezet nem változott"
     DefaultOrgNotDeletable: "Az alapértelmezett szervezetet nem szabad törölni"
-    ZitadelOrgNotDeletable: "A Zitadel projekttel rendelkező szervezetet nem szabad törölni"
+    ZitadelOrgNotDeletable: "A Rightful ID projekttel rendelkező szervezetet nem szabad törölni"
     InvalidDomain: "Érvénytelen domain"
     DomainMissing: "Hiányzó domain"
     DomainNotOnOrg: "A domain nem létezik a szervezeten"
@@ -1115,20 +1115,20 @@ EventTypes:
         changed: "A jelszó kizárási irányelv megváltozott"
   iam:
     setup:
-      started: "A Zitadel beállítás elindult"
-      done: "A Zitadel beállítás befejeződött"
+      started: "A Rightful ID beállítás elindult"
+      done: "A Rightful ID beállítás befejeződött"
     global:
       org:
         set: "Globális szervezet beállítva"
     project:
       iam:
-        set: "A Zitadel projekt beállítva"
+        set: "A Rightful ID projekt beállítva"
     member:
-      added: "Zitadel tag hozzáadva"
-      changed: "Zitadel tag megváltoztatva"
-      removed: "Zitadel tag eltávolítva"
+      added: "Rightful ID tag hozzáadva"
+      changed: "Rightful ID tag megváltoztatva"
+      removed: "Rightful ID tag eltávolítva"
       cascade:
-        removed: "Zitadel tag láncolt eltávolítva"
+        removed: "Rightful ID tag láncolt eltávolítva"
     idp:
       config:
         added: "IDP konfiguráció hozzáadva"
@@ -1241,9 +1241,9 @@ EventTypes:
       removed: "Domain eltávolítva"
     iam:
       console:
-        set: "Zitadel Felügyeleti Konzol alkalmazás beállítva"
+        set: "Rightful ID Felügyeleti Konzol alkalmazás beállítva"
       project:
-        set: "Zitadel projekt beállítva"
+        set: "Rightful ID projekt beállítva"
     mail:
       template:
         added: "E-Mail sablon hozzáadva"

@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "nie można połączyć się z serwerem SMTP przy użyciu protokołu TLS, sprawdź port, problemy z zaporą sieciową..."
     CouldNotCreateClient: "nie można utworzyć klienta smtp"
     CouldNotStartTLS: "nie można rozpocząć tls"
-    CouldNotAuth: "nie można dodać uwierzytelnienia smtp, sprawdź, czy zarówno użytkownik, jak i hasło są poprawne, jeśli są poprawne, być może Twój dostawca wymaga metody uwierzytelniania nieobsługiwanej przez Zitadel"
+    CouldNotAuth: "nie można dodać uwierzytelnienia smtp, sprawdź, czy zarówno użytkownik, jak i hasło są poprawne, jeśli są poprawne, być może Twój dostawca wymaga metody uwierzytelniania nieobsługiwanej przez Rightful ID"
     CouldNotSetSender: "nie można ustawić nadawcy"
     CouldNotSetRecipient: "nie można ustawić odbiorcy"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "Organizacja nie jest aktywna"
     NotChanged: "Organizacja nie zmieniona"
     DefaultOrgNotDeletable: "Domyślna organizacja nie może być usunięta"
-    ZitadelOrgNotDeletable: "Organizacja z projektem Zitadel nie może być usunięta"
+    ZitadelOrgNotDeletable: "Organizacja z projektem Rightful ID nie może być usunięta"
     InvalidDomain: "Nieprawidłowa domena"
     DomainMissing: "Brak domeny"
     DomainNotOnOrg: "Domena nie istnieje w organizacji"
@@ -1116,20 +1116,20 @@ EventTypes:
         changed: "Zmieniono politykę blokowania hasła"
   iam:
     setup:
-      started: "rozpoczęta konfiguracja Zitadel"
-      done: "ukończona konfiguracja Zitadel"
+      started: "rozpoczęta konfiguracja Rightful ID"
+      done: "ukończona konfiguracja Rightful ID"
     global:
       org:
         set: "Ustawienie globalnej organizacji"
     project:
       iam:
-        set: "Ustawiono projekt Zitadel"
+        set: "Ustawiono projekt Rightful ID"
     member:
-      added: "Dodano członka Zitadel"
-      changed: "Zmieniono członka Zitadel"
-      removed: "Usunięto członka Zitadel"
+      added: "Dodano członka Rightful ID"
+      changed: "Zmieniono członka Rightful ID"
+      removed: "Usunięto członka Rightful ID"
       cascade:
-        removed: "Usunięto kaskadowo członka Zitadel"
+        removed: "Usunięto kaskadowo członka Rightful ID"
     idp:
       config:
         added: "Dodano konfigurację IDP"
@@ -1242,9 +1242,9 @@ EventTypes:
       removed: "Domena usunięta"
     iam:
       console:
-        set: "Aplikacja Konsoli Zarządzania Zitadel ustawiona"
+        set: "Aplikacja Konsoli Zarządzania Rightful ID ustawiona"
       project:
-        set: "Ustawienie projektu Zitadel"
+        set: "Ustawienie projektu Rightful ID"
     mail:
       template:
         added: "Dodanie szablonu e-mail"

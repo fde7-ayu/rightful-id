@@ -61,7 +61,7 @@ Errors:
     CouldNotDialTLS: "не може да се свърже със SMTP сървъра чрез TLS, проверете порта, проблеми със защитната стена..."
     CouldNotCreateClient: "не може да създаде smtp клиент"
     CouldNotStartTLS: "не можа да стартира TLS"
-    CouldNotAuth: "не може да добави smtp auth, проверете дали потребителят и паролата ви са правилни, ако са правилни, може би вашият доставчик изисква метод за удостоверяване, който не се поддържа от Zitadel"
+    CouldNotAuth: "не може да добави smtp auth, проверете дали потребителят и паролата ви са правилни, ако са правилни, може би вашият доставчик изисква метод за удостоверяване, който не се поддържа от Rightful ID"
     CouldNotSetSender: "не можа да зададе подател"
     CouldNotSetRecipient: "не можа да зададе получател"
   SMTPConfig:
@@ -209,7 +209,7 @@ Errors:
     NotActive: "Организацията не е активна"
     NotChanged: "Организацията не е променена"
     DefaultOrgNotDeletable: "Организацията по подразбиране не трябва да се изтрива"
-    ZitadelOrgNotDeletable: "Организация с проект Zitadel не трябва да се изтрива"
+    ZitadelOrgNotDeletable: "Организация с проект Rightful ID не трябва да се изтрива"
     InvalidDomain: "Невалиден домейн"
     DomainMissing: "Липсва домейн"
     DomainNotOnOrg: "Домейнът не съществува в организацията"
@@ -1116,20 +1116,20 @@ EventTypes:
         changed: "Правилата за блокиране на пароли са променени"
   iam:
     setup:
-      started: "Настройката на Zitadel започна"
-      done: "Настройката на Zitadel е готова"
+      started: "Настройката на Rightful ID започна"
+      done: "Настройката на Rightful ID е готова"
     global:
       org:
         set: "Глобален организационен набор"
     project:
       iam:
-        set: "Комплект проект Zitadel"
+        set: "Комплект проект Rightful ID"
     member:
-      added: "Добавен е член на Zitadel"
-      changed: "Членът на Zitadel е променен"
-      removed: "Член на Zitadel премахнат"
+      added: "Добавен е член на Rightful ID"
+      changed: "Членът на Rightful ID е променен"
+      removed: "Член на Rightful ID премахнат"
       cascade:
-        removed: "Каскадата на членове на Zitadel е премахната"
+        removed: "Каскадата на членове на Rightful ID е премахната"
     idp:
       config:
         added: "IDP конфигурация е добавена"
@@ -1242,9 +1242,9 @@ EventTypes:
       removed: "Домейнът премахнат"
     iam:
       console:
-        set: "Комплект приложения за конзола за управление Zitadel"
+        set: "Комплект приложения за конзола за управление Rightful ID"
       project:
-        set: "Комплект проект Zitadel"
+        set: "Комплект проект Rightful ID"
     mail:
       template:
         added: "Добавен шаблон за имейл"
