@@ -1214,3 +1214,22 @@ cnsl-root.dark-theme * { scrollbar-color: rgba(236, 235, 230, 0.25) transparent;
   font-weight: 600;
   letter-spacing: -0.022em;
 }
+
+/* ---- 23.12 Code blocks: craft muted surface instead of black overlay ---- */
+.cm-s-material.CodeMirror,
+.CodeMirror {
+  background: rgba(22, 22, 21, 0.04) !important;   /* --color-background-muted */
+  border: 1px solid var(--rid-hairline) !important;
+  border-radius: var(--rid-radius-ctl);
+  color: var(--rid-ink);
+}
+cnsl-root.dark-theme .cm-s-material.CodeMirror,
+cnsl-root.dark-theme .CodeMirror {
+  background: rgba(236, 235, 230, 0.06) !important;
+  border-color: var(--rid-hairline);
+  color: var(--rid-ink);
+}
+.CodeMirror-gutters, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  background: transparent !important;
+  border-right: none;
+}
