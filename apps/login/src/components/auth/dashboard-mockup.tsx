@@ -3,7 +3,8 @@
  * the sign-in card. A friendly bobbing shield mascot with blinking eyes, soft
  * drifting gradient blobs, twinkling sparkles and floating feature chips.
  * Purely presentational: aria-hidden, no data, no interactivity. All motion is
- * defined in craft-science-skin.css and disabled for prefers-reduced-motion.
+ * defined in craft-science-skin.css and only runs under
+ * prefers-reduced-motion: no-preference (it is switched off for "reduce").
  */
 import { ReactNode } from "react";
 
@@ -94,11 +95,11 @@ function Chip({
 }) {
   return (
     <div
-      className={`auth-float absolute flex items-center gap-2 rounded-2xl border border-black/[0.05] bg-white/95 px-3 py-2 shadow-[0_14px_30px_-12px_rgba(28,34,90,0.35)] backdrop-blur dark:border-white/10 dark:bg-[#1c1c22]/95 ${className}`}
+      className={`auth-float absolute flex items-center gap-2 rounded-2xl border border-[#161615]/[0.06] bg-white/90 px-3 py-2 shadow-[0_12px_28px_-14px_rgba(22,22,21,0.35)] backdrop-blur dark:border-white/10 dark:bg-[#1a1a18]/90 ${className}`}
       style={{ animationDelay: delay }}
     >
       {icon}
-      <span className="text-[11px] font-semibold text-[#16161a] dark:text-[#ecebe6]">{label}</span>
+      <span className="text-[11px] font-semibold text-[#161615] dark:text-[#ecebe6]">{label}</span>
     </div>
   );
 }
@@ -166,12 +167,9 @@ export function DashboardMockup() {
           </span>
         }
       />
-      {/* brand chip with the R mark */}
-      <div
-        className="auth-float-slow absolute bottom-[13%] right-[7%] flex h-12 w-12 items-center justify-center rounded-2xl border border-black/[0.05] bg-white shadow-[0_14px_30px_-12px_rgba(28,34,90,0.35)] dark:border-white/10 dark:bg-[#1c1c22]"
-        style={{ animationDelay: "0.4s" }}
-      >
-        <RMark className="h-6 w-7 text-[#13694b] dark:text-[#4cc38a]" />
+      {/* floating R mark — on the transparent panel, no tile or box behind it */}
+      <div className="auth-float-slow absolute right-[8%] bottom-[13%] flex items-center justify-center" style={{ animationDelay: "0.4s" }}>
+        <RMark className="h-8 w-10 text-[#13694b] drop-shadow-[0_8px_14px_rgba(19,105,75,0.25)] dark:text-[#4cc38a] dark:drop-shadow-none" />
       </div>
     </div>
   );
