@@ -312,6 +312,10 @@ export interface IdpLink {
   idpDisplayName?: string;
   linkedUserId?: string;
   externalId?: string;
+  /** Zitadel returns the linked (IdP-side) user id as `userId`. */
+  userId?: string;
+  /** Account name on the IdP side (e.g. the Google email). */
+  userName?: string;
   /** Enriched server-side from the login IdP catalog (GET /api/me/idps). */
   idpType?: string;
   /** Brand key derived from the IdP type, e.g. "google". */

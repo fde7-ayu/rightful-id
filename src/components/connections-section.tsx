@@ -33,14 +33,17 @@ export function ConnectionsSection() {
   }, [load]);
 
   async function unlink(l: IdpLink) {
-    const key = `${l.idpId}:${l.linkedUserId}`;
+    // Zitadel calls the linked user id `userId` on link objects; fall back
+    // through both names so unlink always carries it.
+    const linkedUserId = l.linkedUserId ?? l.userId;
+    const key = `${l.idpId}:${linkedUserId}`;
     setBusy(key);
     setToast(null);
     try {
       const res = await fetch("/api/me/idps", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idpId: l.idpId, linkedUserId: l.linkedUserId }),
+        body: JSON.stringify({ idpId: l.idpId, linkedUserId }),
       });
       if (!res.ok) throw new Error("failed");
       setLinks((prev) => prev.filter((x) => x !== l));
@@ -106,7 +109,7 @@ export function ConnectionsSection() {
       ) : (
         <ul className="mt-6 grid gap-3 lg:grid-cols-2">
           {links.map((l, i) => {
-            const key = `${l.idpId}:${l.linkedUserId}`;
+            const key = `${l.idpId}:${l.linkedUserId ?? l.userId}`;
             const name = providerDisplayName(l);
             return (
               <li
@@ -119,7 +122,7 @@ export function ConnectionsSection() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-[#161615]">{name}</p>
                   <p className="mt-0.5 truncate text-xs text-[#161615]/45">
-                    {l.displayName || l.externalId || "Linked account"}
+                    {l.displayName || l.userName || l.externalId || "Linked account"}
                   </p>
                 </div>
                 {confirming === key ? (
