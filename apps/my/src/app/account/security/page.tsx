@@ -10,8 +10,11 @@ export const metadata = { title: "Security" };
 export default function SecurityPage() {
   return (
     <>
-      <PanelHeader title="Security" description="Password, two-factor authentication and passkeys." />
-      <div className="space-y-8">
+      <PanelHeader
+        title="Security"
+        description="Keep your Rightful ID safe: password, two-factor authentication, passkeys and passwordless sign-in."
+      />
+      <div className="space-y-6">
         <PasswordForm />
         <MfaSection />
         <PasswordlessSection />
