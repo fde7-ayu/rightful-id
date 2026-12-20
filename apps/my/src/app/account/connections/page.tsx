@@ -8,7 +8,7 @@ export const metadata = { title: "Connections" };
 export default function ConnectionsPage() {
   return (
     <>
-      <PanelHeader title="Connections" backHref="/account" />
+      <PanelHeader title="Connections" description="Sign-in accounts from other providers linked to your Rightful ID." />
       <ConnectionsSection />
     </>
   );

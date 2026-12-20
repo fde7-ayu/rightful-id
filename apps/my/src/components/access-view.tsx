@@ -1,5 +1,5 @@
 import { BuildingIcon, CrownIcon, ExternalLinkIcon, FolderIcon, KeyIcon, MonitorIcon } from "./icons";
-import type { AppAccess, OrgMembership, ProjectMembership, UserAccess } from "@/lib/db";
+import type { AppAccess, OrgMembership, ProjectMembership, RoleAssignment, UserAccess } from "@/lib/zitadel-types";
 
 /** Renders the user's IAM roles, organization memberships, project roles and
  *  the apps they can launch. Pure presentational — data is fetched server-side. */
@@ -12,15 +12,14 @@ export function AccessView({ access, apps }: { access: UserAccess; apps: AppAcce
 
   if (!hasAnything) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 rounded-3xl border border-dashed border-black/[0.12] bg-[#f6f6f4]/60 px-6 py-20 text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#161615]/40 shadow-[0_1px_2px_rgba(22,22,21,0.05)]">
+      <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-line bg-surface px-6 py-16 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-surface text-fg-muted shadow-low">
           <KeyIcon className="h-7 w-7" />
         </span>
         <div>
-          <p className="text-sm font-semibold text-[#0a0a0a]">No organizations or projects yet</p>
-          <p className="mt-1 max-w-sm text-xs leading-relaxed text-[#161615]/50">
-            You are not a member of any organization or project yet. Once you are
-            added, your roles will appear here.
+          <p className="text-sm font-semibold text-fg">No organizations or projects yet</p>
+          <p className="mt-1 max-w-sm text-xs leading-relaxed text-fg-muted">
+            You do not have any roles yet. When an administrator gives you access to an organization or project, it will appear here.
           </p>
         </div>
       </div>
@@ -28,7 +27,7 @@ export function AccessView({ access, apps }: { access: UserAccess; apps: AppAcce
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {access.iamRoles.length > 0 && (
         <section aria-label="Instance roles">
           <SectionHeading
@@ -39,9 +38,9 @@ export function AccessView({ access, apps }: { access: UserAccess; apps: AppAcce
             {access.iamRoles.map((role) => (
               <span
                 key={role.roleKey}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0a0a0a] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-[0_2px_8px_rgba(10,10,10,0.22)] transition hover:bg-[#17171c]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-inverted px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-on-inverted shadow-low transition hover:bg-inverted/90"
               >
-                <CrownIcon className="h-4 w-4 text-[#13694b]" />
+                <CrownIcon className="h-4 w-4 text-accent-fg" />
                 {humanizeRole(role.roleKey)}
               </span>
             ))}
@@ -91,8 +90,8 @@ export function AccessView({ access, apps }: { access: UserAccess; apps: AppAcce
 function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div>
-      <h2 className="text-base font-bold tracking-tight text-[#0a0a0a] md:text-lg">{title}</h2>
-      {subtitle && <p className="mt-1 max-w-xl text-sm text-[#161615]/55">{subtitle}</p>}
+      <h2 className="text-base font-semibold tracking-tight text-fg md:text-lg">{title}</h2>
+      {subtitle && <p className="mt-1 max-w-xl text-sm text-fg-muted">{subtitle}</p>}
     </div>
   );
 }
@@ -106,30 +105,30 @@ function humanizeRole(key: string): string {
 }
 
 const cardCls =
-  "flex flex-col rounded-3xl border border-black/[0.08] bg-white p-5 shadow-[0_1px_2px_rgba(22,22,21,0.04)] transition hover:-translate-y-0.5 hover:border-black/[0.14] hover:shadow-[0_10px_28px_-12px_rgba(22,22,21,0.16)]";
+  "flex flex-col rounded-xl border border-line bg-surface p-5 shadow-low";
 
 function OrgCard({ org }: { org: OrgMembership }) {
   return (
     <div className={cardCls}>
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#17171c] to-[#13694b] text-white shadow-[0_2px_8px_rgba(19,105,75,0.25)]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-muted text-accent-fg">
           <BuildingIcon className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold text-[#0a0a0a]" title={org.orgName}>
+          <p className="truncate text-sm font-semibold text-fg" title={org.orgName}>
             {org.orgName}
           </p>
           {org.orgDomain && (
-            <p className="mt-0.5 truncate text-xs text-[#161615]/45">{org.orgDomain}</p>
+            <p className="mt-0.5 truncate text-xs text-fg-muted">{org.orgDomain}</p>
           )}
         </div>
       </div>
       {org.roles.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.06] pt-3.5">
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3.5">
           {org.roles.map((role) => (
             <span
               key={role.roleKey}
-              className="rounded-full bg-[#e7f3ee] px-3 py-1 text-xs font-semibold text-[#13694b]"
+              className="rounded-full bg-ok-muted px-3 py-1 text-xs font-semibold text-accent-fg"
             >
               {humanizeRole(role.roleKey)}
             </span>
@@ -140,31 +139,44 @@ function OrgCard({ org }: { org: OrgMembership }) {
   );
 }
 
+function RoleChips({ label, roles, tone }: { label: string; roles: RoleAssignment[]; tone: "accent" | "neutral" }) {
+  if (roles.length === 0) return null;
+  const chip =
+    tone === "accent"
+      ? "rounded-full bg-accent-muted px-2.5 py-0.5 text-xs font-semibold text-accent-fg"
+      : "rounded-full border border-line bg-muted px-2.5 py-0.5 text-xs font-semibold text-fg-muted";
+  return (
+    <div>
+      <p className="text-xs font-medium text-fg-muted">{label}</p>
+      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+        {roles.map((role) => (
+          <li key={role.roleKey} className={chip} title={role.roleKey}>
+            {humanizeRole(role.displayName ?? role.roleKey)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ProjectCard({ project }: { project: ProjectMembership }) {
   return (
     <div className={cardCls}>
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5b4bd6] to-[#8b5cf6] text-white shadow-[0_2px_8px_rgba(91,75,214,0.25)]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-muted text-accent-fg">
           <FolderIcon className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold text-[#0a0a0a]" title={project.projectName}>
+          <p className="truncate text-sm font-semibold text-fg" title={project.projectName}>
             {project.projectName}
           </p>
-          <p className="mt-0.5 truncate font-mono text-[10px] text-[#161615]/40">{project.projectId}</p>
+          {project.orgName && <p className="mt-0.5 truncate text-xs text-fg-muted">{project.orgName}</p>}
         </div>
       </div>
-      {project.roles.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.06] pt-3.5">
-          {project.roles.map((role) => (
-            <span
-              key={role.roleKey}
-              className="rounded-full bg-[#f1efff] px-3 py-1 text-xs font-semibold text-[#5b4bd6]"
-              title={role.displayName ?? undefined}
-            >
-              {humanizeRole(role.displayName ?? role.roleKey)}
-            </span>
-          ))}
+      {(project.roles.length > 0 || project.adminRoles.length > 0) && (
+        <div className="mt-4 space-y-3 border-t border-line pt-3.5">
+          <RoleChips label="Roles" roles={project.roles} tone="accent" />
+          <RoleChips label="Project administration" roles={project.adminRoles} tone="neutral" />
         </div>
       )}
     </div>
@@ -184,25 +196,26 @@ function AppCard({ app }: { app: AppAccess }) {
       href={app.launchUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${cardCls} group`}
+      className={`${cardCls} group transition hover:border-line-strong hover:shadow-med`}
       title={`Open ${app.appName}`}
+      aria-label={`Open ${app.appName} (opens in a new tab)`}
     >
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0ea5e9] to-[#13694b] text-white shadow-[0_2px_8px_rgba(14,165,233,0.25)]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-muted text-accent-fg">
           <MonitorIcon className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold text-[#0a0a0a]" title={app.appName}>
+          <p className="truncate text-sm font-semibold text-fg" title={app.appName}>
             {app.appName}
           </p>
-          <p className="mt-0.5 truncate text-xs text-[#161615]/45" title={app.projectName}>
+          <p className="mt-0.5 truncate text-xs text-fg-muted" title={app.projectName}>
             {app.projectName}
           </p>
         </div>
-        <ExternalLinkIcon className="mt-1 h-4 w-4 shrink-0 text-[#161615]/30 transition group-hover:text-[#13694b]" />
+        <ExternalLinkIcon className="mt-1 h-4 w-4 shrink-0 text-fg-subtle transition group-hover:text-accent-fg" />
       </div>
-      <div className="mt-4 flex items-center gap-1.5 border-t border-black/[0.06] pt-3.5">
-        <span className="truncate font-mono text-[10px] text-[#161615]/40" title={app.launchUrl}>
+      <div className="mt-4 flex items-center gap-1.5 border-t border-line pt-3.5">
+        <span className="truncate font-mono text-xs text-fg-muted" title={app.launchUrl}>
           {host}
         </span>
       </div>

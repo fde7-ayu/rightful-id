@@ -1,5 +1,6 @@
 "use client";
 
+import { apiFetch } from "@/lib/client-api";
 import { useRef, useState } from "react";
 import { CameraIcon, CheckIcon, CopyIcon, MailIcon, TrashIcon } from "./icons";
 
@@ -35,9 +36,9 @@ const GENDERS = [
 
 /* Shared field styles — hairline borders, Rightful green focus, floating labels. */
 const fieldCls =
-  "w-full rounded-2xl border border-black/10 bg-white px-4 pb-2.5 pt-6 text-sm font-medium text-[#0a0a0a] transition hover:border-black/20 focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10";
+  "w-full rounded-lg border border-line-strong bg-surface px-4 pb-2.5 pt-6 text-sm font-medium text-fg transition hover:border-line-strong focus:border-accent focus:outline-none focus:ring-accent/10";
 const floatLabelCls =
-  "pointer-events-none absolute left-4 top-2 text-[10px] font-semibold uppercase tracking-wide text-[#161615]/45";
+  "pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-fg-muted";
 
 /** Resize an image file to a 256px JPEG data URL client-side (canvas), so the
  *  avatar stays small enough for Zitadel user metadata. */
@@ -75,7 +76,7 @@ function resizeToJpeg(file: File): Promise<string> {
 function ChevronDown() {
   return (
     <svg
-      className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#161615]/40"
+      className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -107,7 +108,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
     setSaving(true);
     setMessage(null);
     try {
-      const res = await fetch("/api/me/profile", {
+      const res = await apiFetch("/api/me/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ givenName, familyName, nickName, preferredLanguage: language, gender }),
@@ -133,7 +134,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
     setMessage(null);
     try {
       const data = await resizeToJpeg(file);
-      const res = await fetch("/api/me/avatar", {
+      const res = await apiFetch("/api/me/avatar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data }),
@@ -152,7 +153,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
     setUploading(true);
     setMessage(null);
     try {
-      const res = await fetch("/api/me/avatar", { method: "DELETE" });
+      const res = await apiFetch("/api/me/avatar", { method: "DELETE" });
       if (!res.ok) throw new Error("delete_failed");
       setAvatar(null);
       setMessage({ kind: "ok", text: "Profile photo removed." });
@@ -180,27 +181,27 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-8">
       {/* ---------------- left: user information ---------------- */}
       <div className="min-w-0">
-        <h2 className="text-lg font-bold tracking-tight text-[#0a0a0a] md:text-xl">User information</h2>
-        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#161615]/55">
+        <h2 className="text-lg font-semibold tracking-tight text-fg md:text-xl">User information</h2>
+        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-fg-muted">
           Here you can edit public information about yourself. Changes apply to your
           Rightful ID account across all connected apps.
         </p>
 
         {/* email — read-only identity summary */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-black/[0.06] bg-[#f6f6f4] px-4 py-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#161615]/45 shadow-[0_1px_2px_rgba(22,22,21,0.06)]">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-line bg-muted px-4 py-3.5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-fg-muted shadow-low">
             <MailIcon className="h-[18px] w-[18px]" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#161615]/45">Email address</p>
-            <p className="truncate text-sm font-semibold text-[#0a0a0a]">{initial.email || "—"}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">Email address</p>
+            <p className="truncate text-sm font-semibold text-fg">{initial.email || "—"}</p>
           </div>
           {initial.emailVerified ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e9f6ef] px-3 py-1 text-xs font-semibold text-[#157f4d]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ok-muted px-3 py-1 text-xs font-semibold text-ok-fg">
               <CheckIcon className="h-3.5 w-3.5" /> Verified
             </span>
           ) : (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#fbf3e2] px-3 py-1 text-xs font-semibold text-[#9a6b12]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warn-muted px-3 py-1 text-xs font-semibold text-warn-fg">
               Not verified yet
             </span>
           )}
@@ -208,7 +209,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
 
         <form onSubmit={saveProfile} className="mt-6 space-y-5">
           <div>
-            <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-[#161615]/45">Full name</span>
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-fg-muted">Full name</span>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="relative">
                 <span className={floatLabelCls}>First Name</span>
@@ -241,7 +242,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
                 onChange={(e) => setNickName(e.target.value)}
                 maxLength={200}
                 placeholder="—"
-                className={`${fieldCls} placeholder:text-[#161615]/25`}
+                className={`${fieldCls} placeholder:text-fg-subtle`}
               />
             </div>
             <div className="relative">
@@ -280,8 +281,8 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
             <p
               className={
                 message.kind === "ok"
-                  ? "rounded-2xl bg-[#e9f6ef] px-4 py-2.5 text-sm font-medium text-[#157f4d]"
-                  : "rounded-2xl bg-[#fdf1f0] px-4 py-2.5 text-sm font-medium text-[#c14b41]"
+                  ? "rounded-lg bg-ok-muted px-4 py-2.5 text-sm font-medium text-ok-fg"
+                  : "rounded-lg bg-danger-muted px-4 py-2.5 text-sm font-medium text-danger-fg"
               }
               role="status"
             >
@@ -293,27 +294,27 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-full bg-[#13694b] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_10px_rgba(19,105,75,0.3)] transition hover:bg-[#0f5a40] hover:shadow-[0_4px_16px_rgba(19,105,75,0.35)] active:translate-y-px disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               <CheckIcon className="h-4 w-4" />
               {saving ? "Saving…" : "Save changes"}
             </button>
-            <p className="text-xs text-[#161615]/40">Changes are applied to all connected apps.</p>
+            <p className="text-xs text-fg-muted">Changes are applied to all connected apps.</p>
           </div>
         </form>
       </div>
 
       {/* ---------------- right: profile photo + account details ---------------- */}
       <div className="min-w-0">
-        <div className="rounded-3xl border border-black/[0.06] bg-[#f6f6f4] p-6">
-          <h3 className="text-xs font-bold uppercase tracking-wide text-[#161615]/45">Profile photo</h3>
+        <div className="rounded-xl border border-line bg-muted p-6">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-fg-muted">Profile photo</h3>
           <div className="mt-4 flex flex-col items-center gap-4">
-            <div className="relative h-32 w-32 overflow-hidden rounded-full ring-4 ring-white shadow-[0_10px_28px_-10px_rgba(19,105,75,0.4)] transition hover:shadow-[0_12px_32px_-10px_rgba(19,105,75,0.5)]">
+            <div className="relative h-32 w-32 overflow-hidden rounded-full ring-4 ring-surface shadow-med transition hover:shadow-med">
               {avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={`data:image/jpeg;base64,${avatar}`} alt="Profile" className="h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#17171c] to-[#13694b] text-3xl font-bold text-white">
+                <div className="flex h-full w-full items-center justify-center bg-accent-muted text-3xl font-semibold text-accent-fg">
                   {initials}
                 </div>
               )}
@@ -323,7 +324,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={uploading}
-              className="inline-flex items-center gap-2 rounded-full border border-black/[0.10] bg-white px-4 py-2.5 text-sm font-semibold text-[#161615]/75 transition hover:border-[#13694b]/40 hover:text-[#13694b] hover:shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-fg-muted transition hover:border-accent/40 hover:text-accent-fg hover:shadow-low disabled:opacity-50"
             >
               <CameraIcon className="h-4 w-4" />
               {uploading ? "Uploading…" : "Upload new"}
@@ -333,7 +334,7 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
                 type="button"
                 onClick={removeAvatar}
                 disabled={uploading}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#161615]/45 underline-offset-2 transition hover:text-[#c14b41] hover:underline disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted underline-offset-2 transition hover:text-danger-fg hover:underline disabled:opacity-50"
               >
                 <TrashIcon className="h-3.5 w-3.5" />
                 Remove photo
@@ -341,31 +342,31 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
             )}
           </div>
 
-          <div className="mt-6 space-y-2.5 border-t border-black/[0.07] pt-5 text-xs">
+          <div className="mt-6 space-y-2.5 border-t border-line pt-5 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <dt className="shrink-0 text-[#161615]/45">Account ID</dt>
+              <dt className="shrink-0 text-fg-muted">Account ID</dt>
               <dd className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate font-mono text-[#0a0a0a]">{initial.userId}</span>
+                <span className="truncate font-mono text-fg">{initial.userId}</span>
                 <button
                   type="button"
                   onClick={copyUserId}
                   aria-label="Copy account ID"
-                  className="shrink-0 rounded-md p-1 text-[#161615]/35 transition hover:bg-black/[0.05] hover:text-[#13694b]"
+                  className="shrink-0 rounded-md p-1 text-fg-subtle transition hover:bg-hover hover:text-accent-fg"
                 >
-                  {idCopied ? <CheckIcon className="h-3.5 w-3.5 text-[#157f4d]" /> : <CopyIcon className="h-3.5 w-3.5" />}
+                  {idCopied ? <CheckIcon className="h-3.5 w-3.5 text-ok-fg" /> : <CopyIcon className="h-3.5 w-3.5" />}
                 </button>
               </dd>
             </div>
             {initial.createdAt && (
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#161615]/45">Member since</dt>
-                <dd className="font-medium text-[#0a0a0a]">{new Date(initial.createdAt).toLocaleDateString()}</dd>
+                <dt className="text-fg-muted">Member since</dt>
+                <dd className="font-medium text-fg">{new Date(initial.createdAt).toLocaleDateString()}</dd>
               </div>
             )}
             {initial.passwordChanged && (
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#161615]/45">Password changed</dt>
-                <dd className="font-medium text-[#0a0a0a]">{new Date(initial.passwordChanged).toLocaleDateString()}</dd>
+                <dt className="text-fg-muted">Password changed</dt>
+                <dd className="font-medium text-fg">{new Date(initial.passwordChanged).toLocaleDateString()}</dd>
               </div>
             )}
           </div>

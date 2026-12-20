@@ -8,7 +8,7 @@ export const metadata = { title: "Activity" };
 export default function ActivityPage() {
   return (
     <>
-      <PanelHeader title="Activity" backHref="/account" />
+      <PanelHeader title="Activity" description="Where you are signed in and recent changes to your account." />
       <ActivitySection />
     </>
   );
