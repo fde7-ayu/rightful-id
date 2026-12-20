@@ -4,6 +4,12 @@
       <h1>{{ 'DESCRIPTIONS.USERS.TITLE' | translate }}</h1>
     </div>
     <p class="user-list-sub cnsl-secondary-text">{{ 'DESCRIPTIONS.USERS.DESCRIPTION' | translate }}</p>
-    <cnsl-user-table [canWrite$]="['user.write$'] | hasRole" [canDelete$]="['user.delete$'] | hasRole"> </cnsl-user-table>
+    <cnsl-user-table
+      [canWrite$]="['user.write$'] | hasRole"
+      [canDelete$]="['user.delete$'] | hasRole"
+      [displayedColumnsHuman]="['select', 'displayName', 'preferredLoginName', 'state', 'creationDate', 'changeDate', 'actions']"
+      [displayedColumnsMachine]="['select', 'displayName', 'username', 'state', 'creationDate', 'changeDate', 'actions']"
+    >
+    </cnsl-user-table>
   </div>
 </div>

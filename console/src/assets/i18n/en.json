@@ -841,8 +841,8 @@
     "TABLE": {
       "DEACTIVATE": "Deactivate",
       "ACTIVATE": "Activate",
-      "CHANGEDATE": "Last Modified",
-      "CREATIONDATE": "Created At",
+      "CHANGEDATE": "Last modified",
+      "CREATIONDATE": "Created",
       "FILTER": {
         "0": "Filter for DisplayName",
         "1": "Filter for Username",
@@ -853,7 +853,8 @@
         "10": "filter for organization name",
         "12": "filter for project name"
       },
-      "EMPTY": "No entries"
+      "EMPTY": "No entries",
+      "SAMEASEMAIL": "Same as email"
     },
     "PASSWORDLESS": {
       "SEND": "Send registration link",

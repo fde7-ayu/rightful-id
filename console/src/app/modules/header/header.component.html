@@ -75,7 +75,8 @@
         <div class="org-context">
           @if (org(); as org) {
             <a matRipple [matRippleUnbounded]="false" class="org-link" id="orglink" [routerLink]="['/org']">
-              {{ org.name ? org.name : 'NO NAME' }}</a
+              <span class="rid-org-badge" aria-hidden="true">{{ org.name ? org.name.charAt(0) : '?' }}</span>
+              <span class="rid-org-name">{{ org.name ? org.name : 'NO NAME' }}</span></a
             >
           }
           <div class="org-context-wrapper">

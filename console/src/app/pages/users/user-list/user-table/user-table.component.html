@@ -145,16 +145,13 @@
                 @if (user.type.case === 'human') {
                   <span class="rid-user-name">{{ user.type.value?.profile?.displayName }}</span>
                   @if (user.type.value?.email?.email) {
-                    <span class="rid-user-sub">{{ user.type.value.email.email }}</span>
-                  } @else if (user.preferredLoginName) {
-                    <span class="rid-user-sub">{{ user.preferredLoginName }}</span>
+                    <span class="rid-user-sub" [attr.title]="user.type.value.email.email">{{
+                      user.type.value.email.email
+                    }}</span>
                   }
                 }
                 @if (user.type.case === 'machine') {
                   <span class="rid-user-name">{{ user.type.value.name }}</span>
-                  @if (user.username) {
-                    <span class="rid-user-sub">{{ user.username }}</span>
-                  }
                 }
               </div>
             </td>
@@ -165,7 +162,11 @@
             </th>
             <td mat-cell *matCellDef="let user" [routerLink]="user.userId ? ['/users', user.userId] : null">
               @if (user.type.case === 'human') {
-                <span>{{ user.preferredLoginName }}</span>
+                @if (user.preferredLoginName && user.preferredLoginName !== user.type.value?.email?.email) {
+                  <span class="rid-cell-text" [attr.title]="user.preferredLoginName">{{ user.preferredLoginName }}</span>
+                } @else if (user.preferredLoginName) {
+                  <span class="rid-cell-muted">{{ 'USER.TABLE.SAMEASEMAIL' | translate }}</span>
+                }
               }
             </td>
           </ng-container>
@@ -174,7 +175,7 @@
               {{ 'USER.PROFILE.USERNAME' | translate }}
             </th>
             <td mat-cell *matCellDef="let user" [routerLink]="user.userId ? ['/users', user.userId] : null">
-              {{ user.username }}
+              <span class="rid-cell-text" [attr.title]="user.username">{{ user.username }}</span>
             </td>
           </ng-container>
           <ng-container matColumnDef="email">
@@ -183,7 +184,7 @@
             </th>
             <td mat-cell *matCellDef="let user" [routerLink]="user.userId ? ['/users', user.userId] : null">
               @if (user.type?.value?.email?.email) {
-                <span>{{ user.type.value.email.email }}</span>
+                <span class="rid-cell-text" [attr.title]="user.type.value.email.email">{{ user.type.value.email.email }}</span>
               }
             </td>
           </ng-container>
