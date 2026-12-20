@@ -126,3 +126,22 @@ extension is mislabeled). Split-screen, dark-first, full viewport height.
 - Build prerequisite: workspace packages must be built first
   (`pnpm nx run @zitadel/proto:generate` + `pnpm nx run @zitadel/client:build`),
   then `NEXT_PUBLIC_BASE_PATH= pnpm run build` in apps/login.
+
+## 2026-12-21 — redesign after the owner's admin references (branch ui/login2)
+
+Style source: the owner's ten reference pictures (calm light admin look: soft
+paper canvas, one white rounded panel, hairline borders, ink primary buttons,
+soft pills). Style only; no names, logos or text copied.
+
+| File | Change |
+|---|---|
+| `src/components/auth/auth-shell.tsx` | Split panel on desktop (form column + inset branded panel), one 480px card on tablets, edge-to-edge on phones (360px). Brand lockup on top, "Secured by Rightful ID" footer. |
+| `src/components/auth/brand-panel.tsx` | NEW — branded side panel: status pill, R mark straight on the panel (never a white tile), wordmark, copy, hairline feature list. Replaces `dashboard-mockup.tsx` (removed). |
+| `src/components/auth/brand-mark.tsx` | Adds `RMark` (currentColor); lockup uses it. |
+| `src/styles/craft-science-skin.css` | Shell rewritten around `--auth-*` variables (light + dark): ink primary / hairline secondary buttons, button rows, `.auth-row` list rows, method icon chips, switcher pill, fade-up motion (off for reduced motion). |
+| `src/components/input.tsx`, `alert.tsx`, `idps/base-button.tsx` | Calmer fields, inline errors with icon + `aria-invalid`/`aria-describedby`, error/info alert tints with `role`. |
+| `session-item.tsx`, `session-clear-item.tsx`, `auth-methods.tsx`, `authentication-method-radio.tsx`, `user-avatar.tsx`, `self-service-menu.tsx`, `consent.tsx`, `totp-register.tsx`, `privacy-policy-checkboxes.tsx`, `language-switcher.tsx`, `(login)/accounts/page.tsx`, `(login)/layout.tsx` | Class-only restyles; TOTP URI row and policy checkboxes now fit 360px. |
+| `zitadel-logo*.tsx`, `public/zitadel-logo-*.svg`, `public/logo/*` | Names kept, content is now the Rightful ID lockup / R mark. |
+| `src/app/global-error.tsx` | Self-contained branded error card (no layout CSS available there). |
+| `(login)/passkey/set/page.tsx` | Removed the link to the vendor's docs. |
+| `locales/*.json` | New keys under `authShell` (all 15 languages); ar.json register description rebranded. No key renamed. |
