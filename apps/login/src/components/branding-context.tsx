@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemeMode } from "@zitadel/proto/zitadel/settings/v2/branding_settings_pb";
 import { useSyncExternalStore } from "react";
 
 /**
@@ -38,4 +39,19 @@ function getSnapshot() {
  */
 export function useThemeMode(): number {
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+}
+
+/**
+ * Rightful ID fork: the theme an org label policy forces (LIGHT or DARK), or
+ * undefined when the user may choose (AUTO / UNSPECIFIED).
+ */
+export function forcedThemeFor(mode: number): "light" | "dark" | undefined {
+  if (mode === ThemeMode.LIGHT) return "light";
+  if (mode === ThemeMode.DARK) return "dark";
+  return undefined;
+}
+
+/** Synchronous read of the forced theme, for layout effects. */
+export function getForcedTheme(): "light" | "dark" | undefined {
+  return forcedThemeFor(currentThemeMode);
 }

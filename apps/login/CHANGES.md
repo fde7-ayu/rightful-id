@@ -145,3 +145,23 @@ soft pills). Style only; no names, logos or text copied.
 | `src/app/global-error.tsx` | Self-contained branded error card (no layout CSS available there). |
 | `(login)/passkey/set/page.tsx` | Removed the link to the vendor's docs. |
 | `locales/*.json` | New keys under `authShell` (all 15 languages); ar.json register description rebranded. No key renamed. |
+
+## 2026-12-21 — AMOLED mode and a theme shared across Rightful ID apps (branch ui/login3)
+
+Shared contract (identical in sign-in, My Account and console): modes
+`system | light | dark | amoled`; choice in cookie `rid_theme` (Path=/, one
+year, SameSite=Lax, Secure on https, `Domain=.rightfulstack.com` on that
+domain) with localStorage `rid_theme` as fallback; read order cookie,
+localStorage, old `cp-theme`, then system. `<html>` gets class `dark` for dark
+and amoled, class `amoled` for amoled, `data-theme` = light|dark|amoled.
+
+| File | Change |
+|---|---|
+| `src/lib/rid-theme.ts` | NEW — the contract: read/write cookie and storage, resolve, apply to `<html>`, and the before-paint init script. |
+| `src/app/(login)/layout.tsx` | Inline init script in `<head>` (CSP already allows inline scripts; no nonce in this app). |
+| `src/components/theme-provider.tsx` | next-themes now: themes light/dark/amoled, `attribute="data-theme"`, `storageKey="rid_theme"`, default system, org-forced theme via `forcedTheme`; `ThemeDomSync` sets the `dark`/`amoled` classes and picks up cookie changes from other apps when the tab comes back. |
+| `src/components/theme-switch.tsx` | Four buttons: system, light, dark, AMOLED; `aria-pressed`; writes the shared cookie on a user choice. |
+| `src/components/theme-wrapper.tsx`, `branding-context.tsx` | Org LIGHT/DARK is applied before paint and passed as forcedTheme, never stored as the user's choice; AUTO no longer resets the user's choice to system. |
+| `src/styles/craft-science-skin.css`, `craft-science/tokens.css` | AMOLED palette (`:root.amoled`, `[data-theme="amoled"]`) over the dark rules, incl. the few Tailwind `dark:` classes with hard-coded greys. |
+| `src/app/global-error.tsx` | Follows the saved mode (AMOLED included); system still uses prefers-color-scheme. |
+| `src/components/layout-providers.tsx` | AMOLED counts as dark. |

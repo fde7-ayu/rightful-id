@@ -624,3 +624,146 @@ input[type="checkbox"] {
     transition: none !important;
   }
 }
+
+/* ---- AMOLED (true black) ----
+ * Rightful ID fork. html carries both `dark` and `amoled` in this mode
+ * (src/lib/rid-theme.ts), so every dark rule above applies and the rules
+ * below only swap the near-black greys for pure black. Kept at the end of
+ * the file so they win over the :root.dark rules of the same specificity.
+ * Palette: canvas and card #000, panel #050505, controls #0a0a0a,
+ * hairlines white at 7-12 %, text #ecebe6 / #a3a29b / #7a7973,
+ * accent #4cc38a, ink buttons stay light (#ecebe6 on #000). */
+:root.amoled {
+  color-scheme: dark;
+
+  /* Zitadel dark theme variables (Tailwind dark: colours, body, skeleton) */
+  --theme-dark-background-50: #0a0a0a;
+  --theme-dark-background-100: #0a0a0a;
+  --theme-dark-background-200: #0a0a0a;
+  --theme-dark-background-300: #0a0a0a;
+  --theme-dark-background-400: #0a0a0a;
+  --theme-dark-background-500: #000000;
+  --theme-dark-background-600: #000000;
+  --theme-dark-background-700: #000000;
+  --theme-dark-background-800: #000000;
+  --theme-dark-background-900: #000000;
+  --theme-dark-background-secondary-400: #111111;
+  --theme-dark-background-secondary-500: #111111;
+
+  --theme-dark-text-50: #ecebe6;
+  --theme-dark-text-100: #ecebe6;
+  --theme-dark-text-200: #ecebe6;
+  --theme-dark-text-300: #d3d2cb;
+  --theme-dark-text-400: #a3a29b;
+  --theme-dark-text-500: #a3a29b;
+  --theme-dark-text-600: #a3a29b;
+  --theme-dark-text-700: #7a7973;
+  --theme-dark-text-800: #5c5b56;
+  --theme-dark-text-900: #5c5b56;
+  --theme-dark-text-secondary-400: #a3a29b;
+  --theme-dark-text-secondary-500: #a3a29b;
+
+  --theme-dark-background-contrast-500: #000000;
+  --theme-dark-text-contrast-50: #000000;
+  --theme-dark-primary-contrast-50: #000000;
+  --theme-dark-primary-contrast-400: #000000;
+  --theme-dark-primary-contrast-500: #000000;
+  --theme-dark-primary-contrast-600: #000000;
+  --theme-dark-primary-contrast-700: #000000;
+  --theme-dark-link-contrast-50: #000000;
+  --theme-dark-link-contrast-500: #000000;
+  --theme-dark-link-contrast-600: #000000;
+  --theme-dark-warn-contrast-50: #000000;
+  --theme-dark-warn-contrast-500: #000000;
+
+  /* Sign-in shell */
+  --auth-canvas: #000000;
+  --auth-card: #000000;
+  --auth-border: #ffffff1a;
+  --auth-hairline: #ffffff12;
+  --auth-card-shadow: none;
+  --auth-panel: #050505;
+  --auth-grid: #ffffff0a;
+  --auth-mark: #ecebe6;
+  --auth-text: #ecebe6;
+  --auth-text-secondary: #a3a29b;
+  --auth-text-muted: #7a7973;
+  --auth-accent: #4cc38a;
+  --auth-accent-soft: #4cc38a1f;
+  --auth-focus: #4cc38a;
+  --auth-ink: #ecebe6;
+  --auth-ink-hover: #ffffff;
+  --auth-on-ink: #000000;
+  --auth-ink-shadow: none;
+  --auth-control: #0a0a0a;
+  --auth-control-hover: #121212;
+  --auth-control-border: #ffffff1f;
+  --auth-control-border-hover: #ffffff3d;
+  --auth-shadow-xs: none;
+  --auth-row-hover: #ffffff0d;
+}
+
+/* Craft Science tokens (h1 and .ztdl-p read these) */
+[data-theme="amoled"] {
+  --color-background-body: #000000;
+  --color-background-surface: #000000;
+  --color-background-card: #050505;
+  --color-background-popover: #0a0a0a;
+  --color-text-secondary: #a3a29b;
+  --color-text-disabled: #7a7973;
+  --color-text-inverted: #000000;
+  --color-icon-secondary: #a3a29b;
+  --color-border: #ffffff1f;
+  --color-on-accent: #000000;
+  --color-on-warning: #000000;
+  --color-on-error: #000000;
+  --color-on-info: #000000;
+  --color-background-gray: #0a0a0a;
+  --color-border-gray: #ffffff1f;
+  --color-track: #141414;
+  --shadow-low: none;
+  --shadow-med: none;
+  --shadow-high: 0 0 0 1px #ffffff1a;
+  --focus-ring: 0 0 0 3px #000000, 0 0 0 5px #4cc38a;
+}
+
+:root.amoled .ztdl-p {
+  color: #a3a29b !important;
+}
+
+/* The floating switcher pill: no grey glow on black. */
+:root.amoled .auth-switchers {
+  box-shadow: none;
+}
+
+/* Google IdP button: Google's dark style on a black surface. */
+:root.amoled .auth-shell button[data-idp="google"] {
+  background-color: #0a0a0a;
+  border-color: #5f6368;
+  color: #e8eaed;
+}
+:root.amoled .auth-shell button[data-idp="google"]:hover {
+  background-color: #141414;
+  border-color: #7a7f85;
+}
+
+/* Components that hard-code a dark grey in a Tailwind dark: class. Matched by
+ * the exact class token, so they stay in sync with the TSX; unlayered rules
+ * win over Tailwind's layered utilities.
+ * input.tsx, language-switcher.tsx (menu), theme-switch.tsx, button.tsx
+ * (disabled), layout.tsx (loading skeleton). */
+:root.amoled [class~="dark:bg-[#1a1a18]"],
+:root.amoled [class~="dark:bg-[#212120]"],
+:root.amoled [class~="dark:bg-gray-800"] {
+  background-color: #0a0a0a;
+}
+:root.amoled [class~="dark:bg-[#0c0c0b]"],
+:root.amoled [class~="dark:bg-[#141413]"] {
+  background-color: #000000;
+}
+:root.amoled [class~="dark:border-gray-700"] {
+  border-color: #ffffff1f;
+}
+:root.amoled [class~="disabled:dark:bg-gray-700"]:disabled {
+  background-color: #141414;
+}

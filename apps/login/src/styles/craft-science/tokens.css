@@ -71,7 +71,9 @@
   --shadow-high: 0 2px 4px #16161514, 0 16px 40px #1616151f;
   --focus-ring: 0 0 0 3px #ffffff, 0 0 0 5px #13694b;
 }
-[data-theme="dark"] {
+/* Rightful ID fork: AMOLED starts from the dark tokens (overrides in craft-science-skin.css). */
+[data-theme="dark"],
+[data-theme="amoled"] {
   --color-background-body: #0c0c0b;
   --color-background-surface: #141413;
   --color-background-card: #1a1a18;

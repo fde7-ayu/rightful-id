@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/skeleton";
 import { ThemeProvider } from "@/components/theme-provider";
 import ThemeSwitch from "@/components/theme-switch";
 import { LANGS, getLanguage } from "@/lib/i18n";
+import { RID_THEME_INIT_SCRIPT } from "@/lib/rid-theme";
 import { getServiceConfig } from "@/lib/server/service-url";
 import { getAllowedLanguages } from "@/lib/server/zitadel";
 import * as Tooltip from "@radix-ui/react-tooltip";
@@ -56,7 +57,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // language/theme switcher in the bottom-right corner.
   return (
     <html suppressHydrationWarning>
-      <head />
+      <head>
+        {/* Rightful ID fork: applies the saved theme (rid_theme cookie, then
+            localStorage) to <html> before the first paint, so there is no
+            flash. The CSP allows inline scripts ('unsafe-inline' in
+            src/lib/server/csp.ts); the next-themes script runs the same way. */}
+        <script id="rid-theme-init" dangerouslySetInnerHTML={{ __html: RID_THEME_INIT_SCRIPT }} />
+      </head>
       <body className="bg-background-light-600 dark:bg-background-dark-600">
         <ThemeProvider>
           <Tooltip.Provider>
