@@ -55,7 +55,9 @@ export async function POST(request: Request) {
     switch (body.action) {
       case "register-totp": {
         const res = await registerTotp(user.sub);
-        return NextResponse.json({ ok: true, secret: res.secret, uri: res.uri });
+        // email is echoed so the portal can render the QR with the Rightful ID
+        // issuer label instead of the default Zitadel one.
+        return NextResponse.json({ ok: true, secret: res.secret, uri: res.uri, email: user.email ?? "" });
       }
       case "verify-totp": {
         const code = (body.code ?? "").trim();

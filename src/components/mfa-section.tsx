@@ -9,7 +9,11 @@ type Toast = { kind: "ok" | "err"; text: string } | null;
 interface TotpState {
   secret: string;
   uri: string;
+  email?: string;
 }
+
+/** Issuer shown in the user's authenticator app ("Rightful ID: you@x.com"). */
+const TOTP_ISSUER = "Rightful ID";
 
 /** Multi-factor authentication card: TOTP (with QR), one-time-code
  *  (email/SMS), recovery codes and registered passkeys. */
@@ -72,7 +76,9 @@ export function MfaSection() {
     (async () => {
       try {
         const QRCode = (await import("qrcode")).default;
-        const url = totp.uri || buildOtpauth(totp.secret);
+        // Always render with the Rightful ID issuer (never the Zitadel default);
+        // the secret is identical, so verification is unaffected.
+        const url = buildOtpauth(totp.secret, totp.email) || totp.uri;
         const dataUrl = await QRCode.toDataURL(url, { margin: 1, width: 220, color: { dark: "#161615", light: "#ffffff" } });
         if (!cancelled) setQr(dataUrl);
       } catch {
@@ -103,7 +109,7 @@ export function MfaSection() {
   async function startTotp() {
     try {
       const data = await act("totp-start", { action: "register-totp" });
-      setTotp({ secret: data.secret ?? "", uri: data.uri ?? "" });
+      setTotp({ secret: data.secret ?? "", uri: data.uri ?? "", email: data.email ?? "" });
       setTotpCode("");
       setCopied(false);
     } catch {
@@ -250,8 +256,8 @@ export function MfaSection() {
                   </span>
                 )}
               </div>
-              <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#161615]/50">
-                <QrCodeIcon className="h-3.5 w-3.5" /> Scan with your authenticator app
+              <p className="flex items-center gap-1.5 text-center text-[11px] font-medium text-[#161615]/50">
+                <QrCodeIcon className="h-3.5 w-3.5 shrink-0" /> Scan with your authenticator app — it will show as “Rightful ID”
               </p>
             </div>
 
@@ -400,10 +406,12 @@ export function MfaSection() {
   );
 }
 
-/** Build an otpauth:// URI from a bare TOTP secret (used when the API does
- *  not return a ready-made uri). */
-function buildOtpauth(secret: string): string {
-  const label = encodeURIComponent("RightfulID");
-  const issuer = encodeURIComponent("RightfulID");
+/** Build an otpauth:// URI with the Rightful ID issuer so the user's
+ *  authenticator app shows "Rightful ID: <email>" instead of "ZITADEL:<email>".
+ *  The secret is the one Zitadel issued, so codes verify normally. */
+function buildOtpauth(secret: string, email?: string): string {
+  if (!secret) return "";
+  const issuer = encodeURIComponent(TOTP_ISSUER); // "Rightful ID" -> "Rightful%20ID"
+  const label = email ? `${issuer}:${email}` : issuer;
   return `otpauth://totp/${label}?secret=${encodeURIComponent(secret)}&issuer=${issuer}`;
 }
