@@ -312,11 +312,31 @@ export interface IdpLink {
   idpDisplayName?: string;
   linkedUserId?: string;
   externalId?: string;
+  /** Enriched server-side from the login IdP catalog (GET /api/me/idps). */
+  idpType?: string;
+  /** Brand key derived from the IdP type, e.g. "google". */
+  idpBrand?: string;
+  /** Friendly provider name resolved from the catalog. */
+  idpResolvedName?: string;
 }
 
 export async function listIdpLinks(userId: string): Promise<IdpLink[]> {
   const res = await core<{ result?: IdpLink[] }>("POST", `/v2/users/${userId}/links/_search`, { limit: 50 });
   return res.result ?? [];
+}
+
+/** One entry of the org's active login IdPs (GET /v2/settings/login/idps). */
+export interface LoginIdp {
+  id?: string;
+  name?: string;
+  /** e.g. IDENTITY_PROVIDER_TYPE_GOOGLE — the reliable brand signal. */
+  type?: string;
+}
+
+/** The identity providers offered on the login page (instance + org). */
+export async function listLoginIdps(): Promise<LoginIdp[]> {
+  const res = await core<{ identityProviders?: LoginIdp[] }>("GET", "/v2/settings/login/idps");
+  return res.identityProviders ?? [];
 }
 
 export function removeIdpLink(userId: string, idpId: string, linkedUserId: string): Promise<unknown> {

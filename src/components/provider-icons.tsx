@@ -112,8 +112,10 @@ export function GenericLinkGlyph({ className }: IconProps) {
 }
 
 /** Friendly display name for a provider, derived from its raw id/name. */
-export function providerDisplayName(idpName?: string, idpDisplayName?: string): string {
-  const raw = (idpDisplayName || idpName || "").trim();
+export function providerDisplayName(l: { idpResolvedName?: string; idpName?: string; idpDisplayName?: string }): string {
+  const resolved = (l.idpResolvedName || "").trim();
+  if (resolved) return resolved;
+  const raw = (l.idpDisplayName || l.idpName || "").trim();
   const key = raw.toLowerCase();
   const table: Array<[string, string]> = [
     ["google", "Google"],
@@ -128,7 +130,6 @@ export function providerDisplayName(idpName?: string, idpDisplayName?: string): 
     ["aws", "AWS"],
     ["facebook", "Facebook"],
     ["twitter", "X (Twitter)"],
-    ["x_", "X (Twitter)"],
   ];
   for (const [needle, name] of table) {
     if (key.includes(needle)) return name;
@@ -137,19 +138,32 @@ export function providerDisplayName(idpName?: string, idpDisplayName?: string): 
   return "External provider";
 }
 
-/** Brand glyph for a provider, by keyword. */
-export function ProviderGlyph({ idpName, idpDisplayName, className }: { idpName?: string; idpDisplayName?: string; className?: string }) {
-  const key = ((idpDisplayName || "") + " " + (idpName || "")).toLowerCase();
-  if (key.includes("google")) return <GoogleGlyph className={className} />;
-  if (key.includes("apple")) return <AppleGlyph className={className} />;
-  if (key.includes("github")) return <GithubGlyph className={className} />;
-  if (key.includes("microsoft") || key.includes("azure")) return <MicrosoftGlyph className={className} />;
-  if (key.includes("gitlab")) return <GitlabGlyph className={className} />;
-  if (key.includes("linkedin")) return <LinkedinGlyph className={className} />;
-  if (key.includes("discord")) return <DiscordGlyph className={className} />;
-  if (key.includes("slack")) return <SlackGlyph className={className} />;
-  if (key.includes("aws")) return <AwsGlyph className={className} />;
-  if (key.includes("facebook")) return <FacebookGlyph className={className} />;
-  if (key.includes("twitter") || key.includes("x_")) return <XGlyph className={className} />;
+/** Brand glyph for a provider, by brand key / type / raw name. */
+export function ProviderGlyph({
+  brand,
+  type,
+  idpName,
+  idpDisplayName,
+  className,
+}: {
+  brand?: string;
+  type?: string;
+  idpName?: string;
+  idpDisplayName?: string;
+  className?: string;
+}) {
+  const key = (brand || type || idpDisplayName || idpName || "").toLowerCase();
+  const has = (needle: string) => key.includes(needle);
+  if (has("google")) return <GoogleGlyph className={className} />;
+  if (has("apple")) return <AppleGlyph className={className} />;
+  if (has("github")) return <GithubGlyph className={className} />;
+  if (has("azure") || has("microsoft")) return <MicrosoftGlyph className={className} />;
+  if (has("gitlab")) return <GitlabGlyph className={className} />;
+  if (has("linkedin")) return <LinkedinGlyph className={className} />;
+  if (has("discord")) return <DiscordGlyph className={className} />;
+  if (has("slack")) return <SlackGlyph className={className} />;
+  if (has("aws") || has("cognito")) return <AwsGlyph className={className} />;
+  if (has("facebook")) return <FacebookGlyph className={className} />;
+  if (has("twitter")) return <XGlyph className={className} />;
   return <GenericLinkGlyph className={className} />;
 }

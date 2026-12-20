@@ -44,7 +44,7 @@ export function ConnectionsSection() {
       });
       if (!res.ok) throw new Error("failed");
       setLinks((prev) => prev.filter((x) => x !== l));
-      setToast({ kind: "ok", text: `${providerDisplayName(l.idpName, l.idpDisplayName)} unlinked.` });
+      setToast({ kind: "ok", text: `${providerDisplayName(l)} unlinked.` });
       setConfirming(null);
     } catch {
       setToast({ kind: "err", text: "Could not unlink the provider." });
@@ -107,14 +107,14 @@ export function ConnectionsSection() {
         <ul className="mt-6 grid gap-3 lg:grid-cols-2">
           {links.map((l, i) => {
             const key = `${l.idpId}:${l.linkedUserId}`;
-            const name = providerDisplayName(l.idpName, l.idpDisplayName);
+            const name = providerDisplayName(l);
             return (
               <li
                 key={i}
                 className="flex items-center gap-4 rounded-2xl border border-black/[0.08] bg-white p-4 shadow-[0_1px_2px_rgba(22,22,21,0.04)] transition hover:border-[#13694b]/30 hover:shadow-md"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-black/[0.06] bg-[#f6f6f4] text-[#161615]">
-                  <ProviderGlyph idpName={l.idpName} idpDisplayName={l.idpDisplayName} className="h-5 w-5" />
+                  <ProviderGlyph brand={l.idpBrand} type={l.idpType} idpName={l.idpName} idpDisplayName={l.idpDisplayName} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-[#161615]">{name}</p>
