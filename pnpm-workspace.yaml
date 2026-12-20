@@ -7,6 +7,8 @@ packages:
   # apps/my (My Account) is a standalone Next.js app with its own lockfile and
   # its own Railway service; keep it out of the monorepo install.
   - '!apps/my'
+  # apps/mcp (MCP server) has no npm dependencies and its own Railway service.
+  - '!apps/mcp'
 
 exclude:
   - benchmark # because of the node 18 or 20 dependency

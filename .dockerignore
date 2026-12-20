@@ -10,6 +10,7 @@ console/dist
 console/.angular
 console/src/app/proto/generated
 apps/my
+apps/mcp
 benchmark
 **/*.log
 **/.env.local
