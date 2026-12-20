@@ -106,9 +106,9 @@ export function SessionItem({ session, reload, requestId }: { session: Session; 
                 setLoading(false);
               }
             }}
-            className="group border-divider-light dark:border-divider-dark bg-background-light-400 dark:bg-background-dark-400 flex min-h-14 w-full flex-row items-center rounded-lg border px-4 py-2.5 text-left transition-colors hover:border-[#161615]/25 hover:bg-[#161615]/[0.02] dark:hover:border-white/25 dark:hover:bg-white/[0.04]"
+            className="group flex min-h-16 w-full flex-row items-center rounded-xl border border-[#e2e1dc] bg-white px-4 py-3 text-left shadow-[0_1px_2px_#1616150d] transition-colors hover:border-[#c9c8c2] hover:bg-[#f7f7f4] dark:border-white/[0.12] dark:bg-white/[0.04] dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.07]"
           >
-            <div className="pr-4">
+            <div className="shrink-0 pr-3.5">
               <Avatar
                 size="small"
                 loginName={session.factors?.user?.loginName as string}
@@ -116,17 +116,21 @@ export function SessionItem({ session, reload, requestId }: { session: Session; 
               />
             </div>
 
-            <div className="flex flex-col items-start overflow-hidden">
-              <span className="">{session.factors?.user?.displayName}</span>
-              <span className="text-xs text-ellipsis opacity-80">{session.factors?.user?.loginName}</span>
+            <div className="flex min-w-0 flex-col items-start overflow-hidden">
+              <span className="max-w-full truncate text-[14px] font-medium text-[#161615] dark:text-[#ecebe6]">
+                {session.factors?.user?.displayName}
+              </span>
+              <span className="max-w-full truncate text-[13px] text-[#56554f] dark:text-[#b5b3ad]">
+                {session.factors?.user?.loginName}
+              </span>
               {valid ? (
-                <span className="text-xs text-ellipsis opacity-80">
+                <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#a9cfbe] bg-[#d6e9e0]/60 px-2 py-px text-[11.5px] font-medium text-[#0d4a35] dark:border-[#4cc38a]/40 dark:bg-[#4cc38a]/10 dark:text-[#a9cfbe]">
                   <Translated i18nKey="verified" namespace="accounts" />{" "}
                   {verifiedAt && moment(timestampDate(verifiedAt)).fromNow()}
                 </span>
               ) : (
                 verifiedAt && (
-                  <span className="text-xs text-ellipsis opacity-80">
+                  <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#e2c48a] bg-[#f5e4c3]/60 px-2 py-px text-[11.5px] font-medium text-[#6a4100] dark:border-[#e9b04a]/35 dark:bg-[#e9b04a]/10 dark:text-[#f2cb85]">
                     <Translated i18nKey="expired" namespace="accounts" />{" "}
                     {session.expirationDate && moment(timestampDate(session.expirationDate)).fromNow()}
                   </span>
@@ -137,13 +141,13 @@ export function SessionItem({ session, reload, requestId }: { session: Session; 
             <span className="flex-grow"></span>
             <div className="relative flex flex-row items-center">
               {valid ? (
-                <div className="absolute right-6 mx-2 h-2 w-2 transform rounded-full bg-green-500 transition-all group-hover:right-6 sm:right-0"></div>
+                <div className="absolute right-6 mx-2 h-2 w-2 transform rounded-full bg-[#13694b] shadow-[0_0_0_3px_#13694b1f] transition-all group-hover:right-6 sm:right-0 dark:bg-[#4cc38a] dark:shadow-[0_0_0_3px_#4cc38a29]"></div>
               ) : (
-                <div className="absolute right-6 mx-2 h-2 w-2 transform rounded-full bg-red-500 transition-all group-hover:right-6 sm:right-0"></div>
+                <div className="absolute right-6 mx-2 h-2 w-2 transform rounded-full bg-[#c8372d] shadow-[0_0_0_3px_#c8372d1f] transition-all group-hover:right-6 sm:right-0 dark:bg-[#f47a6b] dark:shadow-[0_0_0_3px_#f47a6b29]"></div>
               )}
 
               <XCircleIcon
-                className="h-5 w-5 opacity-50 transition-all group-hover:block hover:opacity-100 sm:hidden"
+                className="h-5 w-5 text-[#7c7b75] opacity-60 transition-all group-hover:block hover:opacity-100 sm:hidden dark:text-[#b5b3ad]"
                 onClick={async (event: React.MouseEvent) => {
                   event.preventDefault();
                   event.stopPropagation();
@@ -158,11 +162,11 @@ export function SessionItem({ session, reload, requestId }: { session: Session; 
         {valid && session.expirationDate && (
           <Tooltip.Portal>
             <Tooltip.Content
-              className="bg-background-light-500 dark:bg-background-dark-500 z-50 rounded-md border px-3 py-2 text-xs text-black shadow-xl select-none dark:border-white/20 dark:text-white"
+              className="z-50 rounded-lg bg-[#161615] px-3 py-2 text-xs font-medium text-white shadow-[0_8px_24px_#16161533] select-none dark:bg-[#ecebe6] dark:text-[#0c0c0b]"
               sideOffset={5}
             >
               Expires {moment(timestampDate(session.expirationDate)).fromNow()}
-              <Tooltip.Arrow className="fill-white dark:fill-white/20" />
+              <Tooltip.Arrow className="fill-[#161615] dark:fill-[#ecebe6]" />
             </Tooltip.Content>
           </Tooltip.Portal>
         )}

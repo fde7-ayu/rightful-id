@@ -108,9 +108,14 @@ export function TotpRegister({ uri, loginName, sessionId, requestId, organizatio
     <div className="flex flex-col items-center">
       {uri && (
         <>
-          <QRCodeSVG className="my-4 h-40 w-40 rounded-md bg-white p-2" value={uri} />
-          <div className="border-divider-light dark:border-divider-dark my-2 mb-4 flex w-96 rounded-lg border px-4 py-2 pr-2 text-sm">
-            <Link href={uri} target="_blank" className="flex-1 overflow-x-auto">
+          {/* Rightful ID fork: the QR code keeps a white quiet zone (needed for
+              scanning) inside a hairline frame; the URI row fits 360px screens. */}
+          <QRCodeSVG
+            className="my-2 h-44 w-44 rounded-xl border border-[#e2e1dc] bg-white p-3 shadow-[0_1px_2px_#1616150d] dark:border-white/10"
+            value={uri}
+          />
+          <div className="auth-row my-4 flex w-full max-w-full min-w-0 items-center py-2 pr-1 pl-3.5 font-mono text-[12.5px]">
+            <Link href={uri} target="_blank" className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap">
               {uri}
             </Link>
 

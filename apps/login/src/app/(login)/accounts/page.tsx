@@ -118,12 +118,16 @@ export default async function Page(props: { searchParams: Promise<Record<string 
       <div className="w-full">
         <div className="flex w-full flex-col space-y-2">
           <SessionsList sessions={sessions} requestId={requestId} />
-          <Link href={`/loginname?` + params}>
-            <div className="flex flex-row items-center rounded-md px-4 py-3 transition-all hover:bg-black/10 dark:hover:bg-white/10">
-              <div className="mr-4 flex h-8 w-8 flex-row items-center justify-center rounded-full bg-black/5 dark:bg-white/5">
-                <UserPlusIcon className="h-5 w-5" />
+          {/* Rightful ID fork: a dashed "add" row under the account rows */}
+          <Link
+            href={`/loginname?` + params}
+            className="block rounded-xl border border-dashed border-[#c9c8c2] transition-colors hover:border-[#7c7b75] hover:bg-[#1616150a] dark:border-white/20 dark:hover:border-white/40 dark:hover:bg-white/[0.05]"
+          >
+            <div className="flex min-h-14 flex-row items-center px-4 py-2.5">
+              <div className="mr-3.5 flex h-8 w-8 flex-row items-center justify-center rounded-full bg-[#13694b14] text-[#13694b] dark:bg-[#4cc38a1f] dark:text-[#4cc38a]">
+                <UserPlusIcon className="h-[18px] w-[18px]" aria-hidden="true" />
               </div>
-              <span className="text-sm">
+              <span className="text-[14px] font-medium text-[#161615] dark:text-[#ecebe6]">
                 <Translated i18nKey="addAnother" namespace="accounts" />
               </span>
             </div>

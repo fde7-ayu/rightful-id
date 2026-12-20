@@ -47,9 +47,9 @@ export function ConsentScreen({
 
   return (
     <div className="flex w-full flex-col items-center space-y-4 pt-4">
-      <ul className="w-full list-disc space-y-2">
+      <ul className="w-full list-none space-y-2">
         {scopes?.length === 0 && (
-          <span className="border-divider-light bg-background-light-400 dark:bg-background-dark-400 flex w-full flex-row items-center rounded-md border px-4 py-2 text-sm transition-all">
+          <span className="auth-row flex w-full flex-row items-center px-4 py-2.5 text-sm">
             <Translated i18nKey="scope.openid" namespace="device" />
           </span>
         )}
@@ -61,10 +61,7 @@ export function ConsentScreen({
           const resolvedDescription = description === translationKey ? "" : description;
 
           return (
-            <li
-              key={s}
-              className="border-divider-light bg-background-light-400 dark:bg-background-dark-400 flex w-full flex-row items-center rounded-md border px-4 py-2 text-sm transition-all"
-            >
+            <li key={s} className="auth-row flex w-full flex-row items-center px-4 py-2.5 text-sm">
               <span>{resolvedDescription}</span>
             </li>
           );

@@ -7,10 +7,9 @@ import { Translated } from "./translated";
 
 const cardClasses = (alreadyAdded: boolean) =>
   clsx(
-    "relative bg-background-light-400 dark:bg-background-dark-400 group block space-y-1.5 rounded-lg px-5 py-3.5 border border-divider-light dark:border-divider-dark transition-colors",
-    alreadyAdded
-      ? "opacity-50 cursor-default"
-      : "hover:border-[#161615]/25 hover:bg-[#161615]/[0.02] dark:hover:border-white/25 hover:dark:bg-white/[0.04]",
+    // Rightful ID fork: white hairline row (see .auth-row in craft-science-skin.css)
+    "auth-row auth-method-card relative group block space-y-1.5 px-4 py-3",
+    alreadyAdded ? "opacity-60 cursor-default" : "",
   );
 
 const LinkWrapper = ({ alreadyAdded, children, link }: { alreadyAdded: boolean; children: ReactNode; link: string }) => {
@@ -184,7 +183,7 @@ export const PASSWORD = (alreadyAdded: boolean, link: string) => {
 
 function Setup() {
   return (
-    <div className="absolute top-0 right-2 transform">
+    <div className="absolute top-1/2 right-3 -translate-y-1/2 transform">
       <StateBadge evenPadding={true} state={BadgeState.Success}>
         <CheckIcon className="h-4 w-4" />
       </StateBadge>
