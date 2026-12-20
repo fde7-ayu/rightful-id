@@ -756,6 +756,8 @@ cnsl-root.dark-theme,
   .header-wrapper {
     position: fixed !important;
     top: 0; left: 264px; right: 0;
+    width: auto !important;
+    max-width: calc(100vw - 264px);
     z-index: 55;
     height: 60px;
     padding: 0 24px !important;
