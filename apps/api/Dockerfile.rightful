@@ -44,7 +44,7 @@ RUN go install github.com/rakyll/statik@v0.1.8 \
 COPY . .
 
 # JS dependencies for the console and for sass (login v1 theme css).
-RUN pnpm install --frozen-lockfile --filter @zitadel/zitadel --filter @zitadel/console
+RUN pnpm install --frozen-lockfile --filter @zitadel/zitadel --filter "@zitadel/console..."
 
 # 1. gRPC, gateway, validation and OpenAPI stubs (upstream: generate-stubs).
 RUN go install ./internal/protoc/protoc-gen-authoption ./internal/protoc/protoc-gen-zitadel \
@@ -66,6 +66,8 @@ RUN go generate internal/api/ui/login/static/resources/generate.go \
  && go generate internal/statik/generate.go
 
 # 4. Management Console with the Rightful ID skin (upstream: console generate + build + build-console).
+#    The console imports the generated @zitadel/proto package, so build that first.
+RUN cd packages/zitadel-proto && pnpm exec buf generate ../../proto
 RUN bash console/scripts/install-proto-plugins.sh
 RUN cd console \
  && export PATH="/src/.artifacts/bin/$(go env GOOS)/$(go env GOARCH):$PATH" \

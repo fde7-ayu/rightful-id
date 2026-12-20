@@ -19,4 +19,5 @@ benchmark
 apps/docs/**
 !apps/docs/package.json
 !apps/docs/project.json
+!apps/docs/frameworks.json
 !apps/docs/public/img/tech/**
