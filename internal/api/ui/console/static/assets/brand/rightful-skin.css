@@ -1,0 +1,600 @@
+/* ============================================================================
+   Rightful ID — Zitadel Management Console skin
+   ----------------------------------------------------------------------------
+   Pure-CSS override layer. Append AFTER the bundle stylesheet
+   (styles-*.css). No Angular rebuild required.
+
+   Design language (matches my.rightfulstack.com):
+     page bg      #f6f6f4      surface/card  #ffffff      ink  #161615
+     primary      #13694b (green)            accent  #5b4bd6 (purple)
+     hairline     rgba(22,22,21,0.08)        radius  16-24px cards / 12px controls
+     font         Inter, system-ui fallback  (console ships Lato)
+
+   How it wins:
+     * The console toggles `.light-theme` / `.dark-theme` on <cnsl-root> and on
+       the CDK overlay container. This file is appended after the bundle, so
+       equal-specificity `.light-theme` rules win by source order; the hardest
+       rules are also re-stated under `cnsl-root.light-theme` (higher
+       specificity) and, where the bundle itself uses !important, with
+       !important.
+     * The bundle references --mat-sys-* tokens only as var() FALLBACKS and
+       never defines them, so defining the full M3 sys set here feeds every
+       component that reads them.
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   0. Palette tokens (single source of truth)
+   -------------------------------------------------------------------------- */
+:root {
+  --rid-green:        #13694b;
+  --rid-green-hover:  #0f5a40;
+  --rid-green-press:  #0c4a34;
+  --rid-green-tint:   #d9efe6;   /* primary-container */
+  --rid-green-tint-2: #eaf6f0;
+  --rid-purple:       #5b4bd6;
+  --rid-purple-tint:  #e8e5fb;   /* secondary-container */
+  --rid-bg:           #f6f6f4;
+  --rid-surface:      #ffffff;
+  --rid-ink:          #161615;
+  --rid-ink-2:        rgba(22, 22, 21, 0.72);
+  --rid-muted:        rgba(22, 22, 21, 0.55);
+  --rid-faint:        rgba(22, 22, 21, 0.38);
+  --rid-hairline:     rgba(22, 22, 21, 0.08);
+  --rid-hairline-2:   rgba(22, 22, 21, 0.14);
+  --rid-error:        #b42318;
+  --rid-error-tint:   #fdecea;
+  --rid-warn:         #b45309;
+  --rid-success:      #157f4f;
+  --rid-radius-card:  20px;
+  --rid-radius-panel: 16px;
+  --rid-radius-ctl:   12px;
+  --rid-radius-pill:  999px;
+  --rid-shadow-card:  0 1px 2px rgba(22, 22, 21, 0.05), 0 8px 24px -12px rgba(22, 22, 21, 0.12);
+  --rid-shadow-pop:   0 2px 6px rgba(22, 22, 21, 0.08), 0 16px 40px -16px rgba(22, 22, 21, 0.22);
+  --rid-font: "Inter", "Inter var", system-ui, -apple-system, "Segoe UI", Roboto,
+              "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ----------------------------------------------------------------------------
+   1. Material 3 system tokens (--mat-sys-*). The bundle only reads these as
+      var() fallbacks, so this is where the real palette lands.
+   -------------------------------------------------------------------------- */
+:root,
+.light-theme,
+cnsl-root.light-theme {
+  /* color */
+  --mat-sys-primary:                 var(--rid-green);
+  --mat-sys-on-primary:              #ffffff;
+  --mat-sys-primary-container:       var(--rid-green-tint);
+  --mat-sys-on-primary-container:    #0b3d2a;
+  --mat-sys-inverse-primary:         #7fd8b4;
+
+  --mat-sys-secondary:               var(--rid-purple);
+  --mat-sys-on-secondary:            #ffffff;
+  --mat-sys-secondary-container:     var(--rid-purple-tint);
+  --mat-sys-on-secondary-container:  #241a66;
+
+  --mat-sys-tertiary:                var(--rid-purple);
+  --mat-sys-on-tertiary:             #ffffff;
+  --mat-sys-tertiary-container:      var(--rid-purple-tint);
+  --mat-sys-on-tertiary-container:   #241a66;
+
+  --mat-sys-background:              var(--rid-bg);
+  --mat-sys-on-background:           var(--rid-ink);
+  --mat-sys-surface:                 var(--rid-surface);
+  --mat-sys-surface-variant:         #ececeb;
+  --mat-sys-on-surface:              var(--rid-ink);
+  --mat-sys-on-surface-variant:      var(--rid-ink-2);
+  --mat-sys-inverse-surface:         #2c2c2a;
+  --mat-sys-inverse-on-surface:      var(--rid-bg);
+
+  --mat-sys-surface-container:       #fbfbfa;
+  --mat-sys-surface-container-high:  #f6f6f4;
+  --mat-sys-error:                   var(--rid-error);
+  --mat-sys-on-error:                #ffffff;
+  --mat-sys-error-container:         var(--rid-error-tint);
+  --mat-sys-on-error-container:      #7a1710;
+
+  --mat-sys-outline:                 rgba(22, 22, 21, 0.32);
+  --mat-sys-outline-variant:         var(--rid-hairline);
+  --mat-sys-neutral10:               var(--rid-ink);
+  --mat-sys-shadow:                  rgba(22, 22, 21, 1);
+  --mat-sys-scrim:                   rgba(22, 22, 21, 0.4);
+
+  /* state layer opacities */
+  --mat-sys-hover-state-layer-opacity:  0.08;
+  --mat-sys-focus-state-layer-opacity:  0.12;
+  --mat-sys-pressed-state-layer-opacity: 0.12;
+
+  /* shape / corner */
+  --mat-sys-corner-none:      0;
+  --mat-sys-corner-extra-small: 4px;
+  --mat-sys-corner-small:     8px;
+  --mat-sys-corner-medium:    12px;
+  --mat-sys-corner-large:     16px;
+  --mat-sys-corner-extra-large: 24px;
+  --mat-sys-corner-full:      999px;
+
+  /* typography — Inter everywhere */
+  --mat-sys-body-large-font:      var(--rid-font);
+  --mat-sys-body-large-weight:   400;
+  --mat-sys-body-large-size:     14px;
+  --mat-sys-body-large-line-height: 20px;
+  --mat-sys-body-large-tracking: 0.01em;
+  --mat-sys-body-medium-font:    var(--rid-font);
+  --mat-sys-body-medium-weight:  400;
+  --mat-sys-body-medium-size:    14px;
+  --mat-sys-body-medium-line-height: 20px;
+  --mat-sys-body-medium-tracking: 0.015em;
+  --mat-sys-body-small-font:     var(--rid-font);
+  --mat-sys-body-small-weight:   400;
+  --mat-sys-body-small-size:     12px;
+  --mat-sys-body-small-line-height: 16px;
+  --mat-sys-body-small-tracking: 0.02em;
+  --mat-sys-label-large-font:    var(--rid-font);
+  --mat-sys-label-large-weight:  500;
+  --mat-sys-label-large-size:    14px;
+  --mat-sys-label-large-line-height: 20px;
+  --mat-sys-label-large-tracking: 0.01em;
+  --mat-sys-label-medium-font:   var(--rid-font);
+  --mat-sys-label-medium-weight: 500;
+  --mat-sys-label-medium-size:   12px;
+  --mat-sys-label-medium-line-height: 16px;
+  --mat-sys-label-medium-tracking: 0.02em;
+  --mat-sys-title-large-font:    var(--rid-font);
+  --mat-sys-title-large-weight:  500;
+  --mat-sys-title-large-size:    22px;
+  --mat-sys-title-large-line-height: 28px;
+  --mat-sys-title-large-tracking: 0;
+  --mat-sys-title-medium-font:   var(--rid-font);
+  --mat-sys-title-medium-weight: 500;
+  --mat-sys-title-medium-size:   16px;
+  --mat-sys-title-medium-line-height: 24px;
+  --mat-sys-title-medium-tracking: 0.005em;
+  --mat-sys-title-small-font:    var(--rid-font);
+  --mat-sys-title-small-weight:  500;
+  --mat-sys-title-small-size:    14px;
+  --mat-sys-title-small-line-height: 20px;
+  --mat-sys-title-small-tracking: 0.005em;
+  --mat-sys-headline-small-font: var(--rid-font);
+  --mat-sys-headline-small-weight: 500;
+  --mat-sys-headline-small-size:  24px;
+  --mat-sys-headline-small-line-height: 32px;
+  --mat-sys-headline-small-tracking: 0;
+
+  /* elevation */
+  --mat-sys-level0: 0 0 rgba(0,0,0,0);
+  --mat-sys-level1: 0 1px 2px rgba(22,22,21,0.06), 0 1px 3px rgba(22,22,21,0.10);
+  --mat-sys-level2: 0 2px 4px rgba(22,22,21,0.06), 0 4px 12px rgba(22,22,21,0.10);
+  --mat-sys-level3: 0 4px 8px rgba(22,22,21,0.08), 0 8px 24px rgba(22,22,21,0.12);
+  --mat-sys-level4: 0 8px 16px rgba(22,22,21,0.10), 0 16px 40px rgba(22,22,21,0.16);
+  --mat-sys-level5: 0 12px 24px rgba(22,22,21,0.12), 0 24px 56px rgba(22,22,21,0.18);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Console theme variables (--theme-*) — the console's own palette.
+      These drive the header, sidenav and many hand-rolled surfaces.
+   -------------------------------------------------------------------------- */
+:root,
+.light-theme,
+cnsl-root.light-theme {
+  /* light theme ramp -> Rightful ID neutrals */
+  --theme-light-background-50:  #ffffff;
+  --theme-light-background-100: #ffffff;
+  --theme-light-background-200: #fbfbfa;
+  --theme-light-background-300: #f6f6f4;
+  --theme-light-background-400: #f6f6f4;
+  --theme-light-background-500: #f6f6f4;
+  --theme-light-background-600: #efefec;
+  --theme-light-background-700: #e7e7e3;
+  --theme-light-background-800: #dededa;
+  --theme-light-background-900: #d3d3cf;
+  --theme-light-text:           var(--rid-ink);
+  --theme-light-secondary-text: var(--rid-ink-2);
+
+  /* dark theme ramp kept coherent (in case dark is toggled) */
+  --theme-dark-background-50:  #232322;
+  --theme-dark-background-100: #20201f;
+  --theme-dark-background-200: #1d1d1c;
+  --theme-dark-background-300: #1a1a19;
+  --theme-dark-background-400: #171716;
+  --theme-dark-background-500: #161615;
+  --theme-dark-background-600: #232322;
+  --theme-dark-background-700: #2c2c2a;
+  --theme-dark-background-800: #343432;
+  --theme-dark-background-900: #3d3d3a;
+  --theme-dark-text:           #f6f6f4;
+  --theme-dark-secondary-text: rgba(246, 246, 244, 0.72);
+
+  --warn:    var(--rid-warn);
+  --success: var(--rid-success);
+}
+
+/* ----------------------------------------------------------------------------
+   3. App-level Material tokens + elevation + typography font
+   -------------------------------------------------------------------------- */
+:root,
+.light-theme,
+cnsl-root.light-theme {
+  --mat-app-background-color: var(--rid-bg);
+  --mat-app-text-color:       var(--rid-ink);
+
+  --mat-app-elevation-shadow-level-0: none;
+  --mat-app-elevation-shadow-level-1: var(--rid-shadow-card);
+  --mat-app-elevation-shadow-level-2: var(--rid-shadow-card);
+  --mat-app-elevation-shadow-level-3: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-4: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-5: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-6: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-7: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-8: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-9: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-10: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-11: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-12: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-13: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-14: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-15: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-16: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-17: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-18: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-19: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-20: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-21: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-22: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-23: var(--rid-shadow-pop);
+  --mat-app-elevation-shadow-level-24: var(--rid-shadow-pop);
+
+  /* primary accent across the palette classes the bundle emits */
+  --mat-option-selected-state-label-text-color: var(--rid-green);
+  --mat-pseudo-checkbox-full-selected-icon-color: var(--rid-green);
+  --mat-pseudo-checkbox-full-selected-checkmark-color: #ffffff;
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--rid-green);
+  --mat-checkbox-selected-icon-color: var(--rid-green);
+  --mat-radio-selected-icon-color: var(--rid-green);
+  --mat-badge-background-color: var(--rid-green);
+  --mat-stepper-header-selected-state-icon-background-color: var(--rid-green);
+}
+
+/* ----------------------------------------------------------------------------
+   4. Typography — replace Lato with Inter across the bundle's `font:` shorthands
+      and body. These selectors mirror the bundle's Lato list.
+   -------------------------------------------------------------------------- */
+html,
+body,
+.mat-typography,
+.mat-typography .mat-body, .mat-typography .mat-body-1, .mat-typography .mat-body-2,
+.mat-typography .mat-body-strong, .mat-typography .mat-caption, .mat-typography .mat-small,
+.mat-typography .mat-h1, .mat-typography .mat-h2, .mat-typography .mat-h3,
+.mat-typography .mat-h4, .mat-typography .mat-h5, .mat-typography .mat-h6,
+.mat-typography h1, .mat-typography h2, .mat-typography h3,
+.mat-typography h4, .mat-typography h5, .mat-typography h6,
+.mat-typography .mat-subtitle-1, .mat-typography .mat-subtitle-2,
+.mat-typography .mat-headline-1, .mat-typography .mat-headline-2,
+.mat-typography .mat-headline-3, .mat-typography .mat-headline-4,
+.mat-typography .mat-headline-5, .mat-typography .mat-headline-6,
+.mat-body, .mat-body-1, .mat-body-2, .mat-body-strong, .mat-caption,
+.mat-h1, .mat-h2, .mat-h3, .mat-h4, .mat-h5, .mat-h6,
+.mat-headline-1, .mat-headline-2, .mat-headline-3, .mat-headline-4,
+.mat-headline-5, .mat-headline-6, .mat-subtitle-1, .mat-subtitle-2, .mat-small,
+.mat-mdc-standard-chip, .mat-mdc-tab-header, .mdc-list-group__subheader,
+html .mat-mdc-slide-toggle {
+  font-family: var(--rid-font) !important;
+}
+body {
+  font-family: var(--rid-font);
+  background: var(--rid-bg);
+  color: var(--rid-ink);
+}
+/* headings get a touch more weight for the Rightful ID look */
+.mat-typography h1, .mat-h1, .mat-headline-5 { font-weight: 600; letter-spacing: -0.01em; }
+.mat-typography h2, .mat-h2 { font-weight: 600; letter-spacing: -0.005em; }
+
+/* ----------------------------------------------------------------------------
+   5. Global chrome: page background, links, selection, scrollbar
+   -------------------------------------------------------------------------- */
+cnsl-root, .main-container, .router-container, .outlet, .fill-space {
+  background: var(--rid-bg);
+}
+a { color: var(--rid-green); }
+a:hover { color: var(--rid-green-hover); }
+.cnsl-link, .app-link-endpoint { color: var(--rid-green); }
+::selection { background: var(--rid-green-tint); color: var(--rid-ink); }
+* { scrollbar-color: rgba(22,22,21,0.25) transparent; }
+
+/* ----------------------------------------------------------------------------
+   6. Top app bar / navigation (.nav, .header-wrapper)
+      The bundle sets these with !important, so we match it.
+   -------------------------------------------------------------------------- */
+cnsl-root.light-theme .nav,
+.light-theme .nav {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rid-hairline) !important;
+  box-shadow: 0 1px 0 rgba(22,22,21,0.02);
+}
+cnsl-root.light-theme .header-wrapper,
+.light-theme .header-wrapper {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid var(--rid-hairline);
+}
+.header-wrapper .header-content .slash {
+  color: var(--rid-faint);
+  fill: var(--rid-faint);
+}
+.header-wrapper .header-content .org-context .org-link,
+.light-theme .header-wrapper .header-content .org-context .org-link {
+  color: var(--rid-ink);
+  border-radius: var(--rid-radius-ctl);
+}
+.header-wrapper .header-content .org-context .org-link:hover,
+.light-theme .header-wrapper .header-content .org-context .org-link:hover {
+  background-color: rgba(22, 22, 21, 0.05);
+}
+.header-wrapper .header-content .org-context .org-context-wrapper .org-switch-button,
+.light-theme .header-wrapper .header-content .org-context .org-context-wrapper .org-switch-button {
+  color: var(--rid-ink);
+  border-radius: var(--rid-radius-ctl);
+}
+.header-wrapper .header-content .org-context .org-context-wrapper .org-switch-button:hover,
+.light-theme .header-wrapper .header-content .org-context .org-context-wrapper .org-switch-button:hover {
+  background-color: rgba(22, 22, 21, 0.05);
+}
+.header-wrapper .header-content .breadcrumb-context .breadcrumb-link:hover,
+.light-theme .header-wrapper .header-content .breadcrumb-context .breadcrumb-link:hover {
+  background-color: rgba(22, 22, 21, 0.05);
+  border-radius: var(--rid-radius-ctl);
+}
+
+/* ----------------------------------------------------------------------------
+   7. Sidebar / sidenav (.sidenav-*)
+   -------------------------------------------------------------------------- */
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel {
+  padding: 20px 2rem 20px 0;
+}
+.sidenav-container .sidenav-settings-list.indented .sidenav-sticky-rel {
+  background: transparent;
+}
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel .sidenav-setting-group {
+  color: var(--rid-muted);
+  border-top: 1px solid var(--rid-hairline);
+  letter-spacing: 0.06em;
+}
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel .sidenav-setting-list-element {
+  color: var(--rid-ink-2);
+  border-radius: var(--rid-radius-ctl);
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel .sidenav-setting-list-element span {
+  opacity: 0.85;
+}
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel .sidenav-setting-list-element:hover {
+  background: rgba(22, 22, 21, 0.05);
+  color: var(--rid-ink);
+}
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel .sidenav-setting-list-element.active {
+  color: var(--rid-green);
+  font-weight: 600;
+  background: var(--rid-green-tint-2);
+}
+.sidenav-container .sidenav-settings-list .sidenav-sticky-rel .sidenav-setting-list-element.active span {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------------------
+   8. Buttons (filled / raised / protected / tonal / outlined / text / icon / fab)
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  /* filled & raised & protected */
+  --mat-button-filled-container-color:        var(--rid-green);
+  --mat-button-filled-label-text-color:       #ffffff;
+  --mat-button-filled-disabled-container-color: rgba(22,22,21,0.10);
+  --mat-button-filled-disabled-label-text-color: rgba(22,22,21,0.38);
+  --mat-button-protected-container-color:     var(--rid-green);
+  --mat-button-protected-label-text-color:    #ffffff;
+  --mat-button-tonal-container-color:         var(--rid-green-tint);
+  --mat-button-tonal-label-text-color:        #0b3d2a;
+  /* outlined & text */
+  --mat-button-outlined-label-text-color:     var(--rid-green);
+  --mat-button-outlined-outline-color:        rgba(22,22,21,0.20);
+  --mat-button-text-label-text-color:         var(--rid-green);
+  /* shape */
+  --mat-button-filled-container-shape:    var(--rid-radius-ctl);
+  --mat-button-outlined-container-shape:  var(--rid-radius-ctl);
+  --mat-button-protected-container-shape: var(--rid-radius-ctl);
+  --mat-button-text-container-shape:      var(--rid-radius-ctl);
+  --mat-button-tonal-container-shape:     var(--rid-radius-ctl);
+}
+/* the bundle hard-codes .mat-primary / .mat-accent / .mat-warn fills; restate them */
+cnsl-root.light-theme .mat-mdc-button.mat-primary,
+cnsl-root.light-theme .mat-mdc-unelevated-button.mat-primary,
+cnsl-root.light-theme .mat-mdc-raised-button.mat-primary,
+cnsl-root.light-theme .mat-mdc-outlined-button.mat-primary,
+cnsl-root.light-theme .mat-tonal-button.mat-primary,
+.light-theme .mat-mdc-button.mat-primary,
+.light-theme .mat-mdc-unelevated-button.mat-primary,
+.light-theme .mat-mdc-raised-button.mat-primary,
+.light-theme .mat-mdc-outlined-button.mat-primary,
+.light-theme .mat-tonal-button.mat-primary {
+  --mat-button-filled-container-color: var(--rid-green);
+  --mat-button-outlined-label-text-color: var(--rid-green);
+  --mat-button-protected-container-color: var(--rid-green);
+  --mat-button-tonal-container-color: var(--rid-green-tint);
+}
+cnsl-root.light-theme .mat-mdc-button.mat-accent,
+cnsl-root.light-theme .mat-mdc-unelevated-button.mat-accent,
+cnsl-root.light-theme .mat-mdc-raised-button.mat-accent,
+cnsl-root.light-theme .mat-mdc-outlined-button.mat-accent,
+cnsl-root.light-theme .mat-tonal-button.mat-accent,
+.light-theme .mat-mdc-button.mat-accent,
+.light-theme .mat-mdc-unelevated-button.mat-accent,
+.light-theme .mat-mdc-raised-button.mat-accent,
+.light-theme .mat-mdc-outlined-button.mat-accent,
+.light-theme .mat-tonal-button.mat-accent {
+  --mat-button-filled-container-color: var(--rid-purple);
+  --mat-button-outlined-label-text-color: var(--rid-purple);
+}
+cnsl-root.light-theme .mat-mdc-button.mat-warn,
+cnsl-root.light-theme .mat-mdc-unelevated-button.mat-warn,
+cnsl-root.light-theme .mat-mdc-raised-button.mat-warn,
+cnsl-root.light-theme .mat-mdc-outlined-button.mat-warn,
+.light-theme .mat-mdc-button.mat-warn,
+.light-theme .mat-mdc-unelevated-button.mat-warn,
+.light-theme .mat-mdc-raised-button.mat-warn,
+.light-theme .mat-mdc-outlined-button.mat-warn {
+  --mat-button-filled-container-color: var(--rid-error);
+  --mat-button-outlined-label-text-color: var(--rid-error);
+}
+/* hover / focus lift on filled buttons */
+.mat-mdc-raised-button.mat-primary:not(:disabled):hover,
+.mat-mdc-unelevated-button.mat-primary:not(:disabled):hover {
+  filter: brightness(0.94);
+}
+.mat-icon-button, .mat-mdc-icon-button { color: var(--rid-ink-2); }
+.mat-icon-button:hover, .mat-mdc-icon-button:hover { color: var(--rid-ink); }
+.mat-mdc-fab, .mat-fab { background-color: var(--rid-green); color: #fff; }
+
+/* ----------------------------------------------------------------------------
+   9. Cards / panels (.mat-mdc-card, cnsl-app-card, .app-* panels)
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  --mat-card-elevated-container-color: var(--rid-surface);
+  --mat-card-outlined-container-color: var(--rid-surface);
+  --mat-card-filled-container-color:   var(--rid-surface);
+  --mat-card-elevated-container-shape: var(--rid-radius-card);
+  --mat-card-outlined-container-shape: var(--rid-radius-card);
+  --mat-card-filled-container-shape:   var(--rid-radius-card);
+  --mat-card-title-text-font: var(--rid-font);
+  --mat-card-subtitle-text-font: var(--rid-font);
+}
+.mat-mdc-card {
+  border-radius: var(--rid-radius-card);
+  box-shadow: var(--rid-shadow-card);
+  border: 1px solid var(--rid-hairline);
+}
+.mat-mdc-card-outlined { box-shadow: none; }
+cnsl-app-card, .cnsl-app-card {
+  border-radius: var(--rid-radius-card);
+}
+.app-create-wrapper, .app-info-wrapper, .app-create-main-content {
+  background: var(--rid-surface);
+  border-radius: var(--rid-radius-panel);
+}
+
+/* ----------------------------------------------------------------------------
+   10. Tables / lists
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  --mat-table-background-color: var(--rid-surface);
+  --mat-table-row-item-label-text-color: var(--rid-ink);
+  --mat-table-header-headline-font: var(--rid-font);
+  --mat-table-row-item-label-text-font: var(--rid-font);
+  --mat-list-list-item-label-text-font: var(--rid-font);
+  --mat-list-active-indicator-shape: var(--rid-radius-ctl);
+  --mat-list-active-indicator-color: var(--rid-green-tint-2);
+}
+.mat-mdc-table {
+  background: var(--rid-surface);
+  border-radius: var(--rid-radius-panel);
+  overflow: hidden;
+  border: 1px solid var(--rid-hairline);
+}
+.mat-mdc-header-row { background: var(--rid-bg); }
+.mat-mdc-row:hover { background: rgba(22, 22, 21, 0.03); }
+cnsl-idp-table-wrapper, cnsl-smtp-table-wrapper, .cnsl-idp-table-wrapper, .cnsl-smtp-table-wrapper {
+  border-radius: var(--rid-radius-panel);
+}
+
+/* ----------------------------------------------------------------------------
+   11. Form fields / inputs / select / textarea
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  --mat-form-field-filled-container-color: #ffffff;
+  --mat-form-field-outlined-outline-color: rgba(22, 22, 21, 0.20);
+  --mat-form-field-outlined-hover-outline-color: rgba(22, 22, 21, 0.35);
+  --mat-form-field-focused-outline-color: var(--rid-green);
+  --mat-form-field-focus-label-text-color: var(--rid-green);
+  --mat-form-field-label-text-color: var(--rid-muted);
+  --mat-form-field-input-text-color: var(--rid-ink);
+  --mat-form-field-filled-container-shape: var(--rid-radius-ctl);
+  --mat-form-field-outlined-container-shape: var(--rid-radius-ctl);
+  --mat-form-field-container-text-font: var(--rid-font);
+  --mat-form-field-filled-label-text-font: var(--rid-font);
+  --mat-form-field-outlined-label-text-font: var(--rid-font);
+  --mat-select-enabled-trigger-text-color: var(--rid-ink);
+  --mat-select-trigger-text-font: var(--rid-font);
+  --mat-autocomplete-background-color: var(--rid-surface);
+  --mat-autocomplete-container-shape: var(--rid-radius-panel);
+}
+.mat-mdc-form-field-focus-overlay { background-color: rgba(19, 105, 75, 0.04); }
+.app-formfield, .app-input { border-radius: var(--rid-radius-ctl); }
+
+/* ----------------------------------------------------------------------------
+   12. Dialogs, sheets, menus, tooltips, snackbars
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  --mat-dialog-container-color: var(--rid-surface);
+  --mat-dialog-container-shape: var(--rid-radius-card);
+  --mat-dialog-subhead-font: var(--rid-font);
+  --mat-dialog-supporting-text-font: var(--rid-font);
+  --mat-menu-container-color: var(--rid-surface);
+  --mat-menu-container-shape: var(--rid-radius-panel);
+  --mat-menu-item-label-text-color: var(--rid-ink);
+  --mat-menu-item-label-text-font: var(--rid-font);
+  --mat-bottom-sheet-container-shape: var(--rid-radius-card);
+  --mat-snack-bar-container-shape: var(--rid-radius-ctl);
+  --mat-tooltip-container-shape: 8px;
+}
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: var(--rid-radius-card);
+  box-shadow: var(--rid-shadow-pop);
+}
+.mat-mdc-menu-panel { border-radius: var(--rid-radius-panel); box-shadow: var(--rid-shadow-pop); }
+.mat-mdc-menu-item:hover { background: rgba(22, 22, 21, 0.05); }
+
+/* ----------------------------------------------------------------------------
+   13. Chips / badges
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  --mat-chip-container-shape-radius: var(--rid-radius-pill);
+  --mat-chip-label-text-font: var(--rid-font);
+  --mat-badge-text-font: var(--rid-font);
+}
+.mat-mdc-standard-chip { border-radius: var(--rid-radius-pill); }
+.cnsl-chip, .cnsl-chip-content { border-radius: var(--rid-radius-pill); }
+
+/* ----------------------------------------------------------------------------
+   14. Tabs, toolbar, progress, misc
+   -------------------------------------------------------------------------- */
+:root, .light-theme, cnsl-root.light-theme {
+  --mat-toolbar-container-background-color: var(--rid-surface);
+  --mat-toolbar-container-text-color: var(--rid-ink);
+  --mat-toolbar-title-text-font: var(--rid-font);
+  --mat-tab-label-text-font: var(--rid-font);
+  --mat-tab-active-indicator-color: var(--rid-green);
+  --mat-tab-active-label-text-color: var(--rid-green);
+  --mat-progress-bar-active-indicator-color: var(--rid-green);
+  --mat-progress-bar-track-color: var(--rid-green-tint);
+  --mat-progress-spinner-indicator-color: var(--rid-green);
+  --mat-divider-color: var(--rid-hairline);
+  --mat-slide-toggle-selected-icon-color: var(--rid-green);
+  --mat-slide-toggle-selected-track-color: var(--rid-green);
+}
+.mat-mdc-tab .mdc-tab__text-label { font-family: var(--rid-font); }
+.mat-mdc-tab.mdc-tab-active .mdc-tab__text-label { color: var(--rid-green); }
+
+/* ----------------------------------------------------------------------------
+   15. Console-specific .app-* helpers (discovered in the bundle)
+   -------------------------------------------------------------------------- */
+.app-desc, .app-info-row-desc, .app-section-title, .cnsl-secondary-text, .cnsl-sub {
+  color: var(--rid-muted);
+}
+.app-info-row-title, .cnsl-title, .app-section-title { color: var(--rid-ink); }
+.app-zitadel-warning { color: var(--rid-warn); }
+.app-err-container, .cnsl-error { color: var(--rid-error); }
+.app-copy-row, .app-info-row { border-color: var(--rid-hairline); }
+.cnsl-state-dot { background: var(--rid-green); }
+.cnsl-form-field-wrapper { border-radius: var(--rid-radius-ctl); }
