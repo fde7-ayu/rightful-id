@@ -212,9 +212,13 @@
             [avatarUrl]="user.human?.profile?.avatarUrl || ''"
             [forColor]="user.preferredLoginName || ''"
             [name]="user.human?.profile?.displayName ?? ''"
-            [size]="38"
+            [size]="32"
           >
           </cnsl-avatar>
+          <span class="rid-account-meta">
+            <span class="rid-account-name">{{ user.human?.profile?.displayName }}</span>
+            <span class="rid-account-mail">{{ user.preferredLoginName }}</span>
+          </span>
         </button>
       </div>
       <ng-template

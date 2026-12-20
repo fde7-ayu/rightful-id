@@ -1,3 +1,13 @@
+<div class="rid-side-brand">
+  <a class="rid-brand-link" [routerLink]="['/']" aria-label="Rightful ID">
+    <svg class="rid-brand-mark" viewBox="0 0 1600 1298" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M163 0H1013A472 472 0 0 1 1242 884L1600 1298H1425Q1287 1298 1197 1193L777 708H1013A236 236 0 0 0 1249 472A236 236 0 0 0 1013 236H507Q367 236 276 129Z"></path>
+      <path fill="currentColor" d="M0 354H643Q783 354 874 459L987 590H517L1130 1298H960Q817 1298 726 1193Z"></path>
+    </svg>
+    <span class="rid-brand-name">Rightful <span class="rid-brand-id">ID</span></span>
+  </a>
+</div>
+
 <ng-container *ngIf="['iam.read$', 'iam.write$'] | hasRole as iamuser$">
   <div class="nav-col" [ngClass]="{ 'is-admin': (iamuser$ | async) }">
     <ng-container
@@ -15,12 +25,14 @@
         <div class="nav-row" @navrow>
           <ng-container *ngSwitchCase="BreadcrumbType.ORG">
             <div class="nav-row-abs" @navrowproject>
+              <span class="rid-side-label">{{ 'MENU.ORGANIZATION' | translate }}</span>
               <a
                 class="nav-item"
                 [routerLinkActive]="['active']"
                 [routerLinkActiveOptions]="{ exact: true }"
                 [routerLink]="['/']"
               >
+                <i class="las la-home rid-nav-icon" aria-hidden="true"></i>
                 <span class="label">{{ 'MENU.DASHBOARD' | translate }}</span>
               </a>
 
@@ -32,6 +44,7 @@
                     [routerLinkActiveOptions]="{ exact: false }"
                     [routerLink]="['/org']"
                   >
+                    <i class="las la-building rid-nav-icon" aria-hidden="true"></i>
                     <span class="label">{{ 'MENU.ORGANIZATION' | translate }}</span>
                   </a>
                 </ng-template>
@@ -43,6 +56,7 @@
                     [routerLinkActiveOptions]="{ exact: false }"
                     [routerLink]="['/projects']"
                   >
+                    <i class="las la-project-diagram rid-nav-icon" aria-hidden="true"></i>
                     <div class="c_label">
                       <span> {{ 'MENU.PROJECT' | translate }} </span>
                       <ng-container *ngIf="projectcounter | async as count">
@@ -64,6 +78,7 @@
                     [routerLink]="['/users']"
                     [routerLinkActiveOptions]="{ exact: false }"
                   >
+                    <i class="las la-user-friends rid-nav-icon" aria-hidden="true"></i>
                     <span class="label">{{ 'MENU.HUMANUSERS' | translate }}</span>
                   </a>
                 </ng-template>
@@ -75,6 +90,7 @@
                     [routerLink]="['/grants']"
                     [routerLinkActiveOptions]="{ exact: true }"
                   >
+                    <i class="las la-user-shield rid-nav-icon" aria-hidden="true"></i>
                     <span class="label">{{ 'MENU.GRANTS' | translate }}</span>
                   </a>
                 </ng-template>
@@ -86,6 +102,7 @@
                     [routerLink]="['/actions']"
                     [routerLinkActiveOptions]="{ exact: true }"
                   >
+                    <i class="las la-bolt rid-nav-icon" aria-hidden="true"></i>
                     <span class="label">{{ 'MENU.ACTIONS' | translate }}</span>
                   </a>
                 </ng-template>
@@ -98,6 +115,7 @@
                     [routerLink]="['/org-settings']"
                     *ngIf="['policy.read'] | hasRole | async"
                   >
+                    <i class="las la-cog rid-nav-icon" aria-hidden="true"></i>
                     <span class="label">{{ 'MENU.SETTINGS' | translate }}</span>
                   </a>
                 </ng-template>
@@ -111,6 +129,30 @@
     </ng-container>
   </div>
 </ng-container>
+
+<div class="rid-side-extra">
+  <ng-template cnslHasRole [hasRole]="['iam.read']">
+    <span class="rid-side-label">{{ 'MENU.INSTANCEOVERVIEW' | translate }}</span>
+    <a class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{ exact: false }" [routerLink]="['/orgs']">
+      <i class="las la-sitemap rid-nav-icon" aria-hidden="true"></i>
+      <span class="label">{{ 'MENU.ORGS' | translate }}</span>
+    </a>
+    <a
+      class="nav-item"
+      [routerLinkActive]="['active']"
+      [routerLinkActiveOptions]="{ exact: false }"
+      [routerLink]="['/instance']"
+    >
+      <i class="las la-sliders-h rid-nav-icon" aria-hidden="true"></i>
+      <span class="label">{{ 'MENU.INSTANCE' | translate }}</span>
+    </a>
+  </ng-template>
+  <span class="rid-side-spacer"></span>
+  <a class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{ exact: false }" [routerLink]="['/users', 'me']">
+    <i class="las la-user-circle rid-nav-icon" aria-hidden="true"></i>
+    <span class="label">{{ 'MENU.PERSONAL_INFO' | translate }}</span>
+  </a>
+</div>
 
 <ng-template #shortcutKeyRef>
   <ng-container *ngIf="(isHandset$ | async) === false">
