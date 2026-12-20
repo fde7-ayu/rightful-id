@@ -1,3 +1,0 @@
-{
-  "/(login)/idp/[provider]/registration-failed/page": "app/(login)/idp/[provider]/registration-failed/page.js"
-}

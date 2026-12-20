@@ -1,3 +1,0 @@
-module.exports=[15355,a=>{"use strict";var b=a.i(31418),c=a.i(94518),d=a.i(80826),e=a.i(31188),f=a.i(42595),g=a.i(84213);a.s(["SessionsList",0,function({sessions:a,requestId:h}){let[i,j]=(0,d.useState)(a);return a?(0,b.jsx)("div",{className:"flex flex-col space-y-2",children:i.filter(a=>a?.factors?.user?.loginName).sort((a,b)=>{let d=a.changeDate?(0,c.f)(a.changeDate).getTime():0;return(b.changeDate?(0,c.f)(b.changeDate).getTime():0)-d}).map((a,c)=>(0,b.jsx)(f.U,{session:a,requestId:h,reload:()=>{j(i.filter(b=>b.id!==a.id))}},"session-"+c))}):(0,b.jsx)(e.J,{children:(0,b.jsx)(g.f,{i18nKey:"noResults",namespace:"accounts"})})}])}];
-
-//# sourceMappingURL=src_components_sessions-list_tsx_04zuflht1be62._.js.map

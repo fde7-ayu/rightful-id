@@ -119,3 +119,7 @@ apps/docs/package-lock.json
 next-env.d.ts
 
 .nx/migrate-runs
+
+# build artifacts
+.next/
+*.tsbuildinfo
