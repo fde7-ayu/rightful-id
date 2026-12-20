@@ -1,18 +1,11 @@
 "use client";
 
 import { apiFetch } from "@/lib/client-api";
-import { Notice } from "./ui";
 import { useCallback, useEffect, useState } from "react";
 import { describeUserAgent, type UserChange, type UserSession } from "@/lib/zitadel-types";
-import {
-  ActivityIcon,
-  CheckIcon,
-  ClockIcon,
-  GlobeIcon,
-  MonitorIcon,
-  SmartphoneIcon,
-  TrashIcon,
-} from "./icons";
+import { ConfirmDialog, RowMenu, useToast } from "./feedback";
+import { ActivityIcon, GlobeIcon, LogoutIcon, MonitorIcon, RefreshIcon, SmartphoneIcon } from "./icons";
+import { brandText, buttonCls, Card, EmptyState, Notice, StatusPill, tableCls } from "./ui";
 
 /** Pick a device icon from the parsed device label ("Chrome on Linux", "Safari on iPhone", ...). */
 function deviceIcon(label: string) {
@@ -32,6 +25,8 @@ export function ActivitySection() {
   const [revoking, setRevoking] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [revokeError, setRevokeError] = useState(false);
+  const [pendingRevoke, setPendingRevoke] = useState<{ id: string; label: string } | null>(null);
+  const notify = useToast();
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -63,158 +58,235 @@ export function ActivitySection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId }),
       });
-      if (res.ok) setSessions((s) => s.filter((x) => x.id !== sessionId));
-      else setRevokeError(true);
+      if (res.ok) {
+        setSessions((s) => s.filter((x) => x.id !== sessionId));
+        setPendingRevoke(null);
+        notify("ok", "Session signed out.");
+      } else {
+        setRevokeError(true);
+        notify("err", "Could not sign out that session. Please try again.");
+      }
     } catch {
       setRevokeError(true);
+      notify("err", "Could not sign out that session. Please try again.");
     } finally {
       setRevoking(null);
     }
   }
 
   const tabBtn = (active: boolean) =>
-    active
-      ? "rounded-md bg-inverted px-3.5 py-1.5 text-sm font-semibold text-on-inverted"
-      : "rounded-md px-3.5 py-1.5 text-sm font-medium text-fg-muted transition hover:bg-hover hover:text-fg";
+    `inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm transition-colors ${
+      active ? "bg-surface font-medium text-fg shadow-low" : "text-fg-muted hover:text-fg"
+    }`;
+
+  const count = (n: number, active: boolean) => (
+    <span
+      className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-medium ${
+        active ? "bg-accent-muted text-accent-fg" : "bg-muted text-fg-muted"
+      }`}
+    >
+      {n}
+    </span>
+  );
 
   return (
     <section aria-label="Activity">
-      <div className="flex flex-wrap items-center justify-end gap-3">
-        <h2 className="sr-only">Activity</h2>
-        {/* segmented tabs */}
-        <div
-          className="flex shrink-0 gap-1 rounded-lg border border-line bg-surface p-1"
-          role="tablist"
-          aria-label="Activity view"
-        >
-          <button type="button" role="tab" aria-selected={tab === "changes"} className={tabBtn(tab === "changes")} onClick={() => setTab("changes")}>
+      <h2 className="sr-only">Activity</h2>
+      {/* toolbar: segmented view switch + refresh */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex gap-1 rounded-lg border border-line bg-muted p-1" role="tablist" aria-label="Activity view">
+          <button
+            type="button"
+            role="tab"
+            id="tab-changes"
+            aria-controls="panel-activity"
+            aria-selected={tab === "changes"}
+            className={tabBtn(tab === "changes")}
+            onClick={() => setTab("changes")}
+          >
             Recent changes
+            {!loading && count(changes.length, tab === "changes")}
           </button>
-          <button type="button" role="tab" aria-selected={tab === "sessions"} className={tabBtn(tab === "sessions")} onClick={() => setTab("sessions")}>
+          <button
+            type="button"
+            role="tab"
+            id="tab-sessions"
+            aria-controls="panel-activity"
+            aria-selected={tab === "sessions"}
+            className={tabBtn(tab === "sessions")}
+            onClick={() => setTab("sessions")}
+          >
             Active sessions
-            {sessions.length > 0 && (
-              <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-muted px-1.5 text-xs font-semibold text-accent-fg">
-                {sessions.length}
-              </span>
-            )}
+            {!loading && count(sessions.length, tab === "sessions")}
           </button>
         </div>
+        <button type="button" onClick={load} disabled={loading} className={buttonCls.secondary}>
+          <RefreshIcon className="h-4 w-4" />
+          Refresh
+        </button>
       </div>
 
       {loadError && !loading && (
-        <Notice tone="error" title="Some activity could not be loaded" className="mt-6">
+        <Notice tone="error" title="Some activity could not be loaded" className="mt-4">
           <button type="button" onClick={load} className="font-semibold underline underline-offset-2">
             Try again
           </button>
         </Notice>
       )}
       {revokeError && (
-        <Notice tone="error" className="mt-6">
+        <Notice tone="error" className="mt-4">
           Could not sign out that session. Please try again.
         </Notice>
       )}
 
-      {loading ? (
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="skeleton h-24"
-              style={{ animationDelay: `${i * 80}ms` }}
-            />
-          ))}
-        </div>
-      ) : tab === "changes" ? (
-        changes.length === 0 ? (
-          <EmptyState icon={<ActivityIcon className="h-6 w-6" />} title="No recent activity" text="Changes to your account will show up here." />
-        ) : (
-          <ol className="relative mt-6 space-y-3 before:absolute before:bottom-2 before:left-[19px] before:top-2 before:w-px before:bg-pressed">
-            {changes.map((c, i) => (
-              <li key={i} className="relative flex items-start gap-4">
-                <span className="relative z-10 mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-accent-fg shadow-low">
-                  <CheckIcon className="h-4 w-4" />
-                </span>
-                <div className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-4 py-3 shadow-low transition hover:border-line-strong hover:shadow-low">
-                  <p className="text-sm font-semibold text-fg">
-                    {c.eventType?.localizedMessage || c.eventType?.key || "Change"}
-                  </p>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-fg-muted">
-                    {c.changeDate && (
-                      <span className="inline-flex items-center gap-1">
-                        <ClockIcon className="h-3.5 w-3.5" />
-                        {new Date(c.changeDate).toLocaleString()}
-                      </span>
+      <div
+        id="panel-activity"
+        role="tabpanel"
+        aria-labelledby={tab === "changes" ? "tab-changes" : "tab-sessions"}
+        className="mt-4"
+      >
+        <Card padded={false}>
+          {loading ? (
+            <div className="p-5 sm:p-6" aria-busy="true">
+              <div className="space-y-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div key={i} className="skeleton h-12" style={{ animationDelay: `${i * 80}ms` }} />
+                ))}
+              </div>
+              <span className="sr-only" role="status">
+                Loading activity…
+              </span>
+            </div>
+          ) : tab === "changes" ? (
+            changes.length === 0 ? (
+              <EmptyState icon={<ActivityIcon className="h-5 w-5" />} title="No recent activity" className="!py-14">
+                Changes to your account will show up here.
+              </EmptyState>
+            ) : (
+              <ol className="px-5 py-2 sm:px-6">
+                {changes.map((c, i) => (
+                  <li key={i} className="relative flex gap-4 py-3">
+                    {/* timeline rail */}
+                    {i < changes.length - 1 && (
+                      <span aria-hidden className="absolute left-[7px] top-7 h-[calc(100%-12px)] w-px bg-line" />
                     )}
-                    {c.editorDisplayName && (
-                      <span className="inline-flex items-center gap-1">
-                        <span aria-hidden>·</span> by {c.editorDisplayName}
-                      </span>
-                    )}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )
-      ) : sessions.length === 0 ? (
-        <EmptyState icon={<MonitorIcon className="h-6 w-6" />} title="No active sessions" text="You are not signed in anywhere else right now." />
-      ) : (
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {sessions.map((s) => {
-            const label = describeUserAgent(s.userAgent);
-            const Icon = label ? deviceIcon(label) : GlobeIcon;
-            return (
-              <li
-                key={s.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-line bg-surface p-4 shadow-low transition hover:border-line-strong hover:shadow-med"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-fg-muted">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-fg" title={label || undefined}>
-                      {label || "Unknown device"}
-                    </p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-fg-muted">
-                      {s.creationDate && <span>{new Date(s.creationDate).toLocaleString()}</span>}
-                      {s.userAgent?.ip && (
-                        <>
-                          <span aria-hidden>·</span>
-                          <span className="font-mono">{s.userAgent.ip}</span>
-                        </>
+                    <span aria-hidden className="relative mt-1.5 flex h-[15px] w-[15px] shrink-0 items-center justify-center">
+                      <span className="h-[15px] w-[15px] rounded-full bg-accent-muted" />
+                      <span className="absolute h-[7px] w-[7px] rounded-full bg-accent" />
+                    </span>
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-fg">
+                          {brandText(c.eventType?.localizedMessage || c.eventType?.key) || "Change"}
+                        </p>
+                        {c.editorDisplayName && (
+                          <p className="mt-0.5 truncate text-xs text-fg-muted">by {brandText(c.editorDisplayName)}</p>
+                        )}
+                      </div>
+                      {c.changeDate && (
+                        <time dateTime={c.changeDate} className="shrink-0 text-xs text-fg-muted">
+                          {new Date(c.changeDate).toLocaleString()}
+                        </time>
                       )}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={revoking === s.id}
-                  onClick={() => revoke(s.id)}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-danger-line bg-surface px-3.5 py-2 text-xs font-semibold text-danger-fg transition hover:border-danger-line hover:bg-danger-muted disabled:opacity-50"
-                >
-                  <TrashIcon className="h-3.5 w-3.5" />
-                  {revoking === s.id ? "Revoking…" : "Revoke session"}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </section>
-  );
-}
-
-function EmptyState({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
-  return (
-    <div className="mt-6 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-line-strong bg-muted px-6 py-14 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-fg-muted shadow-low">
-        {icon}
-      </span>
-      <div>
-        <p className="text-sm font-semibold text-fg">{title}</p>
-        <p className="mt-1 max-w-sm text-xs leading-relaxed text-fg-muted">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )
+          ) : sessions.length === 0 ? (
+            <EmptyState icon={<MonitorIcon className="h-5 w-5" />} title="No active sessions" className="!py-14">
+              You are not signed in anywhere else right now.
+            </EmptyState>
+          ) : (
+            <table className={tableCls.table}>
+              <thead>
+                <tr>
+                  <th scope="col" className={tableCls.th}>
+                    Device
+                  </th>
+                  <th scope="col" className={`${tableCls.th} hidden md:table-cell`}>
+                    Signed in
+                  </th>
+                  <th scope="col" className={`${tableCls.th} hidden lg:table-cell`}>
+                    IP address
+                  </th>
+                  <th scope="col" className={`${tableCls.th} hidden sm:table-cell`}>
+                    Status
+                  </th>
+                  <th scope="col" className={`${tableCls.th} w-14 text-right`}>
+                    <span className="sr-only">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sessions.map((s) => {
+                  const label = brandText(describeUserAgent(s.userAgent));
+                  const Icon = label ? deviceIcon(label) : GlobeIcon;
+                  const when = s.creationDate ? new Date(s.creationDate).toLocaleString() : "";
+                  const name = label || "Unknown device";
+                  return (
+                    <tr key={s.id} className={tableCls.row}>
+                      <td className={tableCls.td}>
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-fg-muted">
+                            <Icon className="h-[18px] w-[18px]" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate font-medium text-fg" title={label || undefined}>
+                              {name}
+                            </p>
+                            <p className="truncate text-xs text-fg-muted md:hidden">
+                              {when}
+                              {s.userAgent?.ip ? ` · ${s.userAgent.ip}` : ""}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className={`${tableCls.td} hidden whitespace-nowrap text-fg-muted md:table-cell`}>{when || "—"}</td>
+                      <td className={`${tableCls.td} hidden font-mono text-xs text-fg-muted lg:table-cell`}>
+                        {s.userAgent?.ip || "—"}
+                      </td>
+                      <td className={`${tableCls.td} hidden sm:table-cell`}>
+                        <StatusPill tone="ok">Active</StatusPill>
+                      </td>
+                      <td className={`${tableCls.td} text-right`}>
+                        <RowMenu
+                          label={`Actions for ${name}`}
+                          items={[
+                            {
+                              label: "Sign out this session",
+                              icon: <LogoutIcon />,
+                              danger: true,
+                              disabled: revoking === s.id,
+                              onSelect: () => setPendingRevoke({ id: s.id, label: name }),
+                            },
+                          ]}
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </Card>
       </div>
-    </div>
+
+      <ConfirmDialog
+        open={pendingRevoke !== null}
+        tone="danger"
+        title="Sign out this session?"
+        description={
+          pendingRevoke
+            ? `${pendingRevoke.label} will be signed out of Rightful ID. If it is this device, you will need to sign in again.`
+            : undefined
+        }
+        confirmLabel="Sign out session"
+        busyLabel="Signing out…"
+        busy={pendingRevoke !== null && revoking === pendingRevoke.id}
+        onConfirm={() => pendingRevoke && revoke(pendingRevoke.id)}
+        onClose={() => setPendingRevoke(null)}
+      />
+    </section>
   );
 }

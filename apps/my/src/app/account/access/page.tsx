@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { PanelHeader } from "@/components/account-shell";
+import { PanelHeader } from "@/components/page-header";
 import { AccessView } from "@/components/access-view";
 import { Notice } from "@/components/ui";
 import { getSessionUser } from "@/lib/session";
@@ -7,7 +7,7 @@ import { getUserAccess, type AppAccess, type UserAccess } from "@/lib/zitadel";
 import { listProjectApps } from "@/lib/zitadel-admin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Access & Roles" };
+export const metadata = { title: "Access & apps" };
 
 /** Access page: the organizations, projects, apps and roles the signed-in user has. */
 export default async function AccessPage() {
@@ -32,8 +32,8 @@ export default async function AccessPage() {
   return (
     <>
       <PanelHeader
-        title="Access & Roles"
-        description="Organizations, projects and apps you can use, and your role in each."
+        title="Access & apps"
+        description="The apps you can open, and your roles in each organization and project."
       />
       {access ? (
         <AccessView access={access} apps={apps} />

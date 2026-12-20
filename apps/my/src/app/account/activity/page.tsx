@@ -1,4 +1,4 @@
-import { PanelHeader } from "@/components/account-shell";
+import { PanelHeader } from "@/components/page-header";
 import { ActivitySection } from "@/components/activity-section";
 
 export const dynamic = "force-dynamic";

@@ -1,8 +1,10 @@
 "use client";
 
 import { apiFetch } from "@/lib/client-api";
-import { useRef, useState } from "react";
-import { CameraIcon, CheckIcon, CopyIcon, MailIcon, TrashIcon } from "./icons";
+import { useId, useRef, useState } from "react";
+import { useToast } from "./feedback";
+import { CameraIcon, CheckIcon, CopyIcon, TrashIcon } from "./icons";
+import { buttonCls, Card, CardHeader, inputCls, selectCls, SettingsRow, StatusPill } from "./ui";
 
 export interface ProfileData {
   givenName: string;
@@ -34,14 +36,8 @@ const GENDERS = [
   ["GENDER_DIVERSE", "Diverse"],
 ] as const;
 
-/* Shared field styles — hairline borders, Rightful green focus, floating labels. */
-const fieldCls =
-  "w-full rounded-lg border border-line-strong bg-surface px-4 pb-2.5 pt-6 text-sm font-medium text-fg transition hover:border-line-strong focus:border-accent focus:outline-none focus:ring-accent/10";
-const floatLabelCls =
-  "pointer-events-none absolute left-4 top-2 text-xs font-semibold uppercase tracking-wide text-fg-muted";
-
 /** Resize an image file to a 256px JPEG data URL client-side (canvas), so the
- *  avatar stays small enough for Zitadel user metadata. */
+ *  avatar stays small enough for the account metadata store. */
 function resizeToJpeg(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -73,10 +69,11 @@ function resizeToJpeg(file: File): Promise<string> {
   });
 }
 
-function ChevronDown() {
+
+export function ChevronDown() {
   return (
     <svg
-      className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
+      className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -90,6 +87,11 @@ function ChevronDown() {
   );
 }
 
+function formatDate(value: string): string {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+
 export function ProfileForm({ initial }: { initial: ProfileData }) {
   const [givenName, setGivenName] = useState(initial.givenName);
   const [familyName, setFamilyName] = useState(initial.familyName);
@@ -99,14 +101,14 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
   const [avatar, setAvatar] = useState<string | null>(initial.avatar);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [message, setMessage] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [idCopied, setIdCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const toast = useToast();
+  const uid = useId();
 
   async function saveProfile(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    setMessage(null);
     try {
       const res = await apiFetch("/api/me/profile", {
         method: "PUT",
@@ -114,9 +116,9 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
         body: JSON.stringify({ givenName, familyName, nickName, preferredLanguage: language, gender }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "save_failed");
-      setMessage({ kind: "ok", text: "Profile updated." });
+      toast("ok", "Profile updated.");
     } catch {
-      setMessage({ kind: "err", text: "Could not save your profile. Try again." });
+      toast("err", "Could not save your profile. Try again.");
     } finally {
       setSaving(false);
     }
@@ -127,11 +129,10 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
     e.target.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      setMessage({ kind: "err", text: "Please choose an image file." });
+      toast("err", "Please choose an image file.");
       return;
     }
     setUploading(true);
-    setMessage(null);
     try {
       const data = await resizeToJpeg(file);
       const res = await apiFetch("/api/me/avatar", {
@@ -141,9 +142,9 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "upload_failed");
       setAvatar(data.slice(data.indexOf(",") + 1));
-      setMessage({ kind: "ok", text: "Profile photo updated." });
+      toast("ok", "Profile photo updated.");
     } catch {
-      setMessage({ kind: "err", text: "Could not upload the photo. Try a smaller image." });
+      toast("err", "Could not upload the photo. Try a smaller image.");
     } finally {
       setUploading(false);
     }
@@ -151,14 +152,13 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
 
   async function removeAvatar() {
     setUploading(true);
-    setMessage(null);
     try {
       const res = await apiFetch("/api/me/avatar", { method: "DELETE" });
       if (!res.ok) throw new Error("delete_failed");
       setAvatar(null);
-      setMessage({ kind: "ok", text: "Profile photo removed." });
+      toast("ok", "Profile photo removed.");
     } catch {
-      setMessage({ kind: "err", text: "Could not remove the photo." });
+      toast("err", "Could not remove the photo.");
     } finally {
       setUploading(false);
     }
@@ -176,82 +176,147 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
 
   const initials =
     ((givenName.trim()[0] ?? "") + (familyName.trim()[0] ?? "")).toUpperCase() || "?";
+  const displayName = [givenName, familyName].filter((v) => v.trim()).join(" ");
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-8">
-      {/* ---------------- left: user information ---------------- */}
-      <div className="min-w-0">
-        <h2 className="text-lg font-semibold tracking-tight text-fg md:text-xl">User information</h2>
-        <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-fg-muted">
-          Here you can edit public information about yourself. Changes apply to your
-          Rightful ID account across all connected apps.
-        </p>
-
-        {/* email — read-only identity summary */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-line bg-muted px-4 py-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-fg-muted shadow-low">
-            <MailIcon className="h-[18px] w-[18px]" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">Email address</p>
-            <p className="truncate text-sm font-semibold text-fg">{initial.email || "—"}</p>
+    <div className="space-y-6">
+      {/* ---------------- identity card ---------------- */}
+      <Card padded={false} label="Profile photo and account details">
+        <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-1 ring-line">
+            {avatar ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`data:image/jpeg;base64,${avatar}`} alt="Your profile photo" className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-accent-muted text-2xl font-semibold text-accent-fg">
+                {initials}
+              </div>
+            )}
           </div>
-          {initial.emailVerified ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ok-muted px-3 py-1 text-xs font-semibold text-ok-fg">
-              <CheckIcon className="h-3.5 w-3.5" /> Verified
-            </span>
-          ) : (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warn-muted px-3 py-1 text-xs font-semibold text-warn-fg">
-              Not verified yet
-            </span>
-          )}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-lg font-semibold tracking-tight text-fg">{displayName || "Your name"}</p>
+            <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2">
+              <span className="truncate text-sm text-fg-muted">{initial.email || "—"}</span>
+              {initial.emailVerified ? (
+                <StatusPill tone="ok">Verified</StatusPill>
+              ) : (
+                <StatusPill tone="warn">Not verified</StatusPill>
+              )}
+            </div>
+            <p className="mt-2 text-xs text-fg-subtle">JPG or PNG. It is cropped to a square and resized for you.</p>
+          </div>
+          <div className="flex flex-wrap gap-2 sm:justify-end">
+            <input
+              ref={fileRef}
+              type="file"
+              accept="image/*"
+              onChange={onPickFile}
+              className="hidden"
+              aria-hidden
+              tabIndex={-1}
+            />
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              disabled={uploading}
+              className={buttonCls.secondary}
+            >
+              <CameraIcon className="h-4 w-4" />
+              {uploading ? "Uploading…" : avatar ? "Change photo" : "Upload photo"}
+            </button>
+            {avatar && (
+              <button type="button" onClick={removeAvatar} disabled={uploading} className={buttonCls.ghost}>
+                <TrashIcon className="h-4 w-4" />
+                Remove
+              </button>
+            )}
+          </div>
         </div>
 
-        <form onSubmit={saveProfile} className="mt-6 space-y-5">
-          <div>
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-fg-muted">Full name</span>
+        <dl className="grid border-t border-line sm:grid-cols-3">
+          <div className="min-w-0 border-b border-line px-5 py-3.5 sm:border-b-0 sm:border-r sm:px-6">
+            <dt className="text-xs text-fg-muted">Account ID</dt>
+            <dd className="mt-0.5 flex min-w-0 items-center gap-1.5">
+              <span className="truncate font-mono text-[13px] text-fg">{initial.userId}</span>
+              <button
+                type="button"
+                onClick={copyUserId}
+                aria-label={idCopied ? "Account ID copied" : "Copy account ID"}
+                className="shrink-0 rounded-md p-1 text-fg-subtle transition-colors hover:bg-hover hover:text-fg"
+              >
+                {idCopied ? <CheckIcon className="h-3.5 w-3.5 text-accent-fg" /> : <CopyIcon className="h-3.5 w-3.5" />}
+              </button>
+            </dd>
+          </div>
+          <div className="border-b border-line px-5 py-3.5 sm:border-b-0 sm:border-r sm:px-6">
+            <dt className="text-xs text-fg-muted">Member since</dt>
+            <dd className="mt-0.5 text-[13px] font-medium text-fg">{initial.createdAt ? formatDate(initial.createdAt) : "—"}</dd>
+          </div>
+          <div className="px-5 py-3.5 sm:px-6">
+            <dt className="text-xs text-fg-muted">Password changed</dt>
+            <dd className="mt-0.5 text-[13px] font-medium text-fg">
+              {initial.passwordChanged ? formatDate(initial.passwordChanged) : "Never"}
+            </dd>
+          </div>
+        </dl>
+      </Card>
+
+      {/* ---------------- personal information ---------------- */}
+      <Card padded={false} labelledBy={`${uid}-title`}>
+        <CardHeader
+          id={`${uid}-title`}
+          title="Personal information"
+          description="Shown to the apps you sign in to with Rightful ID."
+        />
+        <form onSubmit={saveProfile}>
+          <SettingsRow label="Full name" description="Your first and last name.">
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="relative">
-                <span className={floatLabelCls}>First Name</span>
+              <div>
+                <label htmlFor={`${uid}-given`} className="mb-1.5 block text-xs text-fg-muted">
+                  First name
+                </label>
                 <input
+                  id={`${uid}-given`}
                   value={givenName}
                   onChange={(e) => setGivenName(e.target.value)}
                   required
                   maxLength={200}
-                  className={fieldCls}
+                  autoComplete="given-name"
+                  className={inputCls}
                 />
               </div>
-              <div className="relative">
-                <span className={floatLabelCls}>Last Name</span>
+              <div>
+                <label htmlFor={`${uid}-family`} className="mb-1.5 block text-xs text-fg-muted">
+                  Last name
+                </label>
                 <input
+                  id={`${uid}-family`}
                   value={familyName}
                   onChange={(e) => setFamilyName(e.target.value)}
                   required
                   maxLength={200}
-                  className={fieldCls}
+                  autoComplete="family-name"
+                  className={inputCls}
                 />
               </div>
             </div>
-          </div>
+          </SettingsRow>
 
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            <div className="relative">
-              <span className={floatLabelCls}>Nickname</span>
-              <input
-                value={nickName}
-                onChange={(e) => setNickName(e.target.value)}
-                maxLength={200}
-                placeholder="—"
-                className={`${fieldCls} placeholder:text-fg-subtle`}
-              />
-            </div>
-            <div className="relative">
-              <span className={floatLabelCls}>Language</span>
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                className={`${fieldCls} appearance-none pr-10`}
-              >
+          <SettingsRow label="Nickname" description="Optional. How you like to be called." htmlFor={`${uid}-nick`}>
+            <input
+              id={`${uid}-nick`}
+              value={nickName}
+              onChange={(e) => setNickName(e.target.value)}
+              maxLength={200}
+              placeholder="Add a nickname"
+              autoComplete="nickname"
+              className={`${inputCls} sm:max-w-sm`}
+            />
+          </SettingsRow>
+
+          <SettingsRow label="Language" description="Used for emails and sign-in pages." htmlFor={`${uid}-lang`}>
+            <div className="relative sm:max-w-sm">
+              <select id={`${uid}-lang`} value={language} onChange={(e) => setLanguage(e.target.value)} className={selectCls}>
                 {LANGUAGES.map(([code, label]) => (
                   <option key={code} value={code}>
                     {label}
@@ -260,13 +325,11 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               </select>
               <ChevronDown />
             </div>
-            <div className="relative">
-              <span className={floatLabelCls}>Gender</span>
-              <select
-                value={gender}
-                onChange={(e) => setGender(e.target.value)}
-                className={`${fieldCls} appearance-none pr-10`}
-              >
+          </SettingsRow>
+
+          <SettingsRow label="Gender" description="Optional." htmlFor={`${uid}-gender`}>
+            <div className="relative sm:max-w-sm">
+              <select id={`${uid}-gender`} value={gender} onChange={(e) => setGender(e.target.value)} className={selectCls}>
                 {GENDERS.map(([code, label]) => (
                   <option key={code || "unset"} value={code}>
                     {label}
@@ -275,103 +338,17 @@ export function ProfileForm({ initial }: { initial: ProfileData }) {
               </select>
               <ChevronDown />
             </div>
-          </div>
+          </SettingsRow>
 
-          {message && (
-            <p
-              className={
-                message.kind === "ok"
-                  ? "rounded-lg bg-ok-muted px-4 py-2.5 text-sm font-medium text-ok-fg"
-                  : "rounded-lg bg-danger-muted px-4 py-2.5 text-sm font-medium text-danger-fg"
-              }
-              role="status"
-            >
-              {message.text}
-            </p>
-          )}
-
-          <div className="flex flex-wrap items-center gap-4 pt-1">
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
-            >
+          <div className="flex flex-col-reverse gap-3 rounded-b-xl border-t border-line bg-thead px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="text-xs text-fg-muted">Changes apply to all connected apps.</p>
+            <button type="submit" disabled={saving} className={buttonCls.primary}>
               <CheckIcon className="h-4 w-4" />
               {saving ? "Saving…" : "Save changes"}
             </button>
-            <p className="text-xs text-fg-muted">Changes are applied to all connected apps.</p>
           </div>
         </form>
-      </div>
-
-      {/* ---------------- right: profile photo + account details ---------------- */}
-      <div className="min-w-0">
-        <div className="rounded-xl border border-line bg-muted p-6">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-fg-muted">Profile photo</h3>
-          <div className="mt-4 flex flex-col items-center gap-4">
-            <div className="relative h-32 w-32 overflow-hidden rounded-full ring-4 ring-surface shadow-med transition hover:shadow-med">
-              {avatar ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={`data:image/jpeg;base64,${avatar}`} alt="Profile" className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-accent-muted text-3xl font-semibold text-accent-fg">
-                  {initials}
-                </div>
-              )}
-            </div>
-            <input ref={fileRef} type="file" accept="image/*" onChange={onPickFile} className="hidden" />
-            <button
-              type="button"
-              onClick={() => fileRef.current?.click()}
-              disabled={uploading}
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-fg-muted transition hover:border-accent/40 hover:text-accent-fg hover:shadow-low disabled:opacity-50"
-            >
-              <CameraIcon className="h-4 w-4" />
-              {uploading ? "Uploading…" : "Upload new"}
-            </button>
-            {avatar && (
-              <button
-                type="button"
-                onClick={removeAvatar}
-                disabled={uploading}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-fg-muted underline-offset-2 transition hover:text-danger-fg hover:underline disabled:opacity-50"
-              >
-                <TrashIcon className="h-3.5 w-3.5" />
-                Remove photo
-              </button>
-            )}
-          </div>
-
-          <div className="mt-6 space-y-2.5 border-t border-line pt-5 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <dt className="shrink-0 text-fg-muted">Account ID</dt>
-              <dd className="flex min-w-0 items-center gap-1.5">
-                <span className="truncate font-mono text-fg">{initial.userId}</span>
-                <button
-                  type="button"
-                  onClick={copyUserId}
-                  aria-label="Copy account ID"
-                  className="shrink-0 rounded-md p-1 text-fg-subtle transition hover:bg-hover hover:text-accent-fg"
-                >
-                  {idCopied ? <CheckIcon className="h-3.5 w-3.5 text-ok-fg" /> : <CopyIcon className="h-3.5 w-3.5" />}
-                </button>
-              </dd>
-            </div>
-            {initial.createdAt && (
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-fg-muted">Member since</dt>
-                <dd className="font-medium text-fg">{new Date(initial.createdAt).toLocaleDateString()}</dd>
-              </div>
-            )}
-            {initial.passwordChanged && (
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-fg-muted">Password changed</dt>
-                <dd className="font-medium text-fg">{new Date(initial.passwordChanged).toLocaleDateString()}</dd>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+      </Card>
     </div>
   );
 }

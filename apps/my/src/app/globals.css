@@ -47,6 +47,7 @@
 
   --color-ok-muted: var(--color-success-muted);
   --color-ok-fg: var(--color-on-success-muted);
+  --color-ok-line: var(--color-border-green);
 
   --color-danger: var(--color-error);
   --color-danger-hover: var(--color-error-hover);
@@ -62,12 +63,44 @@
   --color-info-muted: var(--color-info-muted);
   --color-info-fg: var(--color-on-info-muted);
 
+  /* App frame (reference look: soft canvas, one framed white panel). */
+  --color-frame: var(--rid-frame);
+  --color-rail: var(--rid-rail);
+  --color-thead: var(--rid-thead);
+  --color-toast: var(--rid-toast-bg);
+  --color-on-toast: var(--rid-toast-fg);
+  --color-toast-ok: var(--rid-toast-ok);
+  --color-toast-err: var(--rid-toast-err);
+
   --shadow-low: var(--shadow-low);
   --shadow-med: var(--shadow-med);
   --shadow-high: var(--shadow-high);
 
   --radius-element: var(--radius-element);
   --radius-container: var(--radius-container);
+}
+
+/* Frame and toast colours for the app shell. Light: paper canvas, white
+   panel, ink toasts. Dark: near-black canvas, raised panel, paper toasts. */
+:root,
+[data-theme="light"] {
+  --rid-frame: #ffffff;
+  --rid-rail: #fbfbf9;
+  --rid-thead: #f7f6f3;
+  --rid-toast-bg: #161615;
+  --rid-toast-fg: #ffffff;
+  --rid-toast-ok: #4cc38a;
+  --rid-toast-err: #f47a6b;
+}
+
+[data-theme="dark"] {
+  --rid-frame: #141413;
+  --rid-rail: #111110;
+  --rid-thead: #1a1a18;
+  --rid-toast-bg: #ecebe6;
+  --rid-toast-fg: #0c0c0b;
+  --rid-toast-ok: #13694b;
+  --rid-toast-err: #b32b22;
 }
 
 @layer base {
@@ -136,7 +169,55 @@
   }
 }
 
+/* A settings row straight under a card header: the header already draws the
+   line. Unlayered on purpose so it wins over the border-t utility. */
+.rid-card-head + .rid-row {
+  border-top-width: 0;
+}
+
+/* Toast entrance and dialog entrance; both stop under reduced motion. */
+@keyframes rid-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rid-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer components {
+  .rid-toast {
+    animation: rid-toast-in var(--dur-base) var(--ease-entrance);
+  }
+
+  .rid-dialog[open] {
+    animation: rid-dialog-in var(--dur-base) var(--ease-entrance);
+  }
+
+  .rid-dialog::backdrop {
+    background: var(--color-overlay);
+    backdrop-filter: blur(2px);
+  }
+
+  /* Thin scrollbars inside the framed panel. */
+  .rid-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
   .skeleton {
     background: var(--color-skeleton);
     border-radius: var(--radius-element);

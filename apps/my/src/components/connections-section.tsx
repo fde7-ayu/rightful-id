@@ -1,19 +1,19 @@
 "use client";
 
 import { apiFetch } from "@/lib/client-api";
-import { Notice } from "./ui";
 import { useCallback, useEffect, useState } from "react";
 import type { IdpLink } from "@/lib/zitadel-types";
+import { ConfirmDialog, RowMenu, useToast } from "./feedback";
+import { LinkIcon, RefreshIcon, TrashIcon } from "./icons";
 import { ProviderGlyph, providerDisplayName } from "./provider-icons";
-
-type Toast = { kind: "ok" | "err"; text: string } | null;
+import { brandText, buttonCls, Card, CardHeader, EmptyState, Notice, StatusPill, tableCls } from "./ui";
 
 /** Social connections: external identity providers linked to the account
  *  (Google, Apple, GitHub, …) with brand icons, friendly names and unlink. */
 export function ConnectionsSection() {
   const [links, setLinks] = useState<IdpLink[]>([]);
   const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState<Toast>(null);
+  const notify = useToast();
   const [confirming, setConfirming] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -41,12 +41,11 @@ export function ConnectionsSection() {
   }, [load]);
 
   async function unlink(l: IdpLink) {
-    // Zitadel calls the linked user id `userId` on link objects; fall back
+    // The API calls the linked user id `userId` on link objects; fall back
     // through both names so unlink always carries it.
     const linkedUserId = l.linkedUserId ?? l.userId;
     const key = `${l.idpId}:${linkedUserId}`;
     setBusy(key);
-    setToast(null);
     try {
       const res = await apiFetch("/api/me/idps", {
         method: "DELETE",
@@ -55,118 +54,136 @@ export function ConnectionsSection() {
       });
       if (!res.ok) throw new Error("failed");
       setLinks((prev) => prev.filter((x) => x !== l));
-      setToast({ kind: "ok", text: `${providerDisplayName(l)} unlinked.` });
+      notify("ok", `${brandText(providerDisplayName(l))} unlinked.`);
       setConfirming(null);
     } catch {
-      setToast({ kind: "err", text: "Could not unlink the provider." });
+      notify("err", "Could not unlink the provider.");
     } finally {
       setBusy(null);
     }
   }
 
-  const btnGhost =
-    "rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-fg-muted transition hover:bg-hover hover:text-fg disabled:opacity-50";
+  const pending = confirming ? links.find((l) => `${l.idpId}:${l.linkedUserId ?? l.userId}` === confirming) : undefined;
 
   return (
-    <section className="rounded-xl border border-line bg-surface p-5 shadow-low sm:p-6">
-      <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-muted text-accent-fg">
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-          </svg>
-        </span>
-        <div>
-          <h2 className="text-base font-semibold tracking-tight text-fg">Connected providers</h2>
-          <p className="mt-0.5 text-sm text-fg-muted">External sign-in providers linked to your account.</p>
-        </div>
-      </div>
-
-      {toast && (
-        <p
-          className={
-            toast.kind === "ok"
-              ? "mt-5 rounded-lg bg-ok-muted px-4 py-2.5 text-sm font-medium text-accent-fg"
-              : "mt-5 rounded-lg bg-danger-muted px-4 py-2.5 text-sm font-medium text-danger-fg"
-          }
-          role="status"
-        >
-          {toast.text}
-        </p>
-      )}
+    <Card padded={false} labelledBy="connections-title">
+      <CardHeader
+        id="connections-title"
+        title={
+          <span className="inline-flex items-center gap-2">
+            Connected providers
+            {!loading && links.length > 0 && (
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-fg-muted">{links.length}</span>
+            )}
+          </span>
+        }
+        description="External sign-in accounts linked to your Rightful ID. Link more from the sign-in page."
+        action={
+          <button type="button" onClick={load} disabled={loading} className={buttonCls.secondary}>
+            <RefreshIcon className="h-4 w-4" />
+            Refresh
+          </button>
+        }
+      />
 
       {loading ? (
-        <div className="mt-6 space-y-3" role="status" aria-label="Loading connections">
-          {[0, 1].map((i) => (
-            <div key={i} className="skeleton h-[72px]" />
-          ))}
+        <div className="p-5 sm:p-6">
+          <div className="space-y-2" role="status" aria-label="Loading connections">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="skeleton h-12" style={{ animationDelay: `${i * 90}ms` }} />
+            ))}
+          </div>
         </div>
       ) : loadError ? (
-        <Notice tone="error" title="Could not load your connections" className="mt-6">
-          <button type="button" onClick={load} className="font-semibold underline underline-offset-2">
-            Try again
-          </button>
-        </Notice>
-      ) : links.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-lg border border-dashed border-line-strong bg-muted px-6 py-10 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface text-fg-muted shadow-low">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-            </svg>
-          </span>
-          <p className="text-sm font-semibold text-fg">No social connections yet</p>
-          <p className="max-w-sm text-xs text-fg-muted">
-            Link Google, Apple, GitHub and more during sign-in to get into your account in one tap.
-          </p>
+        <div className="p-5 sm:p-6">
+          <Notice tone="error" title="Could not load your connections">
+            <button type="button" onClick={load} className="font-semibold underline underline-offset-2">
+              Try again
+            </button>
+          </Notice>
         </div>
+      ) : links.length === 0 ? (
+        <EmptyState icon={<LinkIcon className="h-5 w-5" />} title="No connected providers yet" className="!py-14">
+          Link Google, Apple, GitHub and more while signing in, so you can get into your account in one tap.
+        </EmptyState>
       ) : (
-        <ul className="mt-6 grid gap-3 lg:grid-cols-2">
-          {links.map((l, i) => {
-            const key = `${l.idpId}:${l.linkedUserId ?? l.userId}`;
-            const name = providerDisplayName(l);
-            return (
-              <li
-                key={i}
-                className="flex items-center gap-4 rounded-lg border border-line bg-surface p-4 shadow-low transition hover:border-accent/30 hover:shadow-low"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-muted text-fg">
-                  <ProviderGlyph brand={l.idpBrand} type={l.idpType} idpName={l.idpName} idpDisplayName={l.idpDisplayName} className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-fg">{name}</p>
-                  <p className="mt-0.5 truncate text-xs text-fg-muted">
-                    {l.displayName || l.userName || l.externalId || "Linked account"}
-                  </p>
-                </div>
-                {confirming === key ? (
-                  <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      className="rounded-xl bg-danger px-3.5 py-2 text-xs font-semibold text-on-danger transition hover:bg-danger-hover disabled:opacity-50"
-                      disabled={busy === key}
-                      onClick={() => unlink(l)}
-                    >
-                      {busy === key ? "Unlinking…" : "Yes, unlink"}
-                    </button>
-                    <button type="button" className={btnGhost + " !px-3 !py-2 !text-xs"} onClick={() => setConfirming(null)}>
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    className="shrink-0 rounded-xl border border-line px-3.5 py-2 text-xs font-semibold text-fg-muted transition hover:border-danger-line hover:bg-danger-muted hover:text-danger-fg"
-                    onClick={() => setConfirming(key)}
-                  >
-                    Unlink
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <table className={tableCls.table}>
+          <thead>
+            <tr>
+              <th scope="col" className={tableCls.th}>
+                Provider
+              </th>
+              <th scope="col" className={`${tableCls.th} hidden md:table-cell`}>
+                Linked account
+              </th>
+              <th scope="col" className={`${tableCls.th} hidden sm:table-cell`}>
+                Status
+              </th>
+              <th scope="col" className={`${tableCls.th} w-14 text-right`}>
+                <span className="sr-only">Actions</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {links.map((l, i) => {
+              const key = `${l.idpId}:${l.linkedUserId ?? l.userId}`;
+              const name = brandText(providerDisplayName(l));
+              const account = brandText(l.displayName || l.userName || l.externalId) || "Linked account";
+              return (
+                <tr key={i} className={tableCls.row}>
+                  <td className={tableCls.td}>
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-fg">
+                        <ProviderGlyph
+                          brand={l.idpBrand}
+                          type={l.idpType}
+                          idpName={l.idpName}
+                          idpDisplayName={l.idpDisplayName}
+                          className="h-[18px] w-[18px]"
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-fg">{name}</p>
+                        <p className="truncate text-xs text-fg-muted md:hidden">{account}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className={`${tableCls.td} hidden max-w-[280px] truncate text-fg-muted md:table-cell`}>{account}</td>
+                  <td className={`${tableCls.td} hidden sm:table-cell`}>
+                    <StatusPill tone="ok">Connected</StatusPill>
+                  </td>
+                  <td className={`${tableCls.td} text-right`}>
+                    <RowMenu
+                      label={`Actions for ${name}`}
+                      items={[
+                        {
+                          label: "Unlink provider",
+                          icon: <TrashIcon />,
+                          danger: true,
+                          disabled: busy === key,
+                          onSelect: () => setConfirming(key),
+                        },
+                      ]}
+                    />
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
-    </section>
+
+      <ConfirmDialog
+        open={pending !== undefined}
+        tone="danger"
+        title={`Unlink ${pending ? brandText(providerDisplayName(pending)) : "provider"}?`}
+        description="You will no longer be able to sign in with this account. Make sure you still have another way to sign in, such as your password or a passkey."
+        confirmLabel="Unlink"
+        busyLabel="Unlinking…"
+        busy={pending !== undefined && busy === confirming}
+        onConfirm={() => pending && unlink(pending)}
+        onClose={() => setConfirming(null)}
+      />
+    </Card>
   );
 }
