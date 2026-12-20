@@ -1,9 +1,9 @@
 {
-  "APP_NAME": "Zitadel",
+  "APP_NAME": "Rightful ID",
   "DESCRIPTIONS": {
     "METADATA_TITLE": "Meta Veri",
     "HOME": {
-      "TITLE": "Zitadel ile başlayın",
+      "TITLE": "Rightful ID ile başlayın",
       "NEXT": {
         "TITLE": "Sonraki adımlarınız",
         "DESCRIPTION": "Uygulamanızı güvence altına almak için aşağıdaki adımları tamamlayın.",
@@ -19,11 +19,11 @@
         },
         "DOCS": {
           "TITLE": "Belgeler",
-          "DESCRIPTION": "Temel kavram ve fikirlerle tanışmak için Zitadel bilgi tabanını keşfedin. Zitadel'in nasıl çalıştığını ve nasıl kullanılacağını öğrenin."
+          "DESCRIPTION": "Temel kavram ve fikirlerle tanışmak için Rightful ID bilgi tabanını keşfedin. Rightful ID'in nasıl çalıştığını ve nasıl kullanılacağını öğrenin."
         },
         "EXAMPLES": {
           "TITLE": "Örnekler ve Yazılım Geliştirme Kitleri",
-          "DESCRIPTION": "Zitadel'i favori programlama dilleriniz ve araçlarınızla birlikte kullanmak için örneklerimizi ve SDK'larımızı inceleyin."
+          "DESCRIPTION": "Rightful ID'i favori programlama dilleriniz ve araçlarınızla birlikte kullanmak için örneklerimizi ve SDK'larımızı inceleyin."
         }
       }
     },
@@ -67,7 +67,7 @@
     },
     "ACTIONS": {
       "TITLE": "Eylemler",
-      "DESCRIPTION": "Kullanıcılarınız Zitadel'de kimlik doğrulaması yaparken gerçekleşen olaylarda özel kod çalıştırın. Süreçlerinizi otomatikleştirin, kullanıcılarınızın meta verilerini ve belirteçlerini zenginleştirin veya harici sistemleri bilgilendirin.",
+      "DESCRIPTION": "Kullanıcılarınız Rightful ID'de kimlik doğrulaması yaparken gerçekleşen olaylarda özel kod çalıştırın. Süreçlerinizi otomatikleştirin, kullanıcılarınızın meta verilerini ve belirteçlerini zenginleştirin veya harici sistemleri bilgilendirin.",
       "SCRIPTS": {
         "TITLE": "Betikler",
         "DESCRIPTION": "JavaScript kodunuzu bir kez yazın ve birden fazla akışta tetikleyin."
@@ -97,23 +97,23 @@
         "NEXT": "Şimdi ne yapmalı?",
         "SAML": {
           "TITLE": "SAML Kimlik Sağlayıcınızı Yapılandırın",
-          "DESCRIPTION": "Zitadel yapılandırıldı. Şimdi SAML Kimlik Sağlayıcınızın bazı yapılandırmalara ihtiyacı var. Çoğu sağlayıcı, tüm Zitadel metadata XML'ini yüklemenize izin verir. Diğer sağlayıcılar yalnızca belirli URL'ler sağlamanızı ister, örneğin entity ID (metadata URL), Assertion Consumer Service (ACS) URL veya Single Logout URL."
+          "DESCRIPTION": "Rightful ID yapılandırıldı. Şimdi SAML Kimlik Sağlayıcınızın bazı yapılandırmalara ihtiyacı var. Çoğu sağlayıcı, tüm Rightful ID metadata XML'ini yüklemenize izin verir. Diğer sağlayıcılar yalnızca belirli URL'ler sağlamanızı ister, örneğin entity ID (metadata URL), Assertion Consumer Service (ACS) URL veya Single Logout URL."
         },
         "CALLBACK": {
           "TITLE": "{{ provider }} Kimlik Sağlayıcınızı Yapılandırın",
-          "DESCRIPTION": "Zitadel'i yapılandırabilmeniz için önce bu URL'yi Kimlik Sağlayıcınıza ileterek kimlik doğrulamasından sonra tarayıcının Zitadel'e geri yönlendirilmesini etkinleştirin."
+          "DESCRIPTION": "Rightful ID'i yapılandırabilmeniz için önce bu URL'yi Kimlik Sağlayıcınıza ileterek kimlik doğrulamasından sonra tarayıcının Rightful ID'e geri yönlendirilmesini etkinleştirin."
         },
         "JWT": {
           "TITLE": "JWT'leri Federe Kimlikler Olarak Kullanın",
-          "DESCRIPTION": "JWT Kimlik Sağlayıcısı, mevcut JWT belirteçlerinizi federe kimlikler olarak kullanmanızı sağlar. Bu özellik, zaten JWT'ler için bir verici/issuer'ınız varsa kullanışlıdır. Bir JWT IdP ile, bu JWT'leri Zitadel'de anında kullanıcı oluşturmak ve güncellemek için kullanabilirsiniz."
+          "DESCRIPTION": "JWT Kimlik Sağlayıcısı, mevcut JWT belirteçlerinizi federe kimlikler olarak kullanmanızı sağlar. Bu özellik, zaten JWT'ler için bir verici/issuer'ınız varsa kullanışlıdır. Bir JWT IdP ile, bu JWT'leri Rightful ID'de anında kullanıcı oluşturmak ve güncellemek için kullanabilirsiniz."
         },
         "LDAP": {
-          "TITLE": "Zitadel'i LDAP Kimlik Sağlayıcınıza Bağlanacak Şekilde Yapılandırın",
-          "DESCRIPTION": "LDAP sunucunuza bağlantı ayrıntılarını sağlayın ve LDAP özniteliklerinizin Zitadel özniteliklerine eşlenmesini yapılandırın."
+          "TITLE": "Rightful ID'i LDAP Kimlik Sağlayıcınıza Bağlanacak Şekilde Yapılandırın",
+          "DESCRIPTION": "LDAP sunucunuza bağlantı ayrıntılarını sağlayın ve LDAP özniteliklerinizin Rightful ID özniteliklerine eşlenmesini yapılandırın."
         },
         "AUTOFILL": {
           "TITLE": "Kullanıcı Verilerini Otomatik Doldur",
-          "DESCRIPTION": "Kullanıcılarınızın deneyimini iyileştirmek için bir eylem kullanın. Zitadel kayıt formunu kimlik sağlayıcısından gelen değerlerle önceden doldurabilirsiniz."
+          "DESCRIPTION": "Kullanıcılarınızın deneyimini iyileştirmek için bir eylem kullanın. Rightful ID kayıt formunu kimlik sağlayıcısından gelen değerlerle önceden doldurabilirsiniz."
         },
         "ACTIVATE": {
           "TITLE": "IdP'yi Etkinleştir",
@@ -138,7 +138,7 @@
       },
       "SMS_PROVIDER": {
         "TITLE": "SMS Ayarları",
-        "DESCRIPTION": "Tüm Zitadel özelliklerinin kilidini açmak için kullanıcılarınıza SMS mesajları göndermek üzere Twilio'yu yapılandırın."
+        "DESCRIPTION": "Tüm Rightful ID özelliklerinin kilidini açmak için kullanıcılarınıza SMS mesajları göndermek üzere Twilio'yu yapılandırın."
       },
       "IAM_EVENTS": {
         "TITLE": "Olaylar",
@@ -146,7 +146,7 @@
       },
       "IAM_FAILED_EVENTS": {
         "TITLE": "Başarısız Olaylar",
-        "DESCRIPTION": "Bu sayfa, örneğinizdeki tüm başarısız olayları gösterir. Zitadel beklediğiniz gibi davranmıyorsa, her zaman önce bu listeyi kontrol edin."
+        "DESCRIPTION": "Bu sayfa, örneğinizdeki tüm başarısız olayları gösterir. Rightful ID beklediğiniz gibi davranmıyorsa, her zaman önce bu listeyi kontrol edin."
       },
       "IAM_VIEWS": {
         "TITLE": "Görünümler",
@@ -162,7 +162,7 @@
       },
       "SECURITY": {
         "TITLE": "Güvenlik Ayarları",
-        "DESCRIPTION": "Güvenlik etkisi olabilecek Zitadel özelliklerini etkinleştirin. Bu ayarları değiştirmeden önce ne yaptığınızı gerçekten bilmelisiniz."
+        "DESCRIPTION": "Güvenlik etkisi olabilecek Rightful ID özelliklerini etkinleştirin. Bu ayarları değiştirmeden önce ne yaptığınızı gerçekten bilmelisiniz."
       },
       "OIDC": {
         "TITLE": "OpenID Connect Ayarları",
@@ -187,7 +187,7 @@
         }
       },
       "WEB_KEYS": {
-        "DESCRIPTION": "Zitadel örneğiniz için token'ları güvenli bir şekilde imzalamak ve doğrulamak için OIDC Web Anahtarlarınızı yönetin.",
+        "DESCRIPTION": "Rightful ID örneğiniz için token'ları güvenli bir şekilde imzalamak ve doğrulamak için OIDC Web Anahtarlarınızı yönetin.",
         "TABLE": {
           "TITLE": "Aktif ve Gelecek Web Anahtarları",
           "DESCRIPTION": "Aktif ve yaklaşan web anahtarlarınız. Yeni bir anahtar etkinleştirmek mevcut olanı devre dışı bırakacaktır.",
@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Yeni Web Anahtarı Oluştur",
-          "DESCRIPTION": "Yeni bir web anahtarı oluşturmak bunu listenize ekler. Zitadel varsayılan olarak SHA256 hasher ile RSA2048 anahtarları kullanır.",
+          "DESCRIPTION": "Yeni bir web anahtarı oluşturmak bunu listenize ekler. Rightful ID varsayılan olarak SHA256 hasher ile RSA2048 anahtarları kullanır.",
           "KEY_TYPE": "Anahtar Türü",
           "BITS": "Bit",
           "HASHER": "Hasher",
@@ -241,7 +241,7 @@
         },
         "LOGIN_NAME_PATTERN": {
           "TITLE": "Giriş Adı Deseni",
-          "DESCRIPTION": "Kullanıcılarınızın giriş adlarının desenini kontrol edin. Zitadel, kullanıcılarınız giriş adlarını girer girmez organizasyonlarını seçer. Bu nedenle giriş adlarının tüm organizasyonlar arasında benzersiz olması gerekir. Birden fazla alan adında hesabı olan kullanıcılarınız varsa, giriş adlarınızı organizasyon alan adıyla soneklendirerek benzersizliği sağlayabilirsiniz."
+          "DESCRIPTION": "Kullanıcılarınızın giriş adlarının desenini kontrol edin. Rightful ID, kullanıcılarınız giriş adlarını girer girmez organizasyonlarını seçer. Bu nedenle giriş adlarının tüm organizasyonlar arasında benzersiz olması gerekir. Birden fazla alan adında hesabı olan kullanıcılarınız varsa, giriş adlarınızı organizasyon alan adıyla soneklendirerek benzersizliği sağlayabilirsiniz."
         },
         "DOMAIN_VERIFICATION": {
           "TITLE": "Alan Adı Doğrulama",
@@ -295,7 +295,7 @@
           },
           "EXTERNAL_LOGIN_ALLOWED": {
             "TITLE": "Harici Girişe izin verildi",
-            "DESCRIPTION": "Kullanıcılarınızın giriş yapmak için Zitadel kullanıcısını kullanmak yerine harici kimlik sağlayıcısıyla giriş yapmalarına izin verin."
+            "DESCRIPTION": "Kullanıcılarınızın giriş yapmak için Rightful ID kullanıcısını kullanmak yerine harici kimlik sağlayıcısıyla giriş yapmalarına izin verin."
           },
           "HIDE_PASSWORD_RESET": {
             "TITLE": "Şifre Sıfırlama gizlendi",
@@ -339,18 +339,18 @@
     }
   },
   "HOME": {
-    "WELCOME": "Zitadel ile başlayın",
-    "DISCLAIMER": "Zitadel verilerinizi gizli ve güvenli bir şekilde işler.",
+    "WELCOME": "Rightful ID ile başlayın",
+    "DISCLAIMER": "Rightful ID verilerinizi gizli ve güvenli bir şekilde işler.",
     "DISCLAIMERLINK": "Daha fazla bilgi",
     "DOCUMENTATION": {
-      "DESCRIPTION": "Zitadel ile hızlıca başlayın."
+      "DESCRIPTION": "Rightful ID ile hızlıca başlayın."
     },
     "GETSTARTED": {
-      "DESCRIPTION": "Zitadel ile hızlıca başlayın."
+      "DESCRIPTION": "Rightful ID ile hızlıca başlayın."
     },
     "QUICKSTARTS": {
       "LABEL": "İlk Adımlar",
-      "DESCRIPTION": "Zitadel ile hızlıca başlayın."
+      "DESCRIPTION": "Rightful ID ile hızlıca başlayın."
     },
     "SHORTCUTS": {
       "SHORTCUTS": "Kısayollar",
@@ -366,7 +366,7 @@
     "COMPLETED": "tamamlandı",
     "DISMISS": "Hayır teşekkürler, ben uzmanım.",
     "CARD": {
-      "TITLE": "Zitadel'inizi çalıştırın",
+      "TITLE": "Rightful ID'inizi çalıştırın",
       "DESCRIPTION": "Bu kontrol listesi örneğinizi kurmaya yardımcı olur ve en temel adımlarda size rehberlik eder"
     },
     "MILESTONES": {
@@ -392,7 +392,7 @@
       },
       "AUTHENTICATION_SUCCEEDED_ON_APPLICATION": {
         "title": "Uygulamanızda oturum açın",
-        "description": "Kimlik doğrulama için uygulamanızı Zitadel ile entegre edin ve admin kullanıcınızla oturum açarak test edin.",
+        "description": "Kimlik doğrulama için uygulamanızı Rightful ID ile entegre edin ve admin kullanıcınızla oturum açarak test edin.",
         "action": "Oturum aç"
       },
       "user.human.added": {
@@ -438,8 +438,8 @@
     "CUSTOMERPORTAL": "Müşteri Portalı"
   },
   "QUICKSTART": {
-    "TITLE": "Zitadel'i uygulamanıza entegre edin",
-    "DESCRIPTION": "Zitadel'i uygulamanıza entegre edin veya dakikalar içinde başlamak için örneklerimizden birini kullanın.",
+    "TITLE": "Rightful ID'i uygulamanıza entegre edin",
+    "DESCRIPTION": "Rightful ID'i uygulamanıza entegre edin veya dakikalar içinde başlamak için örneklerimizden birini kullanın.",
     "BTN_START": "Uygulama Oluştur",
     "BTN_LEARNMORE": "Daha Fazla Öğren",
     "CREATEPROJECTFORAPP": "Proje Oluştur {{value}}",
@@ -533,7 +533,7 @@
     "BETA_NOTE": "Şu anda beta aşamasında olan yeni Actions V2'yi kullanıyorsunuz. Önceki Sürüm 1 hala mevcut ancak gelecekte kullanımdan kaldırılacaktır. Lütfen sorunları veya geri bildirimleri bildirin.",
     "EXECUTION": {
       "TITLE": "Eylemler",
-      "DESCRIPTION": "Eylemler, API isteklerine, olaylara veya belirli işlevlere yanıt olarak özel kod çalıştırmanıza olanak tanır. Zitadel'i genişletmek, iş akışlarını otomatikleştirmek ve diğer sistemlerle entegre olmak için bunları kullanın.",
+      "DESCRIPTION": "Eylemler, API isteklerine, olaylara veya belirli işlevlere yanıt olarak özel kod çalıştırmanıza olanak tanır. Rightful ID'i genişletmek, iş akışlarını otomatikleştirmek ve diğer sistemlerle entegre olmak için bunları kullanın.",
       "TYPES": {
         "request": "İstek",
         "response": "Yanıt",
@@ -547,19 +547,19 @@
           "DESCRIPTION": "Bu Eylemin ne zaman çalışmasını istediğinizi seçin",
           "REQUEST": {
             "TITLE": "İstek",
-            "DESCRIPTION": "Zitadel içinde gerçekleşen istekler. Bu, giriş isteği çağrısı gibi bir şey olabilir."
+            "DESCRIPTION": "Rightful ID içinde gerçekleşen istekler. Bu, giriş isteği çağrısı gibi bir şey olabilir."
           },
           "RESPONSE": {
             "TITLE": "Yanıt",
-            "DESCRIPTION": "Zitadel içindeki bir istekten gelen yanıt. Bir kullanıcı getirirken aldığınız yanıtı düşünün."
+            "DESCRIPTION": "Rightful ID içindeki bir istekten gelen yanıt. Bir kullanıcı getirirken aldığınız yanıtı düşünün."
           },
           "EVENTS": {
             "TITLE": "Olaylar",
-            "DESCRIPTION": "Zitadel içinde gerçekleşen olaylar. Bu, bir kullanıcının hesap oluşturması, başarılı bir giriş vb. gibi herhangi bir şey olabilir."
+            "DESCRIPTION": "Rightful ID içinde gerçekleşen olaylar. Bu, bir kullanıcının hesap oluşturması, başarılı bir giriş vb. gibi herhangi bir şey olabilir."
           },
           "FUNCTIONS": {
             "TITLE": "İşlevler",
-            "DESCRIPTION": "Zitadel içinde çağırabileceğiniz işlevler. Bu, e-posta gönderme ile kullanıcı oluşturma arasında herhangi bir şey olabilir."
+            "DESCRIPTION": "Rightful ID içinde çağırabileceğiniz işlevler. Bu, e-posta gönderme ile kullanıcı oluşturma arasında herhangi bir şey olabilir."
           }
         },
         "CONDITION": {
@@ -571,7 +571,7 @@
           "ALL_EVENTS": "Eyleminizi her olayda çalıştırmak istiyorsanız bunu seçin",
           "SELECT_SERVICE": {
             "TITLE": "Hizmet Seç",
-            "DESCRIPTION": "Eyleminiz için bir Zitadel Hizmeti seçin."
+            "DESCRIPTION": "Eyleminiz için bir Rightful ID Hizmeti seçin."
           },
           "SELECT_METHOD": {
             "TITLE": "Yöntem Seç",
@@ -613,7 +613,7 @@
       "DESCRIPTION": "Hedef, bir eylemden yürütmek istediğiniz kodun varış noktasıdır. Burada bir hedef oluşturun ve eylemlerinize ekleyin.",
       "CREATE": {
         "TITLE": "Hedefinizi Oluşturun",
-        "DESCRIPTION": "Zitadel dışında kendi hedefinizi oluşturun",
+        "DESCRIPTION": "Rightful ID dışında kendi hedefinizi oluşturun",
         "NAME": "Ad",
         "NAME_DESCRIPTION": "Daha sonra kolayca tanımlanabilmesi için hedefinize açık, açıklayıcı bir ad verin",
         "TYPE": "Tür",
@@ -745,7 +745,7 @@
     },
     "EXHAUSTED": {
       "TITLE": "Örneğiniz engellendi.",
-      "DESCRIPTION": "Zitadel örnek yöneticinizden aboneliği güncellemesini isteyin."
+      "DESCRIPTION": "Rightful ID örnek yöneticinizden aboneliği güncellemesini isteyin."
     },
     "INVALID_FORMAT": "Biçimlendirme geçersiz.",
     "NOTANEMAIL": "Verilen değer bir e-posta adresi değil.",
@@ -842,7 +842,7 @@
       "NAME": "Ad",
       "EMPTY": "Cihaz ayarlanmamış",
       "TITLE": "Passkey Kimlik Doğrulama",
-      "DESCRIPTION": "Zitadel'e Passkey ile giriş yapmak için WebAuthn tabanlı Kimlik Doğrulama Yöntemleri ekleyin.",
+      "DESCRIPTION": "Rightful ID'e Passkey ile giriş yapmak için WebAuthn tabanlı Kimlik Doğrulama Yöntemleri ekleyin.",
       "MANAGE_DESCRIPTION": "Kullanıcılarınızın ikinci faktör yöntemlerini yönetin.",
       "U2F": "Yöntem ekle",
       "U2F_DIALOG_TITLE": "Kimlik doğrulayıcıyı doğrula",
@@ -1161,7 +1161,7 @@
       "SECRETREMOVED": "Gizli anahtar başarıyla kaldırıldı!"
     },
     "MEMBERSHIPS": {
-      "TITLE": "Zitadel Yönetici Rolleri",
+      "TITLE": "Rightful ID Yönetici Rolleri",
       "DESCRIPTION": "Bunlar kullanıcının tüm yönetici rolleridir. Bunları organizasyon, proje veya instans detay sayfalarında da değiştirebilirsiniz.",
       "ORGCONTEXT": "Şu anda seçili organizasyonla ilişkili tüm organizasyonları ve projeleri görüyorsunuz.",
       "USERCONTEXT": "Yetkiniz olan tüm organizasyonları ve projeleri görüyorsunuz. Diğer organizasyonlar dahil.",
@@ -1269,7 +1269,7 @@
     },
     "EVENTSTORE": {
       "TITLE": "İnstans Depolama Yönetimi",
-      "DESCRIPTION": "Zitadel görünümlerinizi ve başarısız olaylarınızı yönetin."
+      "DESCRIPTION": "Rightful ID görünümlerinizi ve başarısız olaylarınızı yönetin."
     },
     "MEMBER": {
       "TITLE": "Yöneticiler",
@@ -1413,7 +1413,7 @@
         "VERIFICATION_HTTP_URL_LABEL": "Beklenen URL:",
         "VERIFICATION_HTTP_FILE_LABEL": "Doğrulama dosyası:",
         "VERIFICATION_SKIP": "Şimdilik doğrulamayı atlayabilir ve organizasyonunuzu oluşturmaya devam edebilirsiniz, ancak domain'inizi kullanmak için bu adımın tamamlanması gerekir!",
-        "VERIFICATION_VALIDATION_DESC": "Zitadel domain'inizin sahipliğini zaman zaman yeniden kontrol edeceği için doğrulama kodunu silmeyin.",
+        "VERIFICATION_VALIDATION_DESC": "Rightful ID domain'inizin sahipliğini zaman zaman yeniden kontrol edeceği için doğrulama kodunu silmeyin.",
         "VERIFICATION_NEWTOKEN_TITLE": "Yeni Token İste",
         "VERIFICATION_VALIDATION_ONGOING": "Domain'inizi doğrulamak için {{ value }} yöntemi seçildi. Doğrulama kontrolü tetiklemek veya doğrulama sürecini sıfırlamak için düğmeye tıklayın.",
         "VERIFICATION_SUCCESSFUL": "Domain başarıyla doğrulandı!",
@@ -1725,7 +1725,7 @@
       },
       "PREVIEW": {
         "TITLE": "Giriş",
-        "SECOND": "Zitadel Hesabınızla giriş yapın.",
+        "SECOND": "Rightful ID Hesabınızla giriş yapın.",
         "ERROR": "Kullanıcı bulunamadı!",
         "PRIMARYBUTTON": "ileri",
         "SECONDARYBUTTON": "kayıt ol"
@@ -1921,7 +1921,7 @@
       "DEFAULTREDIRECTURI_DESC": "Giriş bir uygulama bağlamı olmadan başlatılmışsa kullanıcının nereye yönlendirileceğini tanımlar (örn. e-postadan)",
       "ERRORMSGPOPUP": "Hatayı Dialog'ta Göster",
       "DISABLEWATERMARK": "Filigranı Gizle",
-      "DISABLEWATERMARK_DESC": "Giriş arayüzünde Powered by Zitadel filigranını gizle"
+      "DISABLEWATERMARK_DESC": "Giriş arayüzünde Powered by Rightful ID filigranını gizle"
     },
     "RESET": "Örnek varsayılanına sıfırla",
     "CREATECUSTOM": "Özel Politika Oluştur",
@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "Projenizin adını girin.",
       "ROLE": "Rol",
       "NOITEMS": "Proje yok",
-      "ZITADELPROJECT": "Bu Zitadel projesine aittir. Dikkat: Değişiklik yaparsanız Zitadel amaçlandığı gibi davranmayabilir.",
+      "RIGHTFUL IDPROJECT": "Bu Rightful ID projesine aittir. Dikkat: Değişiklik yaparsanız Rightful ID amaçlandığı gibi davranmayabilir.",
       "TYPE": {
         "OWNED": "Sahip Olunan Projeler",
         "OWNED_SINGULAR": "Sahip Olunan Proje",
@@ -2205,9 +2205,9 @@
       "TITLE": "Sağlayıcı ekle",
       "DESCRIPTION": "Aşağıdaki sağlayıcılardan birini veya daha fazlasını seçin.",
       "STEPPERTITLE": "Sağlayıcı Oluştur",
-      "ZITADEL": {
-        "TITLE": "ZITADEL",
-        "DESCRIPTION": "Başka bir ZITADEL örneğindeki kullanıcıların kimlik doğrulaması yapabilmesi için gerekli verileri girin."
+      "RIGHTFUL ID": {
+        "TITLE": "RIGHTFUL ID",
+        "DESCRIPTION": "Başka bir RIGHTFUL ID örneğindeki kullanıcıların kimlik doğrulaması yapabilmesi için gerekli verileri girin."
       },
       "OIDC": {
         "TITLE": "OIDC Sağlayıcısı",
@@ -2322,7 +2322,7 @@
     "ISSUER": "Yayıncı",
     "SCOPESLIST": "Kapsam Listesi",
     "INSTANCEROLESINFO": "Örnek rol eşlemesi",
-    "INSTANCEROLESINFO_DESC": "Bu sağlayıcı ile kimlik doğrulaması yapan kullanıcılara, uzak ZITADEL örneğindeki listelenen organizasyonlarda sahip oldukları örnek üyelik rolleri (IAM_ öneki) verilir. Organizasyon kimliği ve birincil alan adının ikisi de eşleşmelidir.",
+    "INSTANCEROLESINFO_DESC": "Bu sağlayıcı ile kimlik doğrulaması yapan kullanıcılara, uzak RIGHTFUL ID örneğindeki listelenen organizasyonlarda sahip oldukları örnek üyelik rolleri (IAM_ öneki) verilir. Organizasyon kimliği ve birincil alan adının ikisi de eşleşmelidir.",
     "ORGANIZATIONID": "Organizasyon Kimliği",
     "ORGANIZATIONDOMAIN": "Organizasyon Alan Adı",
     "CLIENTID": "İstemci ID",
@@ -2367,7 +2367,7 @@
     "DELETE_SELECTION_TITLE": "IdP'yi Sil",
     "DELETE_SELECTION_DESCRIPTION": "Bir kimlik sağlayıcısını silmek üzeresiniz. Sonuçta ortaya çıkan değişiklikler geri alınamaz. Gerçekten bunu yapmak istiyor musunuz?",
     "FEDERATEDLOGOUTENABLED": "Federe Çıkış Etkin",
-    "FEDERATEDLOGOUTENABLED_DESC": "Etkinleştirilirse, kullanıcı Zitadel'de oturumu sonlandırdığında IdP'den de çıkış yapılacaktır.",
+    "FEDERATEDLOGOUTENABLED_DESC": "Etkinleştirilirse, kullanıcı Rightful ID'de oturumu sonlandırdığında IdP'den de çıkış yapılacaktır.",
     "EMPTY": "Kullanılabilir IdP yok",
     "OIDC": {
       "GENERAL": "Genel Bilgiler",
@@ -2469,18 +2469,18 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Etkin e-posta sağlayıcısı ZITADEL operatörü tarafından yönetilir ve başlangıç için tasarlanmıştır.",
+      "MANAGED": "Etkin e-posta sağlayıcısı RIGHTFUL ID operatörü tarafından yönetilir ve başlangıç için tasarlanmıştır.",
       "LIMIT": "E-posta sınırı: {{duration}} içinde {{count}}. Sonraki e-postalar gönderilmez.",
       "RESERVED_DOMAINS": "example.com veya .test gibi test alan adlarına gönderilen e-postalar teslim edilmez.",
       "HTML": "Özel mesaj metinlerindeki HTML basit biçimlendirmeye indirgenir. Bağlantılar, görseller ve stiller kaldırılır.",
       "OWN_PROVIDER": "Üretim kullanımı için kendi sağlayıcınızı yapılandırın.",
       "HTML_HINT": "Etkin e-posta sağlayıcısı mesaj metinlerinde yalnızca basit biçimlendirmeye izin verir. Bağlantılar, görseller ve stiller kaldırılır.",
       "HTML_HINT_LINK": "Kendi sağlayıcınızı yapılandırın",
-      "ROW_TOOLTIP": "ZITADEL operatörü tarafından yönetilir. Bu sağlayıcı etkin olduğu sürece kısıtlamalar geçerlidir."
+      "ROW_TOOLTIP": "RIGHTFUL ID operatörü tarafından yönetilir. Bu sağlayıcı etkin olduğu sürece kısıtlamalar geçerlidir."
     },
     "LIST": {
       "TITLE": "SMTP Sağlayıcısı",
-      "DESCRIPTION": "Bunlar Zitadel örneğiniz için SMTP sağlayıcılarıdır. Kullanıcılarınıza bildirim göndermek için kullanmak istediğinizi etkinleştirin.",
+      "DESCRIPTION": "Bunlar Rightful ID örneğiniz için SMTP sağlayıcılarıdır. Kullanıcılarınıza bildirim göndermek için kullanmak istediğinizi etkinleştirin.",
       "EMPTY": "Kullanılabilir SMTP Sağlayıcısı yok",
       "ACTIVATED": "Etkinleştirildi",
       "ACTIVATE": "Sağlayıcıyı etkinleştir",
@@ -2516,11 +2516,11 @@
         "NEXT_STEPS": "Sonraki Adımlar",
         "ACTIVATE": {
           "TITLE": "SMTP Sağlayıcınızı Etkinleştirin",
-          "DESCRIPTION": "Zitadel bu SMTP Sağlayıcısını bildirim göndermek için etkinleştirene kadar kullanamaz. Bu sağlayıcıyı etkinleştirirseniz aktif olan diğer tüm sağlayıcılar devre dışı kalacaktır."
+          "DESCRIPTION": "Rightful ID bu SMTP Sağlayıcısını bildirim göndermek için etkinleştirene kadar kullanamaz. Bu sağlayıcıyı etkinleştirirseniz aktif olan diğer tüm sağlayıcılar devre dışı kalacaktır."
         },
         "DEACTIVATE": {
           "TITLE": "SMTP Sağlayıcınızı Devre Dışı Bırakın",
-          "DESCRIPTION": "Bu SMTP Sağlayıcısını devre dışı bırakırsanız, Zitadel onu tekrar etkinleştirene kadar bildirim göndermek için kullanamaz."
+          "DESCRIPTION": "Bu SMTP Sağlayıcısını devre dışı bırakırsanız, Rightful ID onu tekrar etkinleştirene kadar bildirim göndermek için kullanamaz."
         },
         "SAVE_SETTINGS": "Ayarlarınızı kaydedin",
         "TEST": {

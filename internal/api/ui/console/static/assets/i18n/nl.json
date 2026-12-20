@@ -1,9 +1,9 @@
 {
-  "APP_NAME": "Zitadel",
+  "APP_NAME": "Rightful ID",
   "DESCRIPTIONS": {
     "METADATA_TITLE": "Metadata",
     "HOME": {
-      "TITLE": "Begin met Zitadel",
+      "TITLE": "Begin met Rightful ID",
       "NEXT": {
         "TITLE": "Je volgende stappen",
         "DESCRIPTION": "Voltooi de volgende stappen om je applicatie te beveiligen.",
@@ -19,11 +19,11 @@
         },
         "DOCS": {
           "TITLE": "Documentatie",
-          "DESCRIPTION": "Verken de kennisbasis van Zitadel om vertrouwd te raken met de kernconcepten en ideeën. Leer hoe Zitadel werkt en hoe je het gebruikt."
+          "DESCRIPTION": "Verken de kennisbasis van Rightful ID om vertrouwd te raken met de kernconcepten en ideeën. Leer hoe Rightful ID werkt en hoe je het gebruikt."
         },
         "EXAMPLES": {
           "TITLE": "Voorbeelden en Software Development Kits",
-          "DESCRIPTION": "Bekijk onze voorbeelden en SDK's om Zitadel te gebruiken met je favoriete programmeertalen en tools."
+          "DESCRIPTION": "Bekijk onze voorbeelden en SDK's om Rightful ID te gebruiken met je favoriete programmeertalen en tools."
         }
       }
     },
@@ -67,7 +67,7 @@
     },
     "ACTIONS": {
       "TITLE": "Acties",
-      "DESCRIPTION": "Voer aangepaste code uit bij gebeurtenissen die plaatsvinden terwijl je gebruikers zich authentiseren bij Zitadel. Automatiseer je processen, verrijk de metadata en tokens van je gebruikers of meld externe systemen.",
+      "DESCRIPTION": "Voer aangepaste code uit bij gebeurtenissen die plaatsvinden terwijl je gebruikers zich authentiseren bij Rightful ID. Automatiseer je processen, verrijk de metadata en tokens van je gebruikers of meld externe systemen.",
       "SCRIPTS": {
         "TITLE": "Scripts",
         "DESCRIPTION": "Schrijf je JavaScript-code eenmaal en activeer deze in meerdere stromen."
@@ -97,23 +97,23 @@
         "NEXT": "Wat nu?",
         "SAML": {
           "TITLE": "Configureer je SAML-identiteitsprovider",
-          "DESCRIPTION": "Zitadel is geconfigureerd. Nu heeft je SAML-identiteitsprovider enige configuratie nodig. De meeste providers staan je toe om gewoon de volledige Zitadel-metadata XML te uploaden. Andere providers vragen je om enkele specifieke URL's te verstrekken, zoals bijvoorbeeld de entiteits-ID (metadata-URL), de Assertion Consumer Service (ACS) URL of de Single Logout URL."
+          "DESCRIPTION": "Rightful ID is geconfigureerd. Nu heeft je SAML-identiteitsprovider enige configuratie nodig. De meeste providers staan je toe om gewoon de volledige Rightful ID-metadata XML te uploaden. Andere providers vragen je om enkele specifieke URL's te verstrekken, zoals bijvoorbeeld de entiteits-ID (metadata-URL), de Assertion Consumer Service (ACS) URL of de Single Logout URL."
         },
         "CALLBACK": {
           "TITLE": "Configureer je {{ provider }}-identiteitsprovider",
-          "DESCRIPTION": "Voordat je Zitadel kunt configureren, geef deze URL door aan je identiteitsprovider om de browseromleiding terug naar Zitadel na authenticatie mogelijk te maken."
+          "DESCRIPTION": "Voordat je Rightful ID kunt configureren, geef deze URL door aan je identiteitsprovider om de browseromleiding terug naar Rightful ID na authenticatie mogelijk te maken."
         },
         "JWT": {
           "TITLE": "Gebruik JWT's als gefedereerde identiteiten",
-          "DESCRIPTION": "De JWT-identiteitsprovider stelt je in staat om je bestaande JWT-tokens te gebruiken als gefedereerde identiteiten. Deze functie is handig als je al een uitgever voor JWT's hebt. Met een JWT IdP kun je deze JWT's gebruiken om gebruikers in Zitadel on-the-fly te creëren en bij te werken."
+          "DESCRIPTION": "De JWT-identiteitsprovider stelt je in staat om je bestaande JWT-tokens te gebruiken als gefedereerde identiteiten. Deze functie is handig als je al een uitgever voor JWT's hebt. Met een JWT IdP kun je deze JWT's gebruiken om gebruikers in Rightful ID on-the-fly te creëren en bij te werken."
         },
         "LDAP": {
-          "TITLE": "Configureer Zitadel om te verbinden met je LDAP-identiteitsprovider",
-          "DESCRIPTION": "Geef de verbindingsdetails voor je LDAP-server op en configureer de toewijzing van je LDAP-attributen aan Zitadel-attributen."
+          "TITLE": "Configureer Rightful ID om te verbinden met je LDAP-identiteitsprovider",
+          "DESCRIPTION": "Geef de verbindingsdetails voor je LDAP-server op en configureer de toewijzing van je LDAP-attributen aan Rightful ID-attributen."
         },
         "AUTOFILL": {
           "TITLE": "Gebruikersgegevens automatisch invullen",
-          "DESCRIPTION": "Gebruik een actie om de ervaring van je gebruikers te verbeteren. Je kunt het registratieformulier van Zitadel vooraf invullen met waarden van de identiteitsprovider."
+          "DESCRIPTION": "Gebruik een actie om de ervaring van je gebruikers te verbeteren. Je kunt het registratieformulier van Rightful ID vooraf invullen met waarden van de identiteitsprovider."
         },
         "ACTIVATE": {
           "TITLE": "Activeer de IdP",
@@ -138,7 +138,7 @@
       },
       "SMS_PROVIDER": {
         "TITLE": "SMS-instellingen",
-        "DESCRIPTION": "Om alle Zitadel-functies te ontgrendelen, configureer Twilio om SMS-berichten naar je gebruikers te sturen."
+        "DESCRIPTION": "Om alle Rightful ID-functies te ontgrendelen, configureer Twilio om SMS-berichten naar je gebruikers te sturen."
       },
       "IAM_EVENTS": {
         "TITLE": "Evenementen",
@@ -146,7 +146,7 @@
       },
       "IAM_FAILED_EVENTS": {
         "TITLE": "Mislukte Evenementen",
-        "DESCRIPTION": "Deze pagina toont alle mislukte evenementen in je instantie. Als Zitadel zich niet gedraagt zoals je verwacht, controleer dan eerst deze lijst."
+        "DESCRIPTION": "Deze pagina toont alle mislukte evenementen in je instantie. Als Rightful ID zich niet gedraagt zoals je verwacht, controleer dan eerst deze lijst."
       },
       "IAM_VIEWS": {
         "TITLE": "Weergaven",
@@ -162,7 +162,7 @@
       },
       "SECURITY": {
         "TITLE": "Beveiligingsinstellingen",
-        "DESCRIPTION": "Schakel Zitadel-functies in die beveiligingsimpact kunnen hebben. Je moet echt weten wat je doet voordat je deze instellingen wijzigt."
+        "DESCRIPTION": "Schakel Rightful ID-functies in die beveiligingsimpact kunnen hebben. Je moet echt weten wat je doet voordat je deze instellingen wijzigt."
       },
       "OIDC": {
         "TITLE": "OpenID Connect Instellingen",
@@ -187,7 +187,7 @@
         }
       },
       "WEB_KEYS": {
-        "DESCRIPTION": "Beheer je OIDC Web Keys om tokens veilig te ondertekenen en te valideren voor je Zitadel-instantie.",
+        "DESCRIPTION": "Beheer je OIDC Web Keys om tokens veilig te ondertekenen en te valideren voor je Rightful ID-instantie.",
         "TABLE": {
           "TITLE": "Actieve en Toekomstige Websleutels",
           "DESCRIPTION": "Je actieve en aankomende websleutels. Het activeren van een nieuwe sleutel deactiveert de huidige.",
@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Nieuwe Websleutel aanmaken",
-          "DESCRIPTION": "Het aanmaken van een nieuwe websleutel voegt deze toe aan je lijst. Zitadel gebruikt standaard RSA2048-sleutels met een SHA256-hasher.",
+          "DESCRIPTION": "Het aanmaken van een nieuwe websleutel voegt deze toe aan je lijst. Rightful ID gebruikt standaard RSA2048-sleutels met een SHA256-hasher.",
           "KEY_TYPE": "Sleuteltype",
           "BITS": "Bits",
           "HASHER": "Hasher",
@@ -234,7 +234,7 @@
       },
       "DOMAINS": {
         "TITLE": "Domeininstellingen",
-        "DESCRIPTION": "Definieer beperkingen op je domeinen en configureer je inlognaampatronen. Zitadel selecteert de organisatie van je gebruikers zodra ze hun inlognaam invoeren. Daarom moeten de inlognamen uniek zijn over alle organisaties. Als je gebruikers hebt die accounts hebben in meerdere domeinen, kun je uniciteit waarborgen door je inlognamen te suffixen met het domein van de organisatie.",
+        "DESCRIPTION": "Definieer beperkingen op je domeinen en configureer je inlognaampatronen. Rightful ID selecteert de organisatie van je gebruikers zodra ze hun inlognaam invoeren. Daarom moeten de inlognamen uniek zijn over alle organisaties. Als je gebruikers hebt die accounts hebben in meerdere domeinen, kun je uniciteit waarborgen door je inlognamen te suffixen met het domein van de organisatie.",
         "REQUIRE_VERIFICATION": {
           "TITLE": "Verificatie van aangepaste domeinen vereisen",
           "DESCRIPTION": "Als dit is geactiveerd, moeten organisatiedomeinen worden geverifieerd voordat ze kunnen worden gebruikt voor domeinontdekking of gebruikersnaamtoevoeging."
@@ -295,7 +295,7 @@
           },
           "EXTERNAL_LOGIN_ALLOWED": {
             "TITLE": "Extern inloggen toegestaan",
-            "DESCRIPTION": "Sta je gebruikers toe om in te loggen met een externe identiteitsprovider in plaats van het gebruik van de Zitadel gebruiker om in te loggen."
+            "DESCRIPTION": "Sta je gebruikers toe om in te loggen met een externe identiteitsprovider in plaats van het gebruik van de Rightful ID gebruiker om in te loggen."
           },
           "HIDE_PASSWORD_RESET": {
             "TITLE": "Wachtwoord reset verborgen",
@@ -339,18 +339,18 @@
     }
   },
   "HOME": {
-    "WELCOME": "Begin met Zitadel",
-    "DISCLAIMER": "Zitadel behandelt uw gegevens vertrouwelijk en veilig.",
+    "WELCOME": "Begin met Rightful ID",
+    "DISCLAIMER": "Rightful ID behandelt uw gegevens vertrouwelijk en veilig.",
     "DISCLAIMERLINK": "Meer informatie",
     "DOCUMENTATION": {
-      "DESCRIPTION": "Begin snel met Zitadel."
+      "DESCRIPTION": "Begin snel met Rightful ID."
     },
     "GETSTARTED": {
-      "DESCRIPTION": "Begin snel met Zitadel."
+      "DESCRIPTION": "Begin snel met Rightful ID."
     },
     "QUICKSTARTS": {
       "LABEL": "Eerste stappen",
-      "DESCRIPTION": "Begin snel met Zitadel."
+      "DESCRIPTION": "Begin snel met Rightful ID."
     },
     "SHORTCUTS": {
       "SHORTCUTS": "Snelkoppelingen",
@@ -366,7 +366,7 @@
     "COMPLETED": "voltooid",
     "DISMISS": "Nee bedankt, ik ben een professional.",
     "CARD": {
-      "TITLE": "Zorg dat uw Zitadel draait",
+      "TITLE": "Zorg dat uw Rightful ID draait",
       "DESCRIPTION": "Deze checklist helpt om uw instantie in te stellen en begeleidt u door de meest essentiële stappen"
     },
     "MILESTONES": {
@@ -392,7 +392,7 @@
       },
       "AUTHENTICATION_SUCCEEDED_ON_APPLICATION": {
         "title": "Log in op uw applicatie",
-        "description": "Integreer uw applicatie met Zitadel voor authenticatie en test het door in te loggen met uw beheerdersgebruiker.",
+        "description": "Integreer uw applicatie met Rightful ID voor authenticatie en test het door in te loggen met uw beheerdersgebruiker.",
         "action": "Log in"
       },
       "user.human.added": {
@@ -438,8 +438,8 @@
     "CUSTOMERPORTAL": "Klantenportaal"
   },
   "QUICKSTART": {
-    "TITLE": "Integreer Zitadel in uw toepassing",
-    "DESCRIPTION": "Integreer Zitadel in uw toepassing of gebruik een van onze voorbeelden om binnen enkele minuten aan de slag te gaan.",
+    "TITLE": "Integreer Rightful ID in uw toepassing",
+    "DESCRIPTION": "Integreer Rightful ID in uw toepassing of gebruik een van onze voorbeelden om binnen enkele minuten aan de slag te gaan.",
     "BTN_START": "Applicatie maken",
     "BTN_LEARNMORE": "Meer informatie",
     "CREATEPROJECTFORAPP": "Creëer Project {{value}}",
@@ -533,7 +533,7 @@
     "BETA_NOTE": "U gebruikt momenteel de nieuwe Actions V2, die zich in de bètaversie bevindt. De vorige versie 1 is nog beschikbaar maar zal in de toekomst worden stopgezet. Meld alstublieft eventuele problemen of feedback.",
     "EXECUTION": {
       "TITLE": "Acties",
-      "DESCRIPTION": "Met acties kunt u aangepaste code uitvoeren als reactie op API-verzoeken, gebeurtenissen of specifieke functies. Gebruik ze om Zitadel uit te breiden, workflows te automatiseren en te integreren met andere systemen.",
+      "DESCRIPTION": "Met acties kunt u aangepaste code uitvoeren als reactie op API-verzoeken, gebeurtenissen of specifieke functies. Gebruik ze om Rightful ID uit te breiden, workflows te automatiseren en te integreren met andere systemen.",
       "TYPES": {
         "request": "Verzoek",
         "response": "Reactie",
@@ -547,19 +547,19 @@
           "DESCRIPTION": "Selecteer wanneer u deze actie wilt uitvoeren",
           "REQUEST": {
             "TITLE": "Verzoek",
-            "DESCRIPTION": "Verzoeken die binnen Zitadel plaatsvinden. Dit kan zoiets zijn als een inlogverzoek-oproep."
+            "DESCRIPTION": "Verzoeken die binnen Rightful ID plaatsvinden. Dit kan zoiets zijn als een inlogverzoek-oproep."
           },
           "RESPONSE": {
             "TITLE": "Reactie",
-            "DESCRIPTION": "Een reactie op een verzoek binnen Zitadel. Denk aan de reactie die u terugkrijgt van het ophalen van een gebruiker."
+            "DESCRIPTION": "Een reactie op een verzoek binnen Rightful ID. Denk aan de reactie die u terugkrijgt van het ophalen van een gebruiker."
           },
           "EVENTS": {
             "TITLE": "Gebeurtenissen",
-            "DESCRIPTION": "Gebeurtenissen die binnen Zitadel plaatsvinden. Dit kan van alles zijn, zoals een gebruiker die een account aanmaakt, een succesvolle login enz."
+            "DESCRIPTION": "Gebeurtenissen die binnen Rightful ID plaatsvinden. Dit kan van alles zijn, zoals een gebruiker die een account aanmaakt, een succesvolle login enz."
           },
           "FUNCTIONS": {
             "TITLE": "Functies",
-            "DESCRIPTION": "Functies die u binnen Zitadel kunt aanroepen. Dit kan van alles zijn, van het verzenden van een e-mail tot het maken van een gebruiker."
+            "DESCRIPTION": "Functies die u binnen Rightful ID kunt aanroepen. Dit kan van alles zijn, van het verzenden van een e-mail tot het maken van een gebruiker."
           }
         },
         "CONDITION": {
@@ -571,7 +571,7 @@
           "ALL_EVENTS": "Selecteer dit als je je actie bij elk evenement wilt uitvoeren",
           "SELECT_SERVICE": {
             "TITLE": "Service selecteren",
-            "DESCRIPTION": "Kies een Zitadel-service voor uw actie."
+            "DESCRIPTION": "Kies een Rightful ID-service voor uw actie."
           },
           "SELECT_METHOD": {
             "TITLE": "Methode selecteren",
@@ -613,7 +613,7 @@
       "DESCRIPTION": "Een doel is de bestemming van de code die u vanuit een actie wilt uitvoeren. Maak hier een doel en voeg het toe aan uw acties.",
       "CREATE": {
         "TITLE": "Uw doel maken",
-        "DESCRIPTION": "Maak uw eigen doel buiten Zitadel",
+        "DESCRIPTION": "Maak uw eigen doel buiten Rightful ID",
         "NAME": "Naam",
         "NAME_DESCRIPTION": "Geef uw doel een duidelijke, beschrijvende naam om het later gemakkelijk te kunnen identificeren",
         "TYPE": "Type",
@@ -745,7 +745,7 @@
     },
     "EXHAUSTED": {
       "TITLE": "Uw instantie is geblokkeerd.",
-      "DESCRIPTION": "Vraag uw Zitadel instantiebeheerder om het abonnement bij te werken."
+      "DESCRIPTION": "Vraag uw Rightful ID instantiebeheerder om het abonnement bij te werken."
     },
     "INVALID_FORMAT": "De opmaak is ongeldig.",
     "NOTANEMAIL": "De opgegeven waarde is geen e-mailadres.",
@@ -842,7 +842,7 @@
       "NAME": "Naam",
       "EMPTY": "Geen apparaat ingesteld",
       "TITLE": "Passkey authenticatie",
-      "DESCRIPTION": "Voeg op WebAuthn gebaseerde authenticatiemethoden toe met passkey in te loggen op Zitadel.",
+      "DESCRIPTION": "Voeg op WebAuthn gebaseerde authenticatiemethoden toe met passkey in te loggen op Rightful ID.",
       "MANAGE_DESCRIPTION": "Beheer de tweede factor-methoden van uw gebruikers.",
       "U2F": "Voeg methode toe",
       "U2F_DIALOG_TITLE": "Verifieer authenticator",
@@ -1161,7 +1161,7 @@
       "SECRETREMOVED": "Secret succesvol verwijderd!"
     },
     "MEMBERSHIPS": {
-      "TITLE": "Zitadel Beheerdersrollen",
+      "TITLE": "Rightful ID Beheerdersrollen",
       "DESCRIPTION": "Dit zijn alle toewijzingen van beheerdersrollen van de gebruiker. U kunt ze ook wijzigen op de detailpagina's van organisaties, projecten of instantie.",
       "ORGCONTEXT": "U ziet alle organisaties en projecten die gerelateerd zijn aan de momenteel geselecteerde organisatie.",
       "USERCONTEXT": "U ziet alle organisaties en projecten waarvoor u gemachtigd bent. Inclusief andere organisaties.",
@@ -1269,7 +1269,7 @@
     },
     "EVENTSTORE": {
       "TITLE": "Instantie Opslagbeheer",
-      "DESCRIPTION": "Beheer uw Zitadel-weergaven en mislukte evenementen."
+      "DESCRIPTION": "Beheer uw Rightful ID-weergaven en mislukte evenementen."
     },
     "MEMBER": {
       "TITLE": "Beheerders",
@@ -1413,7 +1413,7 @@
         "VERIFICATION_HTTP_URL_LABEL": "Verwachte URL:",
         "VERIFICATION_HTTP_FILE_LABEL": "Verificatiebestand:",
         "VERIFICATION_SKIP": "U kunt de verificatie voorlopig overslaan en doorgaan met het aanmaken van uw organisatie, maar om uw domein te gebruiken moet deze stap worden voltooid!",
-        "VERIFICATION_VALIDATION_DESC": "Verwijder de verificatiecode niet, aangezien Zitadel van tijd tot tijd het eigendom van uw domein opnieuw zal controleren.",
+        "VERIFICATION_VALIDATION_DESC": "Verwijder de verificatiecode niet, aangezien Rightful ID van tijd tot tijd het eigendom van uw domein opnieuw zal controleren.",
         "VERIFICATION_NEWTOKEN_TITLE": "Vraag een nieuw token aan",
         "VERIFICATION_VALIDATION_ONGOING": "De methode {{ value }} is geselecteerd om uw domein te verifiëren. Klik op de knop om een ​​verificatiecontrole te activeren of het verificatieproces opnieuw in te stellen.",
         "VERIFICATION_SUCCESSFUL": "Domein succesvol geverifieerd!",
@@ -1722,7 +1722,7 @@
       },
       "PREVIEW": {
         "TITLE": "Login",
-        "SECOND": "login met uw Zitadel-Account.",
+        "SECOND": "login met uw Rightful ID-Account.",
         "ERROR": "Gebruiker kon niet worden gevonden!",
         "PRIMARYBUTTON": "volgende",
         "SECONDARYBUTTON": "registreer"
@@ -1918,7 +1918,7 @@
       "DEFAULTREDIRECTURI_DESC": "Definieert waar de gebruiker naar wordt doorverwezen als de login is gestart zonder een app context (bijv. vanuit mail)",
       "ERRORMSGPOPUP": "Toon Fout in Dialoog",
       "DISABLEWATERMARK": "Verberg Watermerk",
-      "DISABLEWATERMARK_DESC": "Verberg Powered by Zitadel watermerk in de login interface"
+      "DISABLEWATERMARK_DESC": "Verberg Powered by Rightful ID watermerk in de login interface"
     },
     "RESET": "Reset naar Instantie standaard",
     "CREATECUSTOM": "Maak Aangepast Beleid",
@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Voer de naam van uw project in.",
       "ROLE": "Rol",
       "NOITEMS": "Geen projecten",
-      "ZITADELPROJECT": "Dit behoort tot het Zitadel-project. Pas op: Als u wijzigingen aanbrengt, werkt Zitadel mogelijk niet zoals bedoeld.",
+      "RIGHTFUL IDPROJECT": "Dit behoort tot het Rightful ID-project. Pas op: Als u wijzigingen aanbrengt, werkt Rightful ID mogelijk niet zoals bedoeld.",
       "TYPE": {
         "OWNED": "Eigen Projecten",
         "OWNED_SINGULAR": "Eigen Project",
@@ -2202,9 +2202,9 @@
       "TITLE": "Voeg provider toe",
       "DESCRIPTION": "Selecteer een of meer van de volgende providers.",
       "STEPPERTITLE": "Creëer Provider",
-      "ZITADEL": {
-        "TITLE": "ZITADEL",
-        "DESCRIPTION": "Voer de vereiste gegevens in zodat gebruikers van een andere ZITADEL-instantie kunnen inloggen."
+      "RIGHTFUL ID": {
+        "TITLE": "RIGHTFUL ID",
+        "DESCRIPTION": "Voer de vereiste gegevens in zodat gebruikers van een andere RIGHTFUL ID-instantie kunnen inloggen."
       },
       "OIDC": {
         "TITLE": "OIDC Provider",
@@ -2319,7 +2319,7 @@
     "ISSUER": "Uitgever",
     "SCOPESLIST": "Scopes Lijst",
     "INSTANCEROLESINFO": "Toewijzing van instantierollen",
-    "INSTANCEROLESINFO_DESC": "Gebruikers die zich via deze provider authenticeren, krijgen de instantielidrollen (IAM_-prefix) die ze hebben in de vermelde organisaties van de externe ZITADEL-instantie. Het organisatie-ID en het primaire domein moeten beide overeenkomen.",
+    "INSTANCEROLESINFO_DESC": "Gebruikers die zich via deze provider authenticeren, krijgen de instantielidrollen (IAM_-prefix) die ze hebben in de vermelde organisaties van de externe RIGHTFUL ID-instantie. Het organisatie-ID en het primaire domein moeten beide overeenkomen.",
     "ORGANIZATIONID": "Organisatie-ID",
     "ORGANIZATIONDOMAIN": "Organisatiedomein",
     "CLIENTID": "Client ID",
@@ -2364,7 +2364,7 @@
     "DELETE_SELECTION_TITLE": "Verwijder IDP",
     "DELETE_SELECTION_DESCRIPTION": "U staat op het punt om een identiteitsprovider te verwijderen. De resulterende wijzigingen zijn onomkeerbaar. Weet u zeker dat u dit wilt doen?",
     "FEDERATEDLOGOUTENABLED": "Federatieve afmelding ingeschakeld",
-    "FEDERATEDLOGOUTENABLED_DESC": "Indien ingeschakeld, wordt de gebruiker ook afgemeld bij de IdP als de gebruiker de sessie in Zitadel beëindigt.",
+    "FEDERATEDLOGOUTENABLED_DESC": "Indien ingeschakeld, wordt de gebruiker ook afgemeld bij de IdP als de gebruiker de sessie in Rightful ID beëindigt.",
     "EMPTY": "Geen IDP beschikbaar",
     "OIDC": {
       "GENERAL": "Algemene Informatie",
@@ -2463,18 +2463,18 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "De actieve e-mailprovider wordt beheerd door de ZITADEL-beheerder en is bedoeld om mee te starten.",
+      "MANAGED": "De actieve e-mailprovider wordt beheerd door de RIGHTFUL ID-beheerder en is bedoeld om mee te starten.",
       "LIMIT": "E-maillimiet: {{count}} binnen {{duration}}. Verdere e-mails worden niet verzonden.",
       "RESERVED_DOMAINS": "E-mails naar testdomeinen zoals example.com of .test worden niet afgeleverd.",
       "HTML": "HTML in aangepaste berichtteksten wordt teruggebracht tot eenvoudige opmaak. Links, afbeeldingen en stijlen worden verwijderd.",
       "OWN_PROVIDER": "Configureer een eigen provider voor productiegebruik.",
       "HTML_HINT": "De actieve e-mailprovider staat alleen eenvoudige opmaak toe in berichtteksten. Links, afbeeldingen en stijlen worden verwijderd.",
       "HTML_HINT_LINK": "Eigen provider configureren",
-      "ROW_TOOLTIP": "Beheerd door de ZITADEL-beheerder. Zolang deze provider actief is, gelden er beperkingen."
+      "ROW_TOOLTIP": "Beheerd door de RIGHTFUL ID-beheerder. Zolang deze provider actief is, gelden er beperkingen."
     },
     "LIST": {
       "TITLE": "SMTP-provider",
-      "DESCRIPTION": "Dit zijn de SMTP-providers voor uw Zitadel-instantie. Activeer degene die u wilt gebruiken om meldingen naar uw gebruikers te sturen.",
+      "DESCRIPTION": "Dit zijn de SMTP-providers voor uw Rightful ID-instantie. Activeer degene die u wilt gebruiken om meldingen naar uw gebruikers te sturen.",
       "EMPTY": "Geen SMTP-provider beschikbaar",
       "ACTIVATED": "Geactiveerd",
       "ACTIVATE": "Aanbieder activeren",
@@ -2506,11 +2506,11 @@
         "NEXT_STEPS": "Volgende stappen",
         "ACTIVATE": {
           "TITLE": "Activeer uw SMTP-provider",
-          "DESCRIPTION": "Zitadel kan deze SMTP-provider niet gebruiken om meldingen te verzenden totdat u deze activeert. Als u deze provider activeert, worden alle andere actieve providers nu gedeactiveerd."
+          "DESCRIPTION": "Rightful ID kan deze SMTP-provider niet gebruiken om meldingen te verzenden totdat u deze activeert. Als u deze provider activeert, worden alle andere actieve providers nu gedeactiveerd."
         },
         "DEACTIVATE": {
           "TITLE": "Deactiveer uw SMTP-provider",
-          "DESCRIPTION": "Als u deze SMTP-provider deactiveert, kan Zitadel deze niet gebruiken om meldingen te verzenden totdat u deze opnieuw activeert."
+          "DESCRIPTION": "Als u deze SMTP-provider deactiveert, kan Rightful ID deze niet gebruiken om meldingen te verzenden totdat u deze opnieuw activeert."
         },
         "SAVE_SETTINGS": "Sla uw instellingen op",
         "TEST": {

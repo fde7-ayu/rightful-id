@@ -1,9 +1,9 @@
 {
-  "APP_NAME": "Zitadel",
+  "APP_NAME": "Rightful ID",
   "DESCRIPTIONS": {
     "METADATA_TITLE": "Metaadatok",
     "HOME": {
-      "TITLE": "Kezdd el a Zitadel használatát",
+      "TITLE": "Kezdd el a Rightful ID használatát",
       "NEXT": {
         "TITLE": "A következő lépések",
         "DESCRIPTION": "Teljesítsd a következő lépéseket az alkalmazásod biztonságáért.",
@@ -19,11 +19,11 @@
         },
         "DOCS": {
           "TITLE": "Dokumentáció",
-          "DESCRIPTION": "Fedezd fel a Zitadel tudásbázisát, hogy megismerkedj az alapvető fogalmakkal és ötletekkel. Tanuld meg, hogyan működik a Zitadel, és hogyan használd."
+          "DESCRIPTION": "Fedezd fel a Rightful ID tudásbázisát, hogy megismerkedj az alapvető fogalmakkal és ötletekkel. Tanuld meg, hogyan működik a Rightful ID, és hogyan használd."
         },
         "EXAMPLES": {
           "TITLE": "Példák és Software Development Kit-ek",
-          "DESCRIPTION": "Böngészd példáinkat és SDK-jainkat, hogy a Zitadel-t a kedvenc programozási nyelveiddel és eszközeiddel együtt használd."
+          "DESCRIPTION": "Böngészd példáinkat és SDK-jainkat, hogy a Rightful ID-t a kedvenc programozási nyelveiddel és eszközeiddel együtt használd."
         }
       }
     },
@@ -67,7 +67,7 @@
     },
     "ACTIONS": {
       "TITLE": "Műveletek",
-      "DESCRIPTION": "Futtass egyéni kódot az események során, amikor a felhasználóid a Zitadel-nél hitelesítenek. Automatizáld a folyamataidat, gazdagítsd a felhasználóid metaadatait és tokeneit, vagy értesíts külső rendszereket.",
+      "DESCRIPTION": "Futtass egyéni kódot az események során, amikor a felhasználóid a Rightful ID-nél hitelesítenek. Automatizáld a folyamataidat, gazdagítsd a felhasználóid metaadatait és tokeneit, vagy értesíts külső rendszereket.",
       "SCRIPTS": {
         "TITLE": "Scriptek",
         "DESCRIPTION": "Írd meg a JavaScript kódodat egyszer, és használd több folyamatban."
@@ -97,23 +97,23 @@
         "NEXT": "Mi most?",
         "SAML": {
           "TITLE": "Konfiguráld a SAML identitásszolgáltatódat",
-          "DESCRIPTION": "A Zitadel konfigurálva van. Most a SAML identitásszolgáltatódnak van szüksége némi konfigurációra. A legtöbb szolgáltatónál elég, ha feltöltöd a teljes Zitadel metaadat XML-t. Más szolgáltatók csak néhány külön URL megadását kérik, például az entitásazonosítót (metaadat URL), az Assertion Consumer Service (ACS) URL-t vagy a Single Logout URL-t."
+          "DESCRIPTION": "A Rightful ID konfigurálva van. Most a SAML identitásszolgáltatódnak van szüksége némi konfigurációra. A legtöbb szolgáltatónál elég, ha feltöltöd a teljes Rightful ID metaadat XML-t. Más szolgáltatók csak néhány külön URL megadását kérik, például az entitásazonosítót (metaadat URL), az Assertion Consumer Service (ACS) URL-t vagy a Single Logout URL-t."
         },
         "CALLBACK": {
           "TITLE": "Konfiguráld a {{ provider }} Identity Providered",
-          "DESCRIPTION": "Mielőtt konfigurálnád a Zitadel-t, add meg ezt az URL-t az Identity Providerednek, hogy engedélyezze a böngésző visszairányítását a Zitadel-hez hitelesítés után."
+          "DESCRIPTION": "Mielőtt konfigurálnád a Rightful ID-t, add meg ezt az URL-t az Identity Providerednek, hogy engedélyezze a böngésző visszairányítását a Rightful ID-hez hitelesítés után."
         },
         "JWT": {
           "TITLE": "Használd a JWT-ket mint federált identitások",
-          "DESCRIPTION": "A JWT Identity Provider lehetővé teszi, hogy a meglévő JWT tokenjeidet federált identitásként használd. Ez a funkció praktikus, ha már van kibocsátód a JWT-khez. A JWT IdP-vel ezeket a JWT-ket használhatod felhasználók létrehozására és frissítésére Zitadel-ben menet közben."
+          "DESCRIPTION": "A JWT Identity Provider lehetővé teszi, hogy a meglévő JWT tokenjeidet federált identitásként használd. Ez a funkció praktikus, ha már van kibocsátód a JWT-khez. A JWT IdP-vel ezeket a JWT-ket használhatod felhasználók létrehozására és frissítésére Rightful ID-ben menet közben."
         },
         "LDAP": {
-          "TITLE": "Konfiguráld a Zitadel-t, hogy csatlakozzon az LDAP Identity Provideredhez",
-          "DESCRIPTION": "Add meg a kapcsolódási adatokat az LDAP szerveredhez és konfiguráld az LDAP attribútumaid Zitadel attribútumokká való leképezését."
+          "TITLE": "Konfiguráld a Rightful ID-t, hogy csatlakozzon az LDAP Identity Provideredhez",
+          "DESCRIPTION": "Add meg a kapcsolódási adatokat az LDAP szerveredhez és konfiguráld az LDAP attribútumaid Rightful ID attribútumokká való leképezését."
         },
         "AUTOFILL": {
           "TITLE": "Felhasználói adatok automatikus kitöltése",
-          "DESCRIPTION": "Használj műveletet a felhasználói élmény javítására. Előre kitöltheted a Zitadel regisztrációs űrlapját az identity provider értékeivel."
+          "DESCRIPTION": "Használj műveletet a felhasználói élmény javítására. Előre kitöltheted a Rightful ID regisztrációs űrlapját az identity provider értékeivel."
         },
         "ACTIVATE": {
           "TITLE": "Aktiváld az IdP-t",
@@ -138,7 +138,7 @@
       },
       "SMS_PROVIDER": {
         "TITLE": "SMS beállítások",
-        "DESCRIPTION": "A Zitadel összes funkciójának eléréséhez konfiguráld a Twilio-t SMS üzenetek küldésére a felhasználóidnak."
+        "DESCRIPTION": "A Rightful ID összes funkciójának eléréséhez konfiguráld a Twilio-t SMS üzenetek küldésére a felhasználóidnak."
       },
       "IAM_EVENTS": {
         "TITLE": "Események",
@@ -146,7 +146,7 @@
       },
       "IAM_FAILED_EVENTS": {
         "TITLE": "Sikertelen események",
-        "DESCRIPTION": "Ez az oldal megmutatja az összes sikertelen eseményt a példányodban. Ha a Zitadel nem úgy viselkedik, ahogy várnád, mindig nézd meg először ezt a listát."
+        "DESCRIPTION": "Ez az oldal megmutatja az összes sikertelen eseményt a példányodban. Ha a Rightful ID nem úgy viselkedik, ahogy várnád, mindig nézd meg először ezt a listát."
       },
       "IAM_VIEWS": {
         "TITLE": "Nézetek",
@@ -162,7 +162,7 @@
       },
       "SECURITY": {
         "TITLE": "Biztonsági beállítások",
-        "DESCRIPTION": "Engedélyezd a Zitadel funkciókat, amelyek biztonsági kockázatot jelenthetnek. Tényleg tudnod kell, mit csinálsz, mielőtt ezeket a beállításokat módosítod."
+        "DESCRIPTION": "Engedélyezd a Rightful ID funkciókat, amelyek biztonsági kockázatot jelenthetnek. Tényleg tudnod kell, mit csinálsz, mielőtt ezeket a beállításokat módosítod."
       },
       "OIDC": {
         "TITLE": "OpenID Connect beállítások",
@@ -187,7 +187,7 @@
         }
       },
       "WEB_KEYS": {
-        "DESCRIPTION": "Kezelje az OIDC Webkulcsokat, hogy biztonságosan aláírja és érvényesítse a tokeneket a Zitadel példányában.",
+        "DESCRIPTION": "Kezelje az OIDC Webkulcsokat, hogy biztonságosan aláírja és érvényesítse a tokeneket a Rightful ID példányában.",
         "TABLE": {
           "TITLE": "Aktív és Jövőbeli Webkulcsok",
           "DESCRIPTION": "Az aktív és közelgő webkulcsai. Egy új kulcs aktiválása deaktiválja az aktuálisat.",
@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Új Webkulcs létrehozása",
-          "DESCRIPTION": "Egy új webkulcs létrehozása hozzáadja azt a listájához. A Zitadel alapértelmezés szerint RSA2048 kulcsokat használ SHA256 hasheléssel.",
+          "DESCRIPTION": "Egy új webkulcs létrehozása hozzáadja azt a listájához. A Rightful ID alapértelmezés szerint RSA2048 kulcsokat használ SHA256 hasheléssel.",
           "KEY_TYPE": "Kulcstípus",
           "BITS": "Bitek",
           "HASHER": "Hasher",
@@ -241,7 +241,7 @@
         },
         "LOGIN_NAME_PATTERN": {
           "TITLE": "Bejelentkezési név mintája",
-          "DESCRIPTION": "Irányítsd felhasználóid bejelentkezési neveinek mintáját. A Zitadel kiválasztja a felhasználóid szervezetét, amint beírják bejelentkezési nevüket. Ezért a bejelentkezési neveknek egyedinek kell lenniük az összes szervezet között. Ha vannak felhasználóid, akik több domainben rendelkeznek fiókkal, az egyediség biztosítható a bejelentkezési nevek szervezeti domainnal való utótagolásával."
+          "DESCRIPTION": "Irányítsd felhasználóid bejelentkezési neveinek mintáját. A Rightful ID kiválasztja a felhasználóid szervezetét, amint beírják bejelentkezési nevüket. Ezért a bejelentkezési neveknek egyedinek kell lenniük az összes szervezet között. Ha vannak felhasználóid, akik több domainben rendelkeznek fiókkal, az egyediség biztosítható a bejelentkezési nevek szervezeti domainnal való utótagolásával."
         },
         "DOMAIN_VERIFICATION": {
           "TITLE": "Domain ellenőrzés",
@@ -295,7 +295,7 @@
           },
           "EXTERNAL_LOGIN_ALLOWED": {
             "TITLE": "Külső bejelentkezés engedélyezve",
-            "DESCRIPTION": "Engedd meg a felhasználóidnak, hogy egy külső azonosítószolgáltatóval jelentkezzenek be ahelyett, hogy a Zitadel felhasználót használják a bejelentkezéshez."
+            "DESCRIPTION": "Engedd meg a felhasználóidnak, hogy egy külső azonosítószolgáltatóval jelentkezzenek be ahelyett, hogy a Rightful ID felhasználót használják a bejelentkezéshez."
           },
           "HIDE_PASSWORD_RESET": {
             "TITLE": "Jelszó visszaállítás elrejtve",
@@ -339,18 +339,18 @@
     }
   },
   "HOME": {
-    "WELCOME": "Kezdd el a Zitadel használatát",
-    "DISCLAIMER": "A Zitadel bizalmasan és biztonságosan kezeli az adataidat.",
+    "WELCOME": "Kezdd el a Rightful ID használatát",
+    "DISCLAIMER": "A Rightful ID bizalmasan és biztonságosan kezeli az adataidat.",
     "DISCLAIMERLINK": "További információ",
     "DOCUMENTATION": {
-      "DESCRIPTION": "Kezdd el gyorsan a Zitadel használatát."
+      "DESCRIPTION": "Kezdd el gyorsan a Rightful ID használatát."
     },
     "GETSTARTED": {
-      "DESCRIPTION": "Kezdd el gyorsan a Zitadel használatát."
+      "DESCRIPTION": "Kezdd el gyorsan a Rightful ID használatát."
     },
     "QUICKSTARTS": {
       "LABEL": "Első lépések",
-      "DESCRIPTION": "Kezdd el gyorsan a Zitadel használatát."
+      "DESCRIPTION": "Kezdd el gyorsan a Rightful ID használatát."
     },
     "SHORTCUTS": {
       "SHORTCUTS": "Gyorsbillentyűk",
@@ -366,7 +366,7 @@
     "COMPLETED": "befejezve",
     "DISMISS": "Nem, kösz, profi vagyok.",
     "CARD": {
-      "TITLE": "Indítsd el a Zitadel-t",
+      "TITLE": "Indítsd el a Rightful ID-t",
       "DESCRIPTION": "Ez az ellenőrzőlista segít beállítani a példányodat és végigvezet a legfontosabb lépéseken"
     },
     "MILESTONES": {
@@ -392,7 +392,7 @@
       },
       "AUTHENTICATION_SUCCEEDED_ON_APPLICATION": {
         "title": "Jelentkezz be az alkalmazásodba",
-        "description": "Integráld az alkalmazásodat a Zitadel-lel az autentikációhoz, és teszteld az admin felhasználóddal történő bejelentkezéssel.",
+        "description": "Integráld az alkalmazásodat a Rightful ID-lel az autentikációhoz, és teszteld az admin felhasználóddal történő bejelentkezéssel.",
         "action": "Bejelentkezés"
       },
       "user.human.added": {
@@ -439,8 +439,8 @@
     "CUSTOMERPORTAL": "Ügyfélportál"
   },
   "QUICKSTART": {
-    "TITLE": "Integráld a Zitadel szolgáltatást az alkalmazásodba",
-    "DESCRIPTION": "Integráld a Zitadel szolgáltatást az alkalmazásodba, vagy használd egy mintánkat, hogy percek alatt elindulhass.",
+    "TITLE": "Integráld a Rightful ID szolgáltatást az alkalmazásodba",
+    "DESCRIPTION": "Integráld a Rightful ID szolgáltatást az alkalmazásodba, vagy használd egy mintánkat, hogy percek alatt elindulhass.",
     "BTN_START": "Alkalmazás létrehozása",
     "BTN_LEARNMORE": "Tudj meg többet",
     "CREATEPROJECTFORAPP": "Projekt létrehozása {{value}}",
@@ -534,7 +534,7 @@
     "BETA_NOTE": "Jelenleg az új Actions V2-t használja, amely béta verzióban van. Az előző 1-es verzió továbbra is elérhető, de a jövőben megszűnik. Kérjük, jelezze az esetleges problémákat vagy visszajelzéseit.",
     "EXECUTION": {
       "TITLE": "Műveletek",
-      "DESCRIPTION": "A műveletek lehetővé teszik egyedi kód futtatását API-kérésekre, eseményekre vagy konkrét függvényekre válaszul. Használja őket a Zitadel kiterjesztéséhez, a munkafolyamatok automatizálásához és más rendszerekkel való integrációhoz.",
+      "DESCRIPTION": "A műveletek lehetővé teszik egyedi kód futtatását API-kérésekre, eseményekre vagy konkrét függvényekre válaszul. Használja őket a Rightful ID kiterjesztéséhez, a munkafolyamatok automatizálásához és más rendszerekkel való integrációhoz.",
       "TYPES": {
         "request": "Kérés",
         "response": "Válasz",
@@ -548,19 +548,19 @@
           "DESCRIPTION": "Válassza ki, mikor szeretné futtatni ezt a műveletet",
           "REQUEST": {
             "TITLE": "Kérés",
-            "DESCRIPTION": "A Zitadelen belül előforduló kérések. Ez lehet például egy bejelentkezési kérés hívása."
+            "DESCRIPTION": "A Rightful IDen belül előforduló kérések. Ez lehet például egy bejelentkezési kérés hívása."
           },
           "RESPONSE": {
             "TITLE": "Válasz",
-            "DESCRIPTION": "Válasz egy Zitadelen belüli kérésre. Gondoljon arra a válaszra, amelyet egy felhasználó lekérésekor kap."
+            "DESCRIPTION": "Válasz egy Rightful IDen belüli kérésre. Gondoljon arra a válaszra, amelyet egy felhasználó lekérésekor kap."
           },
           "EVENTS": {
             "TITLE": "Események",
-            "DESCRIPTION": "A Zitadelen belül zajló események. Ez bármi lehet, például egy felhasználó fiók létrehozása, sikeres bejelentkezés stb."
+            "DESCRIPTION": "A Rightful IDen belül zajló események. Ez bármi lehet, például egy felhasználó fiók létrehozása, sikeres bejelentkezés stb."
           },
           "FUNCTIONS": {
             "TITLE": "Függvények",
-            "DESCRIPTION": "Függvények, amelyeket a Zitadelen belül hívhat. Ez bármi lehet, az e-mail küldésétől a felhasználó létrehozásáig."
+            "DESCRIPTION": "Függvények, amelyeket a Rightful IDen belül hívhat. Ez bármi lehet, az e-mail küldésétől a felhasználó létrehozásáig."
           }
         },
         "CONDITION": {
@@ -572,7 +572,7 @@
           "ALL_EVENTS": "Válaszd ezt, ha minden eseménynél futtatni szeretnéd a műveletet",
           "SELECT_SERVICE": {
             "TITLE": "Szolgáltatás kiválasztása",
-            "DESCRIPTION": "Válasszon egy Zitadel szolgáltatást a művelethez."
+            "DESCRIPTION": "Válasszon egy Rightful ID szolgáltatást a művelethez."
           },
           "SELECT_METHOD": {
             "TITLE": "Módszer kiválasztása",
@@ -614,7 +614,7 @@
       "DESCRIPTION": "A cél annak a kódnak a célja, amelyet egy műveletből szeretne futtatni. Hozzon létre itt egy célt, és adja hozzá a műveleteihez.",
       "CREATE": {
         "TITLE": "Cél létrehozása",
-        "DESCRIPTION": "Hozza létre saját célját a Zitadelen kívül",
+        "DESCRIPTION": "Hozza létre saját célját a Rightful IDen kívül",
         "NAME": "Név",
         "NAME_DESCRIPTION": "Adjon a céljának egy világos, leíró nevet, hogy később könnyen azonosítható legyen",
         "TYPE": "Típus",
@@ -745,7 +745,7 @@
     },
     "EXHAUSTED": {
       "TITLE": "A példányod blokkolva van.",
-      "DESCRIPTION": "Kérd meg a Zitadel példány adminisztrátorát, hogy frissítse az előfizetést."
+      "DESCRIPTION": "Kérd meg a Rightful ID példány adminisztrátorát, hogy frissítse az előfizetést."
     },
     "INVALID_FORMAT": "A formázás érvénytelen.",
     "NOTANEMAIL": "A megadott érték nem egy e-mail cím.",
@@ -842,7 +842,7 @@
       "NAME": "Név",
       "EMPTY": "Nincs eszköz beállítva",
       "TITLE": "Passkey Hitelesítés",
-      "DESCRIPTION": "Adj hozzá WebAuthn alapú hitelesítési módszereket a Passkey-vel való bejelentkezéshez a Zitadel-be.",
+      "DESCRIPTION": "Adj hozzá WebAuthn alapú hitelesítési módszereket a Passkey-vel való bejelentkezéshez a Rightful ID-be.",
       "MANAGE_DESCRIPTION": "Kezeld a felhasználóid második faktoros módszereit.",
       "U2F": "Módszer hozzáadása",
       "U2F_DIALOG_TITLE": "Hitelesítő eszköz ellenőrzése",
@@ -1161,7 +1161,7 @@
       "SECRETREMOVED": "A titok sikeresen eltávolítva!"
     },
     "MEMBERSHIPS": {
-      "TITLE": "Zitadel adminisztrátor szerepkörök",
+      "TITLE": "Rightful ID adminisztrátor szerepkörök",
       "DESCRIPTION": "Ezek a felhasználó összes adminisztrátor szerepköre. Ezeket módosíthatod szervezet, projekt vagy példány részletező oldalakon is.",
       "ORGCONTEXT": "Láthatod az összes szervezetet és projektet, amelyek a jelenleg kiválasztott szervezethez kapcsolódnak.",
       "USERCONTEXT": "Láthatod az összes szervezetet és projektet, amelyekhez jogosultságod van, beleértve más szervezeteket is.",
@@ -1269,7 +1269,7 @@
     },
     "EVENTSTORE": {
       "TITLE": "Példány tárhely adminisztráció",
-      "DESCRIPTION": "Kezeld a Zitadel nézeteidet és a sikertelen eseményeket."
+      "DESCRIPTION": "Kezeld a Rightful ID nézeteidet és a sikertelen eseményeket."
     },
     "MEMBER": {
       "TITLE": "Adminisztrátorok",
@@ -1413,7 +1413,7 @@
         "VERIFICATION_HTTP_URL_LABEL": "Várt URL:",
         "VERIFICATION_HTTP_FILE_LABEL": "Ellenőrző fájl:",
         "VERIFICATION_SKIP": "Most átugorhatod az ellenőrzést és folytathatod a szervezeted létrehozását, de ahhoz, hogy használhasd a domained, ezt a lépést be kell fejezni!",
-        "VERIFICATION_VALIDATION_DESC": "Ne töröld az ellenőrző kódot, mivel a Zitadel időnként újra ellenőrzi a domained tulajdonjogát.",
+        "VERIFICATION_VALIDATION_DESC": "Ne töröld az ellenőrző kódot, mivel a Rightful ID időnként újra ellenőrzi a domained tulajdonjogát.",
         "VERIFICATION_NEWTOKEN_TITLE": "Új Token Kérése",
         "VERIFICATION_VALIDATION_ONGOING": "A {{ value }} módszer lett kiválasztva a domained ellenőrzésére. Kattints a gombra, hogy elindítsd az ellenőrzést vagy újrakezd az ellenőrzési folyamatot.",
         "VERIFICATION_SUCCESSFUL": "A domain sikeresen ellenőrizve!",
@@ -1725,7 +1725,7 @@
       },
       "PREVIEW": {
         "TITLE": "Bejelentkezés",
-        "SECOND": "jelentkezz be a Zitadel-fiókoddal.",
+        "SECOND": "jelentkezz be a Rightful ID-fiókoddal.",
         "ERROR": "A felhasználó nem található!",
         "PRIMARYBUTTON": "következő",
         "SECONDARYBUTTON": "regisztráció"
@@ -1921,7 +1921,7 @@
       "DEFAULTREDIRECTURI_DESC": "Meghatározza, hová lesz a felhasználó átirányítva, ha a bejelentkezés alkalmazás kontextus nélkül indul (pl. e-mailből)",
       "ERRORMSGPOPUP": "Hiba megjelenítése párbeszédablakban",
       "DISABLEWATERMARK": "Vízjel elrejtése",
-      "DISABLEWATERMARK_DESC": "A Zitadel által működtetett vízjel elrejtése a bejelentkezési felületen"
+      "DISABLEWATERMARK_DESC": "A Rightful ID által működtetett vízjel elrejtése a bejelentkezési felületen"
     },
     "RESET": "Visszaállítás az alapértelmezett példányra",
     "CREATECUSTOM": "Egyéni szabály létrehozása",
@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "Add meg a projekted nevét.",
       "ROLE": "Szerepkör",
       "NOITEMS": "Nincsenek projektek",
-      "ZITADELPROJECT": "Ez a Zitadel projekthez tartozik. Vigyázz: Ha változtatásokat hajtasz végre, a Zitadel lehet, hogy nem fog a szándékod szerint működni.",
+      "RIGHTFUL IDPROJECT": "Ez a Rightful ID projekthez tartozik. Vigyázz: Ha változtatásokat hajtasz végre, a Rightful ID lehet, hogy nem fog a szándékod szerint működni.",
       "TYPE": {
         "OWNED": "Saját Projektek",
         "OWNED_SINGULAR": "Saját Projekt",
@@ -2205,9 +2205,9 @@
       "TITLE": "Szolgáltató hozzáadása",
       "DESCRIPTION": "Válassz egyet vagy többet az alábbi szolgáltatók közül.",
       "STEPPERTITLE": "Szolgáltató létrehozása",
-      "ZITADEL": {
-        "TITLE": "ZITADEL",
-        "DESCRIPTION": "Add meg a szükséges adatokat, hogy egy másik ZITADEL példány felhasználói is bejelentkezhessenek."
+      "RIGHTFUL ID": {
+        "TITLE": "RIGHTFUL ID",
+        "DESCRIPTION": "Add meg a szükséges adatokat, hogy egy másik RIGHTFUL ID példány felhasználói is bejelentkezhessenek."
       },
       "OIDC": {
         "TITLE": "OIDC szolgáltató",
@@ -2322,7 +2322,7 @@
     "ISSUER": "Kibocsátó",
     "SCOPESLIST": "Hatókörök listája",
     "INSTANCEROLESINFO": "Példányszerepkörök leképezése",
-    "INSTANCEROLESINFO_DESC": "Az ezzel a szolgáltatóval bejelentkező felhasználók megkapják azokat a példánytagsági szerepköröket (IAM_ előtaggal), amelyekkel a távoli ZITADEL példány felsorolt szervezeteiben rendelkeznek. A szervezet azonosítójának és az elsődleges domainnek is egyeznie kell.",
+    "INSTANCEROLESINFO_DESC": "Az ezzel a szolgáltatóval bejelentkező felhasználók megkapják azokat a példánytagsági szerepköröket (IAM_ előtaggal), amelyekkel a távoli RIGHTFUL ID példány felsorolt szervezeteiben rendelkeznek. A szervezet azonosítójának és az elsődleges domainnek is egyeznie kell.",
     "ORGANIZATIONID": "Szervezet azonosítója",
     "ORGANIZATIONDOMAIN": "Szervezet domainje",
     "CLIENTID": "Client ID",
@@ -2367,7 +2367,7 @@
     "DELETE_SELECTION_TITLE": "IDP törlése",
     "DELETE_SELECTION_DESCRIPTION": "Egy identity providert készülsz törölni. A változások visszafordíthatatlanok. Biztosan folytatni akarod?",
     "FEDERATEDLOGOUTENABLED": "Szövetséges kijelentkezés engedélyezve",
-    "FEDERATEDLOGOUTENABLED_DESC": "Ha engedélyezve van, a felhasználó ki lesz jelentkezve az IdP-ből is, ha a felhasználó megszakítja a munkamenetet a Zitadel-ben.",
+    "FEDERATEDLOGOUTENABLED_DESC": "Ha engedélyezve van, a felhasználó ki lesz jelentkezve az IdP-ből is, ha a felhasználó megszakítja a munkamenetet a Rightful ID-ben.",
     "EMPTY": "Nincs elérhető IDP",
     "OIDC": {
       "GENERAL": "Általános információk",
@@ -2469,18 +2469,18 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Az aktív e-mail-szolgáltatót a ZITADEL üzemeltetője kezeli, és a kezdéshez szolgál.",
+      "MANAGED": "Az aktív e-mail-szolgáltatót a RIGHTFUL ID üzemeltetője kezeli, és a kezdéshez szolgál.",
       "LIMIT": "E-mail-korlát: {{count}} {{duration}} alatt. A további e-maileket nem küldi el.",
       "RESERVED_DOMAINS": "A tesztdomainekre, például az example.com vagy a .test címekre küldött e-mailek nem kerülnek kézbesítésre.",
       "HTML": "Az egyéni üzenetszövegekben a HTML egyszerű formázásra korlátozódik. A hivatkozások, képek és stílusok eltávolításra kerülnek.",
       "OWN_PROVIDER": "Éles használathoz állítson be saját szolgáltatót.",
       "HTML_HINT": "Az aktív e-mail-szolgáltató az üzenetszövegekben csak egyszerű formázást engedélyez. A hivatkozások, képek és stílusok eltávolításra kerülnek.",
       "HTML_HINT_LINK": "Saját szolgáltató beállítása",
-      "ROW_TOOLTIP": "A ZITADEL üzemeltetője kezeli. Amíg ez a szolgáltató aktív, korlátozások érvényesek."
+      "ROW_TOOLTIP": "A RIGHTFUL ID üzemeltetője kezeli. Amíg ez a szolgáltató aktív, korlátozások érvényesek."
     },
     "LIST": {
       "TITLE": "SMTP Szolgáltató",
-      "DESCRIPTION": "Itt találhatók az SMTP szolgáltatók a Zitadel példányodhoz. Aktiváld azt, amelyiket használni szeretnéd a felhasználóidnak küldött értesítésekhez.",
+      "DESCRIPTION": "Itt találhatók az SMTP szolgáltatók a Rightful ID példányodhoz. Aktiváld azt, amelyiket használni szeretnéd a felhasználóidnak küldött értesítésekhez.",
       "EMPTY": "Nincs elérhető SMTP Szolgáltató",
       "ACTIVATED": "Aktiválva",
       "ACTIVATE": "Szolgáltató aktiválása",
@@ -2516,11 +2516,11 @@
         "NEXT_STEPS": "Következő lépések",
         "ACTIVATE": {
           "TITLE": "Aktiváld az SMTP szolgáltatót",
-          "DESCRIPTION": "A Zitadel nem tudja használni ezt az SMTP szolgáltatót értesítések küldésére, amíg nem aktiválod. Ha aktiválod ezt a szolgáltatót, bármely másik aktív szolgáltató inaktív lesz."
+          "DESCRIPTION": "A Rightful ID nem tudja használni ezt az SMTP szolgáltatót értesítések küldésére, amíg nem aktiválod. Ha aktiválod ezt a szolgáltatót, bármely másik aktív szolgáltató inaktív lesz."
         },
         "DEACTIVATE": {
           "TITLE": "Deaktiváld az SMTP szolgáltatót",
-          "DESCRIPTION": "Ha deaktiválod ezt az SMTP szolgáltatót, a Zitadel nem tudja használni értesítések küldésére, amíg újra nem aktiválod."
+          "DESCRIPTION": "Ha deaktiválod ezt az SMTP szolgáltatót, a Rightful ID nem tudja használni értesítések küldésére, amíg újra nem aktiválod."
         },
         "SAVE_SETTINGS": "Mentés",
         "TEST": {
