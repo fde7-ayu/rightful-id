@@ -164,7 +164,7 @@ export class ThemeService {
       if (window.location.protocol === 'https:') {
         cookie += '; Secure';
       }
-      if (host.endsWith('rightfulstack.com')) {
+      if (host === 'rightfulstack.com' || host.endsWith('.rightfulstack.com')) {
         cookie += '; Domain=.rightfulstack.com';
       }
       document.cookie = cookie;
