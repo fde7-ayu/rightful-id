@@ -638,6 +638,28 @@ cnsl-root .mat-mdc-raised-button.mat-primary {
 }
 cnsl-root.dark-theme,
 .dark-theme {
+  /* amoled dark palette — mirrors the light :root block */
+  --rid-green:        #35a077;
+  --rid-green-hover:  #43b588;
+  --rid-green-press:  #2b8663;
+  --rid-green-tint:   #143829;
+  --rid-green-tint-2: #0f2c20;
+  --rid-purple:       #8b7ff0;
+  --rid-purple-tint:  #262147;
+  --rid-bg:           #0a0a0a;
+  --rid-surface:      #111110;
+  --rid-ink:          #ecebe6;
+  --rid-ink-2:        rgba(236, 235, 230, 0.72);
+  --rid-muted:        rgba(236, 235, 230, 0.55);
+  --rid-faint:        rgba(236, 235, 230, 0.38);
+  --rid-hairline:     rgba(236, 235, 230, 0.08);
+  --rid-hairline-2:   rgba(236, 235, 230, 0.14);
+  --rid-error:        #f2685c;
+  --rid-error-tint:   #3a1210;
+  --rid-warn:         #f59e0b;
+  --rid-success:      #35a077;
+  --rid-shadow-card:  0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+  --rid-shadow-pop:   0 2px 6px rgba(0, 0, 0, 0.5), 0 16px 40px -16px rgba(0, 0, 0, 0.9);
   --rid-canvas: #0a0a0a;
   --rid-shell-surface: #111110;
   --rid-shell-text: #ecebe6;
@@ -646,6 +668,37 @@ cnsl-root.dark-theme,
   --rid-shell-active-bg: rgba(19, 105, 75, 0.28);
   --rid-shell-active-fg: #6fcfab;
   --rid-shell-header: rgba(17, 17, 16, 0.92);
+
+  /* M3 system tokens for dark */
+  --mat-sys-primary:                 var(--rid-green);
+  --mat-sys-secondary:               var(--rid-purple);
+  --mat-sys-tertiary:                var(--rid-purple);
+  --mat-sys-on-primary:              #052015;
+  --mat-sys-primary-container:       var(--rid-green-tint);
+  --mat-sys-on-primary-container:    #7fd8b4;
+  --mat-sys-inverse-primary:         #13694b;
+  --mat-sys-on-secondary:            #14102e;
+  --mat-sys-secondary-container:     var(--rid-purple-tint);
+  --mat-sys-on-secondary-container:  #d9d4fb;
+  --mat-sys-on-tertiary:             #14102e;
+  --mat-sys-tertiary-container:      var(--rid-purple-tint);
+  --mat-sys-on-tertiary-container:   #d9d4fb;
+  --mat-sys-on-background:           var(--rid-ink);
+  --mat-sys-surface-variant:         #1d1d1b;
+  --mat-sys-on-surface:              var(--rid-ink);
+  --mat-sys-on-surface-variant:      var(--rid-ink-2);
+  --mat-sys-inverse-surface:         #ecebe6;
+  --mat-sys-inverse-on-surface:      #0a0a0a;
+  --mat-sys-surface-container:       #161614;
+  --mat-sys-surface-container-high:  #1a1a18;
+  --mat-sys-on-error:                #2d0b08;
+  --mat-sys-error-container:         var(--rid-error-tint);
+  --mat-sys-on-error-container:      #ffc1c1;
+  --mat-sys-outline:                 rgba(236, 235, 230, 0.32);
+  --mat-sys-outline-variant:         var(--rid-hairline);
+  --mat-sys-neutral10:               var(--rid-ink);
+  --mat-sys-shadow:                  rgba(0, 0, 0, 1);
+  --mat-sys-scrim:                   rgba(0, 0, 0, 0.6);
 }
 
 @media (min-width: 900px) {
@@ -825,3 +878,66 @@ cnsl-root.dark-theme .nav-item.active .c_label .count,
 cnsl-root.dark-theme .nav-toggle.active .c_label .count {
   background: rgba(0, 0, 0, 0.3) !important;
 }
+
+/* ----------------------------------------------------------------------------
+   20. Dark theme: re-declare every color --mat-* token that :root computes
+   from light --rid-* vars. Without this, descendants inherit the LIGHT values
+   computed on :root (custom properties resolve where declared).
+   -------------------------------------------------------------------------- */
+cnsl-root.dark-theme,
+.dark-theme {
+  --mat-app-background-color: var(--rid-bg);
+  --mat-app-text-color:       var(--rid-ink);
+
+  --mat-button-filled-container-color:    var(--rid-green);
+  --mat-button-protected-container-color: var(--rid-green);
+  --mat-button-tonal-container-color:     var(--rid-green-tint);
+  --mat-button-outlined-label-text-color: var(--rid-green);
+  --mat-button-text-label-text-color:     var(--rid-green);
+
+  --mat-card-elevated-container-color: var(--rid-surface);
+  --mat-card-outlined-container-color: var(--rid-surface);
+  --mat-card-filled-container-color:   var(--rid-surface);
+
+  --mat-table-background-color: var(--rid-surface);
+  --mat-table-row-item-label-text-color: var(--rid-ink);
+
+  --mat-list-active-indicator-color: var(--rid-green-tint-2);
+
+  --mat-form-field-focused-outline-color: var(--rid-green);
+  --mat-form-field-focus-label-text-color: var(--rid-green);
+  --mat-form-field-label-text-color: var(--rid-muted);
+  --mat-form-field-input-text-color: var(--rid-ink);
+
+  --mat-select-enabled-trigger-text-color: var(--rid-ink);
+  --mat-autocomplete-background-color: var(--rid-surface);
+
+  --mat-dialog-container-color: var(--rid-surface);
+  --mat-menu-container-color: var(--rid-surface);
+  --mat-menu-item-label-text-color: var(--rid-ink);
+
+  --mat-toolbar-container-background-color: var(--rid-surface);
+  --mat-toolbar-container-text-color: var(--rid-ink);
+
+  --mat-tab-active-indicator-color: var(--rid-green);
+  --mat-tab-active-label-text-color: var(--rid-green);
+
+  --mat-progress-bar-active-indicator-color: var(--rid-green);
+  --mat-progress-bar-track-color: var(--rid-green-tint);
+  --mat-progress-spinner-indicator-color: var(--rid-green);
+
+  --mat-divider-color: var(--rid-hairline);
+  --mat-slide-toggle-selected-icon-color: var(--rid-green);
+  --mat-slide-toggle-selected-track-color: var(--rid-green);
+
+  --mat-option-selected-state-label-text-color: var(--rid-green);
+  --mat-pseudo-checkbox-full-selected-icon-color: var(--rid-green);
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--rid-green);
+  --mat-checkbox-selected-icon-color: var(--rid-green);
+  --mat-radio-selected-icon-color: var(--rid-green);
+  --mat-badge-background-color: var(--rid-green);
+  --mat-stepper-header-selected-state-icon-background-color: var(--rid-green);
+}
+
+/* body sits outside cnsl-root — mirror dark canvas via :has() */
+body:has(cnsl-root.dark-theme) { background: #0a0a0a; }
