@@ -2206,8 +2206,8 @@
       "DESCRIPTION": "Välj en eller flera av följande leverantörer.",
       "STEPPERTITLE": "Skapa leverantör",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Ange de uppgifter som krävs för att användare från en annan RIGHTFUL ID-instans ska kunna autentisera sig."
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Ange de uppgifter som krävs för att användare från en annan Rightful ID-instans ska kunna autentisera sig."
       },
       "OIDC": {
         "TITLE": "OIDC-leverantör",
@@ -2322,7 +2322,7 @@
     "ISSUER": "Utfärdare",
     "SCOPESLIST": "Scopes-lista",
     "INSTANCEROLESINFO": "Mappning av instansroller",
-    "INSTANCEROLESINFO_DESC": "Användare som autentiserar sig med den här leverantören tilldelas de instansmedlemsroller (IAM_-prefix) som de har i de angivna organisationerna i den externa RIGHTFUL ID-instansen. Både organisations-ID och primär domän måste stämma.",
+    "INSTANCEROLESINFO_DESC": "Användare som autentiserar sig med den här leverantören tilldelas de instansmedlemsroller (IAM_-prefix) som de har i de angivna organisationerna i den externa Rightful ID-instansen. Både organisations-ID och primär domän måste stämma.",
     "ORGANIZATIONID": "Organisations-ID",
     "ORGANIZATIONDOMAIN": "Organisationsdomän",
     "CLIENTID": "Klient-ID",
@@ -2468,14 +2468,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Den aktiva e-postleverantören hanteras av RIGHTFUL ID-operatören och är avsedd för att komma igång.",
+      "MANAGED": "Den aktiva e-postleverantören hanteras av Rightful ID-operatören och är avsedd för att komma igång.",
       "LIMIT": "E-postgräns: {{count}} inom {{duration}}. Ytterligare e-postmeddelanden skickas inte.",
       "RESERVED_DOMAINS": "E-post till testdomäner som example.com eller .test levereras inte.",
       "HTML": "HTML i anpassade meddelandetexter reduceras till enkel formatering. Länkar, bilder och stilar tas bort.",
       "OWN_PROVIDER": "Konfigurera en egen leverantör för produktionsbruk.",
       "HTML_HINT": "Den aktiva e-postleverantören tillåter endast enkel formatering i meddelandetexter. Länkar, bilder och stilar tas bort.",
       "HTML_HINT_LINK": "Konfigurera en egen leverantör",
-      "ROW_TOOLTIP": "Hanteras av RIGHTFUL ID-operatören. Begränsningar gäller så länge den här leverantören är aktiv."
+      "ROW_TOOLTIP": "Hanteras av Rightful ID-operatören. Begränsningar gäller så länge den här leverantören är aktiv."
     },
     "LIST": {
       "TITLE": "SMTP-leverantör",

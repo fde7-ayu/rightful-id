@@ -2200,8 +2200,8 @@
       "DESCRIPTION": "Selectați unul sau mai mulți dintre următorii furnizori.",
       "STEPPERTITLE": "Creați furnizorul",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Introduceți datele necesare pentru a permite utilizatorilor unei alte instanțe RIGHTFUL ID să se autentifice."
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Introduceți datele necesare pentru a permite utilizatorilor unei alte instanțe Rightful ID să se autentifice."
       },
       "OIDC": {
         "TITLE": "Furnizor OIDC",
@@ -2316,7 +2316,7 @@
     "ISSUER": "Emitent",
     "SCOPESLIST": "Listă de domenii",
     "INSTANCEROLESINFO": "Maparea rolurilor de instanță",
-    "INSTANCEROLESINFO_DESC": "Utilizatorii care se autentifică cu acest furnizor primesc rolurile de membru al instanței (prefix IAM_) pe care le dețin în organizațiile listate din instanța RIGHTFUL ID la distanță. ID-ul organizației și domeniul principal trebuie să corespundă ambele.",
+    "INSTANCEROLESINFO_DESC": "Utilizatorii care se autentifică cu acest furnizor primesc rolurile de membru al instanței (prefix IAM_) pe care le dețin în organizațiile listate din instanța Rightful ID la distanță. ID-ul organizației și domeniul principal trebuie să corespundă ambele.",
     "ORGANIZATIONID": "ID-ul organizației",
     "ORGANIZATIONDOMAIN": "Domeniul organizației",
     "CLIENTID": "ID client",
@@ -2461,14 +2461,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Furnizorul de e-mail activ este gestionat de operatorul RIGHTFUL ID și este destinat începutului.",
+      "MANAGED": "Furnizorul de e-mail activ este gestionat de operatorul Rightful ID și este destinat începutului.",
       "LIMIT": "Limită de e-mailuri: {{count}} în {{duration}}. E-mailurile următoare nu sunt trimise.",
       "RESERVED_DOMAINS": "E-mailurile către domenii de test precum example.com sau .test nu sunt livrate.",
       "HTML": "HTML-ul din textele personalizate ale mesajelor este redus la formatare simplă. Linkurile, imaginile și stilurile sunt eliminate.",
       "OWN_PROVIDER": "Configurați propriul furnizor pentru utilizarea în producție.",
       "HTML_HINT": "Furnizorul de e-mail activ permite doar formatare simplă în textele mesajelor. Linkurile, imaginile și stilurile sunt eliminate.",
       "HTML_HINT_LINK": "Configurați propriul furnizor",
-      "ROW_TOOLTIP": "Gestionat de operatorul RIGHTFUL ID. Se aplică restricții cât timp acest furnizor este activ."
+      "ROW_TOOLTIP": "Gestionat de operatorul Rightful ID. Se aplică restricții cât timp acest furnizor este activ."
     },
     "LIST": {
       "TITLE": "Furnizor SMTP",

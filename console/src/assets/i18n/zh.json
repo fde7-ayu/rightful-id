@@ -2206,8 +2206,8 @@
       "DESCRIPTION": "选择以下一个或多个身份提供者。",
       "STEPPERTITLE": "创建身份提供者",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "输入所需数据，以允许其他 RIGHTFUL ID 实例的用户进行身份验证。"
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "输入所需数据，以允许其他 Rightful ID 实例的用户进行身份验证。"
       },
       "OIDC": {
         "TITLE": "OIDC 身份提供者",
@@ -2327,7 +2327,7 @@
     "ISSUER": "Issuer",
     "SCOPESLIST": "Scopes List",
     "INSTANCEROLESINFO": "实例角色映射",
-    "INSTANCEROLESINFO_DESC": "通过此提供者进行身份验证的用户将获得他们在远程 RIGHTFUL ID 实例的所列组织中拥有的实例成员角色（IAM_ 前缀）。组织 ID 和主域名必须同时匹配。",
+    "INSTANCEROLESINFO_DESC": "通过此提供者进行身份验证的用户将获得他们在远程 Rightful ID 实例的所列组织中拥有的实例成员角色（IAM_ 前缀）。组织 ID 和主域名必须同时匹配。",
     "ORGANIZATIONID": "组织 ID",
     "ORGANIZATIONDOMAIN": "组织域名",
     "CLIENTID": "Client ID",
@@ -2473,14 +2473,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "当前启用的电子邮件提供商由RIGHTFUL ID的运营方管理,用于入门使用。",
+      "MANAGED": "当前启用的电子邮件提供商由Rightful ID的运营方管理,用于入门使用。",
       "LIMIT": "电子邮件上限：{{duration}} 内 {{count}} 封。超出的电子邮件不会发送。",
       "RESERVED_DOMAINS": "发往 example.com 或 .test 等测试域名的电子邮件不会送达。",
       "HTML": "自定义消息文本中的 HTML 会被精简为简单格式。链接、图片和样式会被移除。",
       "OWN_PROVIDER": "请为生产环境配置您自己的提供商。",
       "HTML_HINT": "当前启用的电子邮件提供商仅允许在消息文本中使用简单格式。链接、图片和样式会被移除。",
       "HTML_HINT_LINK": "配置您自己的提供商",
-      "ROW_TOOLTIP": "由RIGHTFUL ID的运营方管理。启用此提供商期间将应用限制。"
+      "ROW_TOOLTIP": "由Rightful ID的运营方管理。启用此提供商期间将应用限制。"
     },
     "LIST": {
       "TITLE": "SMTP 提供商",

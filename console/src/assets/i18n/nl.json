@@ -2203,8 +2203,8 @@
       "DESCRIPTION": "Selecteer een of meer van de volgende providers.",
       "STEPPERTITLE": "Creëer Provider",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Voer de vereiste gegevens in zodat gebruikers van een andere RIGHTFUL ID-instantie kunnen inloggen."
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Voer de vereiste gegevens in zodat gebruikers van een andere Rightful ID-instantie kunnen inloggen."
       },
       "OIDC": {
         "TITLE": "OIDC Provider",
@@ -2319,7 +2319,7 @@
     "ISSUER": "Uitgever",
     "SCOPESLIST": "Scopes Lijst",
     "INSTANCEROLESINFO": "Toewijzing van instantierollen",
-    "INSTANCEROLESINFO_DESC": "Gebruikers die zich via deze provider authenticeren, krijgen de instantielidrollen (IAM_-prefix) die ze hebben in de vermelde organisaties van de externe RIGHTFUL ID-instantie. Het organisatie-ID en het primaire domein moeten beide overeenkomen.",
+    "INSTANCEROLESINFO_DESC": "Gebruikers die zich via deze provider authenticeren, krijgen de instantielidrollen (IAM_-prefix) die ze hebben in de vermelde organisaties van de externe Rightful ID-instantie. Het organisatie-ID en het primaire domein moeten beide overeenkomen.",
     "ORGANIZATIONID": "Organisatie-ID",
     "ORGANIZATIONDOMAIN": "Organisatiedomein",
     "CLIENTID": "Client ID",
@@ -2463,14 +2463,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "De actieve e-mailprovider wordt beheerd door de RIGHTFUL ID-beheerder en is bedoeld om mee te starten.",
+      "MANAGED": "De actieve e-mailprovider wordt beheerd door de Rightful ID-beheerder en is bedoeld om mee te starten.",
       "LIMIT": "E-maillimiet: {{count}} binnen {{duration}}. Verdere e-mails worden niet verzonden.",
       "RESERVED_DOMAINS": "E-mails naar testdomeinen zoals example.com of .test worden niet afgeleverd.",
       "HTML": "HTML in aangepaste berichtteksten wordt teruggebracht tot eenvoudige opmaak. Links, afbeeldingen en stijlen worden verwijderd.",
       "OWN_PROVIDER": "Configureer een eigen provider voor productiegebruik.",
       "HTML_HINT": "De actieve e-mailprovider staat alleen eenvoudige opmaak toe in berichtteksten. Links, afbeeldingen en stijlen worden verwijderd.",
       "HTML_HINT_LINK": "Eigen provider configureren",
-      "ROW_TOOLTIP": "Beheerd door de RIGHTFUL ID-beheerder. Zolang deze provider actief is, gelden er beperkingen."
+      "ROW_TOOLTIP": "Beheerd door de Rightful ID-beheerder. Zolang deze provider actief is, gelden er beperkingen."
     },
     "LIST": {
       "TITLE": "SMTP-provider",

@@ -2200,8 +2200,8 @@
       "DESCRIPTION": "Pilih satu atau lebih penyedia berikut.",
       "STEPPERTITLE": "Buat Penyedia",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Masukkan data yang diperlukan agar pengguna dari instans RIGHTFUL ID lain dapat melakukan autentikasi."
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Masukkan data yang diperlukan agar pengguna dari instans Rightful ID lain dapat melakukan autentikasi."
       },
       "OIDC": {
         "TITLE": "Penyedia OIDC",
@@ -2316,7 +2316,7 @@
     "ISSUER": "Penerbit",
     "SCOPESLIST": "Daftar Cakupan",
     "INSTANCEROLESINFO": "Pemetaan peran instans",
-    "INSTANCEROLESINFO_DESC": "Pengguna yang melakukan autentikasi dengan penyedia ini akan mendapatkan peran anggota instans (awalan IAM_) yang mereka miliki di organisasi yang terdaftar pada instans RIGHTFUL ID jarak jauh. ID organisasi dan domain utama keduanya harus cocok.",
+    "INSTANCEROLESINFO_DESC": "Pengguna yang melakukan autentikasi dengan penyedia ini akan mendapatkan peran anggota instans (awalan IAM_) yang mereka miliki di organisasi yang terdaftar pada instans Rightful ID jarak jauh. ID organisasi dan domain utama keduanya harus cocok.",
     "ORGANIZATIONID": "ID Organisasi",
     "ORGANIZATIONDOMAIN": "Domain Organisasi",
     "CLIENTID": "ID Klien",
@@ -2463,14 +2463,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Penyedia email yang aktif dikelola oleh operator RIGHTFUL ID dan ditujukan untuk memulai.",
+      "MANAGED": "Penyedia email yang aktif dikelola oleh operator Rightful ID dan ditujukan untuk memulai.",
       "LIMIT": "Batas email: {{count}} dalam {{duration}}. Email berikutnya tidak dikirim.",
       "RESERVED_DOMAINS": "Email ke domain pengujian seperti example.com atau .test tidak dikirimkan.",
       "HTML": "HTML dalam teks pesan kustom dikurangi menjadi format sederhana. Tautan, gambar, dan gaya dihapus.",
       "OWN_PROVIDER": "Konfigurasikan penyedia Anda sendiri untuk penggunaan produksi.",
       "HTML_HINT": "Penyedia email yang aktif hanya mengizinkan format sederhana dalam teks pesan. Tautan, gambar, dan gaya dihapus.",
       "HTML_HINT_LINK": "Konfigurasikan penyedia Anda sendiri",
-      "ROW_TOOLTIP": "Dikelola oleh operator RIGHTFUL ID. Pembatasan berlaku selama penyedia ini aktif."
+      "ROW_TOOLTIP": "Dikelola oleh operator Rightful ID. Pembatasan berlaku selama penyedia ini aktif."
     },
     "LIST": {
       "TITLE": "Penyedia SMTP",

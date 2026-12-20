@@ -2206,8 +2206,8 @@
       "DESCRIPTION": "Aşağıdaki sağlayıcılardan birini veya daha fazlasını seçin.",
       "STEPPERTITLE": "Sağlayıcı Oluştur",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Başka bir RIGHTFUL ID örneğindeki kullanıcıların kimlik doğrulaması yapabilmesi için gerekli verileri girin."
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Başka bir Rightful ID örneğindeki kullanıcıların kimlik doğrulaması yapabilmesi için gerekli verileri girin."
       },
       "OIDC": {
         "TITLE": "OIDC Sağlayıcısı",
@@ -2322,7 +2322,7 @@
     "ISSUER": "Yayıncı",
     "SCOPESLIST": "Kapsam Listesi",
     "INSTANCEROLESINFO": "Örnek rol eşlemesi",
-    "INSTANCEROLESINFO_DESC": "Bu sağlayıcı ile kimlik doğrulaması yapan kullanıcılara, uzak RIGHTFUL ID örneğindeki listelenen organizasyonlarda sahip oldukları örnek üyelik rolleri (IAM_ öneki) verilir. Organizasyon kimliği ve birincil alan adının ikisi de eşleşmelidir.",
+    "INSTANCEROLESINFO_DESC": "Bu sağlayıcı ile kimlik doğrulaması yapan kullanıcılara, uzak Rightful ID örneğindeki listelenen organizasyonlarda sahip oldukları örnek üyelik rolleri (IAM_ öneki) verilir. Organizasyon kimliği ve birincil alan adının ikisi de eşleşmelidir.",
     "ORGANIZATIONID": "Organizasyon Kimliği",
     "ORGANIZATIONDOMAIN": "Organizasyon Alan Adı",
     "CLIENTID": "İstemci ID",
@@ -2469,14 +2469,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Etkin e-posta sağlayıcısı RIGHTFUL ID operatörü tarafından yönetilir ve başlangıç için tasarlanmıştır.",
+      "MANAGED": "Etkin e-posta sağlayıcısı Rightful ID operatörü tarafından yönetilir ve başlangıç için tasarlanmıştır.",
       "LIMIT": "E-posta sınırı: {{duration}} içinde {{count}}. Sonraki e-postalar gönderilmez.",
       "RESERVED_DOMAINS": "example.com veya .test gibi test alan adlarına gönderilen e-postalar teslim edilmez.",
       "HTML": "Özel mesaj metinlerindeki HTML basit biçimlendirmeye indirgenir. Bağlantılar, görseller ve stiller kaldırılır.",
       "OWN_PROVIDER": "Üretim kullanımı için kendi sağlayıcınızı yapılandırın.",
       "HTML_HINT": "Etkin e-posta sağlayıcısı mesaj metinlerinde yalnızca basit biçimlendirmeye izin verir. Bağlantılar, görseller ve stiller kaldırılır.",
       "HTML_HINT_LINK": "Kendi sağlayıcınızı yapılandırın",
-      "ROW_TOOLTIP": "RIGHTFUL ID operatörü tarafından yönetilir. Bu sağlayıcı etkin olduğu sürece kısıtlamalar geçerlidir."
+      "ROW_TOOLTIP": "Rightful ID operatörü tarafından yönetilir. Bu sağlayıcı etkin olduğu sürece kısıtlamalar geçerlidir."
     },
     "LIST": {
       "TITLE": "SMTP Sağlayıcısı",

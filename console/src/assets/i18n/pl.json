@@ -2202,8 +2202,8 @@
       "DESCRIPTION": "Wybierz jednego lub więcej z następujących dostawców.",
       "STEPPERTITLE": "Utwórz dostawcę",
       "ZITADEL": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Wprowadź wymagane dane, aby umożliwić uwierzytelnianie użytkownikom innej instancji RIGHTFUL ID."
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Wprowadź wymagane dane, aby umożliwić uwierzytelnianie użytkownikom innej instancji Rightful ID."
       },
       "OIDC": {
         "TITLE": "OIDC Provider",
@@ -2315,7 +2315,7 @@
     "ISSUER": "Emitent",
     "SCOPESLIST": "Lista zakresów",
     "INSTANCEROLESINFO": "Mapowanie ról instancji",
-    "INSTANCEROLESINFO_DESC": "Użytkownicy uwierzytelniający się przez tego dostawcę otrzymują role członków instancji (prefiks IAM_), które posiadają w wymienionych organizacjach zdalnej instancji RIGHTFUL ID. Identyfikator organizacji i domena główna muszą być zgodne.",
+    "INSTANCEROLESINFO_DESC": "Użytkownicy uwierzytelniający się przez tego dostawcę otrzymują role członków instancji (prefiks IAM_), które posiadają w wymienionych organizacjach zdalnej instancji Rightful ID. Identyfikator organizacji i domena główna muszą być zgodne.",
     "ORGANIZATIONID": "Identyfikator organizacji",
     "ORGANIZATIONDOMAIN": "Domena organizacji",
     "CLIENTID": "Identyfikator klienta",
@@ -2444,14 +2444,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Aktywny dostawca poczty e-mail jest zarządzany przez operatora RIGHTFUL ID i służy do rozpoczęcia pracy.",
+      "MANAGED": "Aktywny dostawca poczty e-mail jest zarządzany przez operatora Rightful ID i służy do rozpoczęcia pracy.",
       "LIMIT": "Limit wiadomości e-mail: {{count}} w ciągu {{duration}}. Kolejne wiadomości nie są wysyłane.",
       "RESERVED_DOMAINS": "Wiadomości do domen testowych, takich jak example.com lub .test, nie są dostarczane.",
       "HTML": "HTML w niestandardowych tekstach wiadomości jest ograniczany do prostego formatowania. Linki, obrazy i style są usuwane.",
       "OWN_PROVIDER": "Do zastosowań produkcyjnych skonfiguruj własnego dostawcę.",
       "HTML_HINT": "Aktywny dostawca poczty e-mail dopuszcza w tekstach wiadomości tylko proste formatowanie. Linki, obrazy i style są usuwane.",
       "HTML_HINT_LINK": "Skonfiguruj własnego dostawcę",
-      "ROW_TOOLTIP": "Zarządzany przez operatora RIGHTFUL ID. Dopóki ten dostawca jest aktywny, obowiązują ograniczenia."
+      "ROW_TOOLTIP": "Zarządzany przez operatora Rightful ID. Dopóki ten dostawca jest aktywny, obowiązują ograniczenia."
     },
     "LIST": {
       "TITLE": "Dostawca SMTP",
