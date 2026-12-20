@@ -1,20 +1,21 @@
 import { PanelHeader } from "@/components/account-shell";
 import { AccessView } from "@/components/access-view";
 import { getSessionUser } from "@/lib/session";
-import { getUserAccess, type UserAccess } from "@/lib/db";
+import { getUserAccess, getUserApps, type AppAccess, type UserAccess } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Access & Roles" };
 
-/** Access page: the organizations, projects and roles the signed-in user has. */
+/** Access page: the organizations, projects, apps and roles the signed-in user has. */
 export default async function AccessPage() {
   const session = await getSessionUser();
 
   let access: UserAccess | null = null;
+  let apps: AppAccess[] = [];
   let error = false;
   if (session) {
     try {
-      access = await getUserAccess(session.sub);
+      [access, apps] = await Promise.all([getUserAccess(session.sub), getUserApps(session.sub)]);
     } catch (err) {
       console.error("access page failed", err);
       error = true;
@@ -29,7 +30,7 @@ export default async function AccessPage() {
           Could not load your access information right now.
         </p>
       ) : (
-        <AccessView access={access} />
+        <AccessView access={access} apps={apps} />
       )}
     </>
   );

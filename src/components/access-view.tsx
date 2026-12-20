@@ -1,13 +1,14 @@
-import { BuildingIcon, CrownIcon, FolderIcon, KeyIcon } from "./icons";
-import type { OrgMembership, ProjectMembership, UserAccess } from "@/lib/db";
+import { BuildingIcon, CrownIcon, ExternalLinkIcon, FolderIcon, KeyIcon, MonitorIcon } from "./icons";
+import type { AppAccess, OrgMembership, ProjectMembership, UserAccess } from "@/lib/db";
 
-/** Renders the user's IAM roles, organization memberships and project roles.
- *  Pure presentational — data is fetched server-side and passed in. */
-export function AccessView({ access }: { access: UserAccess }) {
+/** Renders the user's IAM roles, organization memberships, project roles and
+ *  the apps they can launch. Pure presentational — data is fetched server-side. */
+export function AccessView({ access, apps }: { access: UserAccess; apps: AppAccess[] }) {
   const hasAnything =
     access.iamRoles.length > 0 ||
     access.orgMemberships.length > 0 ||
-    access.projectMemberships.length > 0;
+    access.projectMemberships.length > 0 ||
+    apps.length > 0;
 
   if (!hasAnything) {
     return (
@@ -65,6 +66,20 @@ export function AccessView({ access }: { access: UserAccess }) {
           <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {access.projectMemberships.map((project) => (
               <ProjectCard key={project.projectId} project={project} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {apps.length > 0 && (
+        <section aria-label="Apps">
+          <SectionHeading
+            title={`Apps${apps.length > 1 ? ` · ${apps.length}` : ""}`}
+            subtitle="Applications in the projects you belong to. Open one and you're taken straight in — you're already signed in."
+          />
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {apps.map((app) => (
+              <AppCard key={app.appId} app={app} />
             ))}
           </div>
         </section>
@@ -153,5 +168,44 @@ function ProjectCard({ project }: { project: ProjectMembership }) {
         </div>
       )}
     </div>
+  );
+}
+
+function AppCard({ app }: { app: AppAccess }) {
+  const host = (() => {
+    try {
+      return new URL(app.launchUrl).host;
+    } catch {
+      return app.launchUrl;
+    }
+  })();
+  return (
+    <a
+      href={app.launchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${cardCls} group`}
+      title={`Open ${app.appName}`}
+    >
+      <div className="flex items-start gap-3">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0ea5e9] to-[#13694b] text-white shadow-[0_2px_8px_rgba(14,165,233,0.25)]">
+          <MonitorIcon className="h-5 w-5" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold text-[#0a0a0a]" title={app.appName}>
+            {app.appName}
+          </p>
+          <p className="mt-0.5 truncate text-xs text-[#161615]/45" title={app.projectName}>
+            {app.projectName}
+          </p>
+        </div>
+        <ExternalLinkIcon className="mt-1 h-4 w-4 shrink-0 text-[#161615]/30 transition group-hover:text-[#13694b]" />
+      </div>
+      <div className="mt-4 flex items-center gap-1.5 border-t border-black/[0.06] pt-3.5">
+        <span className="truncate font-mono text-[10px] text-[#161615]/40" title={app.launchUrl}>
+          {host}
+        </span>
+      </div>
+    </a>
   );
 }

@@ -1,4 +1,5 @@
 import { Pool } from "pg";
+import { config } from "./config";
 
 /**
  * Read-only pool against the Zitadel projection database (Railway private
@@ -123,6 +124,123 @@ export async function getUserAccess(userId: string): Promise<UserAccess> {
     projectMemberships(userId),
   ]);
   return { iamRoles: iam, orgMemberships: orgs, projectMemberships: projects };
+}
+
+// ---------------------------------------------------------------------------
+// Apps (launchable OIDC applications inside the user's projects)
+// ---------------------------------------------------------------------------
+
+export interface AppAccess {
+  appId: string;
+  appName: string;
+  projectId: string;
+  projectName: string;
+  clientId: string;
+  /** Best launch URL (absolute). Opening this in a browser signs the user in
+   *  via SSO and lands them in the app — no second login. */
+  launchUrl: string;
+  /** Other candidate origins derived from the app's redirect URIs, for display. */
+  altUrls: string[];
+}
+
+interface OidcAppRow {
+  app_id: string;
+  app_name: string;
+  project_id: string;
+  project_name: string | null;
+  client_id: string;
+  redirect_uris: string[] | null;
+}
+
+/** Optional per-app launch-URL override, e.g. {"Asset Labs": "http://100.80.164.103:5180/"}.
+ *  Zitadel does not store an app's home URL, only redirect URIs; when a derived
+ *  origin is wrong (e.g. a production domain that is not live yet) this lets us
+ *  point the launcher at the right place without touching the identity data. */
+function launchOverrides(): Record<string, string> {
+  const raw = process.env.APP_LAUNCH_OVERRIDES;
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? (parsed as Record<string, string>) : {};
+  } catch {
+    console.error("APP_LAUNCH_OVERRIDES is not valid JSON; ignoring");
+    return {};
+  }
+}
+
+/** Origin (scheme://host[:port]) of a redirect URI, or null if unparseable. */
+function originOf(redirectUri: string): string | null {
+  try {
+    return new URL(redirectUri).origin;
+  } catch {
+    return null;
+  }
+}
+
+/** Launchable OIDC apps inside every project the user belongs to. */
+export async function getUserApps(userId: string): Promise<AppAccess[]> {
+  const res = await getPool().query<OidcAppRow>(
+    `SELECT a.id AS app_id, a.name AS app_name,
+            p.id AS project_id, p.name AS project_name,
+            c.client_id, c.redirect_uris
+       FROM projections.project_members4 m
+       JOIN projections.projects4 p ON p.id = m.project_id
+       JOIN projections.apps7 a ON a.project_id = p.id AND a.state = '1'
+       JOIN projections.apps7_oidc_configs c ON c.app_id = a.id
+      WHERE m.user_id = $1
+      ORDER BY p.name NULLS LAST, a.name NULLS LAST`,
+    [userId],
+  );
+
+  const overrides = launchOverrides();
+  const portalOrigin = (() => {
+    try {
+      return new URL(config.publicOrigin).origin;
+    } catch {
+      return null;
+    }
+  })();
+  const issuerOrigin = (() => {
+    try {
+      return new URL(config.issuer).origin;
+    } catch {
+      return null;
+    }
+  })();
+
+  const apps: AppAccess[] = [];
+  for (const row of res.rows) {
+    // Skip this portal's own client and anything that would just bounce back to
+    // the Zitadel issuer (e.g. the Management Console app).
+    if (row.client_id === config.clientId) continue;
+
+    // Derive candidate launch origins from the app's registered redirect URIs.
+    const origins: string[] = [];
+    for (const uri of row.redirect_uris ?? []) {
+      const o = originOf(uri);
+      if (!o) continue;
+      if (portalOrigin && o === portalOrigin) continue;
+      if (issuerOrigin && o === issuerOrigin) continue;
+      if (!origins.includes(o)) origins.push(o);
+    }
+    // Prefer https over http so production apps win when both are present.
+    origins.sort((a, b) => (b.startsWith("https://") ? 1 : 0) - (a.startsWith("https://") ? 1 : 0));
+
+    const override = overrides[row.app_name] ?? overrides[row.client_id];
+    const launchUrl = override ?? (origins[0] ? origins[0] + "/" : "");
+    if (!launchUrl) continue; // nothing launchable (no usable origin, no override)
+
+    apps.push({
+      appId: row.app_id,
+      appName: row.app_name,
+      projectId: row.project_id,
+      projectName: row.project_name ?? row.project_id,
+      clientId: row.client_id,
+      launchUrl,
+      altUrls: origins.filter((o) => o + "/" !== launchUrl).map((o) => o + "/"),
+    });
+  }
+  return apps;
 }
 
 /** Map a Zitadel org id to its display name (falls back to the id). */
