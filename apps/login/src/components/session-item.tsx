@@ -106,7 +106,7 @@ export function SessionItem({ session, reload, requestId }: { session: Session; 
                 setLoading(false);
               }
             }}
-            className="group flex min-h-16 w-full flex-row items-center rounded-xl border border-[#e2e1dc] bg-white px-4 py-3 text-left shadow-[0_1px_2px_#1616150d] transition-colors hover:border-[#c9c8c2] hover:bg-[#f7f7f4] dark:border-white/[0.12] dark:bg-white/[0.04] dark:shadow-none dark:hover:border-white/25 dark:hover:bg-white/[0.07]"
+            className="auth-row group flex min-h-16 w-full flex-row items-center px-4 py-3 text-left"
           >
             <div className="shrink-0 pr-3.5">
               <Avatar
@@ -117,12 +117,8 @@ export function SessionItem({ session, reload, requestId }: { session: Session; 
             </div>
 
             <div className="flex min-w-0 flex-col items-start overflow-hidden">
-              <span className="max-w-full truncate text-[14px] font-medium text-[#161615] dark:text-[#ecebe6]">
-                {session.factors?.user?.displayName}
-              </span>
-              <span className="max-w-full truncate text-[13px] text-[#56554f] dark:text-[#b5b3ad]">
-                {session.factors?.user?.loginName}
-              </span>
+              <span className="max-w-full truncate text-[14px] font-medium">{session.factors?.user?.displayName}</span>
+              <span className="auth-row-sub max-w-full truncate text-[13px]">{session.factors?.user?.loginName}</span>
               {valid ? (
                 <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#a9cfbe] bg-[#d6e9e0]/60 px-2 py-px text-[11.5px] font-medium text-[#0d4a35] dark:border-[#4cc38a]/40 dark:bg-[#4cc38a]/10 dark:text-[#a9cfbe]">
                   <Translated i18nKey="verified" namespace="accounts" />{" "}
