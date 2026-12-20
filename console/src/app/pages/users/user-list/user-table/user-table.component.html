@@ -184,7 +184,9 @@
             </th>
             <td mat-cell *matCellDef="let user" [routerLink]="user.userId ? ['/users', user.userId] : null">
               @if (user.type?.value?.email?.email) {
-                <span class="rid-cell-text" [attr.title]="user.type.value.email.email">{{ user.type.value.email.email }}</span>
+                <span class="rid-cell-text" [attr.title]="user.type.value.email.email">{{
+                  user.type.value.email.email
+                }}</span>
               }
             </td>
           </ng-container>
