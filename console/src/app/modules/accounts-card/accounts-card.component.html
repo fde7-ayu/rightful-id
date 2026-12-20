@@ -51,6 +51,10 @@
         <mat-icon>keyboard_arrow_right</mat-icon>
       </a>
     </div>
+    <div class="rid-account-theme">
+      <span class="rid-account-theme-label">{{ 'THEME.LABEL' | translate }}</span>
+      <cnsl-theme-setting></cnsl-theme-setting>
+    </div>
     <button (click)="logout()" color="warn" mat-stroked-button>{{ 'MENU.LOGOUT' | translate }}</button>
   </div>
 }

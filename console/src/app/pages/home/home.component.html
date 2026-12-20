@@ -1,11 +1,62 @@
 <div class="max-width-container">
-  <h1 class="home-title" data-e2e="authenticated-welcome">{{ 'HOME.WELCOME' | translate }}</h1>
+  <!-- wait for the permissions, so the shortcuts (and their projects) aren't loaded for instance admins -->
+  @let isInstanceAdmin = ['iam.read$'] | hasRole | async;
+
+  <div class="rid-page-head">
+    <div class="rid-page-head-text">
+      <h1 class="home-title" data-e2e="authenticated-welcome">{{ 'HOME.WELCOME' | translate }}</h1>
+      <p class="rid-page-desc">{{ 'HOME.OVERVIEW' | translate }}</p>
+    </div>
+  </div>
+
+  @if (authService.user | async; as user) {
+    <div class="rid-stat-row">
+      <div class="rid-stat card">
+        <span class="rid-stat-icon" aria-hidden="true"><i class="las la-user"></i></span>
+        <div class="rid-stat-body">
+          <span class="rid-stat-label">{{ 'HOME.STATS.ACCOUNT' | translate }}</span>
+          <span class="rid-stat-value">{{ user.human?.profile?.displayName || user.preferredLoginName }}</span>
+          @if (user.preferredLoginName) {
+            <span class="rid-stat-sub">{{ user.preferredLoginName }}</span>
+          }
+        </div>
+      </div>
+      <div class="rid-stat card">
+        <span class="rid-stat-icon" aria-hidden="true"><i class="las la-shield-alt"></i></span>
+        <div class="rid-stat-body">
+          <span class="rid-stat-label">{{ 'HOME.STATS.ACCESS' | translate }}</span>
+          <span class="rid-stat-value">
+            {{ (isInstanceAdmin ? 'HOME.STATS.ACCESS_INSTANCE' : 'HOME.STATS.ACCESS_ORG') | translate }}
+          </span>
+          <span class="rid-stat-sub">
+            {{ (isInstanceAdmin ? 'HOME.STATS.ACCESS_INSTANCE_DESC' : 'HOME.STATS.ACCESS_ORG_DESC') | translate }}
+          </span>
+        </div>
+      </div>
+      <div class="rid-stat card">
+        <span class="rid-stat-icon" aria-hidden="true"><i class="las la-check-circle"></i></span>
+        <div class="rid-stat-body">
+          <span class="rid-stat-label">{{ 'HOME.STATS.STATUS' | translate }}</span>
+          <span class="rid-stat-value">
+            <span
+              class="state"
+              [ngClass]="{
+                active: $any(user.state) === 1,
+                inactive: $any(user.state) === 2,
+                danger: $any(user.state) === 3 || $any(user.state) === 4,
+              }"
+              >{{ 'USER.STATE.' + user.state | translate }}</span
+            >
+          </span>
+          <span class="rid-stat-sub">{{ 'HOME.STATS.STATUS_DESC' | translate }}</span>
+        </div>
+      </div>
+    </div>
+  }
 
   <div class="home-wrapper enlarged-container">
     <cnsl-quickstart></cnsl-quickstart>
 
-    <!-- wait for the permissions, so the shortcuts (and their projects) aren't loaded for instance admins -->
-    @let isInstanceAdmin = ['iam.read$'] | hasRole | async;
     @if (isInstanceAdmin) {
       <cnsl-onboarding />
     } @else if (isInstanceAdmin === false) {

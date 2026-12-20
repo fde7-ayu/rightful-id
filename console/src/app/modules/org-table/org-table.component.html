@@ -70,6 +70,7 @@
             [ngClass]="{
               active: org.state === OrganizationState.ACTIVE,
               inactive: org.state === OrganizationState.INACTIVE,
+              danger: org.state === OrganizationState.REMOVED,
             }"
             >{{ 'ORG.STATE.' + org.state | translate }}</span
           >

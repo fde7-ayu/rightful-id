@@ -1,7 +1,17 @@
 import { Component, OnDestroy } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { ThemeService } from 'src/app/services/theme.service';
+import { RidThemeMode, ThemeService } from 'src/app/services/theme.service';
 
+interface ThemeOption {
+  mode: RidThemeMode;
+  labelKey: string;
+}
+
+/**
+ * Theme switcher: a compact segmented control with four icon buttons
+ * (system, light, dark, AMOLED black). Shared contract with the login app and
+ * My Account, see ThemeService.
+ */
 @Component({
   selector: 'cnsl-theme-setting',
   templateUrl: './theme-setting.component.html',
@@ -9,10 +19,17 @@ import { ThemeService } from 'src/app/services/theme.service';
   standalone: false,
 })
 export class ThemeSettingComponent implements OnDestroy {
-  public darkTheme: boolean = true;
+  public mode: RidThemeMode = 'system';
+  public readonly options: ThemeOption[] = [
+    { mode: 'system', labelKey: 'THEME.SYSTEM' },
+    { mode: 'light', labelKey: 'THEME.LIGHT' },
+    { mode: 'dark', labelKey: 'THEME.DARK' },
+    { mode: 'amoled', labelKey: 'THEME.AMOLED' },
+  ];
   private destroy$: Subject<void> = new Subject();
+
   constructor(public themeService: ThemeService) {
-    themeService.isDarkTheme.pipe(takeUntil(this.destroy$)).subscribe((isDark) => (this.darkTheme = isDark));
+    themeService.mode$.pipe(takeUntil(this.destroy$)).subscribe((mode) => (this.mode = mode));
   }
 
   public ngOnDestroy(): void {
@@ -20,14 +37,7 @@ export class ThemeSettingComponent implements OnDestroy {
     this.destroy$.complete();
   }
 
-  public change(event: any): void {
-    if (event.target) {
-      const checked = event.target.checked;
-      this.themeService.setDarkTheme(checked);
-    }
-  }
-
-  public setTheme(): void {
-    this.themeService.setDarkTheme(!this.darkTheme);
+  public select(mode: RidThemeMode): void {
+    this.themeService.setMode(mode);
   }
 }

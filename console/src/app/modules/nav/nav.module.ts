@@ -14,6 +14,7 @@ import { HasRolePipeModule } from 'src/app/pipes/has-role-pipe/has-role-pipe.mod
 
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import OnboardingCardModule from '../onboarding-card/onboarding-card.module';
+import { ThemeSettingModule } from '../theme-setting/theme-setting.module';
 import { NavComponent } from './nav.component';
 
 @NgModule({
@@ -34,6 +35,7 @@ import { NavComponent } from './nav.component';
     MatButtonModule,
     MatProgressSpinnerModule,
     OverlayModule,
+    ThemeSettingModule,
   ],
   exports: [NavComponent],
 })
