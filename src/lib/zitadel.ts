@@ -410,10 +410,11 @@ export function describeUserAgent(ua?: UserSession["userAgent"]): string {
       : /Version\/[\d.]+.*Safari\//.test(raw) ? "Safari"
       : undefined;
     const os =
-      /Windows/.test(raw) ? "Windows"
-      : /Mac OS X|Macintosh/.test(raw) ? "macOS"
+      // iPhone/iPad UAs contain "like Mac OS X", so check iOS BEFORE macOS.
+      /iPhone|iPad|iPod/.test(raw) ? "iOS"
       : /Android/.test(raw) ? "Android"
-      : /iPhone|iPad|iPod/.test(raw) ? "iOS"
+      : /Windows/.test(raw) ? "Windows"
+      : /Mac OS X|Macintosh/.test(raw) ? "macOS"
       : /CrOS/.test(raw) ? "ChromeOS"
       : /Linux|X11/.test(raw) ? "Linux"
       : undefined;
