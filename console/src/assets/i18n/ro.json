@@ -1969,7 +1969,7 @@
       "CREATE_DESC": "Introduceți numele proiectului dvs.",
       "ROLE": "Rol",
       "NOITEMS": "Niciun proiect",
-      "RIGHTFUL IDPROJECT": "Acesta aparține proiectului Rightful ID. Atenție: Dacă faceți modificări, Rightful ID ar putea să nu se comporte conform intențiilor.",
+      "ZITADELPROJECT": "Acesta aparține proiectului Rightful ID. Atenție: Dacă faceți modificări, Rightful ID ar putea să nu se comporte conform intențiilor.",
       "TYPE": {
         "OWNED": "Proiecte deținute",
         "OWNED_SINGULAR": "Proiect deținut",
@@ -2199,7 +2199,7 @@
       "TITLE": "Adăugați furnizor",
       "DESCRIPTION": "Selectați unul sau mai mulți dintre următorii furnizori.",
       "STEPPERTITLE": "Creați furnizorul",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Introduceți datele necesare pentru a permite utilizatorilor unei alte instanțe RIGHTFUL ID să se autentifice."
       },

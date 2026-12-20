@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "Ange ditt projekts namn.",
       "ROLE": "Roll",
       "NOITEMS": "Inga projekt",
-      "RIGHTFUL IDPROJECT": "Detta tillhör Rightful ID-projektet. Observera: Om du gör ändringar kan Rightful ID inte fungera som avsett.",
+      "ZITADELPROJECT": "Detta tillhör Rightful ID-projektet. Observera: Om du gör ändringar kan Rightful ID inte fungera som avsett.",
       "TYPE": {
         "OWNED": "Ägda Projekt",
         "OWNED_SINGULAR": "Ägt Projekt",
@@ -2205,7 +2205,7 @@
       "TITLE": "Lägg till leverantör",
       "DESCRIPTION": "Välj en eller flera av följande leverantörer.",
       "STEPPERTITLE": "Skapa leverantör",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Ange de uppgifter som krävs för att användare från en annan RIGHTFUL ID-instans ska kunna autentisera sig."
       },

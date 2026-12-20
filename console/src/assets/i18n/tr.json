@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "Projenizin adını girin.",
       "ROLE": "Rol",
       "NOITEMS": "Proje yok",
-      "RIGHTFUL IDPROJECT": "Bu Rightful ID projesine aittir. Dikkat: Değişiklik yaparsanız Rightful ID amaçlandığı gibi davranmayabilir.",
+      "ZITADELPROJECT": "Bu Rightful ID projesine aittir. Dikkat: Değişiklik yaparsanız Rightful ID amaçlandığı gibi davranmayabilir.",
       "TYPE": {
         "OWNED": "Sahip Olunan Projeler",
         "OWNED_SINGULAR": "Sahip Olunan Proje",
@@ -2205,7 +2205,7 @@
       "TITLE": "Sağlayıcı ekle",
       "DESCRIPTION": "Aşağıdaki sağlayıcılardan birini veya daha fazlasını seçin.",
       "STEPPERTITLE": "Sağlayıcı Oluştur",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Başka bir RIGHTFUL ID örneğindeki kullanıcıların kimlik doğrulaması yapabilmesi için gerekli verileri girin."
       },

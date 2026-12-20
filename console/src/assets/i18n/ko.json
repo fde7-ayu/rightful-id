@@ -1971,7 +1971,7 @@
       "CREATE_DESC": "프로젝트의 이름을 입력하세요.",
       "ROLE": "역할",
       "NOITEMS": "프로젝트가 없습니다",
-      "RIGHTFUL IDPROJECT": "이 프로젝트는 Rightful ID 프로젝트에 속해 있습니다. 변경 시 Rightful ID이 의도한 대로 작동하지 않을 수 있습니다.",
+      "ZITADELPROJECT": "이 프로젝트는 Rightful ID 프로젝트에 속해 있습니다. 변경 시 Rightful ID이 의도한 대로 작동하지 않을 수 있습니다.",
       "TYPE": {
         "OWNED": "소유한 프로젝트",
         "OWNED_SINGULAR": "소유한 프로젝트",
@@ -2201,7 +2201,7 @@
       "TITLE": "제공자 추가",
       "DESCRIPTION": "다음 제공자 중 하나 이상을 선택하세요.",
       "STEPPERTITLE": "제공자 생성",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "다른 RIGHTFUL ID 인스턴스의 사용자가 인증할 수 있도록 필요한 데이터를 입력하세요."
       },

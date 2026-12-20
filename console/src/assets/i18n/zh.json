@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "插入您的项目名称。",
       "ROLE": "角色",
       "NOITEMS": "没有项目",
-      "RIGHTFUL IDPROJECT": "这属于 Rightful ID 项目。注意：如果您修改了设置，Rightful ID 可能无法正常运行。",
+      "ZITADELPROJECT": "这属于 Rightful ID 项目。注意：如果您修改了设置，Rightful ID 可能无法正常运行。",
       "TYPE": {
         "OWNED": "拥有的项目",
         "OWNED_SINGULAR": "拥有项目",
@@ -2205,7 +2205,7 @@
       "TITLE": "创建身份提供者",
       "DESCRIPTION": "选择以下一个或多个身份提供者。",
       "STEPPERTITLE": "创建身份提供者",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "输入所需数据，以允许其他 RIGHTFUL ID 实例的用户进行身份验证。"
       },

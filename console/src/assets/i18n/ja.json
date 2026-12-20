@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "プロジェクトの名前を入力します。",
       "ROLE": "ロール",
       "NOITEMS": "プロジェクトはありません",
-      "RIGHTFUL IDPROJECT": "これはRightful IDプロジェクトに属します。注意：変更した場合、Rightful IDは意図したとおりに動作しないことがあります。",
+      "ZITADELPROJECT": "これはRightful IDプロジェクトに属します。注意：変更した場合、Rightful IDは意図したとおりに動作しないことがあります。",
       "TYPE": {
         "OWNED": "所有プロジェクト",
         "OWNED_SINGULAR": "所有プロジェクト",
@@ -2202,7 +2202,7 @@
       "TITLE": "プロバイダーの追加",
       "DESCRIPTION": "以下のプロバイダーから1つ以上選択してください。",
       "STEPPERTITLE": "プロバイダーの作成",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "別の RIGHTFUL ID インスタンスのユーザーが認証できるように、必要な情報を入力してください。"
       },

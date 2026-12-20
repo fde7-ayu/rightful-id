@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Voer de naam van uw project in.",
       "ROLE": "Rol",
       "NOITEMS": "Geen projecten",
-      "RIGHTFUL IDPROJECT": "Dit behoort tot het Rightful ID-project. Pas op: Als u wijzigingen aanbrengt, werkt Rightful ID mogelijk niet zoals bedoeld.",
+      "ZITADELPROJECT": "Dit behoort tot het Rightful ID-project. Pas op: Als u wijzigingen aanbrengt, werkt Rightful ID mogelijk niet zoals bedoeld.",
       "TYPE": {
         "OWNED": "Eigen Projecten",
         "OWNED_SINGULAR": "Eigen Project",
@@ -2202,7 +2202,7 @@
       "TITLE": "Voeg provider toe",
       "DESCRIPTION": "Selecteer een of meer van de volgende providers.",
       "STEPPERTITLE": "Creëer Provider",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Voer de vereiste gegevens in zodat gebruikers van een andere RIGHTFUL ID-instantie kunnen inloggen."
       },

@@ -1965,7 +1965,7 @@
       "CREATE_DESC": "أدخل اسم مشروعك.",
       "ROLE": "الدور",
       "NOITEMS": "لا توجد مشاريع",
-      "RIGHTFUL IDPROJECT": "هذا ينتمي إلى مشروع RIGHTFUL ID. احذر: إذا قمت بإجراء تغييرات قد لا يعمل RIGHTFUL ID كما هو مقصود.",
+      "ZITADELPROJECT": "هذا ينتمي إلى مشروع RIGHTFUL ID. احذر: إذا قمت بإجراء تغييرات قد لا يعمل RIGHTFUL ID كما هو مقصود.",
       "TYPE": {
         "OWNED": "المشاريع المملوكة",
         "OWNED_SINGULAR": "مشروع مملوك",
@@ -2195,7 +2195,7 @@
       "TITLE": "إضافة مزود",
       "DESCRIPTION": "حدد واحداً أو أكثر من المزودين التاليين.",
       "STEPPERTITLE": "إنشاء مزود",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "أدخل البيانات المطلوبة للسماح لمستخدمي نسخة RIGHTFUL ID أخرى بالمصادقة."
       },

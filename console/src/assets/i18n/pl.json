@@ -1971,7 +1971,7 @@
       "CREATE_DESC": "Wprowadź nazwę projektu.",
       "ROLE": "Rola",
       "NOITEMS": "Brak projektów",
-      "RIGHTFUL IDPROJECT": "To należy do projektu Rightful ID. Uwaga: Jeśli wprowadzisz zmiany, Rightful ID może nie działać zgodnie z oczekiwaniami.",
+      "ZITADELPROJECT": "To należy do projektu Rightful ID. Uwaga: Jeśli wprowadzisz zmiany, Rightful ID może nie działać zgodnie z oczekiwaniami.",
       "TYPE": {
         "OWNED": "Własne Projekty",
         "OWNED_SINGULAR": "Własny Projekt",
@@ -2201,7 +2201,7 @@
       "TITLE": "Dodaj dostawcę",
       "DESCRIPTION": "Wybierz jednego lub więcej z następujących dostawców.",
       "STEPPERTITLE": "Utwórz dostawcę",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Wprowadź wymagane dane, aby umożliwić uwierzytelnianie użytkownikom innej instancji RIGHTFUL ID."
       },

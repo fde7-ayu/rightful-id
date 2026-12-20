@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Inserisci il nome del tuo progetto.",
       "ROLE": "Ruolo",
       "NOITEMS": "Nessun progetto",
-      "RIGHTFUL IDPROJECT": "Questo appartiene al progetto Rightful ID. Attenzione: se fai delle modifiche Rightful ID potrebbe non comportarsi come previsto.",
+      "ZITADELPROJECT": "Questo appartiene al progetto Rightful ID. Attenzione: se fai delle modifiche Rightful ID potrebbe non comportarsi come previsto.",
       "TYPE": {
         "OWNED": "Progetti proprietari",
         "OWNED_SINGULAR": "Progetto proprietario",
@@ -2202,7 +2202,7 @@
       "TITLE": "Aggiungi provider",
       "DESCRIPTION": "Seleziona uno dei seguenti provider.",
       "STEPPERTITLE": "Create Provider",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Inserisci i dati richiesti per consentire agli utenti di un'altra istanza RIGHTFUL ID di autenticarsi."
       },

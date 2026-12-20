@@ -1969,7 +1969,7 @@
       "CREATE_DESC": "Masukkan nama proyek Anda.",
       "ROLE": "Peran",
       "NOITEMS": "Tidak ada proyek",
-      "RIGHTFUL IDPROJECT": "Ini milik proyek Rightful ID. Hati-hati: Jika Anda membuat perubahan, Rightful ID mungkin tidak berfungsi sebagaimana mestinya.",
+      "ZITADELPROJECT": "Ini milik proyek Rightful ID. Hati-hati: Jika Anda membuat perubahan, Rightful ID mungkin tidak berfungsi sebagaimana mestinya.",
       "TYPE": {
         "OWNED": "Proyek Milik",
         "OWNED_SINGULAR": "Proyek Milik",
@@ -2199,7 +2199,7 @@
       "TITLE": "Tambahkan penyedia",
       "DESCRIPTION": "Pilih satu atau lebih penyedia berikut.",
       "STEPPERTITLE": "Buat Penyedia",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Masukkan data yang diperlukan agar pengguna dari instans RIGHTFUL ID lain dapat melakukan autentikasi."
       },

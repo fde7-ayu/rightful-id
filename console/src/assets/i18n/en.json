@@ -1978,7 +1978,7 @@
       "CREATE_DESC": "Insert your project's name.",
       "ROLE": "Role",
       "NOITEMS": "No projects",
-      "RIGHTFUL IDPROJECT": "This belongs to the Rightful ID project. Beware: If you make changes Rightful ID may not behave as intended.",
+      "ZITADELPROJECT": "This belongs to the Rightful ID project. Beware: If you make changes Rightful ID may not behave as intended.",
       "TYPE": {
         "OWNED": "Owned Projects",
         "OWNED_SINGULAR": "Owned Project",
@@ -2255,7 +2255,7 @@
         "TITLE": "Sign in with SAML",
         "DESCRIPTION": "Enter the credentials for your SAML Provider"
       },
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Enter the required data to let users of another RIGHTFUL ID instance authenticate."
       }

@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "Add meg a projekted nevét.",
       "ROLE": "Szerepkör",
       "NOITEMS": "Nincsenek projektek",
-      "RIGHTFUL IDPROJECT": "Ez a Rightful ID projekthez tartozik. Vigyázz: Ha változtatásokat hajtasz végre, a Rightful ID lehet, hogy nem fog a szándékod szerint működni.",
+      "ZITADELPROJECT": "Ez a Rightful ID projekthez tartozik. Vigyázz: Ha változtatásokat hajtasz végre, a Rightful ID lehet, hogy nem fog a szándékod szerint működni.",
       "TYPE": {
         "OWNED": "Saját Projektek",
         "OWNED_SINGULAR": "Saját Projekt",
@@ -2205,7 +2205,7 @@
       "TITLE": "Szolgáltató hozzáadása",
       "DESCRIPTION": "Válassz egyet vagy többet az alábbi szolgáltatók közül.",
       "STEPPERTITLE": "Szolgáltató létrehozása",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Add meg a szükséges adatokat, hogy egy másik RIGHTFUL ID példány felhasználói is bejelentkezhessenek."
       },

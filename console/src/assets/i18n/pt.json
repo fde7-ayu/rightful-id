@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Insira o nome do seu projeto.",
       "ROLE": "Função",
       "NOITEMS": "Nenhum projeto",
-      "RIGHTFUL IDPROJECT": "Isto pertence ao projeto Rightful ID. Atenção: Se você fizer alterações, o Rightful ID pode não funcionar como o esperado.",
+      "ZITADELPROJECT": "Isto pertence ao projeto Rightful ID. Atenção: Se você fizer alterações, o Rightful ID pode não funcionar como o esperado.",
       "TYPE": {
         "OWNED": "Projetos Próprios",
         "OWNED_SINGULAR": "Projeto Próprio",
@@ -2204,7 +2204,7 @@
       "TITLE": "Adicionar provedor",
       "DESCRIPTION": "Selecione um ou mais dos seguintes provedores.",
       "STEPPERTITLE": "Criar Provedor",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Insira os dados necessários para permitir que usuários de outra instância do RIGHTFUL ID se autentiquem."
       },

@@ -1973,7 +1973,7 @@
       "CREATE_DESC": "Vložte název vašeho projektu.",
       "ROLE": "Role",
       "NOITEMS": "Žádné projekty",
-      "RIGHTFUL IDPROJECT": "Tato nastavení jsou základní nastavení instance projektu Rightful ID. Pozor: Pokud provedete změny, Rightful ID se nemusí chovat podle očekávání.",
+      "ZITADELPROJECT": "Tato nastavení jsou základní nastavení instance projektu Rightful ID. Pozor: Pokud provedete změny, Rightful ID se nemusí chovat podle očekávání.",
       "TYPE": {
         "OWNED": "Vlastní projekty",
         "OWNED_SINGULAR": "Vlastní projekt",
@@ -2203,7 +2203,7 @@
       "TITLE": "Přidat poskytovatele",
       "DESCRIPTION": "Vyberte jednoho nebo více z následujících poskytovatelů.",
       "STEPPERTITLE": "Vytvořit poskytovatele",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Zadej požadované údaje, aby se mohli přihlašovat uživatelé jiné instance RIGHTFUL ID."
       },

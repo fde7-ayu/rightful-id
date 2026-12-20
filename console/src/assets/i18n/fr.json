@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Insérez le nom de votre projet.",
       "ROLE": "Rôle",
       "NOITEMS": "Aucun projet",
-      "RIGHTFUL IDPROJECT": "Ceci appartient au projet Rightful ID. Attention : si vous faites de changements, Rightful ID pourrait ne pas fonctionner correctement.",
+      "ZITADELPROJECT": "Ceci appartient au projet Rightful ID. Attention : si vous faites de changements, Rightful ID pourrait ne pas fonctionner correctement.",
       "TYPE": {
         "OWNED": "Projets possédés",
         "OWNED_SINGULAR": "Projet possédé",
@@ -2202,7 +2202,7 @@
       "TITLE": "Ajouter un fournisseur",
       "DESCRIPTION": "Sélectionnez un ou plusieurs des fournisseurs suivants.",
       "STEPPERTITLE": "Créer un fournisseur",
-      "RIGHTFUL ID": {
+      "ZITADEL": {
         "TITLE": "RIGHTFUL ID",
         "DESCRIPTION": "Saisissez les données requises pour permettre aux utilisateurs d'une autre instance RIGHTFUL ID de s'authentifier."
       },
