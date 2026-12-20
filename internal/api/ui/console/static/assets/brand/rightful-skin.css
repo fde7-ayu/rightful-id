@@ -598,3 +598,22 @@ cnsl-idp-table-wrapper, cnsl-smtp-table-wrapper, .cnsl-idp-table-wrapper, .cnsl-
 .app-copy-row, .app-info-row { border-color: var(--rid-hairline); }
 .cnsl-state-dot { background: var(--rid-green); }
 .cnsl-form-field-wrapper { border-radius: var(--rid-radius-ctl); }
+/* ----------------------------------------------------------------------------
+   16. Theme-independent primary button (both themes -> Rightful green)
+   -------------------------------------------------------------------------- */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary,
+.cnsl-root .mat-mdc-raised-button.mat-primary,
+cnsl-root .mat-mdc-raised-button.mat-primary {
+  background-color: var(--rid-green) !important;
+  color: #fff !important;
+}
+.mat-mdc-raised-button.mat-primary:hover,
+.mat-mdc-unelevated-button.mat-primary:hover {
+  background-color: var(--rid-green-hover) !important;
+}
+.mat-mdc-button.mat-primary,
+.mat-mdc-outlined-button.mat-primary,
+.mat-mdc-stroked-button.mat-primary {
+  color: var(--rid-green) !important;
+}
