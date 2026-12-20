@@ -89,8 +89,8 @@ cnsl-root.light-theme {
   --mat-sys-inverse-surface:         #2c2c2a;
   --mat-sys-inverse-on-surface:      var(--rid-bg);
 
-  --mat-sys-surface-container:       #fbfbfa;
-  --mat-sys-surface-container-high:  #f6f6f4;
+  --mat-sys-surface-container:       #fbfaf7;
+  --mat-sys-surface-container-high:  #f4f3ef;
   --mat-sys-error:                   var(--rid-error);
   --mat-sys-on-error:                #ffffff;
   --mat-sys-error-container:         var(--rid-error-tint);
@@ -183,9 +183,9 @@ cnsl-root.light-theme {
   --theme-light-background-50:  #ffffff;
   --theme-light-background-100: #ffffff;
   --theme-light-background-200: #fbfbfa;
-  --theme-light-background-300: #f6f6f4;
-  --theme-light-background-400: #f6f6f4;
-  --theme-light-background-500: #f6f6f4;
+  --theme-light-background-300: #f4f3ef;
+  --theme-light-background-400: #f4f3ef;
+  --theme-light-background-500: #f4f3ef;
   --theme-light-background-600: #efefec;
   --theme-light-background-700: #e7e7e3;
   --theme-light-background-800: #dededa;
@@ -204,7 +204,7 @@ cnsl-root.light-theme {
   --theme-dark-background-700: #2c2c2a;
   --theme-dark-background-800: #343432;
   --theme-dark-background-900: #3d3d3a;
-  --theme-dark-text:           #f6f6f4;
+  --theme-dark-text:           #ecebe6;
   --theme-dark-secondary-text: rgba(246, 246, 244, 0.72);
 
   --warn:    var(--rid-warn);
