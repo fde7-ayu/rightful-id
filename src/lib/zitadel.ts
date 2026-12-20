@@ -378,11 +378,55 @@ export interface UserSession {
   creationDate?: string;
   changeDate?: string;
   expirationDate?: string;
-  user_agent?: { description?: string; ip?: string };
+  /** Zitadel returns this in camelCase (`userAgent`) — not snake_case. */
+  userAgent?: {
+    description?: string;
+    ip?: string;
+    /** Raw User-Agent header as captured at login, e.g.
+     *  { "user-agent": { values: ["Mozilla/5.0 (X11; ...) ..."] } } */
+    header?: Record<string, { values?: string[] }>;
+  };
   factors?: {
     user?: { loginName?: string; displayName?: string };
     password?: { verifiedAt?: string };
   };
+}
+
+/**
+ * Build a clean device label ("Chrome on Linux", "Safari on iPhone") from a
+ * session's user-agent data. Zitadel's `description` is a comma-joined dump
+ * ("Chrome Headless, 159.0.0.0, , , Blink, ...") so we prefer the raw header
+ * and fall back to tidying the description. Returns "" when nothing usable.
+ */
+export function describeUserAgent(ua?: UserSession["userAgent"]): string {
+  const raw = ua?.header?.["user-agent"]?.values?.join(" ");
+  if (raw) {
+    const browser =
+      /Edg\//.test(raw) ? "Edge"
+      : /OPR\//.test(raw) ? "Opera"
+      : /Firefox\//.test(raw) ? "Firefox"
+      : /HeadlessChrome/.test(raw) ? "Chrome Headless"
+      : /Chrome\//.test(raw) ? "Chrome"
+      : /Version\/[\d.]+.*Safari\//.test(raw) ? "Safari"
+      : undefined;
+    const os =
+      /Windows/.test(raw) ? "Windows"
+      : /Mac OS X|Macintosh/.test(raw) ? "macOS"
+      : /Android/.test(raw) ? "Android"
+      : /iPhone|iPad|iPod/.test(raw) ? "iOS"
+      : /CrOS/.test(raw) ? "ChromeOS"
+      : /Linux|X11/.test(raw) ? "Linux"
+      : undefined;
+    if (browser && os) return `${browser} on ${os}`;
+    if (browser) return browser;
+    if (os) return os;
+  }
+  // Fallback: tidy Zitadel's comma-joined description (drop empty/version-only parts).
+  const parts = (ua?.description ?? "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter((p) => p && !/^[\d.]+$/.test(p) && p.length > 2);
+  return parts.slice(0, 2).join(" · ");
 }
 
 export async function listUserSessions(userId: string, limit = 25): Promise<UserSession[]> {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { UserChange, UserSession } from "@/lib/zitadel";
+import { describeUserAgent, type UserChange, type UserSession } from "@/lib/zitadel";
 import {
   ActivityIcon,
   CheckIcon,
@@ -12,16 +12,13 @@ import {
   TrashIcon,
 } from "./icons";
 
-/** Very small heuristics to pick a device icon from the user-agent string. */
-function deviceIcon(ua?: string) {
-  const s = (ua ?? "").toLowerCase();
-  if (/mac|windows|linux|chromebook|x11/.test(s) && !/android|iphone|ipad/.test(s)) {
-    return MonitorIcon;
-  }
-  if (/android|iphone|ipad|mobile|tablet/.test(s)) {
+/** Pick a device icon from the parsed device label ("Chrome on Linux", "Safari on iPhone", ...). */
+function deviceIcon(label: string) {
+  const s = label.toLowerCase();
+  if (/iphone|ipad|android|ios|mobile|tablet/.test(s)) {
     return SmartphoneIcon;
   }
-  return GlobeIcon;
+  return MonitorIcon;
 }
 
 /** Account activity: recent changes plus active sessions, both revocable. */
@@ -147,7 +144,8 @@ export function ActivitySection() {
       ) : (
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {sessions.map((s) => {
-            const Icon = deviceIcon(s.user_agent?.description);
+            const label = describeUserAgent(s.userAgent);
+            const Icon = label ? deviceIcon(label) : GlobeIcon;
             return (
               <li
                 key={s.id}
@@ -158,15 +156,15 @@ export function ActivitySection() {
                     <Icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-[#0a0a0a]" title={s.user_agent?.description}>
-                      {s.user_agent?.description || "Unknown device"}
+                    <p className="truncate text-sm font-semibold text-[#0a0a0a]" title={label || undefined}>
+                      {label || "Unknown device"}
                     </p>
                     <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-[#161615]/50">
                       {s.creationDate && <span>{new Date(s.creationDate).toLocaleString()}</span>}
-                      {s.user_agent?.ip && (
+                      {s.userAgent?.ip && (
                         <>
                           <span aria-hidden>·</span>
-                          <span className="font-mono">{s.user_agent.ip}</span>
+                          <span className="font-mono">{s.userAgent.ip}</span>
                         </>
                       )}
                     </p>
