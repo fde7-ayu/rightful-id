@@ -33,13 +33,18 @@ RUN go build -trimpath \
     -ldflags "-X github.com/zitadel/zitadel/cmd/build.version=${ZITADEL_VERSION} -X github.com/zitadel/zitadel/cmd/build.date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
     -o /build/zitadel .
 
+# The golang base image has no "zitadel" user, but the runtime stage runs as
+# USER zitadel. Emit a deterministic passwd entry (same non-root uid/gid 10001
+# as the official image) so the scratch runtime can resolve the user.
+RUN printf 'zitadel:x:10001:10001:zitadel:/app:/sbin/nologin\n' > /build/passwd
+
 # ---------- runtime ----------
 FROM scratch
 
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 # Same non-root user/uid as the official image.
-COPY --from=builder /etc/passwd /etc/passwd
+COPY --from=builder /build/passwd /etc/passwd
 COPY --from=builder /build/zitadel /app/zitadel
 
 WORKDIR /app
