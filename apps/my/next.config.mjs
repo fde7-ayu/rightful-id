@@ -45,8 +45,13 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      // Account data must never be stored by shared caches.
-      { source: "/account/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
+      // Account data, tokens and sign-in redirects must never be stored by a
+      // shared cache (the Railway CDN in front of this service included).
+      { source: "/account/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/login", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/callback", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/logout", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
     ];
   },
 };
