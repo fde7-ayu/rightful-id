@@ -1,9 +1,12 @@
 import { FC } from "react";
 
 export const Spinner: FC<{ className?: string }> = ({ className = "" }) => {
+  // Progress feedback: data-keeps-moving lets it keep spinning under
+  // prefers-reduced-motion (see craft-science/tokens.css).
   return (
     <svg
       role="status"
+      data-keeps-moving=""
       className={`${className} fill-primary-light-500 dark:fill-primary-dark-500 inline-block animate-spin text-black/10 dark:text-white/10`}
       viewBox="0 0 100 101"
       fill="none"

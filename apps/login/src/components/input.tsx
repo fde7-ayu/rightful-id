@@ -25,10 +25,10 @@ const styles = (error: boolean, disabled: boolean, roundnessClasses: string = "r
     {
       "h-11 mb-[2px] px-3.5 bg-input-light-background dark:bg-input-dark-background transition-colors duration-300 grow": true,
       "border border-[#e4e3de] dark:border-white/15 hover:border-[#c2c1bb] dark:hover:border-white/30 focus:border-primary-light-500 focus:dark:border-primary-dark-500": true,
-      "focus:outline-none focus:ring-0 text-base text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500": true,
+      "focus:outline-none focus:ring-[3px] focus:ring-primary-light-500/20 dark:focus:ring-primary-dark-500/25 text-base font-normal text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500": true,
       "border border-warn-light-500 dark:border-warn-dark-500 hover:border-warn-light-500 hover:dark:border-warn-dark-500 focus:border-warn-light-500 focus:dark:border-warn-dark-500":
         error,
-      "pointer-events-none text-gray-500 dark:text-gray-800 border border-[#e4e3de] dark:border-white/15 hover:border-[#c2c1bb] hover:dark:border-white/30 cursor-default":
+      "pointer-events-none text-gray-500 dark:text-gray-400 opacity-70 border border-[#e4e3de] dark:border-white/15 hover:border-[#c2c1bb] hover:dark:border-white/30 cursor-default":
         disabled,
     },
     roundnessClasses, // Apply the full roundness classes directly
@@ -62,8 +62,8 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     const actualRoundness = roundness || getDefaultInputRoundness();
 
     return (
-      <label className="text-12px text-input-light-label dark:text-input-dark-label relative flex flex-col">
-        <span className={`mb-1 leading-3 ${error ? "text-warn-light-500 dark:text-warn-dark-500" : ""}`}>
+      <label className="text-input-light-label dark:text-input-dark-label relative flex flex-col text-[13px] font-medium">
+        <span className={`mb-1.5 leading-4 ${error ? "text-warn-light-500 dark:text-warn-dark-500" : ""}`}>
           {label} {required && "*"}
         </span>
         <span className="relative flex w-full items-center">
@@ -102,7 +102,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           )}
         </span>
 
-        <div className="leading-14.5px h-14.5px text-12px text-warn-light-500 dark:text-warn-dark-500 flex flex-row items-center">
+        <div className="leading-14.5px h-14.5px text-12px font-normal text-warn-light-500 dark:text-warn-dark-500 flex flex-row items-center">
           <span>{error ? error : " "}</span>
         </div>
 

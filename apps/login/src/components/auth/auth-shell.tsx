@@ -5,43 +5,42 @@ import { BrandMark } from "./brand-mark";
 import { DashboardMockup } from "./dashboard-mockup";
 
 /**
- * Rightful ID fork — light split-card shell for the sign-in pages, rebuilt
- * from the Dribbble references (local/design-refs + chat attachments):
+ * Rightful ID fork — split-card shell for every sign-in screen.
  *
- * - PAGE: soft blue-grey canvas, one large white rounded card centred on it
- *   (near-black canvas in dark mode).
- * - LEFT (~54%): the form column — brand lockup on top, page content
- *   vertically centred in a ~400px column.
- * - RIGHT (~46%, hidden on mobile): soft indigo gradient panel with a
- *   floating dashboard mockup + chips (see dashboard-mockup.tsx).
- * - MOBILE: single column, card fills the viewport padding.
+ * - PAGE: Craft Science paper canvas (near-black in dark mode) with one calm
+ *   card centred on it.
+ * - LEFT: the form column — brand lockup on top, page content vertically
+ *   centred in a ~400px column.
+ * - RIGHT (lg, 1024px and up, only): soft green-tinted panel with the decorative,
+ *   aria-hidden illustration (see dashboard-mockup.tsx).
+ * - TABLET (640–1023px): one narrower card (max 560px), form only.
+ * - MOBILE (< 640px): the card fills the screen edge to edge (no rounding, no
+ *   shadow) so the form keeps its full width on 360px phones. Extra bottom
+ *   padding keeps the floating language and theme switcher (layout.tsx) clear
+ *   of the last form element.
  *
- * Theming: light-first. The org label policy (set via ThemeWrapper →
- * setTheme) still writes the theme variables as inline styles on <html>, so
- * branding configuration keeps working; dark mode flips the canvas/card and
- * the shared Zitadel theme variables follow automatically.
+ * Colours come from the --auth-* variables in craft-science-skin.css, so light
+ * and dark mode are handled in one place. Theme mode and the custom font from
+ * the org label policy still apply through ThemeWrapper.
  */
 export function AuthShell({ branding, children }: { branding?: BrandingSettings; children: ReactNode }) {
   return (
     <ThemeWrapper branding={branding}>
       <div
-        className="auth-shell relative flex min-h-dvh w-full items-center justify-center bg-[#e8eaf0] px-4 py-6 dark:bg-[#0a0a0c] sm:px-6 md:py-10"
+        className="auth-shell relative flex min-h-dvh w-full items-stretch justify-center sm:items-center sm:px-6 sm:py-8 lg:py-10"
         data-testid="auth-shell"
       >
-        <div className="flex w-full max-w-6xl flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_30px_90px_-25px_rgba(25,30,70,0.35)] md:flex-row dark:bg-[#141416] dark:shadow-[0_30px_90px_-25px_rgba(0,0,0,0.8)]">
+        <div className="auth-card flex w-full flex-col sm:max-w-[560px] lg:max-w-6xl overflow-hidden sm:rounded-[24px] lg:flex-row">
           {/* LEFT — form panel */}
-          <div className="flex flex-1 flex-col px-6 py-8 sm:px-10 md:min-h-[600px] md:px-12 md:py-10">
+          <main className="flex min-w-0 flex-1 flex-col px-5 pt-6 pb-24 sm:px-10 sm:pt-8 sm:pb-12 lg:min-h-[600px] lg:px-12 lg:py-10">
             <BrandMark className="shrink-0" />
-            <div className="flex flex-1 flex-col justify-center py-10">
-              <div className="mx-auto flex w-full max-w-[400px] flex-col gap-6">{children}</div>
+            <div className="flex flex-1 flex-col justify-center pt-8 sm:py-10">
+              <div className="auth-content mx-auto flex w-full max-w-[400px] min-w-0 flex-col gap-6">{children}</div>
             </div>
-          </div>
+          </main>
 
-          {/* RIGHT — visual panel (desktop only) */}
-          <aside
-            className="relative hidden overflow-hidden bg-gradient-to-br from-[#dfe4fb] via-[#e7e5f8] to-[#c9d2f2] md:block md:w-[46%] dark:from-[#161a30] dark:via-[#141628] dark:to-[#0f1120]"
-            aria-hidden="true"
-          >
+          {/* RIGHT — decorative panel (desktop only) */}
+          <aside className="auth-panel relative hidden overflow-hidden lg:block lg:w-[44%]" aria-hidden="true">
             <DashboardMockup />
           </aside>
         </div>

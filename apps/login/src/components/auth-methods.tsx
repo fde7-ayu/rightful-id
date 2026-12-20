@@ -7,8 +7,10 @@ import { Translated } from "./translated";
 
 const cardClasses = (alreadyAdded: boolean) =>
   clsx(
-    "relative bg-background-light-400 dark:bg-background-dark-400 group block space-y-1.5 rounded-md px-5 py-3  border border-divider-light dark:border-divider-dark transition-all ",
-    alreadyAdded ? "opacity-50 cursor-default" : "hover:shadow-lg hover:dark:bg-white/10",
+    "relative bg-background-light-400 dark:bg-background-dark-400 group block space-y-1.5 rounded-lg px-5 py-3.5 border border-divider-light dark:border-divider-dark transition-colors",
+    alreadyAdded
+      ? "opacity-50 cursor-default"
+      : "hover:border-[#161615]/25 hover:bg-[#161615]/[0.02] dark:hover:border-white/25 hover:dark:bg-white/[0.04]",
   );
 
 const LinkWrapper = ({ alreadyAdded, children, link }: { alreadyAdded: boolean; children: ReactNode; link: string }) => {
