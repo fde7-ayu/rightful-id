@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Gebe den Namen ein.",
       "ROLE": "Rolle",
       "NOITEMS": "Keine Projekte",
-      "RIGHTFUL IDPROJECT": "Diese Einstellungen gehören zum Rightful ID-Projekt. Wenn Du diese änderst, verhält sich Rightful ID möglicherweise nicht wie beabsichtigt.",
+      "ZITADELPROJECT": "Diese Einstellungen gehören zum Rightful ID-Projekt. Wenn Du diese änderst, verhält sich Rightful ID möglicherweise nicht wie beabsichtigt.",
       "TYPE": {
         "OWNED": "Eigene Projekte",
         "OWNED_SINGULAR": "Eigenes Projekt",
@@ -2206,9 +2206,9 @@
         "TITLE": "OIDC Provider",
         "DESCRIPTION": "Geben Sie die erforderlichen Daten für Ihren OIDC-Provider ein."
       },
-      "RIGHTFUL ID": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Geben Sie die erforderlichen Daten ein, damit sich Benutzer einer anderen RIGHTFUL ID-Instanz anmelden können."
+      "ZITADEL": {
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Geben Sie die erforderlichen Daten ein, damit sich Benutzer einer anderen Rightful ID-Instanz anmelden können."
       },
       "JWT": {
         "TITLE": "JWT Provider",
@@ -2312,7 +2312,7 @@
     "ISSUER": "Issuer",
     "SCOPESLIST": "Scopes List",
     "INSTANCEROLESINFO": "Instanzrollen-Zuordnung",
-    "INSTANCEROLESINFO_DESC": "Benutzer, die sich über diesen Provider anmelden, erhalten die Instanz-Mitgliedsrollen (IAM_-Präfix), die sie in den aufgeführten Organisationen der entfernten RIGHTFUL ID-Instanz besitzen. Organisations-ID und primäre Domain müssen beide übereinstimmen.",
+    "INSTANCEROLESINFO_DESC": "Benutzer, die sich über diesen Provider anmelden, erhalten die Instanz-Mitgliedsrollen (IAM_-Präfix), die sie in den aufgeführten Organisationen der entfernten Rightful ID-Instanz besitzen. Organisations-ID und primäre Domain müssen beide übereinstimmen.",
     "ORGANIZATIONID": "Organisations-ID",
     "ORGANIZATIONDOMAIN": "Organisations-Domain",
     "CLIENTID": "Client ID",
@@ -2444,14 +2444,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Der aktive E-Mail-Provider wird vom RIGHTFUL ID-Betreiber verwaltet und ist für den Einstieg gedacht.",
+      "MANAGED": "Der aktive E-Mail-Provider wird vom Rightful ID-Betreiber verwaltet und ist für den Einstieg gedacht.",
       "LIMIT": "E-Mail-Limit: {{count}} innerhalb von {{duration}}. Weitere E-Mails werden nicht versendet.",
       "RESERVED_DOMAINS": "E-Mails an Testdomains wie example.com oder .test werden nicht zugestellt.",
       "HTML": "HTML in benutzerdefinierten Nachrichtentexten wird auf einfache Formatierung reduziert. Links, Bilder und Styles werden entfernt.",
       "OWN_PROVIDER": "Konfiguriere für den produktiven Einsatz einen eigenen Provider.",
       "HTML_HINT": "Der aktive E-Mail-Provider erlaubt in Nachrichtentexten nur einfache Formatierung. Links, Bilder und Styles werden entfernt.",
       "HTML_HINT_LINK": "Eigenen Provider konfigurieren",
-      "ROW_TOOLTIP": "Vom RIGHTFUL ID-Betreiber verwaltet. Solange dieser Provider aktiv ist, gelten Einschränkungen."
+      "ROW_TOOLTIP": "Vom Rightful ID-Betreiber verwaltet. Solange dieser Provider aktiv ist, gelten Einschränkungen."
     },
     "LIST": {
       "TITLE": "SMTP-Anbieter",

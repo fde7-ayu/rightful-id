@@ -95,20 +95,20 @@ export class ProviderSamlSpComponent {
           const idpBase = `${environment.issuer}/idps/${id}/saml`;
           return [
             {
-              label: 'ZITADEL Metadata',
+              label: 'Rightful ID Metadata',
               url: `${idpBase}/metadata`,
               downloadable: true,
             },
             {
-              label: 'ZITADEL ACS Login Form',
+              label: 'Rightful ID ACS Login Form',
               url: `${environment.issuer}/ui/login/login/externalidp/saml/acs`,
             },
             {
-              label: 'ZITADEL ACS Intent API',
+              label: 'Rightful ID ACS Intent API',
               url: `${idpBase}/acs`,
             },
             {
-              label: 'ZITADEL Single Logout',
+              label: 'Rightful ID Single Logout',
               url: `${idpBase}/slo`,
             },
           ];

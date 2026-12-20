@@ -38,13 +38,13 @@
         </a>
       }
       @if (action[1].externalLink) {
-        <a [href]="action[1].link" class="action-card card" [ngClass]="{ done: action[1].reached !== undefined }">
+        <div class="action-card card" [ngClass]="{ done: action[1].reached !== undefined }">
           <ng-template
             [ngTemplateOutlet]="onboardingContent"
             [ngTemplateOutletContext]="{ title: action[0], action: action[1] }"
           >
           </ng-template>
-        </a>
+        </div>
       }
     }
   </div>

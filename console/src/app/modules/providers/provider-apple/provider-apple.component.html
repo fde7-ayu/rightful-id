@@ -25,7 +25,6 @@
       [configureProvider]="(justCreated$ | async) === ''"
       [configureTitle]="'DESCRIPTIONS.SETTINGS.IDPS.CALLBACK.TITLE' | translate: { provider: 'Apple' }"
       [configureDescription]="'DESCRIPTIONS.SETTINGS.IDPS.CALLBACK.DESCRIPTION' | translate: { provider: 'Apple' }"
-      configureLink="https://zitadel.com/docs/guides/integrate/identity-providers/apple#apple-configuration"
       [autofillLink]="autofillLink$ | async"
       [activateLink]="activateLink$ | async"
       [copyUrls]="copyUrls$ | async"

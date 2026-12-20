@@ -1975,7 +1975,7 @@
       "CREATE_DESC": "Add meg a projekted nevét.",
       "ROLE": "Szerepkör",
       "NOITEMS": "Nincsenek projektek",
-      "RIGHTFUL IDPROJECT": "Ez a Rightful ID projekthez tartozik. Vigyázz: Ha változtatásokat hajtasz végre, a Rightful ID lehet, hogy nem fog a szándékod szerint működni.",
+      "ZITADELPROJECT": "Ez a Rightful ID projekthez tartozik. Vigyázz: Ha változtatásokat hajtasz végre, a Rightful ID lehet, hogy nem fog a szándékod szerint működni.",
       "TYPE": {
         "OWNED": "Saját Projektek",
         "OWNED_SINGULAR": "Saját Projekt",
@@ -2205,9 +2205,9 @@
       "TITLE": "Szolgáltató hozzáadása",
       "DESCRIPTION": "Válassz egyet vagy többet az alábbi szolgáltatók közül.",
       "STEPPERTITLE": "Szolgáltató létrehozása",
-      "RIGHTFUL ID": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Add meg a szükséges adatokat, hogy egy másik RIGHTFUL ID példány felhasználói is bejelentkezhessenek."
+      "ZITADEL": {
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Add meg a szükséges adatokat, hogy egy másik Rightful ID példány felhasználói is bejelentkezhessenek."
       },
       "OIDC": {
         "TITLE": "OIDC szolgáltató",
@@ -2322,7 +2322,7 @@
     "ISSUER": "Kibocsátó",
     "SCOPESLIST": "Hatókörök listája",
     "INSTANCEROLESINFO": "Példányszerepkörök leképezése",
-    "INSTANCEROLESINFO_DESC": "Az ezzel a szolgáltatóval bejelentkező felhasználók megkapják azokat a példánytagsági szerepköröket (IAM_ előtaggal), amelyekkel a távoli RIGHTFUL ID példány felsorolt szervezeteiben rendelkeznek. A szervezet azonosítójának és az elsődleges domainnek is egyeznie kell.",
+    "INSTANCEROLESINFO_DESC": "Az ezzel a szolgáltatóval bejelentkező felhasználók megkapják azokat a példánytagsági szerepköröket (IAM_ előtaggal), amelyekkel a távoli Rightful ID példány felsorolt szervezeteiben rendelkeznek. A szervezet azonosítójának és az elsődleges domainnek is egyeznie kell.",
     "ORGANIZATIONID": "Szervezet azonosítója",
     "ORGANIZATIONDOMAIN": "Szervezet domainje",
     "CLIENTID": "Client ID",
@@ -2469,14 +2469,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Az aktív e-mail-szolgáltatót a RIGHTFUL ID üzemeltetője kezeli, és a kezdéshez szolgál.",
+      "MANAGED": "Az aktív e-mail-szolgáltatót a Rightful ID üzemeltetője kezeli, és a kezdéshez szolgál.",
       "LIMIT": "E-mail-korlát: {{count}} {{duration}} alatt. A további e-maileket nem küldi el.",
       "RESERVED_DOMAINS": "A tesztdomainekre, például az example.com vagy a .test címekre küldött e-mailek nem kerülnek kézbesítésre.",
       "HTML": "Az egyéni üzenetszövegekben a HTML egyszerű formázásra korlátozódik. A hivatkozások, képek és stílusok eltávolításra kerülnek.",
       "OWN_PROVIDER": "Éles használathoz állítson be saját szolgáltatót.",
       "HTML_HINT": "Az aktív e-mail-szolgáltató az üzenetszövegekben csak egyszerű formázást engedélyez. A hivatkozások, képek és stílusok eltávolításra kerülnek.",
       "HTML_HINT_LINK": "Saját szolgáltató beállítása",
-      "ROW_TOOLTIP": "A RIGHTFUL ID üzemeltetője kezeli. Amíg ez a szolgáltató aktív, korlátozások érvényesek."
+      "ROW_TOOLTIP": "A Rightful ID üzemeltetője kezeli. Amíg ez a szolgáltató aktív, korlátozások érvényesek."
     },
     "LIST": {
       "TITLE": "SMTP Szolgáltató",

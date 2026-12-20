@@ -1978,7 +1978,7 @@
       "CREATE_DESC": "Insert your project's name.",
       "ROLE": "Role",
       "NOITEMS": "No projects",
-      "RIGHTFUL IDPROJECT": "This belongs to the Rightful ID project. Beware: If you make changes Rightful ID may not behave as intended.",
+      "ZITADELPROJECT": "This belongs to the Rightful ID project. Beware: If you make changes Rightful ID may not behave as intended.",
       "TYPE": {
         "OWNED": "Owned Projects",
         "OWNED_SINGULAR": "Owned Project",
@@ -2255,9 +2255,9 @@
         "TITLE": "Sign in with SAML",
         "DESCRIPTION": "Enter the credentials for your SAML Provider"
       },
-      "RIGHTFUL ID": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Enter the required data to let users of another RIGHTFUL ID instance authenticate."
+      "ZITADEL": {
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Enter the required data to let users of another Rightful ID instance authenticate."
       }
     },
     "DETAIL": {
@@ -2324,7 +2324,7 @@
     "ISSUER": "Issuer",
     "SCOPESLIST": "Scopes List",
     "INSTANCEROLESINFO": "Instance role mapping",
-    "INSTANCEROLESINFO_DESC": "Users authenticating with this provider are granted the instance member roles (IAM_ prefix) they hold in the listed organizations of the remote RIGHTFUL ID instance. Organization ID and primary domain must both match.",
+    "INSTANCEROLESINFO_DESC": "Users authenticating with this provider are granted the instance member roles (IAM_ prefix) they hold in the listed organizations of the remote Rightful ID instance. Organization ID and primary domain must both match.",
     "ORGANIZATIONID": "Organization ID",
     "ORGANIZATIONDOMAIN": "Organization Domain",
     "CLIENTID": "Client ID",
@@ -2471,14 +2471,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "The active email provider is managed by the RIGHTFUL ID operator and is meant for getting started.",
+      "MANAGED": "The active email provider is managed by the Rightful ID operator and is meant for getting started.",
       "LIMIT": "Email limit: {{count}} within {{duration}}. Further emails are not sent.",
       "RESERVED_DOMAINS": "Emails to test domains like example.com or .test are not delivered.",
       "HTML": "HTML in custom message texts is reduced to simple formatting. Links, images and styles are removed.",
       "OWN_PROVIDER": "Configure your own provider for production use.",
       "HTML_HINT": "The active email provider only allows simple formatting in message texts. Links, images and styles are removed.",
       "HTML_HINT_LINK": "Configure your own provider",
-      "ROW_TOOLTIP": "Managed by the RIGHTFUL ID operator. Restrictions apply while this provider is active."
+      "ROW_TOOLTIP": "Managed by the Rightful ID operator. Restrictions apply while this provider is active."
     },
     "LIST": {
       "TITLE": "SMTP Provider",

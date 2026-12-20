@@ -1973,7 +1973,7 @@
       "CREATE_DESC": "Vložte název vašeho projektu.",
       "ROLE": "Role",
       "NOITEMS": "Žádné projekty",
-      "RIGHTFUL IDPROJECT": "Tato nastavení jsou základní nastavení instance projektu Rightful ID. Pozor: Pokud provedete změny, Rightful ID se nemusí chovat podle očekávání.",
+      "ZITADELPROJECT": "Tato nastavení jsou základní nastavení instance projektu Rightful ID. Pozor: Pokud provedete změny, Rightful ID se nemusí chovat podle očekávání.",
       "TYPE": {
         "OWNED": "Vlastní projekty",
         "OWNED_SINGULAR": "Vlastní projekt",
@@ -2203,9 +2203,9 @@
       "TITLE": "Přidat poskytovatele",
       "DESCRIPTION": "Vyberte jednoho nebo více z následujících poskytovatelů.",
       "STEPPERTITLE": "Vytvořit poskytovatele",
-      "RIGHTFUL ID": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Zadej požadované údaje, aby se mohli přihlašovat uživatelé jiné instance RIGHTFUL ID."
+      "ZITADEL": {
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Zadej požadované údaje, aby se mohli přihlašovat uživatelé jiné instance Rightful ID."
       },
       "OIDC": {
         "TITLE": "OIDC",
@@ -2316,7 +2316,7 @@
     "ISSUER": "Vystavitel",
     "SCOPESLIST": "Seznam oprávnění",
     "INSTANCEROLESINFO": "Mapování rolí instance",
-    "INSTANCEROLESINFO_DESC": "Uživatelé, kteří se přihlásí přes tohoto poskytovatele, získají role členů instance (s prefixem IAM_), které mají v uvedených organizacích vzdálené instance RIGHTFUL ID. ID organizace i primární doména se musí shodovat.",
+    "INSTANCEROLESINFO_DESC": "Uživatelé, kteří se přihlásí přes tohoto poskytovatele, získají role členů instance (s prefixem IAM_), které mají v uvedených organizacích vzdálené instance Rightful ID. ID organizace i primární doména se musí shodovat.",
     "ORGANIZATIONID": "ID organizace",
     "ORGANIZATIONDOMAIN": "Doména organizace",
     "CLIENTID": "ID klienta",
@@ -2453,14 +2453,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Aktivního poskytovatele e-mailu spravuje provozovatel RIGHTFUL ID a je určen pro začátek.",
+      "MANAGED": "Aktivního poskytovatele e-mailu spravuje provozovatel Rightful ID a je určen pro začátek.",
       "LIMIT": "Limit e-mailů: {{count}} během {{duration}}. Další e-maily se neodesílají.",
       "RESERVED_DOMAINS": "E-maily na testovací domény jako example.com nebo .test se nedoručují.",
       "HTML": "HTML ve vlastních textech zpráv je omezeno na jednoduché formátování. Odkazy, obrázky a styly jsou odstraněny.",
       "OWN_PROVIDER": "Pro produkční použití nakonfigurujte vlastního poskytovatele.",
       "HTML_HINT": "Aktivní poskytovatel e-mailu povoluje v textech zpráv pouze jednoduché formátování. Odkazy, obrázky a styly jsou odstraněny.",
       "HTML_HINT_LINK": "Nakonfigurovat vlastního poskytovatele",
-      "ROW_TOOLTIP": "Spravuje provozovatel RIGHTFUL ID. Dokud je tento poskytovatel aktivní, platí omezení."
+      "ROW_TOOLTIP": "Spravuje provozovatel Rightful ID. Dokud je tento poskytovatel aktivní, platí omezení."
     },
     "LIST": {
       "TITLE": "Poskytovatel SMTP",

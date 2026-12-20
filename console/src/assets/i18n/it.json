@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "Inserisci il nome del tuo progetto.",
       "ROLE": "Ruolo",
       "NOITEMS": "Nessun progetto",
-      "RIGHTFUL IDPROJECT": "Questo appartiene al progetto Rightful ID. Attenzione: se fai delle modifiche Rightful ID potrebbe non comportarsi come previsto.",
+      "ZITADELPROJECT": "Questo appartiene al progetto Rightful ID. Attenzione: se fai delle modifiche Rightful ID potrebbe non comportarsi come previsto.",
       "TYPE": {
         "OWNED": "Progetti proprietari",
         "OWNED_SINGULAR": "Progetto proprietario",
@@ -2202,9 +2202,9 @@
       "TITLE": "Aggiungi provider",
       "DESCRIPTION": "Seleziona uno dei seguenti provider.",
       "STEPPERTITLE": "Create Provider",
-      "RIGHTFUL ID": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "Inserisci i dati richiesti per consentire agli utenti di un'altra istanza RIGHTFUL ID di autenticarsi."
+      "ZITADEL": {
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "Inserisci i dati richiesti per consentire agli utenti di un'altra istanza Rightful ID di autenticarsi."
       },
       "OIDC": {
         "TITLE": "OIDC Provider",
@@ -2316,7 +2316,7 @@
     "ISSUER": "Issuer",
     "SCOPESLIST": "Scope list",
     "INSTANCEROLESINFO": "Mappatura dei ruoli di istanza",
-    "INSTANCEROLESINFO_DESC": "Gli utenti che si autenticano con questo provider ricevono i ruoli di membro dell'istanza (prefisso IAM_) che possiedono nelle organizzazioni elencate dell'istanza RIGHTFUL ID remota. L'ID dell'organizzazione e il dominio primario devono corrispondere entrambi.",
+    "INSTANCEROLESINFO_DESC": "Gli utenti che si autenticano con questo provider ricevono i ruoli di membro dell'istanza (prefisso IAM_) che possiedono nelle organizzazioni elencate dell'istanza Rightful ID remota. L'ID dell'organizzazione e il dominio primario devono corrispondere entrambi.",
     "ORGANIZATIONID": "ID organizzazione",
     "ORGANIZATIONDOMAIN": "Dominio organizzazione",
     "CLIENTID": "Client ID",
@@ -2445,14 +2445,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Il provider e-mail attivo è gestito dall'operatore di RIGHTFUL ID ed è pensato per iniziare.",
+      "MANAGED": "Il provider e-mail attivo è gestito dall'operatore di Rightful ID ed è pensato per iniziare.",
       "LIMIT": "Limite e-mail: {{count}} in {{duration}}. Le e-mail successive non vengono inviate.",
       "RESERVED_DOMAINS": "Le e-mail verso domini di test come example.com o .test non vengono recapitate.",
       "HTML": "L'HTML nei testi dei messaggi personalizzati viene ridotto a una formattazione semplice. Link, immagini e stili vengono rimossi.",
       "OWN_PROVIDER": "Configura un tuo provider per l'uso in produzione.",
       "HTML_HINT": "Il provider e-mail attivo consente solo una formattazione semplice nei testi dei messaggi. Link, immagini e stili vengono rimossi.",
       "HTML_HINT_LINK": "Configura un tuo provider",
-      "ROW_TOOLTIP": "Gestito dall'operatore di RIGHTFUL ID. Finché questo provider è attivo si applicano delle restrizioni."
+      "ROW_TOOLTIP": "Gestito dall'operatore di Rightful ID. Finché questo provider è attivo si applicano delle restrizioni."
     },
     "LIST": {
       "TITLE": "Fornitore SMTP",

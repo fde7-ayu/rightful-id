@@ -26,9 +26,9 @@
       } @else {
         <a class="title" [routerLink]="(authService.zitadelPermissions | async)?.length ? ['/'] : ['/users', 'me']">
           @if (isDarkTheme) {
-            <img class="logo" alt="zitadel logo" src="./assets/images/zitadel-logo-solo-light.svg" />
+            <img class="logo" alt="Rightful ID" src="./assets/images/zitadel-logo-solo-light.svg" />
           } @else {
-            <img alt="zitadel logo" class="logo" src="./assets/images/zitadel-logo-solo-dark.svg" />
+            <img alt="Rightful ID" class="logo" src="./assets/images/zitadel-logo-solo-dark.svg" />
           }
         </a>
       }
@@ -212,9 +212,13 @@
             [avatarUrl]="user.human?.profile?.avatarUrl || ''"
             [forColor]="user.preferredLoginName || ''"
             [name]="user.human?.profile?.displayName ?? ''"
-            [size]="38"
+            [size]="32"
           >
           </cnsl-avatar>
+          <span class="rid-account-meta">
+            <span class="rid-account-name">{{ user.human?.profile?.displayName }}</span>
+            <span class="rid-account-mail">{{ user.preferredLoginName }}</span>
+          </span>
         </button>
       </div>
       <ng-template

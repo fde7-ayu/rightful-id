@@ -1972,7 +1972,7 @@
       "CREATE_DESC": "プロジェクトの名前を入力します。",
       "ROLE": "ロール",
       "NOITEMS": "プロジェクトはありません",
-      "RIGHTFUL IDPROJECT": "これはRightful IDプロジェクトに属します。注意：変更した場合、Rightful IDは意図したとおりに動作しないことがあります。",
+      "ZITADELPROJECT": "これはRightful IDプロジェクトに属します。注意：変更した場合、Rightful IDは意図したとおりに動作しないことがあります。",
       "TYPE": {
         "OWNED": "所有プロジェクト",
         "OWNED_SINGULAR": "所有プロジェクト",
@@ -2202,9 +2202,9 @@
       "TITLE": "プロバイダーの追加",
       "DESCRIPTION": "以下のプロバイダーから1つ以上選択してください。",
       "STEPPERTITLE": "プロバイダーの作成",
-      "RIGHTFUL ID": {
-        "TITLE": "RIGHTFUL ID",
-        "DESCRIPTION": "別の RIGHTFUL ID インスタンスのユーザーが認証できるように、必要な情報を入力してください。"
+      "ZITADEL": {
+        "TITLE": "Rightful ID",
+        "DESCRIPTION": "別の Rightful ID インスタンスのユーザーが認証できるように、必要な情報を入力してください。"
       },
       "OIDC": {
         "TITLE": "OIDCプロバイダー",
@@ -2319,7 +2319,7 @@
     "ISSUER": "発行者",
     "SCOPESLIST": "スコープリスト",
     "INSTANCEROLESINFO": "インスタンスロールのマッピング",
-    "INSTANCEROLESINFO_DESC": "このプロバイダーで認証したユーザーには、リモートの RIGHTFUL ID インスタンスの指定した組織で保持しているインスタンスメンバーロール（IAM_ プレフィックス）が付与されます。組織 ID とプライマリドメインの両方が一致する必要があります。",
+    "INSTANCEROLESINFO_DESC": "このプロバイダーで認証したユーザーには、リモートの Rightful ID インスタンスの指定した組織で保持しているインスタンスメンバーロール（IAM_ プレフィックス）が付与されます。組織 ID とプライマリドメインの両方が一致する必要があります。",
     "ORGANIZATIONID": "組織 ID",
     "ORGANIZATIONDOMAIN": "組織ドメイン",
     "CLIENTID": "クライアントID",
@@ -2466,14 +2466,14 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "有効なメールプロバイダーはRIGHTFUL IDの運用者によって管理されており、導入時の利用を想定しています。",
+      "MANAGED": "有効なメールプロバイダーはRightful IDの運用者によって管理されており、導入時の利用を想定しています。",
       "LIMIT": "メール上限：{{duration}}以内に{{count}}通。それ以降のメールは送信されません。",
       "RESERVED_DOMAINS": "example.com や .test などのテスト用ドメイン宛てのメールは配信されません。",
       "HTML": "カスタムメッセージテキスト内のHTMLは簡単な書式に制限されます。リンク、画像、スタイルは削除されます。",
       "OWN_PROVIDER": "本番環境では独自のプロバイダーを設定してください。",
       "HTML_HINT": "有効なメールプロバイダーでは、メッセージテキストに簡単な書式のみ使用できます。リンク、画像、スタイルは削除されます。",
       "HTML_HINT_LINK": "独自のプロバイダーを設定",
-      "ROW_TOOLTIP": "RIGHTFUL IDの運用者によって管理されています。このプロバイダーが有効な間は制限が適用されます。"
+      "ROW_TOOLTIP": "Rightful IDの運用者によって管理されています。このプロバイダーが有効な間は制限が適用されます。"
     },
     "LIST": {
       "TITLE": "SMTPプロバイダー",
