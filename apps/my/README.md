@@ -1,27 +1,34 @@
 # Rightful ID — "My Account" portal
 
 Small Next.js 16 app serving the user portal at `my.rightfulstack.com`.
-Dark split-screen design matching the sign-in shell (near-black circuit-panel,
-Rightful ID logos, accent green `#4cc38a`). No third-party OAuth SDKs — the
-Authorization Code flow is hand-rolled with `fetch`.
+Styled with Craft Science tokens (Geist, green accent, light and dark), the
+same as the sign-in app. No third-party OAuth SDKs — the Authorization Code
+flow (PKCE, state, nonce, verified ID token) is hand-rolled with `fetch` and
+`node:crypto`. See `SECURITY-CHANGES.md` for the security model.
 
 ## Routes
 
 | Route       | Purpose                                              |
 | ----------- | ---------------------------------------------------- |
-| `/`         | Landing (logo + tagline + Sign in); redirects to `/account` if signed in |
-| `/login`    | Starts OIDC flow → redirects to the issuer's authorize endpoint |
-| `/callback` | Handles `?code=&state=`, exchanges code, sets session cookie |
-| `/account`  | Profile (name, email, verified state) + sign out; redirects to `/login` without a session |
-| `/logout`   | Clears the session cookie                            |
+| `/`         | Sends you to sign-in (or `/account`); shows the reason when sign-in failed |
+| `/login`    | Starts OIDC flow (`?redirect=/path`, `?reauth=1` forces a fresh sign-in) |
+| `/callback` | Checks state, exchanges code with PKCE, verifies the ID token, sets the session |
+| `/account/*` | Profile, security, access and roles, connections, activity |
+| `/api/me/*` | Self-service API used by the pages (session cookie + same-origin only) |
+| `/logout`   | Clears the session and ends the IdP session          |
 | `/ready`    | Healthcheck (200) for Railway                        |
 
 ## Environment
 
-See `.env.example`. Required: `OIDC_CLIENT_ID`, `SESSION_SECRET`.
+Required: `OIDC_CLIENT_ID`, `SESSION_SECRET` (32+ random characters).
 Optional with defaults: `OIDC_ISSUER` (https://id.rightfulstack.com),
 `OIDC_REDIRECT_URI` (https://my.rightfulstack.com/callback), `PORT` (3000),
-`OIDC_CLIENT_SECRET` (only for confidential clients).
+`OIDC_CLIENT_SECRET` (only for confidential clients), `ZITADEL_CORE_URL`
+(defaults to the issuer).
+`ZITADEL_PAT` (service user) is used only for avatar upload, account delete,
+the provider catalog and the app launcher (`src/lib/zitadel-admin.ts`).
+`APP_LAUNCH_OVERRIDES` (JSON, app name or client id to http(s) URL) is optional.
+`DATABASE_URL` is no longer used.
 
 ## Build & run
 
