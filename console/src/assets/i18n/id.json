@@ -1,9 +1,9 @@
 {
-  "APP_NAME": "Zitadel",
+  "APP_NAME": "Rightful ID",
   "DESCRIPTIONS": {
     "METADATA_TITLE": "Metadata",
     "HOME": {
-      "TITLE": "Mulailah dengan Zitadel",
+      "TITLE": "Mulailah dengan Rightful ID",
       "NEXT": {
         "TITLE": "Langkah Anda selanjutnya",
         "DESCRIPTION": "Selesaikan langkah-langkah berikut untuk mengamankan aplikasi Anda.",
@@ -19,11 +19,11 @@
         },
         "DOCS": {
           "TITLE": "Dokumentasi",
-          "DESCRIPTION": "Jelajahi basis pengetahuan Zitadel untuk membiasakan diri Anda dengan konsep dan ide inti. Pelajari cara kerja Zitadel dan cara menggunakannya."
+          "DESCRIPTION": "Jelajahi basis pengetahuan Rightful ID untuk membiasakan diri Anda dengan konsep dan ide inti. Pelajari cara kerja Rightful ID dan cara menggunakannya."
         },
         "EXAMPLES": {
           "TITLE": "Contoh dan Perangkat Pengembangan Perangkat Lunak",
-          "DESCRIPTION": "Jelajahi contoh dan SDK kami untuk menggunakan Zitadel bersama dengan bahasa dan alat pemrograman favorit Anda."
+          "DESCRIPTION": "Jelajahi contoh dan SDK kami untuk menggunakan Rightful ID bersama dengan bahasa dan alat pemrograman favorit Anda."
         }
       }
     },
@@ -67,7 +67,7 @@
     },
     "ACTIONS": {
       "TITLE": "Tindakan",
-      "DESCRIPTION": "Jalankan kode khusus pada peristiwa yang terjadi saat pengguna Anda mengautentikasi di Zitadel. Otomatiskan proses Anda, perkaya metadata pengguna Anda dan token mereka, atau beri tahu sistem eksternal.",
+      "DESCRIPTION": "Jalankan kode khusus pada peristiwa yang terjadi saat pengguna Anda mengautentikasi di Rightful ID. Otomatiskan proses Anda, perkaya metadata pengguna Anda dan token mereka, atau beri tahu sistem eksternal.",
       "SCRIPTS": {
         "TITLE": "Skrip",
         "DESCRIPTION": "Tulis kode JavaScript Anda satu kali dan picu dalam beberapa aliran."
@@ -97,23 +97,23 @@
         "NEXT": "Bagaimana sekarang?",
         "SAML": {
           "TITLE": "Konfigurasikan Penyedia Identitas SAML Anda",
-          "DESCRIPTION": "Zitadel dikonfigurasi. Sekarang Penyedia Identitas SAML Anda memerlukan beberapa konfigurasi. Sebagian besar penyedia mengizinkan Anda mengunggah seluruh XML metadata Zitadel. Penyedia lain meminta Anda untuk memberikan beberapa URL berbeda saja, misalnya ID entitas (URL metadata), URL Assertion Consumer Service (ACS), atau URL Keluar Tunggal."
+          "DESCRIPTION": "Rightful ID dikonfigurasi. Sekarang Penyedia Identitas SAML Anda memerlukan beberapa konfigurasi. Sebagian besar penyedia mengizinkan Anda mengunggah seluruh XML metadata Rightful ID. Penyedia lain meminta Anda untuk memberikan beberapa URL berbeda saja, misalnya ID entitas (URL metadata), URL Assertion Consumer Service (ACS), atau URL Keluar Tunggal."
         },
         "CALLBACK": {
           "TITLE": "Konfigurasikan {{ provider }} Penyedia Identitas Anda",
-          "DESCRIPTION": "Sebelum Anda dapat mengonfigurasi Zitadel, teruskan URL ini ke Penyedia Identitas Anda untuk mengaktifkan pengalihan browser kembali ke Zitadel setelah autentikasi."
+          "DESCRIPTION": "Sebelum Anda dapat mengonfigurasi Rightful ID, teruskan URL ini ke Penyedia Identitas Anda untuk mengaktifkan pengalihan browser kembali ke Rightful ID setelah autentikasi."
         },
         "JWT": {
           "TITLE": "Gunakan JWT sebagai Identitas gabungan",
-          "DESCRIPTION": "Penyedia Identitas JWT memungkinkan Anda menggunakan token JWT yang ada sebagai identitas gabungan. Fitur ini berguna jika Anda sudah memiliki penerbit JWT. Dengan IdP JWT, Anda dapat menggunakan JWT ini untuk membuat dan memperbarui pengguna di Zitadel dengan cepat."
+          "DESCRIPTION": "Penyedia Identitas JWT memungkinkan Anda menggunakan token JWT yang ada sebagai identitas gabungan. Fitur ini berguna jika Anda sudah memiliki penerbit JWT. Dengan IdP JWT, Anda dapat menggunakan JWT ini untuk membuat dan memperbarui pengguna di Rightful ID dengan cepat."
         },
         "LDAP": {
-          "TITLE": "Konfigurasikan Zitadel untuk terhubung ke Penyedia Identitas LDAP Anda",
-          "DESCRIPTION": "Berikan detail koneksi ke server LDAP Anda dan konfigurasikan pemetaan atribut LDAP Anda ke atribut Zitadel."
+          "TITLE": "Konfigurasikan Rightful ID untuk terhubung ke Penyedia Identitas LDAP Anda",
+          "DESCRIPTION": "Berikan detail koneksi ke server LDAP Anda dan konfigurasikan pemetaan atribut LDAP Anda ke atribut Rightful ID."
         },
         "AUTOFILL": {
           "TITLE": "Isi otomatis data pengguna",
-          "DESCRIPTION": "Gunakan tindakan untuk meningkatkan pengalaman pengguna Anda. Anda dapat mengisi formulir pendaftaran Zitadel terlebih dahulu dengan nilai dari penyedia identitas."
+          "DESCRIPTION": "Gunakan tindakan untuk meningkatkan pengalaman pengguna Anda. Anda dapat mengisi formulir pendaftaran Rightful ID terlebih dahulu dengan nilai dari penyedia identitas."
         },
         "ACTIVATE": {
           "TITLE": "Aktifkan IdP",
@@ -138,7 +138,7 @@
       },
       "SMS_PROVIDER": {
         "TITLE": "Pengaturan SMS",
-        "DESCRIPTION": "Untuk membuka kunci semua fitur Zitadel, konfigurasikan Twilio untuk mengirim pesan SMS ke pengguna Anda."
+        "DESCRIPTION": "Untuk membuka kunci semua fitur Rightful ID, konfigurasikan Twilio untuk mengirim pesan SMS ke pengguna Anda."
       },
       "IAM_EVENTS": {
         "TITLE": "Acara",
@@ -146,7 +146,7 @@
       },
       "IAM_FAILED_EVENTS": {
         "TITLE": "Acara Gagal",
-        "DESCRIPTION": "Halaman ini menampilkan semua peristiwa yang gagal di instans Anda. Jika Zitadel tidak berperilaku seperti yang Anda harapkan, selalu periksa daftar ini terlebih dahulu."
+        "DESCRIPTION": "Halaman ini menampilkan semua peristiwa yang gagal di instans Anda. Jika Rightful ID tidak berperilaku seperti yang Anda harapkan, selalu periksa daftar ini terlebih dahulu."
       },
       "IAM_VIEWS": {
         "TITLE": "Tampilan",
@@ -162,7 +162,7 @@
       },
       "SECURITY": {
         "TITLE": "Pengaturan Keamanan",
-        "DESCRIPTION": "Aktifkan fitur Zitadel yang dapat berdampak pada keamanan. Anda benar-benar harus mengetahui apa yang Anda lakukan sebelum mengubah pengaturan ini."
+        "DESCRIPTION": "Aktifkan fitur Rightful ID yang dapat berdampak pada keamanan. Anda benar-benar harus mengetahui apa yang Anda lakukan sebelum mengubah pengaturan ini."
       },
       "OIDC": {
         "TITLE": "Pengaturan Koneksi OpenID",
@@ -187,7 +187,7 @@
         }
       },
       "WEB_KEYS": {
-        "DESCRIPTION": "Kelola Kunci Web OIDC Anda untuk menandatangani dan memvalidasi token dengan aman untuk instance Zitadel Anda.",
+        "DESCRIPTION": "Kelola Kunci Web OIDC Anda untuk menandatangani dan memvalidasi token dengan aman untuk instance Rightful ID Anda.",
         "TABLE": {
           "TITLE": "Kunci Web Aktif dan Mendatang",
           "DESCRIPTION": "Kunci web Anda yang aktif dan akan datang. Mengaktifkan kunci baru akan menonaktifkan kunci yang sedang digunakan.",
@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Buat Kunci Web Baru",
-          "DESCRIPTION": "Membuat kunci web baru akan menambahkannya ke daftar Anda. Zitadel secara default menggunakan kunci RSA2048 dengan fungsi hash SHA256.",
+          "DESCRIPTION": "Membuat kunci web baru akan menambahkannya ke daftar Anda. Rightful ID secara default menggunakan kunci RSA2048 dengan fungsi hash SHA256.",
           "KEY_TYPE": "Jenis Kunci",
           "BITS": "Bit",
           "HASHER": "Hasher",
@@ -241,7 +241,7 @@
         },
         "LOGIN_NAME_PATTERN": {
           "TITLE": "Pola Nama Masuk",
-          "DESCRIPTION": "Kontrol pola nama login pengguna Anda. Zitadel memilih organisasi pengguna Anda segera setelah mereka memasukkan nama login mereka. Oleh karena itu, nama login harus unik di semua organisasi. Jika Anda memiliki pengguna yang memiliki akun di beberapa domain, Anda dapat memastikan keunikan dengan menambahkan nama login Anda ke domain organisasi."
+          "DESCRIPTION": "Kontrol pola nama login pengguna Anda. Rightful ID memilih organisasi pengguna Anda segera setelah mereka memasukkan nama login mereka. Oleh karena itu, nama login harus unik di semua organisasi. Jika Anda memiliki pengguna yang memiliki akun di beberapa domain, Anda dapat memastikan keunikan dengan menambahkan nama login Anda ke domain organisasi."
         },
         "DOMAIN_VERIFICATION": {
           "TITLE": "Verifikasi Domain",
@@ -295,7 +295,7 @@
           },
           "EXTERNAL_LOGIN_ALLOWED": {
             "TITLE": "Login Eksternal diperbolehkan",
-            "DESCRIPTION": "Izinkan pengguna Anda untuk masuk dengan penyedia identitas eksternal alih-alih menggunakan pengguna Zitadel untuk masuk."
+            "DESCRIPTION": "Izinkan pengguna Anda untuk masuk dengan penyedia identitas eksternal alih-alih menggunakan pengguna Rightful ID untuk masuk."
           },
           "HIDE_PASSWORD_RESET": {
             "TITLE": "Reset Kata Sandi disembunyikan",
@@ -339,18 +339,18 @@
     }
   },
   "HOME": {
-    "WELCOME": "Mulailah dengan Zitadel",
-    "DISCLAIMER": "Zitadel memperlakukan data Anda secara rahasia dan aman.",
+    "WELCOME": "Mulailah dengan Rightful ID",
+    "DISCLAIMER": "Rightful ID memperlakukan data Anda secara rahasia dan aman.",
     "DISCLAIMERLINK": "Informasi lebih lanjut",
     "DOCUMENTATION": {
-      "DESCRIPTION": "Mulailah dengan Zitadel dengan cepat."
+      "DESCRIPTION": "Mulailah dengan Rightful ID dengan cepat."
     },
     "GETSTARTED": {
-      "DESCRIPTION": "Mulailah dengan Zitadel dengan cepat."
+      "DESCRIPTION": "Mulailah dengan Rightful ID dengan cepat."
     },
     "QUICKSTARTS": {
       "LABEL": "Langkah Pertama",
-      "DESCRIPTION": "Mulailah dengan Zitadel dengan cepat."
+      "DESCRIPTION": "Mulailah dengan Rightful ID dengan cepat."
     },
     "SHORTCUTS": {
       "SHORTCUTS": "Jalan pintas",
@@ -366,7 +366,7 @@
     "COMPLETED": "selesai",
     "DISMISS": "Tidak, terima kasih, saya seorang profesional.",
     "CARD": {
-      "TITLE": "Jalankan Zitadel Anda",
+      "TITLE": "Jalankan Rightful ID Anda",
       "DESCRIPTION": "Daftar periksa ini membantu menyiapkan instans Anda dan memandu Anda melalui langkah-langkah paling penting"
     },
     "MILESTONES": {
@@ -392,7 +392,7 @@
       },
       "AUTHENTICATION_SUCCEEDED_ON_APPLICATION": {
         "title": "Masuk ke aplikasi Anda",
-        "description": "Integrasikan aplikasi Anda dengan Zitadel untuk otentikasi dan uji dengan masuk menggunakan pengguna admin Anda.",
+        "description": "Integrasikan aplikasi Anda dengan Rightful ID untuk otentikasi dan uji dengan masuk menggunakan pengguna admin Anda.",
         "action": "Masuk"
       },
       "user.human.added": {
@@ -438,8 +438,8 @@
     "CUSTOMERPORTAL": "Portal Pelanggan"
   },
   "QUICKSTART": {
-    "TITLE": "Integrasikan Zitadel ke dalam aplikasi Anda",
-    "DESCRIPTION": "Integrasikan Zitadel ke dalam aplikasi Anda atau gunakan salah satu sampel kami untuk memulai dalam hitungan menit.",
+    "TITLE": "Integrasikan Rightful ID ke dalam aplikasi Anda",
+    "DESCRIPTION": "Integrasikan Rightful ID ke dalam aplikasi Anda atau gunakan salah satu sampel kami untuk memulai dalam hitungan menit.",
     "BTN_START": "Buat Aplikasi",
     "BTN_LEARNMORE": "Pelajari Lebih Lanjut",
     "CREATEPROJECTFORAPP": "Buat Proyek {{value}}",
@@ -533,7 +533,7 @@
     "BETA_NOTE": "Anda saat ini menggunakan Actions V2 baru, yang masih dalam versi beta. Versi sebelumnya, Versi 1, masih tersedia tetapi akan dihentikan di masa depan. Silakan laporkan masalah atau berikan masukan.",
     "EXECUTION": {
       "TITLE": "Tindakan",
-      "DESCRIPTION": "Tindakan memungkinkan Anda menjalankan kode khusus sebagai respons terhadap permintaan API, peristiwa, atau fungsi tertentu. Gunakan ini untuk memperluas Zitadel, mengotomatiskan alur kerja, dan berintegrasi dengan sistem lain.",
+      "DESCRIPTION": "Tindakan memungkinkan Anda menjalankan kode khusus sebagai respons terhadap permintaan API, peristiwa, atau fungsi tertentu. Gunakan ini untuk memperluas Rightful ID, mengotomatiskan alur kerja, dan berintegrasi dengan sistem lain.",
       "TYPES": {
         "request": "Permintaan",
         "response": "Respons",
@@ -547,19 +547,19 @@
           "DESCRIPTION": "Pilih kapan Anda ingin Tindakan ini dijalankan",
           "REQUEST": {
             "TITLE": "Permintaan",
-            "DESCRIPTION": "Permintaan yang terjadi di dalam Zitadel. Ini bisa berupa sesuatu seperti panggilan permintaan login."
+            "DESCRIPTION": "Permintaan yang terjadi di dalam Rightful ID. Ini bisa berupa sesuatu seperti panggilan permintaan login."
           },
           "RESPONSE": {
             "TITLE": "Respons",
-            "DESCRIPTION": "Respons dari permintaan di dalam Zitadel. Pikirkan respons yang Anda dapatkan kembali dari pengambilan pengguna."
+            "DESCRIPTION": "Respons dari permintaan di dalam Rightful ID. Pikirkan respons yang Anda dapatkan kembali dari pengambilan pengguna."
           },
           "EVENTS": {
             "TITLE": "Peristiwa",
-            "DESCRIPTION": "Peristiwa yang terjadi di dalam Zitadel. Ini bisa berupa apa saja seperti pengguna membuat akun, login berhasil, dll."
+            "DESCRIPTION": "Peristiwa yang terjadi di dalam Rightful ID. Ini bisa berupa apa saja seperti pengguna membuat akun, login berhasil, dll."
           },
           "FUNCTIONS": {
             "TITLE": "Fungsi",
-            "DESCRIPTION": "Fungsi yang dapat Anda panggil di dalam Zitadel. Ini bisa berupa apa saja mulai dari mengirim email hingga membuat pengguna."
+            "DESCRIPTION": "Fungsi yang dapat Anda panggil di dalam Rightful ID. Ini bisa berupa apa saja mulai dari mengirim email hingga membuat pengguna."
           }
         },
         "CONDITION": {
@@ -571,7 +571,7 @@
           "ALL_EVENTS": "Pilih ini jika Anda ingin menjalankan aksi Anda pada setiap peristiwa",
           "SELECT_SERVICE": {
             "TITLE": "Pilih Layanan",
-            "DESCRIPTION": "Pilih Layanan Zitadel untuk tindakan Anda."
+            "DESCRIPTION": "Pilih Layanan Rightful ID untuk tindakan Anda."
           },
           "SELECT_METHOD": {
             "TITLE": "Pilih Metode",
@@ -613,7 +613,7 @@
       "DESCRIPTION": "Target adalah tujuan kode yang ingin Anda jalankan dari tindakan. Buat target di sini dan tambahkan ke tindakan Anda.",
       "CREATE": {
         "TITLE": "Buat Target Anda",
-        "DESCRIPTION": "Buat target Anda sendiri di luar Zitadel",
+        "DESCRIPTION": "Buat target Anda sendiri di luar Rightful ID",
         "NAME": "Nama",
         "NAME_DESCRIPTION": "Beri target Anda nama yang jelas dan deskriptif agar mudah diidentifikasi nanti",
         "TYPE": "Jenis",
@@ -744,7 +744,7 @@
     },
     "EXHAUSTED": {
       "TITLE": "Instance Anda diblokir.",
-      "DESCRIPTION": "Minta administrator instans Zitadel Anda untuk memperbarui langganan."
+      "DESCRIPTION": "Minta administrator instans Rightful ID Anda untuk memperbarui langganan."
     },
     "INVALID_FORMAT": "Pemformatannya tidak valid.",
     "NOTANEMAIL": "Nilai yang diberikan bukan alamat email.",
@@ -841,7 +841,7 @@
       "NAME": "Nama",
       "EMPTY": "Tidak ada perangkat yang disetel",
       "TITLE": "Otentikasi Passkey",
-      "DESCRIPTION": "Tambahkan Metode Otentikasi berbasis WebAuthn untuk masuk ke Zitadel dengan Passkey.",
+      "DESCRIPTION": "Tambahkan Metode Otentikasi berbasis WebAuthn untuk masuk ke Rightful ID dengan Passkey.",
       "MANAGE_DESCRIPTION": "Kelola metode faktor kedua pengguna Anda.",
       "U2F": "Tambahkan metode",
       "U2F_DIALOG_TITLE": "Verifikasi pengautentikasi",
@@ -1160,7 +1160,7 @@
       "SECRETREMOVED": "Rahasia berhasil dihapus!"
     },
     "MEMBERSHIPS": {
-      "TITLE": "Peran Administrator Zitadel",
+      "TITLE": "Peran Administrator Rightful ID",
       "DESCRIPTION": "Ini semua adalah peran administrator dari pengguna. Anda juga dapat memodifikasinya di halaman detail organisasi, proyek, atau instance.",
       "ORGCONTEXT": "Anda melihat semua organisasi dan proyek yang terkait dengan organisasi yang dipilih saat ini.",
       "USERCONTEXT": "Anda melihat semua organisasi dan proyek yang Anda izinkan. Termasuk organisasi lain.",
@@ -1268,7 +1268,7 @@
     },
     "EVENTSTORE": {
       "TITLE": "Administrasi Penyimpanan Instance",
-      "DESCRIPTION": "Kelola tampilan Zitadel Anda dan acara yang gagal."
+      "DESCRIPTION": "Kelola tampilan Rightful ID Anda dan acara yang gagal."
     },
     "MEMBER": {
       "TITLE": "Administrator",
@@ -1412,7 +1412,7 @@
         "VERIFICATION_HTTP_URL_LABEL": "URL yang diharapkan:",
         "VERIFICATION_HTTP_FILE_LABEL": "Berkas verifikasi:",
         "VERIFICATION_SKIP": "Anda dapat melewati verifikasi untuk saat ini dan terus membuat organisasi Anda, namun untuk menggunakan domain Anda, langkah ini harus diselesaikan!",
-        "VERIFICATION_VALIDATION_DESC": "Jangan hapus kode verifikasi, karena Zitadel akan memeriksa ulang kepemilikan domain Anda dari waktu ke waktu.",
+        "VERIFICATION_VALIDATION_DESC": "Jangan hapus kode verifikasi, karena Rightful ID akan memeriksa ulang kepemilikan domain Anda dari waktu ke waktu.",
         "VERIFICATION_NEWTOKEN_TITLE": "Minta Token Baru",
         "VERIFICATION_VALIDATION_ONGOING": "Metode {{ value }} telah dipilih untuk memverifikasi domain Anda. Klik tombol untuk memicu pemeriksaan verifikasi atau mengatur ulang proses verifikasi.",
         "VERIFICATION_SUCCESSFUL": "Domain berhasil diverifikasi!",
@@ -1718,7 +1718,7 @@
       },
       "PREVIEW": {
         "TITLE": "Login",
-        "SECOND": "login dengan Akun Zitadel Anda.",
+        "SECOND": "login dengan Akun Rightful ID Anda.",
         "ERROR": "Pengguna tidak dapat ditemukan!",
         "PRIMARYBUTTON": "Berikutnya",
         "SECONDARYBUTTON": "daftar"
@@ -1915,7 +1915,7 @@
       "DEFAULTREDIRECTURI_DESC": "Menentukan ke mana pengguna akan diarahkan jika proses masuk dimulai tanpa konteks aplikasi (misalnya dari email)",
       "ERRORMSGPOPUP": "Tampilkan Kesalahan dalam Dialog",
       "DISABLEWATERMARK": "Sembunyikan Tanda Air",
-      "DISABLEWATERMARK_DESC": "Sembunyikan tanda air Powered by Zitadel di antarmuka login"
+      "DISABLEWATERMARK_DESC": "Sembunyikan tanda air Powered by Rightful ID di antarmuka login"
     },
     "RESET": "Reset ke default Instans",
     "CREATECUSTOM": "Buat Kebijakan Kustom",
@@ -1969,7 +1969,7 @@
       "CREATE_DESC": "Masukkan nama proyek Anda.",
       "ROLE": "Peran",
       "NOITEMS": "Tidak ada proyek",
-      "ZITADELPROJECT": "Ini milik proyek Zitadel. Hati-hati: Jika Anda membuat perubahan, Zitadel mungkin tidak berfungsi sebagaimana mestinya.",
+      "RIGHTFUL IDPROJECT": "Ini milik proyek Rightful ID. Hati-hati: Jika Anda membuat perubahan, Rightful ID mungkin tidak berfungsi sebagaimana mestinya.",
       "TYPE": {
         "OWNED": "Proyek Milik",
         "OWNED_SINGULAR": "Proyek Milik",
@@ -2199,9 +2199,9 @@
       "TITLE": "Tambahkan penyedia",
       "DESCRIPTION": "Pilih satu atau lebih penyedia berikut.",
       "STEPPERTITLE": "Buat Penyedia",
-      "ZITADEL": {
-        "TITLE": "ZITADEL",
-        "DESCRIPTION": "Masukkan data yang diperlukan agar pengguna dari instans ZITADEL lain dapat melakukan autentikasi."
+      "RIGHTFUL ID": {
+        "TITLE": "RIGHTFUL ID",
+        "DESCRIPTION": "Masukkan data yang diperlukan agar pengguna dari instans RIGHTFUL ID lain dapat melakukan autentikasi."
       },
       "OIDC": {
         "TITLE": "Penyedia OIDC",
@@ -2316,7 +2316,7 @@
     "ISSUER": "Penerbit",
     "SCOPESLIST": "Daftar Cakupan",
     "INSTANCEROLESINFO": "Pemetaan peran instans",
-    "INSTANCEROLESINFO_DESC": "Pengguna yang melakukan autentikasi dengan penyedia ini akan mendapatkan peran anggota instans (awalan IAM_) yang mereka miliki di organisasi yang terdaftar pada instans ZITADEL jarak jauh. ID organisasi dan domain utama keduanya harus cocok.",
+    "INSTANCEROLESINFO_DESC": "Pengguna yang melakukan autentikasi dengan penyedia ini akan mendapatkan peran anggota instans (awalan IAM_) yang mereka miliki di organisasi yang terdaftar pada instans RIGHTFUL ID jarak jauh. ID organisasi dan domain utama keduanya harus cocok.",
     "ORGANIZATIONID": "ID Organisasi",
     "ORGANIZATIONDOMAIN": "Domain Organisasi",
     "CLIENTID": "ID Klien",
@@ -2361,7 +2361,7 @@
     "DELETE_SELECTION_TITLE": "Hapus IDP",
     "DELETE_SELECTION_DESCRIPTION": "Anda akan menghapus penyedia identitas. Perubahan yang dihasilkan tidak dapat dibatalkan. Apakah Anda benar-benar ingin melakukan ini?",
     "FEDERATEDLOGOUTENABLED": "Logout Federasi Diaktifkan",
-    "FEDERATEDLOGOUTENABLED_DESC": "Jika diaktifkan, pengguna juga akan keluar dari IdP jika pengguna mengakhiri sesi di Zitadel.",
+    "FEDERATEDLOGOUTENABLED_DESC": "Jika diaktifkan, pengguna juga akan keluar dari IdP jika pengguna mengakhiri sesi di Rightful ID.",
     "EMPTY": "Tidak ada pengungsi yang tersedia",
     "OIDC": {
       "GENERAL": "Informasi Umum",
@@ -2463,18 +2463,18 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Penyedia email yang aktif dikelola oleh operator ZITADEL dan ditujukan untuk memulai.",
+      "MANAGED": "Penyedia email yang aktif dikelola oleh operator RIGHTFUL ID dan ditujukan untuk memulai.",
       "LIMIT": "Batas email: {{count}} dalam {{duration}}. Email berikutnya tidak dikirim.",
       "RESERVED_DOMAINS": "Email ke domain pengujian seperti example.com atau .test tidak dikirimkan.",
       "HTML": "HTML dalam teks pesan kustom dikurangi menjadi format sederhana. Tautan, gambar, dan gaya dihapus.",
       "OWN_PROVIDER": "Konfigurasikan penyedia Anda sendiri untuk penggunaan produksi.",
       "HTML_HINT": "Penyedia email yang aktif hanya mengizinkan format sederhana dalam teks pesan. Tautan, gambar, dan gaya dihapus.",
       "HTML_HINT_LINK": "Konfigurasikan penyedia Anda sendiri",
-      "ROW_TOOLTIP": "Dikelola oleh operator ZITADEL. Pembatasan berlaku selama penyedia ini aktif."
+      "ROW_TOOLTIP": "Dikelola oleh operator RIGHTFUL ID. Pembatasan berlaku selama penyedia ini aktif."
     },
     "LIST": {
       "TITLE": "Penyedia SMTP",
-      "DESCRIPTION": "Ini adalah penyedia SMTP untuk instans Zitadel Anda. Aktifkan yang ingin Anda gunakan untuk mengirim notifikasi ke pengguna Anda.",
+      "DESCRIPTION": "Ini adalah penyedia SMTP untuk instans Rightful ID Anda. Aktifkan yang ingin Anda gunakan untuk mengirim notifikasi ke pengguna Anda.",
       "EMPTY": "Tidak ada Penyedia SMTP yang tersedia",
       "ACTIVATED": "Diaktifkan",
       "ACTIVATE": "Aktifkan penyedia",
@@ -2510,11 +2510,11 @@
         "NEXT_STEPS": "Langkah Selanjutnya",
         "ACTIVATE": {
           "TITLE": "Aktifkan Penyedia SMTP Anda",
-          "DESCRIPTION": "Zitadel tidak dapat menggunakan Penyedia SMTP ini untuk mengirimkan pemberitahuan sampai Anda mengaktifkannya. Jika Anda mengaktifkan penyedia ini, penyedia lain yang aktif sekarang akan dinonaktifkan."
+          "DESCRIPTION": "Rightful ID tidak dapat menggunakan Penyedia SMTP ini untuk mengirimkan pemberitahuan sampai Anda mengaktifkannya. Jika Anda mengaktifkan penyedia ini, penyedia lain yang aktif sekarang akan dinonaktifkan."
         },
         "DEACTIVATE": {
           "TITLE": "Nonaktifkan Penyedia SMTP Anda",
-          "DESCRIPTION": "Jika Anda menonaktifkan Penyedia SMTP ini, Zitadel tidak dapat menggunakannya untuk mengirimkan pemberitahuan sampai Anda mengaktifkannya kembali."
+          "DESCRIPTION": "Jika Anda menonaktifkan Penyedia SMTP ini, Rightful ID tidak dapat menggunakannya untuk mengirimkan pemberitahuan sampai Anda mengaktifkannya kembali."
         },
         "SAVE_SETTINGS": "Simpan pengaturan Anda",
         "TEST": {

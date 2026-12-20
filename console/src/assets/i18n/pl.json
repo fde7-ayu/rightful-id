@@ -1,9 +1,9 @@
 {
-  "APP_NAME": "Zitadel",
+  "APP_NAME": "Rightful ID",
   "DESCRIPTIONS": {
     "METADATA_TITLE": "Metadane",
     "HOME": {
-      "TITLE": "Rozpocznij pracę z Zitadel",
+      "TITLE": "Rozpocznij pracę z Rightful ID",
       "NEXT": {
         "TITLE": "Twoje kolejne kroki",
         "DESCRIPTION": "Wykonaj następujące kroki, aby zabezpieczyć swoją aplikację.",
@@ -19,11 +19,11 @@
         },
         "DOCS": {
           "TITLE": "Dokumentacja",
-          "DESCRIPTION": "Zapoznaj się z bazą wiedzy Zitadel, aby zaznajomić się z podstawowymi pojęciami i pomysłami. Dowiedz się, jak działa Zitadel i jak z niego korzystać."
+          "DESCRIPTION": "Zapoznaj się z bazą wiedzy Rightful ID, aby zaznajomić się z podstawowymi pojęciami i pomysłami. Dowiedz się, jak działa Rightful ID i jak z niego korzystać."
         },
         "EXAMPLES": {
           "TITLE": "Przykłady i zestawy narzędzi do tworzenia oprogramowania",
-          "DESCRIPTION": "Przeglądaj nasze przykłady i SDK, aby używać Zitadel razem z ulubionymi językami programowania i narzędziami."
+          "DESCRIPTION": "Przeglądaj nasze przykłady i SDK, aby używać Rightful ID razem z ulubionymi językami programowania i narzędziami."
         }
       }
     },
@@ -67,7 +67,7 @@
     },
     "ACTIONS": {
       "TITLE": "Akcje",
-      "DESCRIPTION": "Uruchom niestandardowy kod podczas zdarzeń, które mają miejsce, gdy użytkownicy uwierzytelniają się w Zitadel. Automatyzuj swoje procesy, wzbogać metadane i tokeny użytkowników lub powiadamiaj zewnętrzne systemy.",
+      "DESCRIPTION": "Uruchom niestandardowy kod podczas zdarzeń, które mają miejsce, gdy użytkownicy uwierzytelniają się w Rightful ID. Automatyzuj swoje procesy, wzbogać metadane i tokeny użytkowników lub powiadamiaj zewnętrzne systemy.",
       "SCRIPTS": {
         "TITLE": "Skrypty",
         "DESCRIPTION": "Napisz swój kod JavaScript raz i uruchom go w wielu przepływach."
@@ -97,23 +97,23 @@
         "NEXT": "Co teraz?",
         "SAML": {
           "TITLE": "Skonfiguruj swojego dostawcę tożsamości SAML",
-          "DESCRIPTION": "Zitadel jest skonfigurowany. Teraz potrzebna jest konfiguracja twojego dostawcy tożsamości SAML. Większość dostawców pozwala na załadowanie całego pliku metadanych Zitadel XML. Inni dostawcy wymagają podania tylko niektórych konkretnych adresów URL, takich jak na przykład identyfikator podmiotu (URL metadanych), URL usługi odbiorczej asercji (ACS) lub URL wylogowania pojedynczego."
+          "DESCRIPTION": "Rightful ID jest skonfigurowany. Teraz potrzebna jest konfiguracja twojego dostawcy tożsamości SAML. Większość dostawców pozwala na załadowanie całego pliku metadanych Rightful ID XML. Inni dostawcy wymagają podania tylko niektórych konkretnych adresów URL, takich jak na przykład identyfikator podmiotu (URL metadanych), URL usługi odbiorczej asercji (ACS) lub URL wylogowania pojedynczego."
         },
         "CALLBACK": {
           "TITLE": "Skonfiguruj swojego dostawcę tożsamości {{ provider }}",
-          "DESCRIPTION": "Zanim będziesz mógł skonfigurować Zitadel, przekaż ten URL do swojego dostawcy tożsamości, aby umożliwić przekierowanie przeglądarki z powrotem do Zitadel po uwierzytelnieniu."
+          "DESCRIPTION": "Zanim będziesz mógł skonfigurować Rightful ID, przekaż ten URL do swojego dostawcy tożsamości, aby umożliwić przekierowanie przeglądarki z powrotem do Rightful ID po uwierzytelnieniu."
         },
         "JWT": {
           "TITLE": "Użyj JWT jako federacyjnych tożsamości",
-          "DESCRIPTION": "Dostawca tożsamości JWT umożliwia używanie istniejących tokenów JWT jako federacyjnych tożsamości. Ta funkcjonalność jest przydatna, jeśli masz już wydawcę tokenów JWT. Dzięki IdP JWT możesz używać tych JWT do tworzenia i aktualizowania użytkowników w Zitadel na bieżąco."
+          "DESCRIPTION": "Dostawca tożsamości JWT umożliwia używanie istniejących tokenów JWT jako federacyjnych tożsamości. Ta funkcjonalność jest przydatna, jeśli masz już wydawcę tokenów JWT. Dzięki IdP JWT możesz używać tych JWT do tworzenia i aktualizowania użytkowników w Rightful ID na bieżąco."
         },
         "LDAP": {
-          "TITLE": "Skonfiguruj Zitadel do połączenia z twoim dostawcą tożsamości LDAP",
-          "DESCRIPTION": "Podaj szczegóły połączenia z twoim serwerem LDAP i skonfiguruj mapowanie atrybutów LDAP do atrybutów Zitadel."
+          "TITLE": "Skonfiguruj Rightful ID do połączenia z twoim dostawcą tożsamości LDAP",
+          "DESCRIPTION": "Podaj szczegóły połączenia z twoim serwerem LDAP i skonfiguruj mapowanie atrybutów LDAP do atrybutów Rightful ID."
         },
         "AUTOFILL": {
           "TITLE": "Automatyczne wypełnianie danych użytkownika",
-          "DESCRIPTION": "Użyj akcji, aby poprawić doświadczenie użytkowników. Możesz wstępnie wypełnić formularz rejestracyjny Zitadel wartościami z dostawcy tożsamości."
+          "DESCRIPTION": "Użyj akcji, aby poprawić doświadczenie użytkowników. Możesz wstępnie wypełnić formularz rejestracyjny Rightful ID wartościami z dostawcy tożsamości."
         },
         "ACTIVATE": {
           "TITLE": "Aktywuj IdP",
@@ -138,7 +138,7 @@
       },
       "SMS_PROVIDER": {
         "TITLE": "Ustawienia SMS",
-        "DESCRIPTION": "Aby odblokować wszystkie funkcje Zitadel, skonfiguruj Twilio do wysyłania wiadomości SMS do użytkowników."
+        "DESCRIPTION": "Aby odblokować wszystkie funkcje Rightful ID, skonfiguruj Twilio do wysyłania wiadomości SMS do użytkowników."
       },
       "IAM_EVENTS": {
         "TITLE": "Wydarzenia",
@@ -146,7 +146,7 @@
       },
       "IAM_FAILED_EVENTS": {
         "TITLE": "Nieudane Wydarzenia",
-        "DESCRIPTION": "Ta strona pokazuje wszystkie nieudane wydarzenia w twojej instancji. Jeśli Zitadel nie zachowuje się zgodnie z oczekiwaniami, zawsze najpierw sprawdź tę listę."
+        "DESCRIPTION": "Ta strona pokazuje wszystkie nieudane wydarzenia w twojej instancji. Jeśli Rightful ID nie zachowuje się zgodnie z oczekiwaniami, zawsze najpierw sprawdź tę listę."
       },
       "IAM_VIEWS": {
         "TITLE": "Widoki",
@@ -162,7 +162,7 @@
       },
       "SECURITY": {
         "TITLE": "Ustawienia Bezpieczeństwa",
-        "DESCRIPTION": "Włącz funkcje Zitadel, które mogą mieć wpływ na bezpieczeństwo. Naprawdę powinieneś wiedzieć, co robisz, zanim zmienisz te ustawienia."
+        "DESCRIPTION": "Włącz funkcje Rightful ID, które mogą mieć wpływ na bezpieczeństwo. Naprawdę powinieneś wiedzieć, co robisz, zanim zmienisz te ustawienia."
       },
       "OIDC": {
         "TITLE": "Ustawienia OpenID Connect",
@@ -187,7 +187,7 @@
         }
       },
       "WEB_KEYS": {
-        "DESCRIPTION": "Zarządzaj swoimi kluczami internetowymi OIDC, aby bezpiecznie podpisywać i weryfikować tokeny w swojej instancji Zitadel.",
+        "DESCRIPTION": "Zarządzaj swoimi kluczami internetowymi OIDC, aby bezpiecznie podpisywać i weryfikować tokeny w swojej instancji Rightful ID.",
         "TABLE": {
           "TITLE": "Aktywne i Przyszłe Klucze Internetowe",
           "DESCRIPTION": "Twoje aktywne i nadchodzące klucze internetowe. Aktywacja nowego klucza spowoduje dezaktywację obecnego.",
@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Utwórz nowy klucz internetowy",
-          "DESCRIPTION": "Utworzenie nowego klucza internetowego doda go do Twojej listy. Zitadel domyślnie używa kluczy RSA2048 z haszowaniem SHA256.",
+          "DESCRIPTION": "Utworzenie nowego klucza internetowego doda go do Twojej listy. Rightful ID domyślnie używa kluczy RSA2048 z haszowaniem SHA256.",
           "KEY_TYPE": "Typ klucza",
           "BITS": "Bity",
           "HASHER": "Haszowanie",
@@ -234,7 +234,7 @@
       },
       "DOMAINS": {
         "TITLE": "Ustawienia domen",
-        "DESCRIPTION": "Zdefiniuj ograniczenia dla swoich domen i skonfiguruj wzorce nazw logowania. Zitadel wybiera organizację użytkownika, jak tylko wpisze swoją nazwę logowania. Dlatego nazwy logowania muszą być unikalne we wszystkich organizacjach. Jeśli masz użytkowników, którzy mają konta w wielu domenach, możesz zapewnić unikalność, dodając do nazw logowania domenę organizacji.",
+        "DESCRIPTION": "Zdefiniuj ograniczenia dla swoich domen i skonfiguruj wzorce nazw logowania. Rightful ID wybiera organizację użytkownika, jak tylko wpisze swoją nazwę logowania. Dlatego nazwy logowania muszą być unikalne we wszystkich organizacjach. Jeśli masz użytkowników, którzy mają konta w wielu domenach, możesz zapewnić unikalność, dodając do nazw logowania domenę organizacji.",
         "REQUIRE_VERIFICATION": {
           "TITLE": "Wymagaj weryfikacji własnych domen",
           "DESCRIPTION": "Jeśli to jest włączone, domeny organizacji muszą być zweryfikowane, zanim będą mogły być używane do odkrywania domen lub dodawania sufiksu do nazwy użytkownika."
@@ -295,7 +295,7 @@
           },
           "EXTERNAL_LOGIN_ALLOWED": {
             "TITLE": "Dozwolone logowanie zewnętrzne",
-            "DESCRIPTION": "Pozwól swoim użytkownikom logować się za pomocą zewnętrznego dostawcy tożsamości zamiast używać użytkownika Zitadel do logowania."
+            "DESCRIPTION": "Pozwól swoim użytkownikom logować się za pomocą zewnętrznego dostawcy tożsamości zamiast używać użytkownika Rightful ID do logowania."
           },
           "HIDE_PASSWORD_RESET": {
             "TITLE": "Ukryte resetowanie hasła",
@@ -339,18 +339,18 @@
     }
   },
   "HOME": {
-    "WELCOME": "Rozpocznij pracę z Zitadel",
-    "DISCLAIMER": "Zitadel traktuje Twoje dane poufnie i bezpiecznie.",
+    "WELCOME": "Rozpocznij pracę z Rightful ID",
+    "DISCLAIMER": "Rightful ID traktuje Twoje dane poufnie i bezpiecznie.",
     "DISCLAIMERLINK": "Dalsze informacje",
     "DOCUMENTATION": {
-      "DESCRIPTION": "Szybko rozpocznij pracę z Zitadel."
+      "DESCRIPTION": "Szybko rozpocznij pracę z Rightful ID."
     },
     "GETSTARTED": {
-      "DESCRIPTION": "Szybko rozpocznij pracę z Zitadel."
+      "DESCRIPTION": "Szybko rozpocznij pracę z Rightful ID."
     },
     "QUICKSTARTS": {
       "LABEL": "Pierwsze kroki",
-      "DESCRIPTION": "Szybko rozpocznij pracę z Zitadel."
+      "DESCRIPTION": "Szybko rozpocznij pracę z Rightful ID."
     },
     "SHORTCUTS": {
       "SHORTCUTS": "Skróty",
@@ -366,7 +366,7 @@
     "COMPLETED": "zakończone",
     "DISMISS": "zamknąć",
     "CARD": {
-      "TITLE": "Uruchom swój Zitadel",
+      "TITLE": "Uruchom swój Rightful ID",
       "DESCRIPTION": "Ta lista kontrolna pomoże Ci skonfigurować instancję i poprowadzi Cię przez najważniejsze kroki."
     },
     "MILESTONES": {
@@ -392,7 +392,7 @@
       },
       "AUTHENTICATION_SUCCEEDED_ON_APPLICATION": {
         "title": "Zaloguj się do swojej aplikacji",
-        "description": "Zintegruj swoją aplikację z Zitadel w celu uwierzytelniania i przetestuj ją, logując się za pomocą swojego użytkownika administratora.",
+        "description": "Zintegruj swoją aplikację z Rightful ID w celu uwierzytelniania i przetestuj ją, logując się za pomocą swojego użytkownika administratora.",
         "action": "Zaloguj się"
       },
       "user.human.added": {
@@ -438,8 +438,8 @@
     "CUSTOMERPORTAL": "Portal klienta"
   },
   "QUICKSTART": {
-    "TITLE": "Zintegruj Zitadel ze swoją aplikacją",
-    "DESCRIPTION": "Zintegruj Zitadel ze swoją aplikacją lub skorzystaj z jednego z naszych przykładów, aby rozpocząć pracę w ciągu kilku minut",
+    "TITLE": "Zintegruj Rightful ID ze swoją aplikacją",
+    "DESCRIPTION": "Zintegruj Rightful ID ze swoją aplikacją lub skorzystaj z jednego z naszych przykładów, aby rozpocząć pracę w ciągu kilku minut",
     "BTN_START": "Utwórz aplikację",
     "BTN_LEARNMORE": "Dowiedz się więcej",
     "CREATEPROJECTFORAPP": "Utwórz projekt {{value}}",
@@ -532,7 +532,7 @@
     "BETA_NOTE": "Obecnie korzystasz z nowej wersji Actions V2, która jest w fazie beta. Poprzednia wersja 1 jest nadal dostępna, ale w przyszłości zostanie wycofana. Prosimy o zgłaszanie wszelkich problemów lub opinii.",
     "EXECUTION": {
       "TITLE": "Akcje",
-      "DESCRIPTION": "Akcje umożliwiają uruchamianie niestandardowego kodu w odpowiedzi na żądania API, zdarzenia lub określone funkcje. Użyj ich, aby rozszerzyć Zitadel, zautomatyzować przepływy pracy i zintegrować się z innymi systemami.",
+      "DESCRIPTION": "Akcje umożliwiają uruchamianie niestandardowego kodu w odpowiedzi na żądania API, zdarzenia lub określone funkcje. Użyj ich, aby rozszerzyć Rightful ID, zautomatyzować przepływy pracy i zintegrować się z innymi systemami.",
       "TYPES": {
         "request": "Żądanie",
         "response": "Odpowiedź",
@@ -546,19 +546,19 @@
           "DESCRIPTION": "Wybierz, kiedy chcesz uruchomić tę akcję",
           "REQUEST": {
             "TITLE": "Żądanie",
-            "DESCRIPTION": "Żądania występujące w Zitadel. Może to być coś takiego jak wywołanie żądania logowania."
+            "DESCRIPTION": "Żądania występujące w Rightful ID. Może to być coś takiego jak wywołanie żądania logowania."
           },
           "RESPONSE": {
             "TITLE": "Odpowiedź",
-            "DESCRIPTION": "Odpowiedź na żądanie w Zitadel. Pomyśl o odpowiedzi, którą otrzymujesz po pobraniu użytkownika."
+            "DESCRIPTION": "Odpowiedź na żądanie w Rightful ID. Pomyśl o odpowiedzi, którą otrzymujesz po pobraniu użytkownika."
           },
           "EVENTS": {
             "TITLE": "Zdarzenia",
-            "DESCRIPTION": "Zdarzenia, które mają miejsce w Zitadel. Mogą to być dowolne zdarzenia, takie jak utworzenie konta użytkownika, udane logowanie itp."
+            "DESCRIPTION": "Zdarzenia, które mają miejsce w Rightful ID. Mogą to być dowolne zdarzenia, takie jak utworzenie konta użytkownika, udane logowanie itp."
           },
           "FUNCTIONS": {
             "TITLE": "Funkcje",
-            "DESCRIPTION": "Funkcje, które można wywołać w Zitadel. Mogą to być dowolne funkcje, od wysłania wiadomości e-mail po utworzenie użytkownika."
+            "DESCRIPTION": "Funkcje, które można wywołać w Rightful ID. Mogą to być dowolne funkcje, od wysłania wiadomości e-mail po utworzenie użytkownika."
           }
         },
         "CONDITION": {
@@ -570,7 +570,7 @@
           "ALL_EVENTS": "Wybierz to, jeśli chcesz uruchamiać swoją akcję przy każdym zdarzeniu",
           "SELECT_SERVICE": {
             "TITLE": "Wybierz usługę",
-            "DESCRIPTION": "Wybierz usługę Zitadel dla swojej akcji."
+            "DESCRIPTION": "Wybierz usługę Rightful ID dla swojej akcji."
           },
           "SELECT_METHOD": {
             "TITLE": "Wybierz metodę",
@@ -612,7 +612,7 @@
       "DESCRIPTION": "Celem jest miejsce docelowe kodu, który chcesz uruchomić z akcji. Utwórz cel tutaj i dodaj go do swoich akcji.",
       "CREATE": {
         "TITLE": "Utwórz swój cel",
-        "DESCRIPTION": "Utwórz własny cel poza Zitadel",
+        "DESCRIPTION": "Utwórz własny cel poza Rightful ID",
         "NAME": "Nazwa",
         "NAME_DESCRIPTION": "Nadaj swojemu celowi jasną, opisową nazwę, aby ułatwić jego późniejszą identyfikację",
         "TYPE": "Typ",
@@ -744,7 +744,7 @@
     },
     "EXHAUSTED": {
       "TITLE": "Twoja instancja jest zablokowana.",
-      "DESCRIPTION": "Poproś administratora swojej instancji Zitadel o aktualizację subskrypcji."
+      "DESCRIPTION": "Poproś administratora swojej instancji Rightful ID o aktualizację subskrypcji."
     },
     "INVALID_FORMAT": "Format jest nieprawidłowy.",
     "NOTANEMAIL": "Podana wartość nie jest adresem e-mail.",
@@ -841,7 +841,7 @@
       "NAME": "Nazwa",
       "EMPTY": "Brak ustawionego urządzenia",
       "TITLE": "Uwierzytelnianie passkey",
-      "DESCRIPTION": "Dodaj Metody Uwierzytelniania oparte na WebAuthn, aby zalogować się do Zitadel passkey.",
+      "DESCRIPTION": "Dodaj Metody Uwierzytelniania oparte na WebAuthn, aby zalogować się do Rightful ID passkey.",
       "MANAGE_DESCRIPTION": "Zarządzaj drugim czynnikiem uwierzytelniania swoich użytkowników.",
       "U2F": "Dodaj metodę",
       "U2F_DIALOG_TITLE": "Zweryfikuj uwierzytelniającego",
@@ -1160,7 +1160,7 @@
       "SECRETREMOVED": "Sekret usunięty pomyślnie!"
     },
     "MEMBERSHIPS": {
-      "TITLE": "Role administratora Zitadel",
+      "TITLE": "Role administratora Rightful ID",
       "DESCRIPTION": "To są wszystkie role administratora użytkownika. Możesz je również modyfikować na stronach szczegółów organizacji, projektu lub instancja.",
       "ORGCONTEXT": "Widzisz wszystkie organizacje i projekty, które są związane z aktualnie wybraną organizacją.",
       "USERCONTEXT": "Widzisz wszystkie organizacje i projekty, do których masz dostęp. Włączając inne organizacje.",
@@ -1268,7 +1268,7 @@
     },
     "EVENTSTORE": {
       "TITLE": "Administracja magazynem Instancja",
-      "DESCRIPTION": "Zarządzaj swoimi widokami Zitadel i nieudanymi zdarzeniami."
+      "DESCRIPTION": "Zarządzaj swoimi widokami Rightful ID i nieudanymi zdarzeniami."
     },
     "MEMBER": {
       "TITLE": "Administratorzy",
@@ -1412,7 +1412,7 @@
         "VERIFICATION_HTTP_URL_LABEL": "Oczekiwany adres URL:",
         "VERIFICATION_HTTP_FILE_LABEL": "Plik weryfikacyjny:",
         "VERIFICATION_SKIP": "Możesz na razie pominąć weryfikację i kontynuować tworzenie organizacji, jednak aby móc korzystać z domeny, ten krok musi zostać ukończony!",
-        "VERIFICATION_VALIDATION_DESC": "Nie usuwaj kodu weryfikacyjnego, ponieważ Zitadel będzie od czasu do czasu ponownie sprawdzał własność Twojej domeny.",
+        "VERIFICATION_VALIDATION_DESC": "Nie usuwaj kodu weryfikacyjnego, ponieważ Rightful ID będzie od czasu do czasu ponownie sprawdzał własność Twojej domeny.",
         "VERIFICATION_NEWTOKEN_TITLE": "Poproś o nowy token",
         "VERIFICATION_VALIDATION_ONGOING": "Wybrano metodę {{ value }} do weryfikacji Twojej domeny. Kliknij przycisk, aby uruchomić kontrolę weryfikacyjną lub zresetować proces weryfikacji.",
         "VERIFICATION_SUCCESSFUL": "Domena pomyślnie zweryfikowana!",
@@ -1721,7 +1721,7 @@
       },
       "PREVIEW": {
         "TITLE": "Logowanie",
-        "SECOND": "Zaloguj się za pomocą swojego konta Zitadel.",
+        "SECOND": "Zaloguj się za pomocą swojego konta Rightful ID.",
         "ERROR": "Nie znaleziono użytkownika!",
         "PRIMARYBUTTON": "Dalej",
         "SECONDARYBUTTON": "Zarejestruj"
@@ -1917,7 +1917,7 @@
       "DEFAULTREDIRECTURI_DESC": "Określa, dokąd użytkownik zostanie przekierowany, jeśli logowanie rozpocznie się bez kontekstu aplikacji (np. z poczty e-mail)",
       "ERRORMSGPOPUP": "Pokazuj błąd w oknie dialogowym",
       "DISABLEWATERMARK": "Ukryj znak wodny",
-      "DISABLEWATERMARK_DESC": "Ukrywa znak wodny 'Powered by Zitadel' na interfejsie logowania"
+      "DISABLEWATERMARK_DESC": "Ukrywa znak wodny 'Powered by Rightful ID' na interfejsie logowania"
     },
     "RESET": "Przywróć domyślne dla instancji",
     "CREATECUSTOM": "Utwórz własną politykę",
@@ -1971,7 +1971,7 @@
       "CREATE_DESC": "Wprowadź nazwę projektu.",
       "ROLE": "Rola",
       "NOITEMS": "Brak projektów",
-      "ZITADELPROJECT": "To należy do projektu Zitadel. Uwaga: Jeśli wprowadzisz zmiany, Zitadel może nie działać zgodnie z oczekiwaniami.",
+      "RIGHTFUL IDPROJECT": "To należy do projektu Rightful ID. Uwaga: Jeśli wprowadzisz zmiany, Rightful ID może nie działać zgodnie z oczekiwaniami.",
       "TYPE": {
         "OWNED": "Własne Projekty",
         "OWNED_SINGULAR": "Własny Projekt",
@@ -2201,9 +2201,9 @@
       "TITLE": "Dodaj dostawcę",
       "DESCRIPTION": "Wybierz jednego lub więcej z następujących dostawców.",
       "STEPPERTITLE": "Utwórz dostawcę",
-      "ZITADEL": {
-        "TITLE": "ZITADEL",
-        "DESCRIPTION": "Wprowadź wymagane dane, aby umożliwić uwierzytelnianie użytkownikom innej instancji ZITADEL."
+      "RIGHTFUL ID": {
+        "TITLE": "RIGHTFUL ID",
+        "DESCRIPTION": "Wprowadź wymagane dane, aby umożliwić uwierzytelnianie użytkownikom innej instancji RIGHTFUL ID."
       },
       "OIDC": {
         "TITLE": "OIDC Provider",
@@ -2315,7 +2315,7 @@
     "ISSUER": "Emitent",
     "SCOPESLIST": "Lista zakresów",
     "INSTANCEROLESINFO": "Mapowanie ról instancji",
-    "INSTANCEROLESINFO_DESC": "Użytkownicy uwierzytelniający się przez tego dostawcę otrzymują role członków instancji (prefiks IAM_), które posiadają w wymienionych organizacjach zdalnej instancji ZITADEL. Identyfikator organizacji i domena główna muszą być zgodne.",
+    "INSTANCEROLESINFO_DESC": "Użytkownicy uwierzytelniający się przez tego dostawcę otrzymują role członków instancji (prefiks IAM_), które posiadają w wymienionych organizacjach zdalnej instancji RIGHTFUL ID. Identyfikator organizacji i domena główna muszą być zgodne.",
     "ORGANIZATIONID": "Identyfikator organizacji",
     "ORGANIZATIONDOMAIN": "Domena organizacji",
     "CLIENTID": "Identyfikator klienta",
@@ -2360,7 +2360,7 @@
     "DELETE_SELECTION_TITLE": "Usuń dostawcę tożsamości",
     "DELETE_SELECTION_DESCRIPTION": "Zamierzasz usunąć dostawcę tożsamości. Spowoduje to nieodwracalne zmiany. Czy na pewno chcesz to zrobić?",
     "FEDERATEDLOGOUTENABLED": "Włączono federacyjne wylogowanie",
-    "FEDERATEDLOGOUTENABLED_DESC": "Po włączeniu, użytkownik zostanie również wylogowany z IdP, jeśli zakończy sesję w Zitadel.",
+    "FEDERATEDLOGOUTENABLED_DESC": "Po włączeniu, użytkownik zostanie również wylogowany z IdP, jeśli zakończy sesję w Rightful ID.",
     "EMPTY": "Brak dostawcy tożsamości dostępnego",
     "OIDC": {
       "GENERAL": "Informacje ogólne",
@@ -2444,18 +2444,18 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Aktywny dostawca poczty e-mail jest zarządzany przez operatora ZITADEL i służy do rozpoczęcia pracy.",
+      "MANAGED": "Aktywny dostawca poczty e-mail jest zarządzany przez operatora RIGHTFUL ID i służy do rozpoczęcia pracy.",
       "LIMIT": "Limit wiadomości e-mail: {{count}} w ciągu {{duration}}. Kolejne wiadomości nie są wysyłane.",
       "RESERVED_DOMAINS": "Wiadomości do domen testowych, takich jak example.com lub .test, nie są dostarczane.",
       "HTML": "HTML w niestandardowych tekstach wiadomości jest ograniczany do prostego formatowania. Linki, obrazy i style są usuwane.",
       "OWN_PROVIDER": "Do zastosowań produkcyjnych skonfiguruj własnego dostawcę.",
       "HTML_HINT": "Aktywny dostawca poczty e-mail dopuszcza w tekstach wiadomości tylko proste formatowanie. Linki, obrazy i style są usuwane.",
       "HTML_HINT_LINK": "Skonfiguruj własnego dostawcę",
-      "ROW_TOOLTIP": "Zarządzany przez operatora ZITADEL. Dopóki ten dostawca jest aktywny, obowiązują ograniczenia."
+      "ROW_TOOLTIP": "Zarządzany przez operatora RIGHTFUL ID. Dopóki ten dostawca jest aktywny, obowiązują ograniczenia."
     },
     "LIST": {
       "TITLE": "Dostawca SMTP",
-      "DESCRIPTION": "To są dostawcy SMTP dla Twojej instancji Zitadel. Aktywuj ten, którego chcesz używać do wysyłania powiadomień do użytkowników.",
+      "DESCRIPTION": "To są dostawcy SMTP dla Twojej instancji Rightful ID. Aktywuj ten, którego chcesz używać do wysyłania powiadomień do użytkowników.",
       "EMPTY": "Brak dostępnego dostawcy SMTP",
       "ACTIVATED": "Aktywowany",
       "ACTIVATE": "Aktywuj dostawcę",
@@ -2487,11 +2487,11 @@
         "NEXT_STEPS": "Następne kroki",
         "ACTIVATE": {
           "TITLE": "Aktywuj swojego dostawcę SMTP",
-          "DESCRIPTION": "Zitadel nie może używać tego dostawcy SMTP do wysyłania powiadomień, dopóki go nie aktywujesz. Jeśli aktywujesz tego dostawcę, każdy inny aktywny dostawca zostanie teraz dezaktywowany."
+          "DESCRIPTION": "Rightful ID nie może używać tego dostawcy SMTP do wysyłania powiadomień, dopóki go nie aktywujesz. Jeśli aktywujesz tego dostawcę, każdy inny aktywny dostawca zostanie teraz dezaktywowany."
         },
         "DEACTIVATE": {
           "TITLE": "Dezaktywuj swojego dostawcę SMTP",
-          "DESCRIPTION": "Jeśli dezaktywujesz tego dostawcę SMTP, Zitadel nie będzie mógł go używać do wysyłania powiadomień, dopóki nie aktywujesz go ponownie."
+          "DESCRIPTION": "Jeśli dezaktywujesz tego dostawcę SMTP, Rightful ID nie będzie mógł go używać do wysyłania powiadomień, dopóki nie aktywujesz go ponownie."
         },
         "SAVE_SETTINGS": "Zapisz swoje ustawienia",
         "TEST": {

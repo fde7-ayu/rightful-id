@@ -1,9 +1,9 @@
 {
-  "APP_NAME": "Zitadel",
+  "APP_NAME": "Rightful ID",
   "DESCRIPTIONS": {
     "METADATA_TITLE": "Metadata",
     "HOME": {
-      "TITLE": "Začněte s Zitadel",
+      "TITLE": "Začněte s Rightful ID",
       "NEXT": {
         "TITLE": "Vaše další kroky",
         "DESCRIPTION": "Dokončete následující kroky pro zabezpečení vaší aplikace.",
@@ -19,11 +19,11 @@
         },
         "DOCS": {
           "TITLE": "Dokumentace",
-          "DESCRIPTION": "Prozkoumejte znalostní bázi Zitadel a seznámte se s klíčovými koncepty a nápady. Naučte se, jak Zitadel funguje a jak jej používat."
+          "DESCRIPTION": "Prozkoumejte znalostní bázi Rightful ID a seznámte se s klíčovými koncepty a nápady. Naučte se, jak Rightful ID funguje a jak jej používat."
         },
         "EXAMPLES": {
           "TITLE": "Příklady a Software Development Kits",
-          "DESCRIPTION": "Procházejte naše příklady a SDK, abyste mohli používat Zitadel společně s vašimi oblíbenými programovacími jazyky a nástroji."
+          "DESCRIPTION": "Procházejte naše příklady a SDK, abyste mohli používat Rightful ID společně s vašimi oblíbenými programovacími jazyky a nástroji."
         }
       }
     },
@@ -67,7 +67,7 @@
     },
     "ACTIONS": {
       "TITLE": "Akce",
-      "DESCRIPTION": "Spusťte vlastní kód na událostech, které se stane, když se vaši uživatelé autentizují v Zitadel. Automatizujte vaše procesy, obohaťte metadata vašich uživatelů a jejich tokeny nebo informujte externí systémy.",
+      "DESCRIPTION": "Spusťte vlastní kód na událostech, které se stane, když se vaši uživatelé autentizují v Rightful ID. Automatizujte vaše procesy, obohaťte metadata vašich uživatelů a jejich tokeny nebo informujte externí systémy.",
       "SCRIPTS": {
         "TITLE": "Skripty",
         "DESCRIPTION": "Napište svůj JavaScriptový kód jednou a spusťte jej v několika procesech."
@@ -97,23 +97,23 @@
         "NEXT": "Co teď?",
         "SAML": {
           "TITLE": "Nakonfiguruj svého SAML Identity Provider",
-          "DESCRIPTION": "Zitadel je nakonfigurován. Nyní je třeba nakonfigurovat tvého SAML Identity Provider. Většina poskytovatelů ti umožní nahrát celý Zitadel metadata XML. Jiní poskytovatelé požadují, abys poskytl jen některé specifické URL, jako je například entity ID (metadata URL), URL Assertion Consumer Service (ACS) nebo Single Logout URL."
+          "DESCRIPTION": "Rightful ID je nakonfigurován. Nyní je třeba nakonfigurovat tvého SAML Identity Provider. Většina poskytovatelů ti umožní nahrát celý Rightful ID metadata XML. Jiní poskytovatelé požadují, abys poskytl jen některé specifické URL, jako je například entity ID (metadata URL), URL Assertion Consumer Service (ACS) nebo Single Logout URL."
         },
         "CALLBACK": {
           "TITLE": "Nakonfiguruj svého {{ provider }} Identity Provider",
-          "DESCRIPTION": "Před konfigurací Zitadel, předej tuto URL svému Identity Provider, aby bylo možné povolit přesměrování prohlížeče zpět na Zitadel po autentizaci."
+          "DESCRIPTION": "Před konfigurací Rightful ID, předej tuto URL svému Identity Provider, aby bylo možné povolit přesměrování prohlížeče zpět na Rightful ID po autentizaci."
         },
         "JWT": {
           "TITLE": "Použij JWT jako federované identity",
-          "DESCRIPTION": "Identity Provider JWT ti umožňuje používat existující JWT tokeny jako federované identity. Tato funkce je praktická, pokud již máš vystavitele JWT. S JWT IdP můžeš tyto JWT použít k vytváření a aktualizaci uživatelů v Zitadel na počkání."
+          "DESCRIPTION": "Identity Provider JWT ti umožňuje používat existující JWT tokeny jako federované identity. Tato funkce je praktická, pokud již máš vystavitele JWT. S JWT IdP můžeš tyto JWT použít k vytváření a aktualizaci uživatelů v Rightful ID na počkání."
         },
         "LDAP": {
-          "TITLE": "Nakonfiguruj Zitadel pro připojení k tvému LDAP Identity Provider",
-          "DESCRIPTION": "Poskytni údaje pro připojení k tvému LDAP serveru a nakonfiguruj mapování tvých LDAP atributů na atributy Zitadel."
+          "TITLE": "Nakonfiguruj Rightful ID pro připojení k tvému LDAP Identity Provider",
+          "DESCRIPTION": "Poskytni údaje pro připojení k tvému LDAP serveru a nakonfiguruj mapování tvých LDAP atributů na atributy Rightful ID."
         },
         "AUTOFILL": {
           "TITLE": "Automatické vyplnění údajů uživatele",
-          "DESCRIPTION": "Vylepši zážitek svých uživatelů pomocí akce. Můžeš automaticky vyplnit registrační formulář Zitadel hodnotami z identity provider."
+          "DESCRIPTION": "Vylepši zážitek svých uživatelů pomocí akce. Můžeš automaticky vyplnit registrační formulář Rightful ID hodnotami z identity provider."
         },
         "ACTIVATE": {
           "TITLE": "Aktivuj IdP",
@@ -138,7 +138,7 @@
       },
       "SMS_PROVIDER": {
         "TITLE": "Nastavení SMS",
-        "DESCRIPTION": "Pro odemčení všech funkcí Zitadel nakonfigurujte Twilio pro odesílání SMS zpráv vašim uživatelům."
+        "DESCRIPTION": "Pro odemčení všech funkcí Rightful ID nakonfigurujte Twilio pro odesílání SMS zpráv vašim uživatelům."
       },
       "IAM_EVENTS": {
         "TITLE": "Události",
@@ -146,7 +146,7 @@
       },
       "IAM_FAILED_EVENTS": {
         "TITLE": "Selhané události",
-        "DESCRIPTION": "Tato stránka zobrazuje všechny selhané události ve vaší instanci. Pokud se Zitadel nechová tak, jak očekáváte, vždy nejdříve zkontrolujte tento seznam."
+        "DESCRIPTION": "Tato stránka zobrazuje všechny selhané události ve vaší instanci. Pokud se Rightful ID nechová tak, jak očekáváte, vždy nejdříve zkontrolujte tento seznam."
       },
       "IAM_VIEWS": {
         "TITLE": "Pohledy",
@@ -162,7 +162,7 @@
       },
       "SECURITY": {
         "TITLE": "Nastavení bezpečnosti",
-        "DESCRIPTION": "Povol funkce Zitadel, které mohou mít dopad na bezpečnost. Skutečně bys měl vědět, co děláš, než tyto nastavení změníš."
+        "DESCRIPTION": "Povol funkce Rightful ID, které mohou mít dopad na bezpečnost. Skutečně bys měl vědět, co děláš, než tyto nastavení změníš."
       },
       "OIDC": {
         "TITLE": "Nastavení OpenID Connect",
@@ -187,7 +187,7 @@
         }
       },
       "WEB_KEYS": {
-        "DESCRIPTION": "Spravujte své OIDC webové klíče pro bezpečné podepisování a ověřování tokenů ve vaší instanci Zitadel.",
+        "DESCRIPTION": "Spravujte své OIDC webové klíče pro bezpečné podepisování a ověřování tokenů ve vaší instanci Rightful ID.",
         "TABLE": {
           "TITLE": "Aktivní a budoucí webové klíče",
           "DESCRIPTION": "Vaše aktivní a nadcházející webové klíče. Aktivací nového klíče dojde k deaktivaci aktuálního.",
@@ -200,7 +200,7 @@
         },
         "CREATE": {
           "TITLE": "Vytvořit nový webový klíč",
-          "DESCRIPTION": "Vytvořením nového webového klíče jej přidáte do svého seznamu. Zitadel používá klíče RSA2048 s hashováním SHA256 jako výchozí.",
+          "DESCRIPTION": "Vytvořením nového webového klíče jej přidáte do svého seznamu. Rightful ID používá klíče RSA2048 s hashováním SHA256 jako výchozí.",
           "KEY_TYPE": "Typ klíče",
           "BITS": "Bity",
           "HASHER": "Hasher",
@@ -241,7 +241,7 @@
         },
         "LOGIN_NAME_PATTERN": {
           "TITLE": "Vzor přihlašovacího jména",
-          "DESCRIPTION": "Ovládej vzor přihlašovacích jmen svých uživatelů. Zitadel vybere organizaci uživatele hned, jakmile zadá své přihlašovací jméno. Proto musí být přihlašovací jména jedinečná napříč všemi organizacemi. Pokud máš uživatele, kteří mají účet ve více doménách, můžeš zajistit jedinečnost přidáním přípony domény organizace k jejich přihlašovacím jménům."
+          "DESCRIPTION": "Ovládej vzor přihlašovacích jmen svých uživatelů. Rightful ID vybere organizaci uživatele hned, jakmile zadá své přihlašovací jméno. Proto musí být přihlašovací jména jedinečná napříč všemi organizacemi. Pokud máš uživatele, kteří mají účet ve více doménách, můžeš zajistit jedinečnost přidáním přípony domény organizace k jejich přihlašovacím jménům."
         },
         "DOMAIN_VERIFICATION": {
           "TITLE": "Ověření domény",
@@ -295,7 +295,7 @@
           },
           "EXTERNAL_LOGIN_ALLOWED": {
             "TITLE": "Povoleno externí přihlášení",
-            "DESCRIPTION": "Umožni svým uživatelům přihlásit se pomocí externího poskytovatele identity namísto použití Zitadel uživatele pro přihlášení."
+            "DESCRIPTION": "Umožni svým uživatelům přihlásit se pomocí externího poskytovatele identity namísto použití Rightful ID uživatele pro přihlášení."
           },
           "HIDE_PASSWORD_RESET": {
             "TITLE": "Obnovení hesla skryté",
@@ -339,18 +339,18 @@
     }
   },
   "HOME": {
-    "WELCOME": "Začněte s Zitadel",
-    "DISCLAIMER": "Zitadel zachází s vašimi daty důvěrně a bezpečně.",
+    "WELCOME": "Začněte s Rightful ID",
+    "DISCLAIMER": "Rightful ID zachází s vašimi daty důvěrně a bezpečně.",
     "DISCLAIMERLINK": "Další informace",
     "DOCUMENTATION": {
-      "DESCRIPTION": "Rychlý start se Zitadel."
+      "DESCRIPTION": "Rychlý start se Rightful ID."
     },
     "GETSTARTED": {
-      "DESCRIPTION": "Rychlý start se Zitadel."
+      "DESCRIPTION": "Rychlý start se Rightful ID."
     },
     "QUICKSTARTS": {
       "LABEL": "První kroky",
-      "DESCRIPTION": "Rychlý start se Zitadel."
+      "DESCRIPTION": "Rychlý start se Rightful ID."
     },
     "SHORTCUTS": {
       "SHORTCUTS": "Zkratky",
@@ -366,7 +366,7 @@
     "COMPLETED": "dokončeno",
     "DISMISS": "Ne, děkuji, jsem profesionál.",
     "CARD": {
-      "TITLE": "Nastavte Váš Zitadel",
+      "TITLE": "Nastavte Váš Rightful ID",
       "DESCRIPTION": "Tento seznam pomáhá nastavit vaši instanci a provede vás nejdůležitějšími kroky"
     },
     "MILESTONES": {
@@ -392,7 +392,7 @@
       },
       "AUTHENTICATION_SUCCEEDED_ON_APPLICATION": {
         "title": "Přihlašte se do své aplikace",
-        "description": "Integrujte vaši aplikaci se Zitadel pro autentizaci a otestujte ji přihlášením se vaším administrátorským uživatelem.",
+        "description": "Integrujte vaši aplikaci se Rightful ID pro autentizaci a otestujte ji přihlášením se vaším administrátorským uživatelem.",
         "action": "Přihlásit se"
       },
       "user.human.added": {
@@ -438,8 +438,8 @@
     "CUSTOMERPORTAL": "Zákaznický portál"
   },
   "QUICKSTART": {
-    "TITLE": "Integrovat Zitadel do vaší aplikace",
-    "DESCRIPTION": "Integrujte Zitadel do své aplikace nebo použijte některou z našich ukázek a začněte během několika minut.",
+    "TITLE": "Integrovat Rightful ID do vaší aplikace",
+    "DESCRIPTION": "Integrujte Rightful ID do své aplikace nebo použijte některou z našich ukázek a začněte během několika minut.",
     "BTN_START": "Vytvořit aplikaci",
     "BTN_LEARNMORE": "Zjistěte více",
     "CREATEPROJECTFORAPP": "Vytvořit projekt {{value}}",
@@ -533,7 +533,7 @@
     "BETA_NOTE": "Aktuálně používáte novou verzi Actions V2, která je v beta verzi. Předchozí verze 1 je stále k dispozici, ale v budoucnu bude ukončena. Prosím, hlaste jakékoliv problémy nebo zpětnou vazbu.",
     "EXECUTION": {
       "TITLE": "Akce",
-      "DESCRIPTION": "Akce vám umožňují spouštět vlastní kód v reakci na požadavky API, události nebo specifické funkce. Použijte je k rozšíření Zitadel, automatizaci pracovních postupů a integraci s dalšími systémy.",
+      "DESCRIPTION": "Akce vám umožňují spouštět vlastní kód v reakci na požadavky API, události nebo specifické funkce. Použijte je k rozšíření Rightful ID, automatizaci pracovních postupů a integraci s dalšími systémy.",
       "TYPES": {
         "request": "Požadavek",
         "response": "Odpověď",
@@ -547,19 +547,19 @@
           "DESCRIPTION": "Vyberte, kdy chcete tuto akci spustit",
           "REQUEST": {
             "TITLE": "Požadavek",
-            "DESCRIPTION": "Požadavky, které se vyskytují v rámci Zitadel. Může to být něco jako volání požadavku na přihlášení."
+            "DESCRIPTION": "Požadavky, které se vyskytují v rámci Rightful ID. Může to být něco jako volání požadavku na přihlášení."
           },
           "RESPONSE": {
             "TITLE": "Odpověď",
-            "DESCRIPTION": "Odpověď na požadavek v rámci Zitadel. Představte si odpověď, kterou získáte při načítání uživatele."
+            "DESCRIPTION": "Odpověď na požadavek v rámci Rightful ID. Představte si odpověď, kterou získáte při načítání uživatele."
           },
           "EVENTS": {
             "TITLE": "Události",
-            "DESCRIPTION": "Události, které se dějí v rámci Zitadel. Může to být cokoli, jako je vytvoření uživatelského účtu, úspěšné přihlášení atd."
+            "DESCRIPTION": "Události, které se dějí v rámci Rightful ID. Může to být cokoli, jako je vytvoření uživatelského účtu, úspěšné přihlášení atd."
           },
           "FUNCTIONS": {
             "TITLE": "Funkce",
-            "DESCRIPTION": "Funkce, které můžete volat v rámci Zitadel. Může to být cokoli od odeslání e-mailu po vytvoření uživatele."
+            "DESCRIPTION": "Funkce, které můžete volat v rámci Rightful ID. Může to být cokoli od odeslání e-mailu po vytvoření uživatele."
           }
         },
         "CONDITION": {
@@ -571,7 +571,7 @@
           "ALL_EVENTS": "Vyberte toto, pokud chcete spustit akci při každé události",
           "SELECT_SERVICE": {
             "TITLE": "Vybrat službu",
-            "DESCRIPTION": "Vyberte službu Zitadel pro svou akci."
+            "DESCRIPTION": "Vyberte službu Rightful ID pro svou akci."
           },
           "SELECT_METHOD": {
             "TITLE": "Vybrat metodu",
@@ -613,7 +613,7 @@
       "DESCRIPTION": "Cíl je cíl kódu, který chcete spustit z akce. Vytvořte zde cíl a přidejte jej do svých akcí.",
       "CREATE": {
         "TITLE": "Vytvořit cíl",
-        "DESCRIPTION": "Vytvořte si vlastní cíl mimo Zitadel",
+        "DESCRIPTION": "Vytvořte si vlastní cíl mimo Rightful ID",
         "NAME": "Název",
         "NAME_DESCRIPTION": "Dejte svému cíli jasný, popisný název, aby bylo snadné jej později identifikovat",
         "TYPE": "Typ",
@@ -745,7 +745,7 @@
     },
     "EXHAUSTED": {
       "TITLE": "Vaše instance je blokována.",
-      "DESCRIPTION": "Požádejte svého správce instance Zitadel, aby aktualizoval předplatné."
+      "DESCRIPTION": "Požádejte svého správce instance Rightful ID, aby aktualizoval předplatné."
     },
     "INVALID_FORMAT": "Formát je neplatný.",
     "NOTANEMAIL": "Zadaná hodnota není e-mailová adresa.",
@@ -842,7 +842,7 @@
       "NAME": "Jméno",
       "EMPTY": "Není nastaveno žádné zařízení",
       "TITLE": "Autentizace pomocí Passkey",
-      "DESCRIPTION": "Přidat metody autentizace založené na WebAuthn pro přihlášení do Zitadel pomocí Passkey.",
+      "DESCRIPTION": "Přidat metody autentizace založené na WebAuthn pro přihlášení do Rightful ID pomocí Passkey.",
       "MANAGE_DESCRIPTION": "Spravujte metody druhého faktoru vašich uživatelů.",
       "U2F": "Přidat metodu",
       "U2F_DIALOG_TITLE": "Ověřit autentizátor",
@@ -1161,7 +1161,7 @@
       "SECRETREMOVED": "Tajemství úspěšně odstraněno!"
     },
     "MEMBERSHIPS": {
-      "TITLE": "Role správce Zitadel",
+      "TITLE": "Role správce Rightful ID",
       "DESCRIPTION": "Zde jsou všechny role správce uživatele. Můžete je upravovat také na stránkách detailů organizace, projektu nebo instance.",
       "ORGCONTEXT": "Vidíte všechny organizace a projekty, které souvisí s aktuálně vybranou organizací.",
       "USERCONTEXT": "Vidíte všechny organizace a projekty, na které máte oprávnění. Včetně jiných organizací.",
@@ -1413,7 +1413,7 @@
         "VERIFICATION_HTTP_URL_LABEL": "Očekávaná adresa URL:",
         "VERIFICATION_HTTP_FILE_LABEL": "Ověřovací soubor:",
         "VERIFICATION_SKIP": "Ověření můžete zatím přeskočit a pokračovat ve vytváření organizace, ale abyste mohli používat svou doménu, musíte tento krok dokončit!",
-        "VERIFICATION_VALIDATION_DESC": "Nemažte ověřovací kód, protože Zitadel čas od času znovu zkontroluje vlastnictví vaší domény.",
+        "VERIFICATION_VALIDATION_DESC": "Nemažte ověřovací kód, protože Rightful ID čas od času znovu zkontroluje vlastnictví vaší domény.",
         "VERIFICATION_NEWTOKEN_TITLE": "Vyžádejte si nový token",
         "VERIFICATION_VALIDATION_ONGOING": "Pro ověření vaší domény byla vybrána metoda {{ value }}. Kliknutím na tlačítko spustíte kontrolu ověření nebo resetujete proces ověření.",
         "VERIFICATION_SUCCESSFUL": "Doména byla úspěšně ověřena!",
@@ -1722,7 +1722,7 @@
       },
       "PREVIEW": {
         "TITLE": "Přihlášení",
-        "SECOND": "přihlaste se pomocí vašeho Zitadel účtu.",
+        "SECOND": "přihlaste se pomocí vašeho Rightful ID účtu.",
         "ERROR": "Uživatel nebyl nalezen!",
         "PRIMARYBUTTON": "další",
         "SECONDARYBUTTON": "registrovat"
@@ -1919,7 +1919,7 @@
       "DEFAULTREDIRECTURI_DESC": "Definuje, kam bude uživatel přesměrován, pokud bylo přihlášení zahájeno bez kontextu aplikace (např. z e-mailu)",
       "ERRORMSGPOPUP": "Zobrazit chybu v dialogovém okně",
       "DISABLEWATERMARK": "Skrýt vodoznak",
-      "DISABLEWATERMARK_DESC": "Skrýt vodoznak Powered by Zitadel v přihlašovacím rozhraní"
+      "DISABLEWATERMARK_DESC": "Skrýt vodoznak Powered by Rightful ID v přihlašovacím rozhraní"
     },
     "RESET": "Resetovat na výchozí hodnoty instance",
     "CREATECUSTOM": "Vytvořit vlastní pravidlo",
@@ -1973,7 +1973,7 @@
       "CREATE_DESC": "Vložte název vašeho projektu.",
       "ROLE": "Role",
       "NOITEMS": "Žádné projekty",
-      "ZITADELPROJECT": "Tato nastavení jsou základní nastavení instance projektu Zitadel. Pozor: Pokud provedete změny, Zitadel se nemusí chovat podle očekávání.",
+      "RIGHTFUL IDPROJECT": "Tato nastavení jsou základní nastavení instance projektu Rightful ID. Pozor: Pokud provedete změny, Rightful ID se nemusí chovat podle očekávání.",
       "TYPE": {
         "OWNED": "Vlastní projekty",
         "OWNED_SINGULAR": "Vlastní projekt",
@@ -2203,9 +2203,9 @@
       "TITLE": "Přidat poskytovatele",
       "DESCRIPTION": "Vyberte jednoho nebo více z následujících poskytovatelů.",
       "STEPPERTITLE": "Vytvořit poskytovatele",
-      "ZITADEL": {
-        "TITLE": "ZITADEL",
-        "DESCRIPTION": "Zadej požadované údaje, aby se mohli přihlašovat uživatelé jiné instance ZITADEL."
+      "RIGHTFUL ID": {
+        "TITLE": "RIGHTFUL ID",
+        "DESCRIPTION": "Zadej požadované údaje, aby se mohli přihlašovat uživatelé jiné instance RIGHTFUL ID."
       },
       "OIDC": {
         "TITLE": "OIDC",
@@ -2316,7 +2316,7 @@
     "ISSUER": "Vystavitel",
     "SCOPESLIST": "Seznam oprávnění",
     "INSTANCEROLESINFO": "Mapování rolí instance",
-    "INSTANCEROLESINFO_DESC": "Uživatelé, kteří se přihlásí přes tohoto poskytovatele, získají role členů instance (s prefixem IAM_), které mají v uvedených organizacích vzdálené instance ZITADEL. ID organizace i primární doména se musí shodovat.",
+    "INSTANCEROLESINFO_DESC": "Uživatelé, kteří se přihlásí přes tohoto poskytovatele, získají role členů instance (s prefixem IAM_), které mají v uvedených organizacích vzdálené instance RIGHTFUL ID. ID organizace i primární doména se musí shodovat.",
     "ORGANIZATIONID": "ID organizace",
     "ORGANIZATIONDOMAIN": "Doména organizace",
     "CLIENTID": "ID klienta",
@@ -2361,7 +2361,7 @@
     "DELETE_SELECTION_TITLE": "Odstranit IDP",
     "DELETE_SELECTION_DESCRIPTION": "Chystáte se odstranit poskytovatele identity. Výsledné změny jsou nevratné. Opravdu to chcete udělat?",
     "FEDERATEDLOGOUTENABLED": "Federované odhlášení povoleno",
-    "FEDERATEDLOGOUTENABLED_DESC": "Je-li povoleno, uživatel bude odhlášen i z IdP, pokud ukončí relaci v Zitadel.",
+    "FEDERATEDLOGOUTENABLED_DESC": "Je-li povoleno, uživatel bude odhlášen i z IdP, pokud ukončí relaci v Rightful ID.",
     "EMPTY": "Žádný IDP není dostupný",
     "OIDC": {
       "GENERAL": "Obecné informace",
@@ -2453,18 +2453,18 @@
   },
   "SMTP": {
     "RESTRICTIONS": {
-      "MANAGED": "Aktivního poskytovatele e-mailu spravuje provozovatel ZITADEL a je určen pro začátek.",
+      "MANAGED": "Aktivního poskytovatele e-mailu spravuje provozovatel RIGHTFUL ID a je určen pro začátek.",
       "LIMIT": "Limit e-mailů: {{count}} během {{duration}}. Další e-maily se neodesílají.",
       "RESERVED_DOMAINS": "E-maily na testovací domény jako example.com nebo .test se nedoručují.",
       "HTML": "HTML ve vlastních textech zpráv je omezeno na jednoduché formátování. Odkazy, obrázky a styly jsou odstraněny.",
       "OWN_PROVIDER": "Pro produkční použití nakonfigurujte vlastního poskytovatele.",
       "HTML_HINT": "Aktivní poskytovatel e-mailu povoluje v textech zpráv pouze jednoduché formátování. Odkazy, obrázky a styly jsou odstraněny.",
       "HTML_HINT_LINK": "Nakonfigurovat vlastního poskytovatele",
-      "ROW_TOOLTIP": "Spravuje provozovatel ZITADEL. Dokud je tento poskytovatel aktivní, platí omezení."
+      "ROW_TOOLTIP": "Spravuje provozovatel RIGHTFUL ID. Dokud je tento poskytovatel aktivní, platí omezení."
     },
     "LIST": {
       "TITLE": "Poskytovatel SMTP",
-      "DESCRIPTION": "Toto jsou poskytovatelé SMTP pro vaši instanci Zitadel. Aktivujte ten, který chcete používat k odesílání upozornění svým uživatelům.",
+      "DESCRIPTION": "Toto jsou poskytovatelé SMTP pro vaši instanci Rightful ID. Aktivujte ten, který chcete používat k odesílání upozornění svým uživatelům.",
       "EMPTY": "Není k dispozici žádný poskytovatel SMTP",
       "ACTIVATED": "Aktivováno",
       "ACTIVATE": "Aktivujte poskytovatele",
@@ -2496,11 +2496,11 @@
         "NEXT_STEPS": "Další kroky",
         "ACTIVATE": {
           "TITLE": "Aktivujte svého poskytovatele SMTP",
-          "DESCRIPTION": "Zitadel nemůže používat tohoto poskytovatele SMTP k odesílání upozornění, dokud jej neaktivujete. Pokud aktivujete tohoto poskytovatele, jakýkoli jiný aktivní poskytovatel bude nyní deaktivován."
+          "DESCRIPTION": "Rightful ID nemůže používat tohoto poskytovatele SMTP k odesílání upozornění, dokud jej neaktivujete. Pokud aktivujete tohoto poskytovatele, jakýkoli jiný aktivní poskytovatel bude nyní deaktivován."
         },
         "DEACTIVATE": {
           "TITLE": "Deaktivujte svého poskytovatele SMTP",
-          "DESCRIPTION": "Pokud deaktivujete tohoto poskytovatele SMTP, Zitadel jej nebude moci používat k odesílání upozornění, dokud jej znovu neaktivujete."
+          "DESCRIPTION": "Pokud deaktivujete tohoto poskytovatele SMTP, Rightful ID jej nebude moci používat k odesílání upozornění, dokud jej znovu neaktivujete."
         },
         "SAVE_SETTINGS": "Uložte nastavení",
         "TEST": {

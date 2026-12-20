@@ -1,8 +1,8 @@
 {
-  "name": "console",
-  "short_name": "console",
-  "theme_color": "#1976d2",
-  "background_color": "#fafafa",
+  "name": "Rightful ID Console",
+  "short_name": "Rightful ID",
+  "theme_color": "#13694b",
+  "background_color": "#f4f3ef",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",
