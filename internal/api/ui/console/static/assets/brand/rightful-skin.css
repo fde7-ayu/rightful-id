@@ -294,9 +294,11 @@ body {
 /* ----------------------------------------------------------------------------
    5. Global chrome: page background, links, selection, scrollbar
    -------------------------------------------------------------------------- */
-cnsl-root, .main-container, .router-container, .outlet, .fill-space {
+cnsl-root, .main-container, .router-container, .outlet {
   background: var(--rid-bg);
 }
+/* .fill-space stays transparent — it sits inside cards (23.13) */
+.fill-space { background: transparent !important; }
 a { color: var(--rid-green); }
 a:hover { color: var(--rid-green-hover); }
 .cnsl-link, .app-link-endpoint { color: var(--rid-green); }
