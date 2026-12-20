@@ -1,4 +1,4 @@
-import { PanelHeader } from "@/components/account-shell";
+import { PanelHeader } from "@/components/page-header";
 import { MfaSection } from "@/components/mfa-section";
 import { PasswordForm } from "@/components/password-form";
 import { PasswordlessSection } from "@/components/passwordless-section";

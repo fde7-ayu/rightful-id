@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { PanelHeader } from "@/components/account-shell";
+import { PanelHeader } from "@/components/page-header";
 import { AccessView } from "@/components/access-view";
 import { Notice } from "@/components/ui";
 import { getSessionUser } from "@/lib/session";

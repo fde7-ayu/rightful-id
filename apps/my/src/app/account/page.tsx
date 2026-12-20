@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { PanelHeader } from "@/components/account-shell";
+import { PanelHeader } from "@/components/page-header";
 import { ContactSection } from "@/components/contact-section";
 import { DeleteAccountCard } from "@/components/delete-account-card";
 import { ProfileForm, type ProfileData } from "@/components/profile-form";

@@ -1,4 +1,4 @@
-import { PanelHeader } from "@/components/account-shell";
+import { PanelHeader } from "@/components/page-header";
 import { ConnectionsSection } from "@/components/connections-section";
 
 export const dynamic = "force-dynamic";

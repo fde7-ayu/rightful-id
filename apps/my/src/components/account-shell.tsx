@@ -2,9 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { RMark } from "./brand";
-import { ActivityIcon, KeyIcon, LinkIcon, LogoutIcon, ShieldIcon, UserIcon } from "./icons";
+import { ToastProvider } from "./feedback";
+import {
+  ActivityIcon,
+  ChevronRightIcon,
+  GridIcon,
+  LinkIcon,
+  LogoutIcon,
+  MenuIcon,
+  PanelLeftIcon,
+  ShieldIcon,
+  UserIcon,
+  XIcon,
+} from "./icons";
 
 export interface ShellUser {
   name: string;
@@ -19,119 +31,239 @@ function initials(name: string, email: string): string {
   return source.slice(0, 2).toUpperCase();
 }
 
-const NAV = [
-  { href: "/account", label: "Profile", icon: UserIcon },
-  { href: "/account/security", label: "Security", icon: ShieldIcon },
-  { href: "/account/access", label: "Access & Roles", icon: KeyIcon },
-  { href: "/account/connections", label: "Connections", icon: LinkIcon },
-  { href: "/account/activity", label: "Activity", icon: ActivityIcon },
+type NavItem = { href: string; label: string; icon: (p: { className?: string }) => ReactNode };
+
+const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
+  {
+    label: "Account",
+    items: [
+      { href: "/account", label: "Profile", icon: UserIcon },
+      { href: "/account/security", label: "Security", icon: ShieldIcon },
+      { href: "/account/connections", label: "Connections", icon: LinkIcon },
+      { href: "/account/activity", label: "Activity", icon: ActivityIcon },
+    ],
+  },
+  {
+    label: "Workspace",
+    items: [{ href: "/account/access", label: "Access & apps", icon: GridIcon }],
+  },
 ];
+
+const ALL_NAV = NAV_GROUPS.flatMap((g) => g.items);
 
 const COLLAPSE_KEY = "rightful_sidebar_collapsed";
 
-function UserCard({ user, collapsed }: { user: ShellUser; collapsed: boolean }) {
+/* ------------------------------------------------------------------ */
+/* Pieces                                                              */
+/* ------------------------------------------------------------------ */
+
+export function Avatar({ user, size = 32 }: { user: ShellUser; size?: number }) {
   return (
-    <div
-      className={
-        collapsed
-          ? "flex items-center justify-center"
-          : "flex items-center gap-3 rounded-lg bg-muted p-3"
-      }
+    <span
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-muted text-accent-fg ring-1 ring-line"
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }}
     >
-      <div
-        className={
-          collapsed
-            ? "h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-accent/25"
-            : "h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-accent/25"
-        }
-      >
-        {user.avatar ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`data:image/jpeg;base64,${user.avatar}`} alt="" className="h-full w-full object-cover" />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-inverted text-xs font-semibold text-on-inverted">
-            {initials(user.name, user.email)}
-          </div>
-        )}
-      </div>
-      {!collapsed && (
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-medium uppercase tracking-wide text-fg-muted">Welcome back,</p>
-          <p className="truncate text-sm font-semibold text-fg">{user.name || user.email}</p>
-        </div>
+      {user.avatar ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`data:image/jpeg;base64,${user.avatar}`} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <span className="font-semibold">{initials(user.name, user.email)}</span>
       )}
-    </div>
+    </span>
+  );
+}
+
+/** Brand lock-up: the R mark straight on the surface (never on a tile). */
+function Brand({ collapsed = false }: { collapsed?: boolean }) {
+  return (
+    <Link
+      href="/account"
+      className="flex min-w-0 items-center gap-2.5 rounded-lg"
+      title="Rightful ID"
+      aria-label="Rightful ID home"
+    >
+      <RMark className="h-[18px] w-[22px] shrink-0 text-fg" />
+      {!collapsed && (
+        <span className="truncate text-[15px] font-semibold tracking-tight text-fg">
+          Rightful <span className="text-accent-fg">ID</span>
+        </span>
+      )}
+    </Link>
   );
 }
 
 function NavLinks({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
-    <nav className="mt-4 flex flex-1 flex-col gap-1">
-      {NAV.map((item) => {
-        const active = pathname === item.href;
-        const Icon = item.icon;
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            title={collapsed ? item.label : undefined}
-            aria-label={collapsed ? item.label : undefined}
-            aria-current={active ? "page" : undefined}
-            className={
-              collapsed
-                ? `flex items-center justify-center rounded-lg py-2.5 transition ${
-                    active
-                      ? "bg-inverted text-on-inverted"
-                      : "text-fg-muted hover:bg-hover hover:text-fg"
-                  }`
-                : `flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${
-                    active
-                      ? "bg-inverted font-semibold text-on-inverted"
-                      : "font-medium text-fg-muted hover:bg-hover hover:text-fg"
-                  }`
-            }
-          >
-            <Icon className="h-[18px] w-[18px] shrink-0" />
-            {!collapsed && <span className="truncate">{item.label}</span>}
-          </Link>
-        );
-      })}
+    <nav aria-label="Account" className="flex flex-col gap-5">
+      {NAV_GROUPS.map((group) => (
+        <div key={group.label}>
+          {collapsed ? (
+            <div aria-hidden className="mx-auto mb-2 h-px w-6 bg-line" />
+          ) : (
+            <p className="mb-1.5 px-2.5 text-[11px] font-medium uppercase tracking-[0.08em] text-fg-subtle">
+              {group.label}
+            </p>
+          )}
+          <ul className="flex flex-col gap-0.5">
+            {group.items.map((item) => {
+              const active = pathname === item.href;
+              const Icon = item.icon;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    title={collapsed ? item.label : undefined}
+                    aria-label={collapsed ? item.label : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex h-9 items-center gap-2.5 rounded-lg text-sm transition-colors ${
+                      collapsed ? "justify-center" : "px-2.5"
+                    } ${
+                      active
+                        ? "bg-accent-muted font-medium text-accent-fg"
+                        : "font-normal text-fg-muted hover:bg-hover hover:text-fg"
+                    }`}
+                  >
+                    <Icon className="h-[18px] w-[18px] shrink-0" />
+                    {!collapsed && <span className="truncate">{item.label}</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }
 
-function SignOut({ collapsed }: { collapsed: boolean }) {
+function SidebarFooter({ user, collapsed }: { user: ShellUser; collapsed: boolean }) {
   return (
-    <form action="/logout" method="post" className={collapsed ? "" : "border-t border-line pt-3"}>
-      <button
-        type="submit"
-        title={collapsed ? "Sign out" : undefined}
-        aria-label={collapsed ? "Sign out" : undefined}
-        className={
-          collapsed
-            ? "flex w-full items-center justify-center rounded-lg py-2.5 text-fg-muted transition hover:bg-hover hover:text-danger-fg"
-            : "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-fg-muted transition hover:bg-hover hover:text-danger-fg"
-        }
-      >
-        <LogoutIcon className="h-[18px] w-[18px] shrink-0" />
-        {!collapsed && <span>Sign out</span>}
-      </button>
-    </form>
+    <div className="mt-auto flex flex-col gap-1 border-t border-line pt-3">
+      {!collapsed && (
+        <div className="flex min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5">
+          <Avatar user={user} size={30} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] font-medium text-fg">{user.name || "Your account"}</p>
+            <p className="truncate text-xs text-fg-muted">{user.email}</p>
+          </div>
+        </div>
+      )}
+      <form action="/logout" method="post">
+        <button
+          type="submit"
+          title={collapsed ? "Sign out" : undefined}
+          aria-label={collapsed ? "Sign out" : undefined}
+          className={`flex h-9 w-full items-center gap-2.5 rounded-lg text-sm text-fg-muted transition-colors hover:bg-danger-muted hover:text-danger-fg ${
+            collapsed ? "justify-center" : "px-2.5"
+          }`}
+        >
+          <LogoutIcon className="h-[18px] w-[18px] shrink-0" />
+          {!collapsed && <span>Sign out</span>}
+        </button>
+      </form>
+    </div>
   );
 }
 
+/** Avatar, name and email in the top bar; opens a small account menu. */
+function UserMenu({ user }: { user: ShellUser }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const itemCls =
+    "flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm text-fg transition-colors hover:bg-hover";
+
+  return (
+    <div ref={wrap} className="relative">
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Account menu"
+        className="flex items-center gap-2.5 rounded-full p-1 transition-colors hover:bg-hover md:rounded-xl md:pr-2.5"
+      >
+        <Avatar user={user} size={32} />
+        <span className="hidden min-w-0 text-left md:block">
+          <span className="block max-w-[200px] truncate text-[13px] font-medium leading-4 text-fg">
+            {user.name || "Your account"}
+          </span>
+          <span className="block max-w-[200px] truncate text-xs leading-4 text-fg-muted">{user.email}</span>
+        </span>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          aria-label="Account menu"
+          className="rid-toast absolute right-0 top-full z-40 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-popover p-1.5 shadow-med"
+        >
+          <div className="flex items-center gap-2.5 border-b border-line px-2.5 pb-3 pt-1.5">
+            <Avatar user={user} size={36} />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium text-fg">{user.name || "Your account"}</p>
+              <p className="truncate text-xs text-fg-muted">{user.email}</p>
+            </div>
+          </div>
+          <div className="pt-1.5">
+            <Link href="/account" role="menuitem" className={itemCls}>
+              <UserIcon className="h-4 w-4 text-fg-muted" /> Profile
+            </Link>
+            <Link href="/account/security" role="menuitem" className={itemCls}>
+              <ShieldIcon className="h-4 w-4 text-fg-muted" /> Security
+            </Link>
+            <form action="/logout" method="post">
+              <button type="submit" role="menuitem" className={`${itemCls} !text-danger-fg hover:!bg-danger-muted`}>
+                <LogoutIcon className="h-4 w-4" /> Sign out
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Shell                                                               */
+/* ------------------------------------------------------------------ */
+
 /**
- * Rightful ID account shell — full-viewport layout with a collapsible sidebar
- * on desktop (icon rail when collapsed, persisted in localStorage) and a
- * hamburger drawer on mobile. The main column scrolls independently so long
- * content never breaks the fixed navigation.
+ * Rightful ID account shell: a soft canvas holding one framed panel with a
+ * 232px sidebar (collapsible to an icon rail, remembered in localStorage)
+ * and a top bar with breadcrumb and the user's avatar, name and email.
+ * On small screens the sidebar becomes a drawer behind a menu button.
  */
 export function AccountShell({ user, children }: { user: ShellUser; children: ReactNode }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   // Restore the collapsed preference after hydration (client-only).
   useEffect(() => {
@@ -141,176 +273,138 @@ export function AccountShell({ user, children }: { user: ShellUser; children: Re
       /* private mode etc. — ignore */
     }
   }, []);
-  useEffect(() => {
+  function toggleCollapsed() {
+    const next = !collapsed;
+    setCollapsed(next);
     try {
-      window.localStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
+      window.localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0");
     } catch {
       /* ignore */
     }
-  }, [collapsed]);
-  // Close the mobile drawer with Escape.
+  }
+  // Drawer: Escape closes, focus moves in on open and back on close.
   useEffect(() => {
     if (!mobileOpen) return;
+    drawerRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileOpen(false);
     };
+    const opener = menuButton.current;
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
   }, [mobileOpen]);
-  // Close the mobile drawer whenever the route changes.
+  // Close the drawer whenever the route changes.
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
+  const current = ALL_NAV.find((n) => n.href === pathname);
+
   return (
-    <div className="flex h-dvh overflow-hidden bg-canvas">
-      <a
-        href="#main"
-        className="sr-only z-[60] rounded-lg bg-surface px-3 py-2 text-sm font-semibold text-fg focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
-      >
-        Skip to content
-      </a>
-      {/* soft brand glows */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-                <div className="absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent-muted opacity-60 blur-3xl" />
-      </div>
-
-      {/* ---------------- mobile top bar ---------------- */}
-      <div className="fixed inset-x-0 top-0 z-40 flex h-14 items-center gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open menu"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-fg-muted transition hover:bg-hover"
-          aria-expanded={mobileOpen}
+    <ToastProvider>
+      <div className="flex h-dvh overflow-hidden bg-canvas lg:p-3">
+        <a
+          href="#main"
+          className="sr-only z-[80] rounded-lg bg-surface px-3 py-2 text-sm font-medium text-fg shadow-med focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-        <Link href="/account" className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-inverted">
-            <RMark className="h-4 w-5 text-on-inverted" />
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight text-fg">
-            Rightful <span className="text-accent-fg">ID</span>
-          </span>
-        </Link>
-      </div>
+          Skip to content
+        </a>
 
-      {/* ---------------- mobile drawer ---------------- */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div
-            className="absolute inset-0 bg-overlay backdrop-blur-[2px]"
-            onClick={() => setMobileOpen(false)}
-            aria-hidden
-          />
-          <aside className="absolute left-0 top-0 flex h-full w-[280px] flex-col border-r border-line bg-surface p-5 shadow-low">
-            <div className="mb-5 flex items-center justify-between">
-              <Link href="/account" className="flex items-center gap-2.5" onClick={() => setMobileOpen(false)}>
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-inverted">
-                  <RMark className="h-4 w-5 text-on-inverted" />
-                </span>
-                <span className="text-[15px] font-semibold tracking-tight text-fg">
-                  Rightful <span className="text-accent-fg">ID</span>
-                </span>
-              </Link>
+        {/* ---------------- mobile drawer ---------------- */}
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+            <div className="absolute inset-0 bg-overlay backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} aria-hidden />
+            <aside
+              ref={drawerRef}
+              className="rid-toast absolute inset-y-0 left-0 flex w-[min(288px,86vw)] flex-col gap-6 border-r border-line bg-rail p-4 shadow-high"
+            >
+              <div className="flex items-center justify-between gap-2 px-1.5 pt-1">
+                <Brand />
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-hover hover:text-fg"
+                >
+                  <XIcon className="h-[18px] w-[18px]" />
+                </button>
+              </div>
+              <NavLinks collapsed={false} onNavigate={() => setMobileOpen(false)} />
+              <SidebarFooter user={user} collapsed={false} />
+            </aside>
+          </div>
+        )}
+
+        {/* ---------------- framed panel ---------------- */}
+        <div className="flex min-w-0 flex-1 overflow-hidden bg-frame lg:rounded-2xl lg:border lg:border-line lg:shadow-low">
+          {/* desktop sidebar */}
+          <aside
+            aria-label="Sidebar"
+            className={`hidden shrink-0 flex-col gap-6 border-r border-line bg-rail py-4 transition-[width] duration-300 lg:flex ${
+              collapsed ? "w-[68px] px-2.5" : "w-[232px] px-3"
+            }`}
+          >
+            <div className={`flex items-center gap-2 pt-1 ${collapsed ? "flex-col" : "justify-between pl-2"}`}>
+              <Brand collapsed={collapsed} />
               <button
                 type="button"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close menu"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-muted transition hover:bg-hover"
+                onClick={toggleCollapsed}
+                aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-fg-subtle transition-colors hover:bg-hover hover:text-fg"
               >
-                <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" style={{ height: "1.125rem", width: "1.125rem" }} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
+                <PanelLeftIcon className="h-4 w-4" />
               </button>
             </div>
-            <UserCard user={user} collapsed={false} />
-            <NavLinks collapsed={false} onNavigate={() => setMobileOpen(false)} />
-            <SignOut collapsed={false} />
+            <div className="rid-scroll -mx-1 flex-1 overflow-y-auto px-1">
+              <NavLinks collapsed={collapsed} />
+            </div>
+            <SidebarFooter user={user} collapsed={collapsed} />
           </aside>
+
+          {/* main column */}
+          <div className="flex min-w-0 flex-1 flex-col">
+            <header className="flex h-16 shrink-0 items-center gap-3 border-b border-line px-4 md:px-6 lg:px-8">
+              <button
+                ref={menuButton}
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={mobileOpen}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line text-fg-muted transition-colors hover:bg-hover hover:text-fg lg:hidden"
+              >
+                <MenuIcon className="h-[18px] w-[18px]" />
+              </button>
+              <div className="min-w-0 lg:hidden">
+                <Brand />
+              </div>
+              <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm lg:flex">
+                <Link href="/account" className="rounded text-fg-muted transition-colors hover:text-fg">
+                  My account
+                </Link>
+                {current && (
+                  <>
+                    <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-fg-subtle" />
+                    <span aria-current="page" className="truncate font-medium text-fg">
+                      {current.label}
+                    </span>
+                  </>
+                )}
+              </nav>
+              <div className="ml-auto">
+                <UserMenu user={user} />
+              </div>
+            </header>
+
+            <main id="main" tabIndex={-1} className="rid-scroll relative flex-1 overflow-y-auto focus:outline-none">
+              <div className="mx-auto w-full max-w-[1080px] px-4 py-6 sm:px-6 md:py-8 lg:px-10 lg:py-10">{children}</div>
+            </main>
+          </div>
         </div>
-      )}
-
-      {/* ---------------- desktop sidebar ---------------- */}
-      <aside
-        className={
-          "relative z-10 hidden shrink-0 flex-col border-r border-line bg-surface/70 p-4 backdrop-blur transition-[width] duration-300 lg:flex " +
-          (collapsed ? "w-[84px] items-stretch" : "w-[264px]")
-        }
-      >
-        {/* brand + collapse toggle */}
-        <div className={"mb-5 flex items-center gap-2 " + (collapsed ? "flex-col" : "justify-between")}>
-          <Link href="/account" className={"flex items-center gap-2.5 " + (collapsed ? "flex-col gap-1.5" : "")} title="Rightful ID">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-inverted">
-              <RMark className="h-4 w-5 text-on-inverted" />
-            </span>
-            {!collapsed && (
-              <span className="text-[15px] font-semibold tracking-tight text-fg">
-                Rightful <span className="text-accent-fg">ID</span>
-              </span>
-            )}
-          </Link>
-          <button
-            type="button"
-            onClick={() => setCollapsed((c) => !c)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className={
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-fg-muted transition hover:bg-hover hover:text-fg " +
-              (collapsed ? "" : "")
-            }
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className={"h-4 w-4 transition-transform duration-300 " + (collapsed ? "rotate-180" : "")}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-        </div>
-
-        <UserCard user={user} collapsed={collapsed} />
-        <NavLinks collapsed={collapsed} />
-        <div className={collapsed ? "mt-4" : ""}>
-          <SignOut collapsed={collapsed} />
-        </div>
-      </aside>
-
-      {/* ---------------- main (independently scrollable) ---------------- */}
-      <main id="main" className="relative z-0 flex-1 overflow-y-auto pt-14 lg:pt-0">
-        <div className="mx-auto w-full max-w-5xl px-4 py-6 md:px-8 md:py-8 lg:py-10">{children}</div>
-      </main>
-    </div>
-  );
-}
-
-/** Page header: title, optional one-line description and actions. */
-export function PanelHeader({
-  title,
-  description,
-  actions,
-}: {
-  title: string;
-  description?: string;
-  actions?: ReactNode;
-  /** @deprecated kept for older call sites; navigation lives in the sidebar. */
-  backHref?: string;
-}) {
-  return (
-    <header className="mb-6 flex flex-wrap items-end gap-3 border-b border-line pb-5 md:mb-8">
-      <div className="min-w-0 flex-1">
-        <h1 className="text-xl font-semibold tracking-tight text-fg md:text-2xl">{title}</h1>
-        {description && <p className="mt-1 max-w-2xl text-sm text-fg-muted">{description}</p>}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
-    </header>
+    </ToastProvider>
   );
 }
