@@ -124,8 +124,15 @@ export function MfaSection() {
       setTotpCode("");
       setTotpRegistered(true);
       setToast({ kind: "ok", text: "Authenticator app linked." });
-    } catch {
-      setToast({ kind: "err", text: "Invalid code. Try again." });
+    } catch (err) {
+      const reason = (err as Error)?.message;
+      setToast({
+        kind: "err",
+        text:
+          reason === "invalid_code"
+            ? "Invalid code. Codes rotate every 30s — make sure your phone's clock is set automatically, or scan the QR again above."
+            : "Could not verify the code. Try again.",
+      });
     }
   }
 
@@ -288,15 +295,19 @@ export function MfaSection() {
                   maxLength={6}
                   className="w-full rounded-xl border border-black/[0.08] bg-white px-4 py-2.5 text-sm font-semibold tracking-[0.3em] text-[#161615] focus:border-[#13694b] focus:outline-none focus:ring-4 focus:ring-[#13694b]/10"
                 />
-                <div className="flex gap-2">
+              </div>
+              <div className="mt-2 flex gap-2">
                   <button type="button" className={btnCls} disabled={busy === "totp-verify" || totpCode.length < 6} onClick={confirmTotp}>
                     Verify
                   </button>
                   <button type="button" className={ghostCls} disabled={busy !== null} onClick={() => setTotp(null)}>
                     Cancel
                   </button>
-                </div>
               </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#161615]/45">
+                Codes rotate every 30 seconds. If verification keeps failing, set your phone&rsquo;s clock to
+                automatic (network time) and scan the QR again — each setup creates a fresh code.
+              </p>
             </div>
           </div>
         )}

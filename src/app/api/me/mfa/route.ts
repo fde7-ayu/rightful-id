@@ -62,8 +62,20 @@ export async function POST(request: Request) {
       case "verify-totp": {
         const code = (body.code ?? "").trim();
         if (!code) return NextResponse.json({ error: "code_required" }, { status: 400 });
-        await verifyTotp(user.sub, code);
-        return NextResponse.json({ ok: true });
+        try {
+          await verifyTotp(user.sub, code);
+          return NextResponse.json({ ok: true });
+        } catch (err) {
+          // Zitadel rejects a wrong/expired TOTP with InvalidArgument +
+          // Errors.User.MFA.OTP.InvalidCode; surface that distinctly so the UI
+          // can give the user an actionable hint instead of a generic failure.
+          const msg = String((err as Error)?.message ?? "");
+          if (/InvalidCode|InvalidArgument|invalid code/i.test(msg)) {
+            return NextResponse.json({ error: "invalid_code" }, { status: 400 });
+          }
+          console.error("verify-totp failed", err);
+          return NextResponse.json({ error: "failed" }, { status: 502 });
+        }
       }
       case "remove-totp":
         await removeTotp(user.sub);
