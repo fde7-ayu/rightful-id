@@ -24,7 +24,6 @@
       [configureProvider]="(justCreated$ | async) === ''"
       [configureTitle]="'DESCRIPTIONS.SETTINGS.IDPS.LDAP.TITLE' | translate: { provider: 'Google' }"
       [configureDescription]="'DESCRIPTIONS.SETTINGS.IDPS.LDAP.DESCRIPTION' | translate: { provider: 'Google' }"
-      configureLink="https://zitadel.com/docs/guides/integrate/identity-providers/ldap"
       [activateLink]="activateLink$ | async"
       [expanded]="!!(expandWhatNow$ | async)"
       (activate)="activate()"

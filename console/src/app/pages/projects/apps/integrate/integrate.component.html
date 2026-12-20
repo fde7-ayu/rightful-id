@@ -41,17 +41,6 @@
               <span class="step-title">{{ 'PROJECT.PAGES.TITLE' | translate }}</span>
               <span>{{ projectName$ | async }}</span>
             </div>
-
-            <div class="step top-border">
-              @if (framework()) {
-                <a [href]="'https://zitadel.com' + framework()?.docsLink" target="_blank"
-                  >{{ framework()?.title }} {{ 'QUICKSTART.GUIDE' | translate }}</a
-                >
-              }
-              <a href="https://zitadel.com/docs/sdk-examples/introduction" target="_blank">{{
-                'QUICKSTART.BROWSEEXAMPLES' | translate
-              }}</a>
-            </div>
           </div>
         </div>
         <div class="card-wrapper">

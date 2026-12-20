@@ -4,8 +4,8 @@
 >
   <div class="identity-provider-create-content">
     <div class="identity-provider-title-row">
-      <img class="idp-logo dark" src="./assets/images/zitadel-logo-solo-light.svg" alt="zitadel" />
-      <img class="idp-logo light" src="./assets/images/zitadel-logo-solo-dark.svg" alt="zitadel" />
+      <img class="idp-logo dark" src="./assets/images/zitadel-logo-solo-light.svg" alt="Rightful ID" />
+      <img class="idp-logo light" src="./assets/images/zitadel-logo-solo-dark.svg" alt="Rightful ID" />
       <h1>{{ 'IDP.CREATE.ZITADEL.TITLE' | translate }}</h1>
       @if (exists$ | async) {
         @if ({ isNotActive: (activateLink$ | async) }; as idp) {
@@ -23,9 +23,8 @@
 
     <cnsl-provider-next
       [configureProvider]="(justCreated$ | async) === ''"
-      [configureTitle]="'DESCRIPTIONS.SETTINGS.IDPS.CALLBACK.TITLE' | translate: { provider: 'ZITADEL' }"
-      [configureDescription]="'DESCRIPTIONS.SETTINGS.IDPS.CALLBACK.DESCRIPTION' | translate: { provider: 'ZITADEL' }"
-      configureLink="https://zitadel.com/docs/guides/integrate/identity-providers"
+      [configureTitle]="'DESCRIPTIONS.SETTINGS.IDPS.CALLBACK.TITLE' | translate: { provider: 'Rightful ID' }"
+      [configureDescription]="'DESCRIPTIONS.SETTINGS.IDPS.CALLBACK.DESCRIPTION' | translate: { provider: 'Rightful ID' }"
       [autofillLink]="autofillLink$ | async"
       [activateLink]="activateLink$ | async"
       [copyUrls]="copyUrls$ | async"
