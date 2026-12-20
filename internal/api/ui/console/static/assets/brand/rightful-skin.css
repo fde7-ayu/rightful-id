@@ -943,3 +943,14 @@ cnsl-root.dark-theme,
 
 /* body sits outside cnsl-root — mirror dark canvas via :has() */
 body:has(cnsl-root.dark-theme) { background: #0a0a0a; }
+
+/* ---- 21. Content as floating rounded card on the canvas ---- */
+@media (min-width: 900px) {
+  .router-container .outlet {
+    background: var(--rid-surface);
+    border-radius: var(--rid-radius-card);
+    box-shadow: var(--rid-shadow-card);
+    overflow: hidden;
+    min-height: calc(100vh - 148px);
+  }
+}
