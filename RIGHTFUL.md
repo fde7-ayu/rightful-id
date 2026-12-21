@@ -11,6 +11,7 @@ rebranded and extended with a self-service account portal.
 | `apps/api` (with `cmd/`, `internal/`, `console/`, `proto/`) | Core API, OIDC/SAML issuer and Management Console | id.rightfulstack.com | `apps/api/railway.json` |
 | `apps/login` | Sign-in app (ZITADEL Login v2, Next.js) | auth.rightfulstack.com | `apps/login/railway.json` |
 | `apps/my` | My Account self-service portal (Next.js) | my.rightfulstack.com | `apps/my/railway.json` |
+| `apps/mcp` | MCP server: developers' apps and roles inside one shared project, via an AI agent (not deployed yet) | Railway default `*.up.railway.app` domain (planned) | `apps/mcp/railway.json` |
 
 All three are built from source on Railway. Nothing generated (gRPC stubs,
 statik files, console bundle, `.next` output) is committed.
