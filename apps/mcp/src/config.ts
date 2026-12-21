@@ -10,7 +10,7 @@ export type ServiceKey = {
 export type Config = {
   host: string;
   port: number;
-  // Public base URL of this server, without a trailing slash, e.g. https://mcp.rightfulstack.com
+  // Public base URL of this server, without a trailing slash, e.g. https://<service>.up.railway.app
   publicUrl: string;
   // The MCP endpoint (OAuth protected resource identifier): publicUrl + "/mcp"
   resource: string;

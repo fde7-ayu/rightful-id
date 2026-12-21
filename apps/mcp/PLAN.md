@@ -30,7 +30,8 @@ Rightful ID itself is the OAuth server. The MCP server only checks tokens.
 - Who may use it: users of the organisations listed in `ALLOWED_ORG_IDS`, and,
   if `REQUIRED_ROLE` is set, only users who hold that role on the MCP project.
 
-The developer's experience: add `https://mcp.rightfulstack.com/mcp` to their
+The developer's experience: add `https://<railway default domain>/mcp` (the
+service's own `*.up.railway.app` address; no custom domain for now) to their
 agent, a browser opens the Rightful ID sign-in, done. Every action is tied to
 that person.
 
@@ -125,7 +126,8 @@ responses.
    names "ZITADEL DCR"). Registration alone gives no access; users still have to
    sign in.
 5. Railway: new service `mcp` from this repo, root directory `apps/mcp`,
-   variables from `.env.example`, domain `mcp.rightfulstack.com`.
+   variables from `.env.example`. Use Railway's default `*.up.railway.app`
+   domain (Ayu, 21 Dec); set `MCP_PUBLIC_URL` to it.
 
 ## 7. Open points
 
@@ -135,3 +137,38 @@ responses.
   grant) or let everyone in the allowed organisations use it.
 - Nothing was built or run against the live instance; tests use a fake
   Rightful ID.
+
+## 8. If only Ayu's agent holds the connector (21 Dec)
+
+Ayu plans to add this MCP server to their own agent only, and developers ask
+that agent for a project (name, description, URLs) and get back the project
+and secret. With the design above that means:
+
+- Every call is signed in as Ayu, so Ayu owns every project. The per-developer
+  ownership check then protects nothing between developers: anyone who can talk
+  to Ayu's agent can, through it, read, change, rotate secrets of or grant roles
+  on any project.
+- The audit log shows Ayu, not the developer who asked.
+- Developers don't become owners, so they can't manage their project in the
+  console themselves; every later change goes through Ayu's agent.
+- `MAX_PROJECTS_PER_USER` (20) and the write rate limit apply to Ayu alone and
+  would block the 200 developers quickly.
+- Client secrets pass through Ayu's agent, which decides who receives them.
+
+Proposed "operator mode" if this is the setup (not built yet):
+
+- `OPERATOR_USER_IDS`: Ayu's user ID. An operator may act on every project in
+  Rightful Apps, and write tools require an `on_behalf_of` argument with the
+  developer's login name or email.
+- The server looks that developer up in Rightful ID, makes them PROJECT_OWNER
+  of the new project (so they can also use the console or their own agent
+  later), and writes both names to the audit log.
+- Project limits count per developer (`on_behalf_of`), not per operator; the
+  operator gets its own, higher rate limit.
+- Weak point: the server can't check that the person talking to Ayu's agent
+  really is the developer named; it trusts the agent. If the agent runs in
+  Slack, it should pass the Slack user's verified email, not a typed name.
+
+The per-developer setup (each developer adds the server to their own agent)
+needs none of this and keeps each person's projects apart; both can run side
+by side.

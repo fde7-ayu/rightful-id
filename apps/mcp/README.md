@@ -13,11 +13,11 @@ the browser opens.
 
 ```sh
 # Claude Code
-claude mcp add --transport http rightful-id https://mcp.rightfulstack.com/mcp
+claude mcp add --transport http rightful-id https://<mcp-service>.up.railway.app/mcp
 ```
 
 Cursor / VS Code / others: add a remote MCP server with the URL
-`https://mcp.rightfulstack.com/mcp`.
+`https://<mcp-service>.up.railway.app/mcp` (Railway's default domain).
 
 Then ask your agent things like:
 
