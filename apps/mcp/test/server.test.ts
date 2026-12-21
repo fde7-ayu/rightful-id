@@ -2,7 +2,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
-import { APP_PROJECT, MAIN_ORG, MCP_PROJECT, makeKey, startFake } from "./fake-rightful.ts";
+import { APPS_ORG, MAIN_ORG, MCP_PROJECT, makeKey, startFake } from "./fake-rightful.ts";
 import { loadConfig } from "../src/config.ts";
 import { createApp } from "../src/server.ts";
 
@@ -20,12 +20,13 @@ before(async () => {
     MCP_PROJECT_ID: MCP_PROJECT,
     MCP_INTROSPECT_CLIENT_ID: "mcp-api",
     MCP_INTROSPECT_CLIENT_SECRET: "mcp-secret",
-    APP_PROJECT_ID: APP_PROJECT,
-    OPERATOR_USER_IDS: "100000009",
+    APPS_ORG_ID: APPS_ORG,
     RIGHTFUL_SERVICE_KEY: Buffer.from(JSON.stringify(key.json)).toString("base64"),
     ALLOWED_ORG_IDS: MAIN_ORG,
+    OPERATOR_USER_IDS: "100000009",
+    PROTECTED_PROJECT_IDS: "600000002",
     ALLOWED_ORIGINS: "https://claude.ai",
-    MAX_SPACES_PER_USER: "3",
+    MAX_PROJECTS_PER_USER: "3",
     WRITES_PER_MINUTE: "100",
   } as any);
   const app = createApp(cfg, { log: (l) => auditLines.push(l) });
@@ -155,147 +156,167 @@ test("modern clients: discover, header checks, versions, unknown methods", async
 
 test("whole developer flow", async () => {
   const who = await call("tok-alice", "whoami", {});
-  assert.equal(who.isError, false, who.content[0].text);
+  assert.equal(who.isError, false);
   assert.equal(who.structuredContent.login_name, "alice@zappian.com");
-  assert.equal(who.structuredContent.project, "Asset Stack");
 
-  // create a space with roles
-  const cs = await call("tok-alice", "create_space", { space: "billing", name: "Billing Portal", roles: ["admin", "viewer"] });
-  assert.equal(cs.isError, false, cs.content[0].text);
-  assert.deepEqual(cs.structuredContent.roles_created, ["admin", "viewer"]);
-  const keys = fake.state.roles.filter((r) => r.projectId === APP_PROJECT).map((r) => r.key).sort();
-  assert.deepEqual(keys, ["billing:_owner", "billing:admin", "billing:viewer"]);
-  assert.ok(fake.state.authz.some((a) => a.userId === "100000001" && a.roles.includes("billing:_owner")));
-  // nothing created outside the shared project
-  assert.equal(fake.state.calls.filter((c) => c.method === "CreateProject").length, 0);
+  // create project with roles
+  const cp = await call("tok-alice", "create_project", { name: "Billing Portal", roles: [{ key: "admin" }, { key: "viewer", display_name: "Viewer" }] });
+  assert.equal(cp.isError, false, cp.content[0].text);
+  const pid = cp.structuredContent.project_id;
+  assert.deepEqual(cp.structuredContent.roles_created, ["admin", "viewer"]);
+  assert.equal(fake.state.projects.get(pid)!.organizationId, APPS_ORG);
+  assert.ok(fake.state.admins.some((a) => a.projectId === pid && a.userId === "100000001" && a.roles.includes("PROJECT_OWNER")));
 
-  const dup = await call("tok-bob", "create_space", { space: "billing", name: "Mine now" });
+  // same name again: friendly conflict
+  const dup = await call("tok-alice", "create_project", { name: "Billing Portal" });
   assert.equal(dup.isError, true);
   assert.match(dup.content[0].text, /already exists/);
 
-  // apps
-  const web = await call("tok-alice", "add_app", { space: "billing", name: "web", type: "web", redirect_uris: ["https://billing.zappian.com/api/auth/callback/rightful"] });
+  // web app with secret
+  const web = await call("tok-alice", "add_app", { project_id: pid, name: "Billing web", type: "web", redirect_uris: ["https://billing.zappian.com/api/auth/callback/rightful"] });
   assert.equal(web.isError, false, web.content[0].text);
   assert.ok(web.structuredContent.client_secret);
   const webId = web.structuredContent.app_id;
-  assert.equal(fake.state.apps.get(webId).name, "billing: web");
-  assert.equal(fake.state.apps.get(webId).projectId, APP_PROJECT);
 
-  const spaBad = await call("tok-alice", "add_app", { space: "billing", name: "spa", type: "spa", redirect_uris: ["http://localhost:5173/callback"] });
+  // spa with localhost needs development mode
+  const spaBad = await call("tok-alice", "add_app", { project_id: pid, name: "Billing spa", type: "spa", redirect_uris: ["http://localhost:5173/callback"] });
   assert.equal(spaBad.isError, true);
-  const spa = await call("tok-alice", "add_app", { space: "billing", name: "spa", type: "spa", redirect_uris: ["http://localhost:5173/callback"], development_mode: true });
+  assert.match(spaBad.content[0].text, /development_mode/);
+  const spa = await call("tok-alice", "add_app", { project_id: pid, name: "Billing spa", type: "spa", redirect_uris: ["http://localhost:5173/callback"], development_mode: true });
   assert.equal(spa.isError, false, spa.content[0].text);
   assert.equal(spa.structuredContent.client_secret, undefined);
+
+  // bad URIs
   for (const uri of ["javascript:alert(1)", "https://x.com/*", "http://evil.com/cb", "https://x.com/cb#frag"]) {
-    const r = await call("tok-alice", "add_app", { space: "billing", name: "bad", type: "web", redirect_uris: [uri] });
+    const r = await call("tok-alice", "add_app", { project_id: pid, name: "Bad", type: "web", redirect_uris: [uri] });
     assert.equal(r.isError, true, uri);
   }
-  const up = await call("tok-alice", "update_redirect_uris", { space: "billing", app_id: webId, add: ["https://staging.billing.zappian.com/api/auth/callback/rightful"] });
+  const native = await call("tok-alice", "add_app", { project_id: pid, name: "Billing mobile", type: "native", redirect_uris: ["com.zappian.billing:/callback", "http://127.0.0.1/callback"] });
+  assert.equal(native.isError, false, native.content[0].text);
+
+  // update redirect URIs
+  const up = await call("tok-alice", "update_redirect_uris", { project_id: pid, app_id: webId, add: ["https://staging.billing.zappian.com/api/auth/callback/rightful"] });
   assert.equal(up.isError, false, up.content[0].text);
   assert.equal(fake.state.apps.get(webId).oidcConfiguration.redirectUris.length, 2);
-  const rot = await call("tok-alice", "rotate_client_secret", { space: "billing", app_id: webId });
+
+  // rotate secret: web yes, spa no
+  const rot = await call("tok-alice", "rotate_client_secret", { project_id: pid, app_id: webId });
   assert.equal(rot.isError, false, rot.content[0].text);
-  assert.equal((await call("tok-alice", "rotate_client_secret", { space: "billing", app_id: spa.structuredContent.app_id })).isError, true);
+  const rotSpa = await call("tok-alice", "rotate_client_secret", { project_id: pid, app_id: spa.structuredContent.app_id });
+  assert.equal(rotSpa.isError, true);
 
-  // roles: bob gets billing roles, and roles in another space are kept
-  const bobSpace = await call("tok-bob", "create_space", { space: "crm", name: "CRM", roles: ["agent"] });
-  assert.equal(bobSpace.isError, false, bobSpace.content[0].text);
-  const as1 = await call("tok-alice", "assign_roles", { space: "billing", user: "bob@zappian.com", roles: ["viewer", "admin"] });
+  // roles
+  const unknownRole = await call("tok-alice", "assign_roles", { project_id: pid, user: "bob@zappian.com", roles: ["owner"] });
+  assert.equal(unknownRole.isError, true);
+  const as1 = await call("tok-alice", "assign_roles", { project_id: pid, user: "bob@zappian.com", roles: ["viewer"] });
   assert.equal(as1.isError, false, as1.content[0].text);
-  assert.deepEqual(as1.structuredContent.roles.sort(), ["admin", "viewer"]);
-  const bobKeys = () => fake.state.authz.find((a) => a.userId === "100000002")!.roles.slice().sort();
-  assert.deepEqual(bobKeys(), ["billing:admin", "billing:viewer", "crm:_owner"]);
-  const rv = await call("tok-alice", "revoke_roles", { space: "billing", user: "bob@zappian.com", roles: ["admin", "viewer"] });
+  const as2 = await call("tok-alice", "assign_roles", { project_id: pid, user: "100000002", roles: ["admin"] });
+  assert.deepEqual(as2.structuredContent.roles.sort(), ["admin", "viewer"]);
+  const ls = await call("tok-alice", "list_role_assignments", { project_id: pid });
+  assert.equal(ls.structuredContent.assignments.length, 1);
+  const rv = await call("tok-alice", "revoke_roles", { project_id: pid, user: "bob@zappian.com", roles: ["admin", "viewer"] });
   assert.equal(rv.isError, false);
-  assert.deepEqual(bobKeys(), ["crm:_owner"]);
-  // alice can't hand out roles of bob's space, or make herself owner of it
-  assert.equal((await call("tok-alice", "assign_roles", { space: "crm", user: "me", roles: ["agent"] })).isError, true);
-  assert.equal((await call("tok-alice", "add_space_owner", { space: "crm", user: "me" })).isError, true);
-  assert.equal((await call("tok-alice", "assign_roles", { space: "billing", user: "me", roles: ["_owner"] })).isError, true);
-  assert.equal((await call("tok-alice", "assign_roles", { space: "billing", user: "nobody@zappian.com", roles: ["viewer"] })).isError, true);
+  assert.equal(fake.state.authz.length, 0);
+  const nouser = await call("tok-alice", "assign_roles", { project_id: pid, user: "nobody@zappian.com", roles: ["viewer"] });
+  assert.equal(nouser.isError, true);
 
-  // isolation between spaces
-  const bobBefore = await call("tok-bob", "get_space", { space: "billing" });
+  // bob can't see alice's project until he is co-owner
+  const bobBefore = await call("tok-bob", "get_project", { project_id: pid });
   assert.equal(bobBefore.isError, true);
-  assert.match(bobBefore.content[0].text, /not found among the spaces you own/);
-  assert.equal((await call("tok-bob", "add_app", { space: "billing", name: "sneaky", type: "api" })).isError, true);
-  const crmApi = await call("tok-bob", "add_app", { space: "crm", name: "api", type: "api" });
-  assert.equal(crmApi.isError, false, crmApi.content[0].text);
-  assert.equal((await call("tok-alice", "rotate_client_secret", { space: "billing", app_id: crmApi.structuredContent.app_id })).isError, true);
-  const aliceView = await call("tok-alice", "get_space", { space: "billing" });
-  assert.equal(aliceView.structuredContent.apps.length, 2);
-
-  // co-owner
-  const co = await call("tok-alice", "add_space_owner", { space: "billing", user: "bob@zappian.com" });
+  assert.match(bobBefore.content[0].text, /not found among the projects you own/);
+  const bobApp = await call("tok-bob", "add_app", { project_id: pid, name: "sneaky", type: "api" });
+  assert.equal(bobApp.isError, true);
+  const co = await call("tok-alice", "add_project_owner", { project_id: pid, user: "bob@zappian.com" });
   assert.equal(co.isError, false, co.content[0].text);
-  assert.equal((await call("tok-alice", "add_space_owner", { space: "billing", user: "eve@other.com" })).isError, true);
-  const bobAfter = await call("tok-bob", "get_space", { space: "billing" });
+  const eveOwner = await call("tok-alice", "add_project_owner", { project_id: pid, user: "eve@other.com" });
+  assert.equal(eveOwner.isError, true);
+  const bobAfter = await call("tok-bob", "get_project", { project_id: pid });
   assert.equal(bobAfter.isError, false, bobAfter.content[0].text);
-  const ls = await call("tok-alice", "list_role_assignments", { space: "billing" });
-  assert.deepEqual(ls.structuredContent.assignments.map((a: any) => a.login_name).sort(), ["alice@zappian.com", "bob@zappian.com"]);
+  assert.equal(bobAfter.structuredContent.apps.length, 3);
 
-  // guides
-  const g = await call("tok-alice", "get_connect_guide", { space: "billing", app_id: webId, framework: "nextjs" });
+  // app from another project can't be used through this project
+  const other = await call("tok-bob", "create_project", { name: "Bob tools" });
+  assert.equal(other.isError, false, other.content[0].text);
+  const otherApp = await call("tok-bob", "add_app", { project_id: other.structuredContent.project_id, name: "Bob api", type: "api" });
+  assert.equal(otherApp.isError, false, otherApp.content[0].text);
+  const cross = await call("tok-alice", "rotate_client_secret", { project_id: pid, app_id: otherApp.structuredContent.app_id });
+  assert.equal(cross.isError, true);
+
+  // project in another organisation is refused even for its owner
+  const mainOrg = await call("tok-alice", "get_project", { project_id: "600000001" });
+  assert.equal(mainOrg.isError, true);
+  // a protected project is refused even for its owner
+  const prot = await call("tok-alice", "get_project", { project_id: "600000002" });
+  assert.equal(prot.isError, true);
+  const protApp = await call("tok-alice", "add_app", { project_id: "600000002", name: "x app", type: "api" });
+  assert.equal(protApp.isError, true);
+
+  // a non-operator can't act for someone else
+  const fakeObo = await call("tok-bob", "get_project", { project_id: pid, on_behalf_of: "alice@zappian.com" });
+  assert.equal(fakeObo.isError, true);
+  assert.match(fakeObo.content[0].text, /only for operator/);
+  assert.equal((await call("tok-bob", "get_project", { project_id: pid, on_behalf_of: "bob@zappian.com" })).isError, false);
+
+  // guide
+  const g = await call("tok-alice", "get_connect_guide", { project_id: pid, app_id: webId, framework: "nextjs" });
   assert.equal(g.isError, false);
+  assert.match(g.content[0].text, new RegExp(web.structuredContent.client_id.replace(/[.*+?^${}()|[\]\\@]/g, "\\$&")));
   assert.match(g.content[0].text, /NextAuth/);
-  assert.match(g.content[0].text, /billing:/);
   for (const fw of ["express", "react-spa", "python", "go", "api", "generic"]) {
-    assert.equal((await call("tok-alice", "get_connect_guide", { space: "billing", app_id: webId, framework: fw })).isError, false, fw);
+    const x = await call("tok-alice", "get_connect_guide", { project_id: pid, app_id: webId, framework: fw });
+    assert.equal(x.isError, false, fw);
   }
 
-  const mine = await call("tok-bob", "list_my_spaces", {});
-  assert.deepEqual(mine.structuredContent.spaces.map((p: any) => p.space), ["billing", "crm"]);
+  // list
+  const mine = await call("tok-alice", "list_my_projects", {});
+  assert.deepEqual(mine.structuredContent.projects.map((p: any) => p.name), ["Billing Portal"]);
 
-  // space limit (3)
-  await call("tok-alice", "create_space", { space: "p-two", name: "P2" });
-  await call("tok-alice", "create_space", { space: "p-three", name: "P3" });
-  const p4 = await call("tok-alice", "create_space", { space: "p-four", name: "P4" });
+  // project limit (3)
+  await call("tok-alice", "create_project", { name: "P2" });
+  await call("tok-alice", "create_project", { name: "P3" });
+  const p4 = await call("tok-alice", "create_project", { name: "P4" });
   assert.equal(p4.isError, true);
   assert.match(p4.content[0].text, /limit/);
 
   // argument validation
-  assert.equal((await call("tok-alice", "get_space", { space: "../x" })).isError, true);
-  assert.equal((await call("tok-alice", "whoami", { sneaky: 1 })).isError, true);
-  // a non-operator can't act for someone else
-  const fakeObo = await call("tok-bob", "get_space", { space: "crm", on_behalf_of: "alice@zappian.com" });
-  assert.equal(fakeObo.isError, true);
-  assert.match(fakeObo.content[0].text, /only for operator/);
-  assert.equal((await call("tok-bob", "get_space", { space: "crm", on_behalf_of: "bob@zappian.com" })).isError, false);
+  const bad = await call("tok-alice", "get_project", { project_id: "../../x" });
+  assert.equal(bad.isError, true);
+  const extra = await call("tok-alice", "whoami", { sneaky: 1 });
+  assert.equal(extra.isError, true);
+
+  // audit log: one line per write, never a secret or token
+  const all = auditLines.join("\n");
+  assert.ok(auditLines.length > 5);
+  assert.doesNotMatch(all, /secret-|rotated-|tok-alice|svc-token/);
+  assert.ok(auditLines.some((l) => JSON.parse(l).tool === "create_project" && JSON.parse(l).user_id === "100000001"));
 });
 
 test("operator mode: Ayu's agent acts for each developer", async () => {
-  const noObo = await call("tok-ayu", "create_space", { space: "ops-tool", name: "Ops tool" });
+  const noObo = await call("tok-ayu", "create_project", { name: "Ops tool" });
   assert.equal(noObo.isError, true);
   assert.match(noObo.content[0].text, /on_behalf_of/);
   assert.equal((await call("tok-ayu", "whoami", {})).isError, false);
 
-  const cs = await call("tok-ayu", "create_space", { space: "ops-tool", name: "Ops tool", roles: ["admin"], on_behalf_of: "bob@zappian.com" });
-  assert.equal(cs.isError, false, cs.content[0].text);
-  assert.equal(cs.structuredContent.owner, "bob@zappian.com");
-  assert.ok(fake.state.authz.find((a) => a.userId === "100000002")!.roles.includes("ops-tool:_owner"));
-  assert.ok(!fake.state.authz.some((a) => a.userId === "100000009"), "the operator does not become owner");
+  const cp = await call("tok-ayu", "create_project", { name: "Ops tool", roles: [{ key: "admin" }], on_behalf_of: "bob@zappian.com" });
+  assert.equal(cp.isError, false, cp.content[0].text);
+  const pid = cp.structuredContent.project_id;
+  assert.match(cp.content[0].text, /bob@zappian.com is its owner/);
+  assert.ok(fake.state.admins.some((a) => a.projectId === pid && a.userId === "100000002" && a.roles.includes("PROJECT_OWNER")));
+  assert.ok(!fake.state.admins.some((a) => a.projectId === pid && a.userId === "100000009"), "the operator does not become owner");
 
-  const app = await call("tok-ayu", "add_app", { space: "ops-tool", name: "web", type: "web", redirect_uris: ["https://ops.zappian.com/cb"], on_behalf_of: "bob@zappian.com" });
+  const app = await call("tok-ayu", "add_app", { project_id: pid, name: "Ops web", type: "web", redirect_uris: ["https://ops.zappian.com/cb"], on_behalf_of: "bob@zappian.com" });
   assert.equal(app.isError, false, app.content[0].text);
-  assert.match(app.content[0].text, /Give it only to bob@zappian.com/);
+  assert.ok(app.structuredContent.client_secret);
 
-  // acting for alice, the operator can't touch bob's space
-  const cross = await call("tok-ayu", "get_space", { space: "ops-tool", on_behalf_of: "alice@zappian.com" });
+  // acting for alice, the operator can't touch bob's project
+  const cross = await call("tok-ayu", "get_project", { project_id: pid, on_behalf_of: "alice@zappian.com" });
   assert.equal(cross.isError, true);
+  assert.match(cross.content[0].text, /alice@zappian.com owns/);
   // developers outside the allowed organisations are refused
-  assert.equal((await call("tok-ayu", "list_my_spaces", { on_behalf_of: "eve@other.com" })).isError, true);
-  // bob sees the space as his own
-  assert.equal((await call("tok-bob", "get_space", { space: "ops-tool" })).isError, false);
+  assert.equal((await call("tok-ayu", "list_my_projects", { on_behalf_of: "eve@other.com" })).isError, true);
 
-  const line = auditLines.map((l) => JSON.parse(l)).find((l) => l.tool === "create_space" && l.space === "ops-tool");
-  assert.equal(line.user_id, "100000009");
-  assert.match(line.actingFor, /100000002 bob@zappian.com/);
-  assert.doesNotMatch(auditLines.join("\n"), /secret-|rotated-|tok-|svc-token/);
-});
-
-test("tokens issued to apps in the shared project can't sign in to the MCP server", async () => {
-  const r = await rpc("tok-app-user", "tools/list");
-  assert.equal(r.status, 401);
+  const line = auditLines.map((l) => JSON.parse(l)).find((l) => l.tool === "create_project" && l.user_id === "100000009" && l.outcome === "ok");
+  assert.ok(line?.actingFor?.includes("100000002"), "audit shows who the operator acted for");
 });
 
 test("service account token and introspection are cached", async () => {

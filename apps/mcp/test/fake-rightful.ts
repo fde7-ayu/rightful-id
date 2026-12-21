@@ -6,7 +6,7 @@ import { createServer, type Server } from "node:http";
 import { createVerify, generateKeyPairSync } from "node:crypto";
 
 export const MCP_PROJECT = "900000001";
-export const APP_PROJECT = "610000001"; // "Asset Stack", the shared project
+export const APPS_ORG = "800000001";
 export const MAIN_ORG = "700000001";
 export const OTHER_ORG = "700000002";
 
@@ -34,12 +34,17 @@ export async function startFake(publicKey: import("node:crypto").KeyObject) {
     "tok-bob": { sub: "100000002", aud: [MCP_PROJECT] },
     "tok-eve": { sub: "100000003", aud: [MCP_PROJECT], roles: ["developer"] },
     "tok-ayu": { sub: "100000009", aud: [MCP_PROJECT] },
-    "tok-app-user": { sub: "100000001", aud: [APP_PROJECT] },
     "tok-other-aud": { sub: "100000001", aud: ["123456789"] },
   };
   const projects = new Map<string, { projectId: string; organizationId: string; name: string; projectRoleAssertion: boolean; authorizationRequired: boolean }>();
-  projects.set(APP_PROJECT, { projectId: APP_PROJECT, organizationId: MAIN_ORG, name: "Asset Stack", projectRoleAssertion: true, authorizationRequired: false });
-  const admins: { userId: string; projectId: string; roles: string[] }[] = [];
+  // a project in another organisation that alice "owns" (must still be refused)
+  projects.set("600000001", { projectId: "600000001", organizationId: MAIN_ORG, name: "Main org project", projectRoleAssertion: false, authorizationRequired: false });
+  // a protected project in the apps organisation that alice owns (must be refused)
+  projects.set("600000002", { projectId: "600000002", organizationId: APPS_ORG, name: "Protected", projectRoleAssertion: false, authorizationRequired: false });
+  const admins: { userId: string; projectId: string; roles: string[] }[] = [
+    { userId: "100000001", projectId: "600000001", roles: ["PROJECT_OWNER"] },
+    { userId: "100000001", projectId: "600000002", roles: ["PROJECT_OWNER"] },
+  ];
   const apps = new Map<string, any>();
   const roles: { projectId: string; key: string; displayName: string; group: string }[] = [];
   const authz: { id: string; userId: string; projectId: string; orgId: string; roles: string[] }[] = [];

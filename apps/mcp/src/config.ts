@@ -23,10 +23,11 @@ export type Config = {
   // API app of that project, used to call the introspection endpoint
   introspectClientId: string;
   introspectClientSecret: string;
-  // The one existing project that holds every developer space and app
-  // (e.g. "Asset Stack" in the Rightful Labs organisation). The service
-  // account only needs PROJECT_OWNER on this project.
-  appProjectId: string;
+  // Organisation that holds the developer projects (Rightful Labs). Each
+  // developer app gets its own new project here.
+  appsOrgId: string;
+  // Projects that are never managed here even if the developer owns them
+  protectedProjectIds: string[];
   // Users who may act for other developers (on_behalf_of), e.g. Ayu's agent
   operatorUserIds: string[];
   // Service account credentials: a JSON key (preferred) or a personal access token
@@ -38,7 +39,7 @@ export type Config = {
   requiredRole?: string;
   // Browser origins allowed to call /mcp (requests without Origin are allowed)
   allowedOrigins: string[];
-  maxSpacesPerUser: number;
+  maxProjectsPerUser: number;
   writesPerMinute: number;
   serverName: string;
   serverVersion: string;
@@ -101,12 +102,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mcpProjectId: req("MCP_PROJECT_ID"),
     introspectClientId: req("MCP_INTROSPECT_CLIENT_ID"),
     introspectClientSecret: req("MCP_INTROSPECT_CLIENT_SECRET"),
-    appProjectId: req("APP_PROJECT_ID"),
+    appsOrgId: req("APPS_ORG_ID"),
+    protectedProjectIds: list(env.PROTECTED_PROJECT_IDS),
     operatorUserIds: list(env.OPERATOR_USER_IDS),
     allowedOrgIds: list(env.ALLOWED_ORG_IDS),
     requiredRole: env.REQUIRED_ROLE || undefined,
     allowedOrigins: list(env.ALLOWED_ORIGINS),
-    maxSpacesPerUser: num(env.MAX_SPACES_PER_USER, 20),
+    maxProjectsPerUser: num(env.MAX_PROJECTS_PER_USER, 20),
     writesPerMinute: num(env.WRITES_PER_MINUTE, 30),
     serverName: "rightful-id-mcp",
     serverVersion: "0.1.0",
@@ -122,11 +124,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 
   if (missing.length > 0) {
     throw new Error(`missing configuration: ${missing.join(", ")}`);
-  }
-  if (cfg.appProjectId === cfg.mcpProjectId) {
-    // Tokens of every app in APP_PROJECT_ID carry that project as audience;
-    // they must never be accepted as MCP sign-ins.
-    throw new Error("MCP_PROJECT_ID must be a different project from APP_PROJECT_ID");
   }
   for (const [name, url] of [["MCP_PUBLIC_URL", cfg.publicUrl], ["RIGHTFUL_ISSUER", cfg.issuer], ["RIGHTFUL_API_URL", cfg.apiUrl]] as const) {
     const u = new URL(url);

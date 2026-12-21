@@ -5,7 +5,7 @@ import type { Identity } from "./auth.ts";
 export type AuditEntry = {
   tool: string;
   outcome: "ok" | "denied" | "error";
-  space?: string;
+  projectId?: string;
   actingFor?: string; // operator mode: the developer the operator acted for
   appId?: string;
   target?: string; // user acted on (id or login name), role keys, etc.

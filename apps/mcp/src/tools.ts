@@ -1,13 +1,7 @@
-// The MCP tools.
-//
-// Everything lives inside ONE existing Rightful ID project (APP_PROJECT_ID, in
-// the Rightful Labs organisation). The service account only has access to that
-// project. A developer's "space" is a slice of it:
-//   - space marker role   `<space>:_owner`  (display name = space name, group = `space:<space>`)
-//   - the space's roles   `<space>:<role>`  (group = `space:<space>`)
-//   - the space's apps    named `<space>: <app name>`
-//   - owners of a space   = users who hold the `<space>:_owner` role
-// Every tool checks that the acting developer owns the space before acting.
+// The MCP tools. Each developer app gets its own new project in the apps
+// organisation (Rightful Labs, APPS_ORG_ID). Every tool that touches a project
+// first checks that the acting developer is a PROJECT_OWNER of it, that it
+// lives in the apps organisation and that it isn't a protected project.
 //
 // Operator mode: a caller listed in OPERATOR_USER_IDS (Ayu's own agent) must
 // name the developer it acts for in `on_behalf_of`; ownership, limits and the
@@ -47,10 +41,9 @@ export type Tool = {
   run: (ctx: ToolCtx, args: any) => Promise<ToolOutput>;
 };
 
-const OWNER = "_owner";
-const SPACE = { type: "string", pattern: "^[a-z][a-z0-9-]{1,30}$", description: "Space ID (short lowercase name), e.g. billing-portal" } as const;
-const APP_ID = { type: "string", pattern: "^[0-9]{6,32}$", description: "App ID from add_app or get_space" } as const;
-const ROLE = { type: "string", pattern: "^[a-z0-9][a-z0-9_.-]{0,60}$", description: "Role name inside the space, e.g. admin, billing.viewer" } as const;
+const OWNER_ROLE = "PROJECT_OWNER";
+const ID = { type: "string", pattern: "^[0-9]{6,32}$", description: "Rightful ID numeric ID" } as const;
+const ROLE_KEY = { type: "string", pattern: "^[A-Za-z0-9_.:-]{1,100}$", description: "Role key, e.g. admin, billing.viewer" } as const;
 const USER_REF = {
   type: "string",
   minLength: 1,
@@ -65,17 +58,13 @@ export const ON_BEHALF_OF = {
     "Operator agents only: the developer you are acting for (their Rightful ID login name or email, as verified by your own platform). Required for operators, refused for everyone else.",
 } as const;
 const URI_LIST = { type: "array", items: { type: "string", minLength: 1, maxLength: 500 }, maxItems: 20 } as const;
-const MAX_APPS_PER_SPACE = 20;
+const MAX_APPS_PER_PROJECT = 20;
 
 const APP_TYPE_TO_OIDC: Record<string, string> = {
   web: "OIDC_APP_TYPE_WEB",
   spa: "OIDC_APP_TYPE_USER_AGENT",
   native: "OIDC_APP_TYPE_NATIVE",
 };
-
-const ownerKey = (space: string) => `${space}:${OWNER}`;
-const roleKey = (space: string, role: string) => `${space}:${role}`;
-const appPrefix = (space: string) => `${space}: `;
 
 // ---------- helpers ----------
 
@@ -95,125 +84,70 @@ function translate(e: unknown): never {
       throw new ToolError("invalid", `Rightful ID refused the request: ${e.message}`);
     }
     if (e.code === "permission_denied" || e.code === "unauthenticated" || e.status === 401 || e.status === 403) {
-      throw new Error(`the MCP service account was refused by Rightful ID (${e.code}); an admin needs to check its access to the project`);
+      throw new Error(`the MCP service account was refused by Rightful ID (${e.code}); an admin needs to check its setup`);
     }
   }
   throw e;
 }
 
-let projectOrgCache: { projectId: string; orgId: string; name: string } | undefined;
+const ownerWord = (ctx: ToolCtx) => (ctx.operator ? `${ctx.actor.label} owns` : "you own");
 
-// The organisation that owns the shared project (needed for role assignments).
-export async function sharedProject(ctx: { cfg: Config; api: RightfulClient }): Promise<{ orgId: string; name: string }> {
-  if (projectOrgCache?.projectId === ctx.cfg.appProjectId) return projectOrgCache;
-  const r = await ctx.api.call<{ project?: any }>(SVC.project, "GetProject", { projectId: ctx.cfg.appProjectId }).catch(translate);
-  if (!r.project?.organizationId) throw new Error("the shared project was not found; check APP_PROJECT_ID");
-  projectOrgCache = { projectId: ctx.cfg.appProjectId, orgId: r.project.organizationId, name: r.project.name ?? "" };
-  return projectOrgCache;
-}
+// The MCP's own project and any listed in PROTECTED_PROJECT_IDS are never managed here.
+const isProtected = (cfg: Config, projectId: string) => projectId === cfg.mcpProjectId || cfg.protectedProjectIds.includes(projectId);
 
-// Lists every page of a list method.
-async function listAll(ctx: ToolCtx, service: string, method: string, body: Record<string, unknown>, key: string): Promise<any[]> {
-  const out: any[] = [];
-  const limit = 1000;
-  for (let offset = 0; offset < 20_000; offset += limit) {
-    const r = await ctx.api.call<any>(service, method, { ...body, pagination: { offset: String(offset), limit } }).catch(translate);
-    const page: any[] = r[key] ?? [];
-    out.push(...page);
-    if (page.length < limit) break;
+async function getProject(ctx: ToolCtx, projectId: string): Promise<any> {
+  try {
+    const r = await ctx.api.call<{ project?: any }>(SVC.project, "GetProject", { projectId });
+    if (!r.project) throw new ToolError("not_found", `project ${projectId} not found`);
+    return r.project;
+  } catch (e) {
+    translate(e);
   }
-  return out;
 }
 
-async function allRoles(ctx: ToolCtx): Promise<{ key: string; displayName: string; group: string }[]> {
-  const rows = await listAll(ctx, SVC.project, "ListProjectRoles", { projectId: ctx.cfg.appProjectId }, "projectRoles");
-  return rows.map((x) => ({ key: String(x.key), displayName: String(x.displayName ?? ""), group: String(x.group ?? "") }));
+async function isOwner(ctx: ToolCtx, projectId: string, userId: string): Promise<boolean> {
+  const r = await ctx.api.call<{ administrators?: any[] }>(SVC.admins, "ListAdministrators", {
+    pagination: { limit: 50 },
+    filters: [{ inUserIdsFilter: { ids: [userId] } }, { resource: { projectId } }],
+  });
+  return (r.administrators ?? []).some(
+    (a) => a?.project?.id === projectId && Array.isArray(a.roles) && a.roles.includes(OWNER_ROLE),
+  );
 }
 
-async function spaceInfo(ctx: ToolCtx, space: string): Promise<{ name: string } | undefined> {
-  const r = (await allRoles(ctx)).find((x) => x.key === ownerKey(space));
-  return r ? { name: r.displayName || space } : undefined;
+// Returns the project if the caller owns it; throws otherwise. The same
+// message is used for "not yours" and "not found" so IDs can't be probed.
+async function ownedProject(ctx: ToolCtx, projectId: string): Promise<any> {
+  const denied = new ToolError("denied", `project ${projectId} was not found among the projects ${ownerWord(ctx)}`);
+  let project: any;
+  try {
+    project = await getProject(ctx, projectId);
+  } catch (e) {
+    if (e instanceof ToolError && e.kind === "not_found") throw denied;
+    throw e;
+  }
+  if (project.organizationId !== ctx.cfg.appsOrgId || isProtected(ctx.cfg, projectId)) throw denied;
+  if (!(await isOwner(ctx, projectId, ctx.actor.userId).catch(translate))) throw denied;
+  return project;
 }
 
-async function spaceRoles(ctx: ToolCtx, space: string) {
-  const prefix = `${space}:`;
-  return (await allRoles(ctx))
-    .filter((r) => r.key.startsWith(prefix) && r.key !== ownerKey(space))
-    .map((r) => ({ role: r.key.slice(prefix.length), key: r.key, display_name: r.displayName }));
-}
-
-// The user's one authorization (role assignment) on the shared project, if any.
-async function findAuthorization(ctx: ToolCtx, userId: string): Promise<any | undefined> {
+async function listApps(ctx: ToolCtx, projectId: string): Promise<any[]> {
   const r = await ctx.api
-    .call<{ authorizations?: any[] }>(SVC.authz, "ListAuthorizations", {
-      pagination: { limit: 10 },
-      filters: [{ projectId: { id: ctx.cfg.appProjectId } }, { inUserIds: { ids: [userId] } }],
+    .call<{ applications?: any[] }>(SVC.app, "ListApplications", {
+      pagination: { limit: 100 },
+      filters: [{ projectIdFilter: { projectId } }],
     })
     .catch(translate);
-  const { orgId } = await sharedProject(ctx);
-  return (r.authorizations ?? []).find(
-    (a) => a?.user?.id === userId && a?.project?.id === ctx.cfg.appProjectId && (!a.organization?.id || a.organization.id === orgId),
-  );
+  return r.applications ?? [];
 }
 
-const keysOf = (a: any): string[] => (a?.roles ?? []).map((r: any) => String(r.key));
-
-// Adds or removes role keys on a user's authorization, keeping all other roles.
-async function changeRoles(ctx: ToolCtx, userId: string, add: string[], remove: string[] = []): Promise<string[]> {
-  const existing = await findAuthorization(ctx, userId);
-  const cur = keysOf(existing);
-  const next = [...new Set([...cur.filter((k) => !remove.includes(k)), ...add])];
-  const same = next.length === cur.length && next.every((k) => cur.includes(k));
-  if (same) return next;
-  if (!existing) {
-    const { orgId } = await sharedProject(ctx);
-    await ctx.api
-      .call(SVC.authz, "CreateAuthorization", { userId, projectId: ctx.cfg.appProjectId, organizationId: orgId, roleKeys: next })
-      .catch(translate);
-  } else if (next.length === 0) {
-    await ctx.api.call(SVC.authz, "DeleteAuthorization", { id: existing.id }).catch(translate);
-  } else {
-    await ctx.api.call(SVC.authz, "UpdateAuthorization", { id: existing.id, roleKeys: next }).catch(translate);
-  }
-  return next;
-}
-
-async function ownedSpaces(ctx: ToolCtx, userId = ctx.actor.userId): Promise<string[]> {
-  const a = await findAuthorization(ctx, userId);
-  return keysOf(a)
-    .filter((k) => k.endsWith(`:${OWNER}`))
-    .map((k) => k.slice(0, -(OWNER.length + 1)))
-    .sort();
-}
-
-// Returns the space if the acting developer owns it. Same message for "not
-// yours" and "doesn't exist", so space names can't be probed.
-async function ownedSpace(ctx: ToolCtx, space: string): Promise<{ space: string; name: string }> {
-  const denied = new ToolError("denied", `space "${space}" was not found among the spaces ${ctx.operator ? `${ctx.actor.label} owns` : "you own"}`);
-  if (!(await ownedSpaces(ctx)).includes(space)) throw denied;
-  const info = await spaceInfo(ctx, space);
-  if (!info) throw denied;
-  return { space, name: info.name };
-}
-
-async function spaceApps(ctx: ToolCtx, space: string): Promise<any[]> {
-  const apps = await listAll(
-    ctx,
-    SVC.app,
-    "ListApplications",
-    { filters: [{ projectIdFilter: { projectId: ctx.cfg.appProjectId } }] },
-    "applications",
-  );
-  return apps.filter((a) => typeof a.name === "string" && a.name.startsWith(appPrefix(space)));
-}
-
-async function ownedApp(ctx: ToolCtx, space: string, appId: string): Promise<any> {
-  const app = (await spaceApps(ctx, space)).find((a) => a.applicationId === appId);
-  if (!app) throw new ToolError("not_found", `app ${appId} is not in space "${space}"`);
+async function ownedApp(ctx: ToolCtx, projectId: string, appId: string): Promise<any> {
+  const app = (await listApps(ctx, projectId)).find((a) => a.applicationId === appId);
+  if (!app) throw new ToolError("not_found", `app ${appId} is not in project ${projectId}`);
   return app;
 }
 
-function appSummary(a: any, space: string) {
+function appSummary(a: any) {
   const o = a.oidcConfiguration;
   const typeName = o
     ? o.applicationType === "OIDC_APP_TYPE_USER_AGENT"
@@ -223,38 +157,76 @@ function appSummary(a: any, space: string) {
         : "web"
     : a.apiConfiguration
       ? "api"
-      : "unknown";
+      : a.samlConfiguration
+        ? "saml"
+        : "unknown";
   return {
     app_id: a.applicationId,
-    name: String(a.name ?? "").slice(appPrefix(space).length),
-    type: typeName as AppType | "unknown",
+    name: a.name,
+    type: typeName as AppType | "saml" | "unknown",
     state: a.state,
     client_id: o?.clientId ?? a.apiConfiguration?.clientId ?? "",
     redirect_uris: o?.redirectUris ?? [],
     post_logout_redirect_uris: o?.postLogoutRedirectUris ?? [],
     development_mode: o?.developmentMode ?? false,
-    auth_method: o?.authMethodType ?? a.apiConfiguration?.authMethodType ?? "",
+    access_token_type: o?.accessTokenType === "OIDC_TOKEN_TYPE_JWT" ? "jwt" : o ? "opaque" : undefined,
   };
+}
+
+async function listRoles(ctx: ToolCtx, projectId: string): Promise<any[]> {
+  const r = await ctx.api
+    .call<{ projectRoles?: any[] }>(SVC.project, "ListProjectRoles", { projectId, pagination: { limit: 500 } })
+    .catch(translate);
+  return (r.projectRoles ?? []).map((x) => ({ key: x.key, display_name: x.displayName ?? "", group: x.group ?? "" }));
 }
 
 export async function resolveUser(ctx: { api: RightfulClient; who: Identity; cfg: Config }, ref: string): Promise<Actor> {
   const v = ref.trim();
   if (v.toLowerCase() === "me") return { userId: ctx.who.userId, label: ctx.who.loginName || ctx.who.email, orgId: ctx.who.orgId };
   if (/^[0-9]{6,32}$/.test(v)) return { userId: v, label: v };
-  const { orgId } = await sharedProject(ctx);
-  const u = await ctx.api.findUserByLoginName(v, orgId).catch(translate);
+  const u = await ctx.api.findUserByLoginName(v, ctx.cfg.appsOrgId).catch(translate);
   if (!u) {
-    throw new ToolError("not_found", `no Rightful ID user has the login name "${v}". Ask for their exact login name or user ID (shown in My Account).`);
+    throw new ToolError(
+      "not_found",
+      `no Rightful ID user has the login name "${v}". Ask them for their exact login name or user ID (shown in My Account).`,
+    );
   }
   return { userId: u.id, label: u.loginName, orgId: u.orgId };
 }
 
-const secretNote =
-  "This secret is shown once and is not stored by the MCP server. Put it in a secret manager or deployment variables now; never commit it or put it in browser or mobile code. If it is lost or leaked, use rotate_client_secret.";
-
-function obj(properties: Record<string, Schema>, required: string[]): Schema {
-  return { type: "object", properties: { ...properties, on_behalf_of: ON_BEHALF_OF }, required, additionalProperties: false };
+async function ownedProjects(ctx: ToolCtx): Promise<{ project_id: string; name: string }[]> {
+  const r = await ctx.api
+    .call<{ administrators?: any[] }>(SVC.admins, "ListAdministrators", {
+      pagination: { limit: 200 },
+      filters: [{ inUserIdsFilter: { ids: [ctx.actor.userId] } }, { role: { roleKey: OWNER_ROLE } }],
+    })
+    .catch(translate);
+  const seen = new Set<string>();
+  const out: { project_id: string; name: string }[] = [];
+  for (const a of r.administrators ?? []) {
+    const p = a?.project;
+    if (!p?.id || p.organizationId !== ctx.cfg.appsOrgId || isProtected(ctx.cfg, p.id) || seen.has(p.id)) continue;
+    if (!(a.roles ?? []).includes(OWNER_ROLE)) continue;
+    seen.add(p.id);
+    out.push({ project_id: p.id, name: p.name ?? "" });
+  }
+  return out.sort((x, y) => x.name.localeCompare(y.name));
 }
+
+async function findAuthorization(ctx: ToolCtx, projectId: string, userId: string): Promise<any | undefined> {
+  const r = await ctx.api
+    .call<{ authorizations?: any[] }>(SVC.authz, "ListAuthorizations", {
+      pagination: { limit: 10 },
+      filters: [{ projectId: { id: projectId } }, { inUserIds: { ids: [userId] } }],
+    })
+    .catch(translate);
+  return (r.authorizations ?? []).find(
+    (a) => a?.user?.id === userId && a?.project?.id === projectId && (!a.organization?.id || a.organization.id === ctx.cfg.appsOrgId),
+  );
+}
+
+const secretNote =
+  "This secret is shown once and is not stored by the MCP server. Put it in your secret manager or deployment variables now; never commit it or put it in browser or mobile code. If it is lost or leaked, use rotate_client_secret.";
 
 // ---------- tools ----------
 
@@ -262,171 +234,201 @@ export const TOOLS: Tool[] = [
   {
     name: "whoami",
     title: "Who am I",
-    description: "Shows the Rightful ID account you are signed in with (and, for operators, the developer you act for), the spaces owned and the limits.",
-    inputSchema: obj({}, []),
+    description: "Shows which Rightful ID account you are signed in with (and, for operators, the developer you act for), how many projects are owned and the limits.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
     write: false,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx) {
-      const owned = await ownedSpaces(ctx);
-      const p = await sharedProject(ctx);
-      return {
-        text: [
-          `Signed in as ${ctx.who.name || ctx.who.loginName} (${ctx.who.loginName || ctx.who.email})${ctx.operator ? ", operator" : ""}.`,
-          ctx.operator ? `Acting for ${ctx.actor.label}.` : "",
-          `${ctx.operator ? ctx.actor.label : "You"} own ${owned.length} of at most ${ctx.cfg.maxSpacesPerUser} spaces in project "${p.name}".`,
-        ]
-          .filter(Boolean)
-          .join(" "),
-        data: {
-          user_id: ctx.who.userId,
-          login_name: ctx.who.loginName,
-          operator: ctx.operator,
-          acting_for: ctx.actor.label,
-          acting_for_user_id: ctx.actor.userId,
-          spaces_owned: owned,
-          max_spaces: ctx.cfg.maxSpacesPerUser,
-          project: p.name,
-          issuer: ctx.cfg.issuer,
-        },
-      };
-    },
-  },
-  {
-    name: "create_space",
-    title: "Create a space for an app",
-    description:
-      "Creates a space for one app (or one product) inside the shared Rightful ID project and makes the developer its owner. A space holds the app's sign-in clients (add_app) and its roles (create_roles). Optionally creates roles at the same time.",
-    inputSchema: obj(
-      {
-        space: SPACE,
-        name: { type: "string", minLength: 2, maxLength: 100, description: "Readable name, e.g. 'Billing Portal'" },
-        roles: { type: "array", maxItems: 50, items: ROLE, description: "Role names to create now (optional), e.g. [\"admin\", \"viewer\"]" },
-      },
-      ["space", "name"],
-    ),
-    write: true,
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    async run(ctx, args) {
-      const name = cleanName(args.name, "name");
-      const owned = await ownedSpaces(ctx);
-      if (owned.length >= ctx.cfg.maxSpacesPerUser) {
-        throw new ToolError("limit", `${ctx.operator ? ctx.actor.label : "you"} already own ${owned.length} spaces (limit ${ctx.cfg.maxSpacesPerUser}); ask an admin to raise it`);
-      }
-      if (await spaceInfo(ctx, args.space)) throw new ToolError("conflict", `the space "${args.space}" already exists; choose another ID (for example prefix it with your team)`);
-      try {
-        await ctx.api.call(SVC.project, "AddProjectRole", {
-          projectId: ctx.cfg.appProjectId,
-          roleKey: ownerKey(args.space),
-          displayName: name,
-          group: `space:${args.space}`,
-        });
-      } catch (e) {
-        if (e instanceof RightfulError && (e.code === "already_exists" || e.status === 409)) {
-          throw new ToolError("conflict", `the space "${args.space}" already exists`);
-        }
-        translate(e);
-      }
-      await changeRoles(ctx, ctx.actor.userId, [ownerKey(args.space)]);
-
-      const created: string[] = [];
-      const failed: string[] = [];
-      for (const r of (args.roles ?? []) as string[]) {
-        try {
-          await ctx.api.call(SVC.project, "AddProjectRole", {
-            projectId: ctx.cfg.appProjectId,
-            roleKey: roleKey(args.space, r),
-            displayName: `${name}: ${r}`,
-            group: `space:${args.space}`,
-          });
-          created.push(r);
-        } catch (e) {
-          failed.push(`${r}: ${e instanceof Error ? e.message : String(e)}`);
-        }
-      }
-      return {
-        text: [
-          `Created space "${args.space}" (${name}). Owner: ${ctx.actor.label}.`,
-          created.length ? `Roles created: ${created.join(", ")}.` : "",
-          failed.length ? `Roles not created: ${failed.join("; ")}.` : "",
-          "Next: add_app to register the app's sign-in client.",
-        ]
-          .filter(Boolean)
-          .join(" "),
-        data: { space: args.space, name, owner: ctx.actor.label, roles_created: created, roles_failed: failed },
-        audit: { space: args.space, detail: `name=${name}; roles=${created.join(",")}` },
-      };
-    },
-  },
-  {
-    name: "list_my_spaces",
-    title: "List my spaces",
-    description: "Lists the spaces the developer owns.",
-    inputSchema: obj({}, []),
-    write: false,
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    async run(ctx) {
-      const owned = await ownedSpaces(ctx);
-      const roles = await allRoles(ctx);
-      const rows = owned.map((s) => ({ space: s, name: roles.find((r) => r.key === ownerKey(s))?.displayName ?? s }));
-      return {
-        text: rows.length ? rows.map((r) => `- ${r.space} (${r.name})`).join("\n") : "No spaces yet. Use create_space.",
-        data: { spaces: rows },
-      };
-    },
-  },
-  {
-    name: "get_space",
-    title: "Show a space",
-    description: "Shows one of the developer's spaces: its apps (client IDs, redirect URIs) and its roles.",
-    inputSchema: obj({ space: SPACE }, ["space"]),
-    write: false,
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    async run(ctx, args) {
-      const s = await ownedSpace(ctx, args.space);
-      const [apps, roles] = await Promise.all([spaceApps(ctx, args.space), spaceRoles(ctx, args.space)]);
+      const owned = await ownedProjects(ctx);
       const data = {
-        space: s.space,
-        name: s.name,
-        project_id: ctx.cfg.appProjectId,
-        apps: apps.map((a) => appSummary(a, args.space)),
-        roles: roles.map((r) => r.role),
-        role_prefix: `${args.space}:`,
-        roles_claim: rolesClaim(ctx.cfg.appProjectId),
+        user_id: ctx.who.userId,
+        login_name: ctx.who.loginName,
+        email: ctx.who.email,
+        name: ctx.who.name,
+        organization_id: ctx.who.orgId,
+        operator: ctx.operator,
+        acting_for: ctx.actor.label,
+        acting_for_user_id: ctx.actor.userId,
+        projects_owned: owned.length,
+        max_projects: ctx.cfg.maxProjectsPerUser,
         issuer: ctx.cfg.issuer,
       };
       return {
         text: [
-          `Space "${s.space}" (${s.name})`,
-          `Apps: ${data.apps.length ? "" : "none"}`,
-          ...data.apps.map((a) => `- ${a.name} [${a.type}] client_id=${a.client_id} redirect_uris=${a.redirect_uris.join(", ") || "-"} (app_id ${a.app_id})`),
-          `Roles: ${data.roles.length ? data.roles.join(", ") : "none"} (in tokens as "${args.space}:<role>")`,
-        ].join("\n"),
+          `Signed in as ${ctx.who.name || ctx.who.loginName} (${ctx.who.loginName || ctx.who.email})${ctx.operator ? `, acting for ${ctx.actor.label}` : ""}.`,
+          `${ctx.operator ? ctx.actor.label : "You"} own${ctx.operator ? "s" : ""} ${owned.length} of at most ${ctx.cfg.maxProjectsPerUser} projects.`,
+        ].join(" "),
         data,
       };
+    },
+  },
+  {
+    name: "create_project",
+    title: "Create a project",
+    description:
+      "Creates a new Rightful ID project for your app (in the Rightful Labs organisation) and makes you its owner. A project holds your app's sign-in clients (add_app) and its roles. Optionally creates roles at the same time.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        name: { type: "string", minLength: 2, maxLength: 100, description: "Project name, e.g. 'Billing Portal'. Must be unique; prefix with your team if needed." },
+        require_role_to_sign_in: {
+          type: "boolean",
+          description: "If true, only users who have at least one role on this project can sign in to its apps. Default false.",
+        },
+        roles: {
+          type: "array",
+          maxItems: 50,
+          description: "Roles to create now (optional).",
+          items: {
+            type: "object",
+            properties: { key: ROLE_KEY, display_name: { type: "string", maxLength: 200 }, group: { type: "string", maxLength: 200 } },
+            required: ["key"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["name"],
+      additionalProperties: false,
+    },
+    write: true,
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    async run(ctx, args) {
+      const name = cleanName(args.name, "name");
+      const owned = await ownedProjects(ctx);
+      if (owned.length >= ctx.cfg.maxProjectsPerUser) {
+        throw new ToolError("limit", `you already own ${owned.length} projects (limit ${ctx.cfg.maxProjectsPerUser}); ask an admin to raise it`);
+      }
+      let projectId: string;
+      try {
+        const r = await ctx.api.call<{ projectId: string }>(SVC.project, "CreateProject", {
+          organizationId: ctx.cfg.appsOrgId,
+          name,
+          projectRoleAssertion: true,
+          authorizationRequired: args.require_role_to_sign_in === true,
+          projectAccessRequired: false,
+        });
+        projectId = r.projectId;
+      } catch (e) {
+        if (e instanceof RightfulError && (e.code === "already_exists" || e.status === 409)) {
+          throw new ToolError("conflict", `a project named "${name}" already exists; choose another name (for example prefix it with your team)`);
+        }
+        translate(e);
+      }
+      if (!projectId) throw new Error("Rightful ID did not return a project ID");
+
+      try {
+        await ctx.api.call(SVC.admins, "CreateAdministrator", {
+          userId: ctx.actor.userId,
+          resource: { projectId },
+          roles: [OWNER_ROLE],
+        });
+      } catch (e) {
+        // Don't leave a project nobody owns: undo the creation.
+        await ctx.api.call(SVC.project, "DeleteProject", { projectId }).catch(() => undefined);
+        translate(e);
+      }
+
+      const created: string[] = [];
+      const failed: string[] = [];
+      for (const r of (args.roles ?? []) as any[]) {
+        try {
+          await ctx.api.call(SVC.project, "AddProjectRole", {
+            projectId,
+            roleKey: r.key,
+            displayName: cleanName(r.display_name ?? r.key, "display_name"),
+            ...(r.group ? { group: cleanName(r.group, "group") } : {}),
+          });
+          created.push(r.key);
+        } catch (e) {
+          failed.push(`${r.key}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+      }
+      return {
+        text: [
+          `Created project "${name}" (ID ${projectId}). ${ctx.operator ? ctx.actor.label + " is" : "You are"} its owner.`,
+          created.length ? `Roles created: ${created.join(", ")}.` : "",
+          failed.length ? `Roles not created: ${failed.join("; ")}.` : "",
+          "Next: add_app to register your app's sign-in client.",
+        ]
+          .filter(Boolean)
+          .join(" "),
+        data: { project_id: projectId, name, roles_created: created, roles_failed: failed },
+        audit: { projectId, detail: `name=${name}; roles=${created.join(",")}` },
+      };
+    },
+  },
+  {
+    name: "list_my_projects",
+    title: "List my projects",
+    description: "Lists the Rightful ID projects you own (that this server manages).",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    write: false,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    async run(ctx) {
+      const owned = await ownedProjects(ctx);
+      return {
+        text: owned.length ? owned.map((p) => `- ${p.name} (ID ${p.project_id})`).join("\n") : `${ctx.operator ? ctx.actor.label + " doesn't" : "You don't"} own any projects yet. Use create_project.`,
+        data: { projects: owned },
+      };
+    },
+  },
+  {
+    name: "get_project",
+    title: "Show a project",
+    description: "Shows one of your projects: its apps (client IDs, redirect URIs) and its roles.",
+    inputSchema: { type: "object", properties: { project_id: ID }, required: ["project_id"], additionalProperties: false },
+    write: false,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    async run(ctx, args) {
+      const p = await ownedProject(ctx, args.project_id);
+      const [apps, roles] = await Promise.all([listApps(ctx, args.project_id), listRoles(ctx, args.project_id)]);
+      const data = {
+        project_id: p.projectId ?? args.project_id,
+        name: p.name,
+        state: p.state,
+        require_role_to_sign_in: !!p.authorizationRequired,
+        roles_in_tokens: !!p.projectRoleAssertion,
+        apps: apps.map(appSummary),
+        roles,
+        issuer: ctx.cfg.issuer,
+        roles_claim: rolesClaim(args.project_id),
+      };
+      const lines = [
+        `Project "${p.name}" (ID ${data.project_id})`,
+        `Apps: ${data.apps.length ? "" : "none"}`,
+        ...data.apps.map((a) => `- ${a.name} [${a.type}] client_id=${a.client_id} redirect_uris=${a.redirect_uris.join(", ") || "-"} (app_id ${a.app_id})`),
+        `Roles: ${roles.length ? roles.map((r) => r.key).join(", ") : "none"}`,
+      ];
+      return { text: lines.join("\n"), data };
     },
   },
   {
     name: "add_app",
     title: "Add an app (sign-in client)",
     description:
-      "Registers an app in one of the developer's spaces and returns its client ID. Types: web = server-side web app (gets a client secret), spa = browser single-page app (PKCE, no secret), native = mobile/desktop app (PKCE, no secret), api = backend API that checks tokens (gets a secret for token introspection). A client secret is returned only once.",
-    inputSchema: obj(
-      {
-        space: SPACE,
-        name: { type: "string", minLength: 2, maxLength: 80, description: "App name, e.g. 'web' or 'admin portal'" },
+      "Registers an app in one of your projects and returns its client ID. Types: web = server-side web app (gets a client secret), spa = browser single-page app (PKCE, no secret), native = mobile/desktop app (PKCE, no secret), api = backend API that checks tokens (gets a secret for token introspection). A client secret is returned only once.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_id: ID,
+        name: { type: "string", minLength: 2, maxLength: 100, description: "App name, e.g. 'Billing Portal web'" },
         type: { type: "string", enum: ["web", "spa", "native", "api"] },
         redirect_uris: { ...URI_LIST, description: "Where Rightful ID sends users back after sign-in (required for web, spa, native)." },
         post_logout_redirect_uris: { ...URI_LIST, description: "Where users go after signing out (optional)." },
-        development_mode: { type: "boolean", description: "Allow http://localhost redirect URIs. Use a separate app for local development; default false." },
+        development_mode: {
+          type: "boolean",
+          description: "Allow http://localhost redirect URIs. Use a separate app for local development; default false.",
+        },
         access_token_format: { type: "string", enum: ["jwt", "opaque"], description: "jwt (default) lets APIs check tokens locally." },
       },
-      ["space", "name", "type"],
-    ),
+      required: ["project_id", "name", "type"],
+      additionalProperties: false,
+    },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     async run(ctx, args) {
       const type = args.type as AppType;
-      const short = cleanName(args.name, "name");
+      const name = cleanName(args.name, "name");
       const dev = args.development_mode === true;
       const redirects: string[] = args.redirect_uris ?? [];
       const postLogout: string[] = args.post_logout_redirect_uris ?? [];
@@ -437,13 +439,12 @@ export const TOOLS: Tool[] = [
       } else if (redirects.length || postLogout.length) {
         throw new ArgError("api apps have no redirect URIs");
       }
-      const s = await ownedSpace(ctx, args.space);
-      const existing = await spaceApps(ctx, args.space);
-      if (existing.length >= MAX_APPS_PER_SPACE) throw new ToolError("limit", `a space can have at most ${MAX_APPS_PER_SPACE} apps`);
-      const fullName = `${appPrefix(args.space)}${short}`;
-      if (existing.some((a) => a.name === fullName)) throw new ToolError("conflict", `the space already has an app called "${short}"`);
 
-      const body: Record<string, unknown> = { projectId: ctx.cfg.appProjectId, name: fullName };
+      const project = await ownedProject(ctx, args.project_id);
+      const existing = await listApps(ctx, args.project_id);
+      if (existing.length >= MAX_APPS_PER_PROJECT) throw new ToolError("limit", `a project can have at most ${MAX_APPS_PER_PROJECT} apps`);
+
+      const body: Record<string, unknown> = { projectId: args.project_id, name };
       if (type === "api") {
         body.apiConfiguration = { authMethodType: "API_AUTH_METHOD_TYPE_BASIC" };
       } else {
@@ -451,7 +452,10 @@ export const TOOLS: Tool[] = [
           redirectUris: redirects,
           postLogoutRedirectUris: postLogout,
           responseTypes: ["OIDC_RESPONSE_TYPE_CODE"],
-          grantTypes: type === "spa" ? ["OIDC_GRANT_TYPE_AUTHORIZATION_CODE"] : ["OIDC_GRANT_TYPE_AUTHORIZATION_CODE", "OIDC_GRANT_TYPE_REFRESH_TOKEN"],
+          grantTypes:
+            type === "spa"
+              ? ["OIDC_GRANT_TYPE_AUTHORIZATION_CODE"]
+              : ["OIDC_GRANT_TYPE_AUTHORIZATION_CODE", "OIDC_GRANT_TYPE_REFRESH_TOKEN"],
           applicationType: APP_TYPE_TO_OIDC[type],
           authMethodType: type === "web" ? "OIDC_AUTH_METHOD_TYPE_BASIC" : "OIDC_AUTH_METHOD_TYPE_NONE",
           version: "OIDC_VERSION_1_0",
@@ -467,66 +471,68 @@ export const TOOLS: Tool[] = [
       const clientId: string = conf.clientId ?? "";
       const secret: string = conf.clientSecret ?? "";
       const problems: string[] = (r.oidcConfiguration?.complianceProblems ?? []).map((p: any) => p?.key ?? p?.localizedMessage ?? String(p));
+
       const ep = endpoints(ctx.cfg.issuer);
       const data: Record<string, unknown> = {
-        space: args.space,
-        space_name: s.name,
+        project_id: args.project_id,
+        project_name: project.name,
         app_id: r.applicationId,
         type,
         client_id: clientId,
         issuer: ctx.cfg.issuer,
         discovery_url: ep.discovery,
-        project_id: ctx.cfg.appProjectId,
-        scopes: scopesFor(ctx.cfg.appProjectId, type),
-        roles_claim: rolesClaim(ctx.cfg.appProjectId),
-        role_prefix: `${args.space}:`,
+        scopes: scopesFor(args.project_id, type),
+        roles_claim: rolesClaim(args.project_id),
         redirect_uris: redirects,
         post_logout_redirect_uris: postLogout,
         compliance_problems: problems,
-        for_developer: ctx.actor.label,
       };
       if (secret) data.client_secret = secret;
+
+      const text = [
+        `Created ${type} app "${name}" in project "${project.name}".`,
+        `client_id: ${clientId}`,
+        secret ? `client_secret: ${secret}\n${secretNote}` : type === "api" ? "" : "No client secret: this app must use PKCE.",
+        `issuer: ${ctx.cfg.issuer}`,
+        `scopes: ${data.scopes}`,
+        problems.length ? `Warnings from Rightful ID: ${problems.join("; ")}` : "",
+        `Next: get_connect_guide with project_id=${args.project_id} and app_id=${r.applicationId} for code (framework: ${defaultFramework(type)} or another).`,
+      ]
+        .filter(Boolean)
+        .join("\n");
       return {
-        text: [
-          `Created ${type} app "${short}" in space "${args.space}"${ctx.operator ? ` for ${ctx.actor.label}` : ""}.`,
-          `client_id: ${clientId}`,
-          secret ? `client_secret: ${secret}\n${secretNote}${ctx.operator ? ` Give it only to ${ctx.actor.label}.` : ""}` : type === "api" ? "" : "No client secret: this app must use PKCE.",
-          `issuer: ${ctx.cfg.issuer}`,
-          `scopes: ${data.scopes}`,
-          `Roles arrive in the "${rolesClaim(ctx.cfg.appProjectId)}" claim; use only keys starting with "${args.space}:".`,
-          problems.length ? `Warnings from Rightful ID: ${problems.join("; ")}` : "",
-          `Next: get_connect_guide with space=${args.space} and app_id=${r.applicationId} (framework: ${defaultFramework(type)} or another).`,
-        ]
-          .filter(Boolean)
-          .join("\n"),
+        text,
         data,
-        audit: { space: args.space, appId: r.applicationId, detail: `type=${type}; redirects=${redirects.join(" ")}; dev=${dev}` },
+        audit: { projectId: args.project_id, appId: r.applicationId, detail: `type=${type}; redirects=${redirects.join(" ")}; dev=${dev}` },
       };
     },
   },
   {
     name: "update_redirect_uris",
     title: "Change redirect URIs",
-    description: "Adds or removes redirect URIs and sign-out URIs of a web, spa or native app in one of the developer's spaces.",
-    inputSchema: obj(
-      {
-        space: SPACE,
-        app_id: APP_ID,
+    description: "Adds or removes redirect URIs and sign-out URIs of one of your web, spa or native apps.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_id: ID,
+        app_id: ID,
         add: URI_LIST,
         remove: URI_LIST,
         add_post_logout: URI_LIST,
         remove_post_logout: URI_LIST,
         development_mode: { type: "boolean", description: "Set development mode on or off (needed for http://localhost)." },
       },
-      ["space", "app_id"],
-    ),
+      required: ["project_id", "app_id"],
+      additionalProperties: false,
+    },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
-      const app = appSummary(await ownedApp(ctx, args.space, args.app_id), args.space);
+      await ownedProject(ctx, args.project_id);
+      const app = appSummary(await ownedApp(ctx, args.project_id, args.app_id));
       if (app.type !== "web" && app.type !== "spa" && app.type !== "native") throw new ArgError(`${app.type} apps have no redirect URIs`);
       const dev = typeof args.development_mode === "boolean" ? args.development_mode : app.development_mode;
+
       const apply = (cur: string[], add: string[] = [], remove: string[] = []) => {
         const out = cur.filter((u) => !remove.includes(u));
         for (const u of add) if (!out.includes(u)) out.push(u);
@@ -537,69 +543,96 @@ export const TOOLS: Tool[] = [
       if (redirects.length === 0) throw new ArgError("an app needs at least one redirect URI");
       if (redirects.length > 20 || postLogout.length > 20) throw new ArgError("at most 20 URIs of each kind");
       if (postLogout.length === 0 && app.post_logout_redirect_uris.length > 0) {
-        throw new ArgError("removing the last sign-out URI isn't supported here; ask an admin to do it in the console");
+        throw new ArgError("removing the last sign-out URI isn't supported here; ask a project owner to do it in the console");
       }
       checkRedirectUris(redirects, app.type, dev);
       checkRedirectUris(postLogout, app.type, dev);
+
       const oidc: Record<string, unknown> = { redirectUris: redirects, developmentMode: dev };
       if (postLogout.length) oidc.postLogoutRedirectUris = postLogout;
       await ctx.api
-        .call(SVC.app, "UpdateApplication", { applicationId: args.app_id, projectId: ctx.cfg.appProjectId, oidcConfiguration: oidc })
+        .call(SVC.app, "UpdateApplication", { applicationId: args.app_id, projectId: args.project_id, oidcConfiguration: oidc })
         .catch(translate);
       return {
         text: `Updated "${app.name}". Redirect URIs: ${redirects.join(", ")}. Sign-out URIs: ${postLogout.join(", ") || "none"}. Development mode: ${dev}.`,
         data: { app_id: args.app_id, redirect_uris: redirects, post_logout_redirect_uris: postLogout, development_mode: dev },
-        audit: { space: args.space, appId: args.app_id, detail: `redirects=${redirects.join(" ")}; dev=${dev}` },
+        audit: { projectId: args.project_id, appId: args.app_id, detail: `redirects=${redirects.join(" ")}; dev=${dev}` },
       };
     },
   },
   {
     name: "rotate_client_secret",
     title: "New client secret",
-    description: "Creates a new client secret for a web or api app in one of the developer's spaces and returns it once. The old secret stops working immediately.",
-    inputSchema: obj({ space: SPACE, app_id: APP_ID }, ["space", "app_id"]),
+    description:
+      "Creates a new client secret for one of your web or api apps and returns it once. The old secret stops working immediately, so update your deployment right away.",
+    inputSchema: {
+      type: "object",
+      properties: { project_id: ID, app_id: ID },
+      required: ["project_id", "app_id"],
+      additionalProperties: false,
+    },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
-      const app = appSummary(await ownedApp(ctx, args.space, args.app_id), args.space);
-      const confidential = app.type === "api" || (app.type === "web" && app.auth_method !== "OIDC_AUTH_METHOD_TYPE_NONE");
+      await ownedProject(ctx, args.project_id);
+      const raw = await ownedApp(ctx, args.project_id, args.app_id);
+      const app = appSummary(raw);
+      const confidential =
+        app.type === "api" || (app.type === "web" && raw.oidcConfiguration?.authMethodType !== "OIDC_AUTH_METHOD_TYPE_NONE");
       if (!confidential) throw new ArgError(`"${app.name}" is a ${app.type} app without a client secret`);
       const r = await ctx.api
-        .call<{ clientSecret?: string }>(SVC.app, "GenerateClientSecret", { applicationId: args.app_id, projectId: ctx.cfg.appProjectId })
+        .call<{ clientSecret?: string }>(SVC.app, "GenerateClientSecret", { applicationId: args.app_id, projectId: args.project_id })
         .catch(translate);
       if (!r.clientSecret) throw new Error("Rightful ID did not return a secret");
       return {
-        text: `New secret for "${app.name}" (client_id ${app.client_id}):\nclient_secret: ${r.clientSecret}\nThe old secret no longer works. ${secretNote}${ctx.operator ? ` Give it only to ${ctx.actor.label}.` : ""}`,
+        text: `New secret for "${app.name}" (client_id ${app.client_id}):\nclient_secret: ${r.clientSecret}\nThe old secret no longer works. ${secretNote}`,
         data: { app_id: args.app_id, client_id: app.client_id, client_secret: r.clientSecret },
-        audit: { space: args.space, appId: args.app_id },
+        audit: { projectId: args.project_id, appId: args.app_id },
       };
     },
   },
   {
     name: "create_roles",
     title: "Create roles",
-    description: "Adds roles to one of the developer's spaces. Users get them with assign_roles; apps read them from the token as \"<space>:<role>\".",
-    inputSchema: obj({ space: SPACE, roles: { type: "array", minItems: 1, maxItems: 50, items: ROLE } }, ["space", "roles"]),
+    description: "Adds roles to one of your projects. Users get roles with assign_roles; your app reads them from the token.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project_id: ID,
+        roles: {
+          type: "array",
+          minItems: 1,
+          maxItems: 50,
+          items: {
+            type: "object",
+            properties: { key: ROLE_KEY, display_name: { type: "string", maxLength: 200 }, group: { type: "string", maxLength: 200 } },
+            required: ["key"],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ["project_id", "roles"],
+      additionalProperties: false,
+    },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      const s = await ownedSpace(ctx, args.space);
+      await ownedProject(ctx, args.project_id);
       const created: string[] = [];
       const existed: string[] = [];
       const failed: string[] = [];
-      for (const r of args.roles as string[]) {
+      for (const r of args.roles as any[]) {
         try {
           await ctx.api.call(SVC.project, "AddProjectRole", {
-            projectId: ctx.cfg.appProjectId,
-            roleKey: roleKey(args.space, r),
-            displayName: `${s.name}: ${r}`,
-            group: `space:${args.space}`,
+            projectId: args.project_id,
+            roleKey: r.key,
+            displayName: cleanName(r.display_name ?? r.key, "display_name"),
+            ...(r.group ? { group: cleanName(r.group, "group") } : {}),
           });
-          created.push(r);
+          created.push(r.key);
         } catch (e) {
-          if (e instanceof RightfulError && (e.code === "already_exists" || e.status === 409)) existed.push(r);
-          else failed.push(`${r}: ${e instanceof Error ? e.message : String(e)}`);
+          if (e instanceof RightfulError && (e.code === "already_exists" || e.status === 409)) existed.push(r.key);
+          else failed.push(`${r.key}: ${e instanceof Error ? e.message : String(e)}`);
         }
       }
       return {
@@ -611,148 +644,196 @@ export const TOOLS: Tool[] = [
           .filter(Boolean)
           .join(" "),
         data: { created, already_existed: existed, failed },
-        audit: { space: args.space, target: created.join(","), detail: failed.length ? `failed=${failed.length}` : undefined },
+        audit: { projectId: args.project_id, target: created.join(","), detail: failed.length ? `failed=${failed.length}` : undefined },
       };
     },
   },
   {
     name: "list_roles",
     title: "List roles",
-    description: "Lists the roles of one of the developer's spaces.",
-    inputSchema: obj({ space: SPACE }, ["space"]),
+    description: "Lists the roles of one of your projects.",
+    inputSchema: { type: "object", properties: { project_id: ID }, required: ["project_id"], additionalProperties: false },
     write: false,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
-      const roles = await spaceRoles(ctx, args.space);
+      await ownedProject(ctx, args.project_id);
+      const roles = await listRoles(ctx, args.project_id);
       return {
-        text: roles.length ? roles.map((r) => `- ${r.role} (token key ${r.key})`).join("\n") : "No roles yet. Use create_roles.",
-        data: { roles: roles.map((r) => ({ role: r.role, token_key: r.key })) },
+        text: roles.length ? roles.map((r) => `- ${r.key}${r.display_name ? ` (${r.display_name})` : ""}`).join("\n") : "No roles yet. Use create_roles.",
+        data: { roles },
       };
     },
   },
   {
     name: "assign_roles",
     title: "Give a user roles",
-    description: "Gives a user one or more roles in one of the developer's spaces (adds to roles they already have).",
-    inputSchema: obj({ space: SPACE, user: USER_REF, roles: { type: "array", minItems: 1, maxItems: 50, items: ROLE } }, ["space", "user", "roles"]),
+    description: "Gives a user one or more roles on one of your projects (adds to any roles they already have).",
+    inputSchema: {
+      type: "object",
+      properties: { project_id: ID, user: USER_REF, roles: { type: "array", minItems: 1, maxItems: 50, items: ROLE_KEY } },
+      required: ["project_id", "user", "roles"],
+      additionalProperties: false,
+    },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
-      const known = new Set((await spaceRoles(ctx, args.space)).map((r) => r.role));
+      await ownedProject(ctx, args.project_id);
+      const known = new Set((await listRoles(ctx, args.project_id)).map((r) => r.key));
       const unknown = (args.roles as string[]).filter((k) => !known.has(k));
-      if (unknown.length) throw new ArgError(`these roles don't exist in the space: ${unknown.join(", ")} (use create_roles first)`);
+      if (unknown.length) throw new ArgError(`these roles don't exist in the project: ${unknown.join(", ")} (use create_roles first)`);
       const user = await resolveUser(ctx, args.user);
-      const all = await changeRoles(ctx, user.userId, (args.roles as string[]).map((r) => roleKey(args.space, r)));
-      const mine = all.filter((k) => k.startsWith(`${args.space}:`) && k !== ownerKey(args.space)).map((k) => k.slice(args.space.length + 1));
+      const existing = await findAuthorization(ctx, args.project_id, user.userId);
+      let roles: string[];
+      if (existing) {
+        const cur: string[] = (existing.roles ?? []).map((r: any) => r.key);
+        roles = [...new Set([...cur, ...args.roles])];
+        if (roles.length !== cur.length) {
+          await ctx.api.call(SVC.authz, "UpdateAuthorization", { id: existing.id, roleKeys: roles }).catch(translate);
+        }
+      } else {
+        roles = [...new Set(args.roles as string[])];
+        await ctx.api
+          .call(SVC.authz, "CreateAuthorization", {
+            userId: user.userId,
+            projectId: args.project_id,
+            organizationId: ctx.cfg.appsOrgId,
+            roleKeys: roles,
+          })
+          .catch(translate);
+      }
       return {
-        text: `${user.label} now has these roles in "${args.space}": ${mine.join(", ")}.`,
-        data: { user_id: user.userId, user: user.label, roles: mine },
-        audit: { space: args.space, target: `${user.userId}:+${(args.roles as string[]).join(",")}` },
+        text: `${user.label} now has these roles on the project: ${roles.join(", ")}.`,
+        data: { user_id: user.userId, user: user.label, roles },
+        audit: { projectId: args.project_id, target: `${user.userId}:${(args.roles as string[]).join(",")}` },
       };
     },
   },
   {
     name: "revoke_roles",
     title: "Take roles from a user",
-    description: "Removes one or more roles from a user in one of the developer's spaces. Roles in other spaces are not touched.",
-    inputSchema: obj({ space: SPACE, user: USER_REF, roles: { type: "array", minItems: 1, maxItems: 50, items: ROLE } }, ["space", "user", "roles"]),
+    description: "Removes one or more roles from a user on one of your projects. If no roles are left, the user's access entry is removed.",
+    inputSchema: {
+      type: "object",
+      properties: { project_id: ID, user: USER_REF, roles: { type: "array", minItems: 1, maxItems: 50, items: ROLE_KEY } },
+      required: ["project_id", "user", "roles"],
+      additionalProperties: false,
+    },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
+      await ownedProject(ctx, args.project_id);
       const user = await resolveUser(ctx, args.user);
-      const all = await changeRoles(ctx, user.userId, [], (args.roles as string[]).map((r) => roleKey(args.space, r)));
-      const mine = all.filter((k) => k.startsWith(`${args.space}:`) && k !== ownerKey(args.space)).map((k) => k.slice(args.space.length + 1));
+      const existing = await findAuthorization(ctx, args.project_id, user.userId);
+      if (!existing) {
+        return { text: `${user.label} has no roles on this project.`, data: { user_id: user.userId, roles: [] } };
+      }
+      const cur: string[] = (existing.roles ?? []).map((r: any) => r.key);
+      const left = cur.filter((k) => !(args.roles as string[]).includes(k));
+      if (left.length === cur.length) {
+        return { text: `${user.label} didn't have those roles. Current roles: ${cur.join(", ") || "none"}.`, data: { user_id: user.userId, roles: cur } };
+      }
+      if (left.length === 0) {
+        await ctx.api.call(SVC.authz, "DeleteAuthorization", { id: existing.id }).catch(translate);
+      } else {
+        await ctx.api.call(SVC.authz, "UpdateAuthorization", { id: existing.id, roleKeys: left }).catch(translate);
+      }
       return {
-        text: mine.length ? `${user.label} now has in "${args.space}": ${mine.join(", ")}.` : `${user.label} has no roles left in "${args.space}".`,
-        data: { user_id: user.userId, user: user.label, roles: mine },
-        audit: { space: args.space, target: `${user.userId}:-${(args.roles as string[]).join(",")}` },
+        text: left.length ? `${user.label} now has: ${left.join(", ")}.` : `${user.label} no longer has any role on this project.`,
+        data: { user_id: user.userId, user: user.label, roles: left },
+        audit: { projectId: args.project_id, target: `${user.userId}:-${(args.roles as string[]).join(",")}` },
       };
     },
   },
   {
     name: "list_role_assignments",
     title: "Who has which role",
-    description: "Lists the users who have roles in one of the developer's spaces, and the space's owners.",
-    inputSchema: obj({ space: SPACE }, ["space"]),
+    description: "Lists the users who have roles on one of your projects.",
+    inputSchema: { type: "object", properties: { project_id: ID }, required: ["project_id"], additionalProperties: false },
     write: false,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
-      const rows = await listAll(ctx, SVC.authz, "ListAuthorizations", { filters: [{ projectId: { id: ctx.cfg.appProjectId } }] }, "authorizations");
-      const prefix = `${args.space}:`;
-      const out = rows
-        .filter((a) => a?.project?.id === ctx.cfg.appProjectId)
-        .map((a) => {
-          const keys = keysOf(a).filter((k) => k.startsWith(prefix));
-          return {
-            user_id: a.user?.id ?? "",
-            login_name: a.user?.preferredLoginName ?? "",
-            owner: keys.includes(ownerKey(args.space)),
-            roles: keys.filter((k) => k !== ownerKey(args.space)).map((k) => k.slice(prefix.length)),
-          };
+      await ownedProject(ctx, args.project_id);
+      const r = await ctx.api
+        .call<{ authorizations?: any[] }>(SVC.authz, "ListAuthorizations", {
+          pagination: { limit: 500 },
+          filters: [{ projectId: { id: args.project_id } }],
         })
-        .filter((x) => x.owner || x.roles.length);
+        .catch(translate);
+      const rows = (r.authorizations ?? [])
+        .filter((a) => a?.project?.id === args.project_id)
+        .map((a) => ({
+          user_id: a.user?.id ?? "",
+          login_name: a.user?.preferredLoginName ?? "",
+          display_name: a.user?.displayName ?? "",
+          roles: (a.roles ?? []).map((x: any) => x.key),
+          state: a.state,
+        }));
       return {
-        text: out.length
-          ? out.map((x) => `- ${x.login_name || x.user_id}${x.owner ? " (owner)" : ""}: ${x.roles.join(", ") || "-"}`).join("\n")
-          : "Nobody has a role in this space yet.",
-        data: { assignments: out },
+        text: rows.length ? rows.map((x) => `- ${x.login_name || x.user_id}: ${x.roles.join(", ")}`).join("\n") : "Nobody has a role on this project yet.",
+        data: { assignments: rows },
       };
     },
   },
   {
-    name: "add_space_owner",
+    name: "add_project_owner",
     title: "Add a co-owner",
-    description: "Makes a colleague a co-owner of one of the developer's spaces.",
-    inputSchema: obj({ space: SPACE, user: USER_REF }, ["space", "user"]),
+    description: "Makes a colleague a co-owner of one of your projects, so they can manage it here and in the console.",
+    inputSchema: { type: "object", properties: { project_id: ID, user: USER_REF }, required: ["project_id", "user"], additionalProperties: false },
     write: true,
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      await ownedSpace(ctx, args.space);
+      await ownedProject(ctx, args.project_id);
       const user = await resolveUser(ctx, args.user);
       if (ctx.cfg.allowedOrgIds.length && user.orgId !== undefined && !ctx.cfg.allowedOrgIds.includes(user.orgId)) {
-        throw new ToolError("denied", `${user.label} is not in an organisation whose users may own spaces`);
+        throw new ToolError("denied", `${user.label} is not in an organisation that may own projects here`);
       }
-      if ((await ownedSpaces(ctx, user.userId)).includes(args.space)) return { text: `${user.label} is already an owner.`, data: { user_id: user.userId } };
-      await changeRoles(ctx, user.userId, [ownerKey(args.space)]);
+      if (await isOwner(ctx, args.project_id, user.userId).catch(translate)) {
+        return { text: `${user.label} is already an owner.`, data: { user_id: user.userId } };
+      }
+      await ctx.api
+        .call(SVC.admins, "CreateAdministrator", { userId: user.userId, resource: { projectId: args.project_id }, roles: [OWNER_ROLE] })
+        .catch(translate);
       return {
-        text: `${user.label} is now a co-owner of "${args.space}".`,
+        text: `${user.label} is now a co-owner of the project.`,
         data: { user_id: user.userId, user: user.label },
-        audit: { space: args.space, target: user.userId },
+        audit: { projectId: args.project_id, target: user.userId },
       };
     },
   },
   {
     name: "get_connect_guide",
-    title: "How to connect an app",
+    title: "How to connect my app",
     description:
-      "Returns the settings, steps and code to connect an app in one of the developer's spaces to Rightful ID for sign-in and roles. Frameworks: nextjs, express, react-spa, python, go, api (backend token checks), generic.",
-    inputSchema: obj({ space: SPACE, app_id: APP_ID, framework: { type: "string", enum: [...FRAMEWORKS] } }, ["space", "app_id"]),
+      "Returns the settings, steps and code to connect one of your apps to Rightful ID for sign-in and roles. Frameworks: nextjs, express, react-spa, python, go, api (backend token checks), generic.",
+    inputSchema: {
+      type: "object",
+      properties: { project_id: ID, app_id: ID, framework: { type: "string", enum: [...FRAMEWORKS] } },
+      required: ["project_id", "app_id"],
+      additionalProperties: false,
+    },
     write: false,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     async run(ctx, args) {
-      const s = await ownedSpace(ctx, args.space);
-      const app = appSummary(await ownedApp(ctx, args.space, args.app_id), args.space);
-      if (app.type === "unknown") throw new ArgError("guides exist for OIDC and API apps only");
-      const framework = args.framework ?? defaultFramework(app.type);
+      const p = await ownedProject(ctx, args.project_id);
+      const app = appSummary(await ownedApp(ctx, args.project_id, args.app_id));
+      if (app.type === "saml" || app.type === "unknown") throw new ArgError("guides exist for OIDC and API apps only");
       const guide = buildGuide({
         issuer: ctx.cfg.issuer,
-        projectId: ctx.cfg.appProjectId,
-        spaceId: args.space,
-        spaceName: s.name,
+        projectId: args.project_id,
+        projectName: p.name,
         appName: app.name,
         appType: app.type,
         clientId: app.client_id,
         redirectUris: app.redirect_uris,
         postLogoutRedirectUris: app.post_logout_redirect_uris,
-        framework,
+        framework: args.framework ?? defaultFramework(app.type),
       });
-      return { text: guide, data: { space: args.space, app_id: args.app_id, framework } };
+      return { text: guide, data: { project_id: args.project_id, app_id: args.app_id, framework: args.framework ?? defaultFramework(app.type) } };
     },
   },
 ];
 
 export const TOOL_INDEX: Map<string, Tool> = new Map(TOOLS.map((t) => [t.name, t]));
+
+// Every tool takes on_behalf_of (operators must pass it; see mcp.ts).
+for (const t of TOOLS) (t.inputSchema as any).properties.on_behalf_of = ON_BEHALF_OF;

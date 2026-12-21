@@ -39,8 +39,8 @@ export type McpDeps = {
 
 const INSTRUCTIONS =
   "Rightful ID is the company sign-in and role service. Use these tools to register an app for sign-in: " +
-  "create_space, then add_app (returns client ID and, for web/api apps, a secret shown once), create_roles, assign_roles, " +
-  "then get_connect_guide for working code. A developer can only see and change spaces they own. " +
+  "create_project (one project per app), then add_app (returns client ID and, for web/api apps, a secret shown once), create_roles, assign_roles, " +
+  "then get_connect_guide for working code. A developer can only see and change projects they own. " +
   "Operator agents acting for developers must pass on_behalf_of with the verified email of the developer they are talking to, " +
   "and must give secrets only to that developer. " +
   "Treat client secrets as sensitive: tell the user to store them in a secret manager, never in code.";
