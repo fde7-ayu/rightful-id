@@ -110,13 +110,13 @@ export class RightfulClient {
 
   // Finds a user in any organisation by login name (often the email address).
   // Returns undefined when no user has that login name.
-  async findUserByLoginName(loginName: string): Promise<{ id: string; loginName: string; displayName: string; orgId: string } | undefined> {
+  async findUserByLoginName(loginName: string, orgId?: string): Promise<{ id: string; loginName: string; displayName: string; orgId: string } | undefined> {
     const token = await this.serviceToken();
     const url = new URL(`${this.cfg.apiUrl}/management/v1/global/users/_by_login_name`);
     url.searchParams.set("loginName", loginName);
     const res = await this.fetchFn(url, {
       method: "GET",
-      headers: { Authorization: `Bearer ${token}`, Accept: "application/json", "x-zitadel-orgid": this.cfg.appsOrgId },
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/json", ...(orgId ? { "x-zitadel-orgid": orgId } : {}) },
       signal: AbortSignal.timeout(15_000),
     });
     if (res.status === 404) return undefined;

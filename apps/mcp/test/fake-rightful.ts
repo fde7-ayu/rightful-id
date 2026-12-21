@@ -6,7 +6,7 @@ import { createServer, type Server } from "node:http";
 import { createVerify, generateKeyPairSync } from "node:crypto";
 
 export const MCP_PROJECT = "900000001";
-export const APPS_ORG = "800000001";
+export const APP_PROJECT = "610000001"; // "Asset Stack", the shared project
 export const MAIN_ORG = "700000001";
 export const OTHER_ORG = "700000002";
 
@@ -27,17 +27,19 @@ export async function startFake(publicKey: import("node:crypto").KeyObject) {
     { id: "100000001", loginName: "alice@zappian.com", orgId: MAIN_ORG, displayName: "Alice" },
     { id: "100000002", loginName: "bob@zappian.com", orgId: MAIN_ORG, displayName: "Bob" },
     { id: "100000003", loginName: "eve@other.com", orgId: OTHER_ORG, displayName: "Eve" },
+    { id: "100000009", loginName: "ayu@zappian.com", orgId: MAIN_ORG, displayName: "Ayu" },
   ];
   const tokens: Record<string, { sub: string; aud: string[]; roles?: string[] }> = {
     "tok-alice": { sub: "100000001", aud: [MCP_PROJECT], roles: ["developer"] },
     "tok-bob": { sub: "100000002", aud: [MCP_PROJECT] },
     "tok-eve": { sub: "100000003", aud: [MCP_PROJECT], roles: ["developer"] },
+    "tok-ayu": { sub: "100000009", aud: [MCP_PROJECT] },
+    "tok-app-user": { sub: "100000001", aud: [APP_PROJECT] },
     "tok-other-aud": { sub: "100000001", aud: ["123456789"] },
   };
   const projects = new Map<string, { projectId: string; organizationId: string; name: string; projectRoleAssertion: boolean; authorizationRequired: boolean }>();
-  // a project in another organisation that alice "owns" (must still be refused)
-  projects.set("600000001", { projectId: "600000001", organizationId: MAIN_ORG, name: "Main org project", projectRoleAssertion: false, authorizationRequired: false });
-  const admins: { userId: string; projectId: string; roles: string[] }[] = [{ userId: "100000001", projectId: "600000001", roles: ["PROJECT_OWNER"] }];
+  projects.set(APP_PROJECT, { projectId: APP_PROJECT, organizationId: MAIN_ORG, name: "Asset Stack", projectRoleAssertion: true, authorizationRequired: false });
+  const admins: { userId: string; projectId: string; roles: string[] }[] = [];
   const apps = new Map<string, any>();
   const roles: { projectId: string; key: string; displayName: string; group: string }[] = [];
   const authz: { id: string; userId: string; projectId: string; orgId: string; roles: string[] }[] = [];
@@ -125,6 +127,9 @@ export async function startFake(publicKey: import("node:crypto").KeyObject) {
         return { status: 200, body: { clientSecret: `rotated-${b.applicationId}-${Date.now()}` } };
       case "CreateAuthorization": {
         if (!userById(b.userId)) return err("not_found", "user", 404);
+        if (authz.some((x) => x.userId === b.userId && x.projectId === b.projectId)) return err("already_exists", "Errors.UserGrant.AlreadyExists", 409);
+        const known = roles.filter((r) => r.projectId === b.projectId).map((r) => r.key);
+        if (b.roleKeys.some((k: string) => !known.includes(k))) return err("failed_precondition", "Errors.Project.Role.NotFound", 400);
         const aid = id();
         authz.push({ id: aid, userId: b.userId, projectId: b.projectId, orgId: b.organizationId, roles: b.roleKeys });
         return { status: 200, body: { id: aid } };
@@ -132,6 +137,8 @@ export async function startFake(publicKey: import("node:crypto").KeyObject) {
       case "UpdateAuthorization": {
         const a = authz.find((x) => x.id === b.id);
         if (!a) return err("not_found", "authz", 404);
+        const known = roles.filter((r) => r.projectId === a.projectId).map((r) => r.key);
+        if (b.roleKeys.some((k: string) => !known.includes(k))) return err("failed_precondition", "Errors.Project.Role.NotFound", 400);
         a.roles = b.roleKeys;
         return { status: 200, body: {} };
       }

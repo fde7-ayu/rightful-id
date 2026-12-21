@@ -5,8 +5,9 @@ import type { AppType } from "./validate.ts";
 
 export type GuideInput = {
   issuer: string;
-  projectId: string;
-  projectName: string;
+  projectId: string; // the shared project
+  spaceId: string;
+  spaceName: string;
   appName: string;
   appType: AppType;
   clientId: string;
@@ -52,6 +53,7 @@ export function buildGuide(g: GuideInput): string {
   const fw = g.framework || defaultFramework(g.appType);
   const scope = scopesFor(g.projectId, g.appType);
   const claim = rolesClaim(g.projectId);
+  const prefix = `${g.spaceId}:`;
   const ep = endpoints(g.issuer);
   const secretLine =
     g.appType === "web" || g.appType === "api"
@@ -62,7 +64,7 @@ export function buildGuide(g: GuideInput): string {
   const head = [
     `# Connect "${g.appName}" to Rightful ID`,
     "",
-    `Project: ${g.projectName} (${g.projectId})`,
+    `Space: ${g.spaceName} (${g.spaceId})`,
     `App type: ${g.appType}`,
     "",
     "## Settings",
@@ -72,21 +74,28 @@ export function buildGuide(g: GuideInput): string {
     `RIGHTFUL_CLIENT_ID=${g.clientId}`,
     secretLine,
     `RIGHTFUL_PROJECT_ID=${g.projectId}`,
+    `RIGHTFUL_ROLE_PREFIX=${prefix}`,
     "```",
     "",
     `- Discovery: ${ep.discovery}`,
     `- Scopes to request: \`${scope}\``,
     `- Redirect URIs registered: ${g.redirectUris.length ? g.redirectUris.join(", ") : "(none)"}`,
     `- After sign-out, return to: ${g.postLogoutRedirectUris.length ? g.postLogoutRedirectUris.join(", ") : "(none registered)"}`,
-    `- Roles of the user are in the \`${claim}\` claim of the ID token and access token, as an object whose keys are the role keys.`,
+    `- Roles of the user are in the \`${claim}\` claim of the ID token and access token, as an object whose keys are role keys. This project is shared by many apps: use only keys that start with \`${prefix}\` and strip that prefix (\`${prefix}admin\` means your role \`admin\`). Ignore \`${prefix}_owner\`.`,
     "- Always use the authorization code flow with PKCE (S256). Never put a client secret in browser or mobile code.",
     "",
   ];
 
-  return [...head, ...body(fw, g, scope, claim, redirect, ep)].join("\n");
+  return [...head, ...body(fw, g, scope, claim, redirect, ep).map((l) => l.replaceAll("__ROLES__", rolesExpr(prefix)))].join("\n");
+}
+
+// JS expression that turns the claim object `c` into this space's role names.
+function rolesExpr(prefix: string): string {
+  return `Object.keys(c ?? {}).filter((k) => k.startsWith("${prefix}") && k !== "${prefix}_owner").map((k) => k.slice(${prefix.length}))`;
 }
 
 function body(fw: string, g: GuideInput, scope: string, claim: string, redirect: string, ep: ReturnType<typeof endpoints>): string[] {
+  const prefix = `${g.spaceId}:`;
   switch (fw) {
     case "nextjs":
       return [
@@ -116,7 +125,7 @@ function body(fw: string, g: GuideInput, scope: string, claim: string, redirect:
         "  ],",
         "  callbacks: {",
         "    jwt({ token, profile }) {",
-        "      if (profile) token.roles = Object.keys((profile as any)[ROLES_CLAIM] ?? {});",
+        "      if (profile) { const c = (profile as any)[ROLES_CLAIM]; token.roles = __ROLES__; }",
         "      return token;",
         "    },",
         "    session({ session, token }) {",
@@ -163,7 +172,8 @@ function body(fw: string, g: GuideInput, scope: string, claim: string, redirect:
         "    expectedState: state,",
         "  });",
         "  const claims = tokens.claims();",
-        `  req.session.user = { id: claims.sub, email: claims.email, roles: Object.keys(claims["${claim}"] ?? {}) };`,
+        `  const c = claims["${claim}"];`,
+        "  req.session.user = { id: claims.sub, email: claims.email, roles: __ROLES__ };",
         '  res.redirect("/");',
         "});",
         "```",
@@ -196,7 +206,8 @@ function body(fw: string, g: GuideInput, scope: string, claim: string, redirect:
         "  const auth = useAuth();",
         "  if (auth.isLoading) return <p>Loading…</p>;",
         "  if (!auth.isAuthenticated) return <button onClick={() => auth.signinRedirect()}>Sign in</button>;",
-        `  const roles = Object.keys((auth.user?.profile as any)?.["${claim}"] ?? {});`,
+        `  const c = (auth.user?.profile as any)?.["${claim}"];`,
+        "  const roles = __ROLES__;",
         "  return <p>Hello {auth.user?.profile.email}, roles: {roles.join(\", \")}</p>;",
         "}",
         "```",
@@ -230,7 +241,9 @@ function body(fw: string, g: GuideInput, scope: string, claim: string, redirect:
         "def callback():",
         "    token = oauth.rightful.authorize_access_token()",
         '    user = token["userinfo"]',
-        `    session["user"] = {"id": user["sub"], "email": user.get("email"), "roles": list(user.get("${claim}", {}).keys())}`,
+        `    prefix = "${g.spaceId}:"`,
+        `    roles = [k[len(prefix):] for k in user.get("${claim}", {}) if k.startswith(prefix) and k != prefix + "_owner"]`,
+        '    session["user"] = {"id": user["sub"], "email": user.get("email"), "roles": roles}',
         '    return redirect("/")',
         "```",
         "",
@@ -261,14 +274,17 @@ function body(fw: string, g: GuideInput, scope: string, claim: string, redirect:
         "idToken, err := verifier.Verify(ctx, tok.Extra(\"id_token\").(string))",
         "var claims map[string]any",
         "_ = idToken.Claims(&claims)",
-        `roles, _ := claims["${claim}"].(map[string]any) // keys are role keys`,
+        `all, _ := claims["${claim}"].(map[string]any) // keys are role keys`,
+        `// keep keys starting with "${g.spaceId}:" (not "${g.spaceId}:_owner") and strip the prefix`,
         "```",
       ];
     case "api":
       return [
         "## An API that checks Rightful ID access tokens",
         "",
-        `Clients that call this API must request the scope \`urn:zitadel:iam:org:project:id:${g.projectId}:aud\`, so the token's audience contains this project.`,
+        `Clients that call this API must request the scope \`urn:zitadel:iam:org:project:id:${g.projectId}:aud\`, so the token's audience contains the project.`,
+        "",
+        "Important: the project is shared by many teams' apps, so the audience alone doesn't prove the token was meant for you. Also check that the token's `azp` (or `client_id`) is one of your own space's client IDs (see get_space), and use only roles with your space prefix.",
         "",
         "Option A, JWT access tokens (local check, fast). Node with `jose`:",
         "",
@@ -277,17 +293,21 @@ function body(fw: string, g: GuideInput, scope: string, claim: string, redirect:
         "",
         `const JWKS = createRemoteJWKSet(new URL("${ep.jwks}"));`,
         "",
+        "const MY_CLIENT_IDS = (process.env.RIGHTFUL_ALLOWED_CLIENT_IDS ?? \"\").split(\",\");",
+        "",
         "export async function checkToken(authHeader) {",
         '  const token = authHeader?.replace(/^Bearer /i, "");',
         "  const { payload } = await jwtVerify(token, JWKS, {",
         "    issuer: process.env.RIGHTFUL_ISSUER,",
         "    audience: process.env.RIGHTFUL_PROJECT_ID,",
         "  });",
-        `  return { userId: payload.sub, roles: Object.keys(payload["${claim}"] ?? {}) };`,
+        "  if (!MY_CLIENT_IDS.includes(payload.azp ?? payload.client_id)) throw new Error(\"token was issued to another app\");",
+        `  const c = payload["${claim}"];`,
+        "  return { userId: payload.sub, roles: __ROLES__ };",
         "}",
         "```",
         "",
-        `Option B, any token type (also sees revoked tokens): POST the token to ${ep.introspection} with HTTP basic auth \`RIGHTFUL_CLIENT_ID:RIGHTFUL_CLIENT_SECRET\` of an API app in this project and body \`token=<access token>\`. Accept it only if \`active\` is true; roles are in \`${claim}\`.`,
+        `Option B, any token type (also sees revoked tokens): POST the token to ${ep.introspection} with HTTP basic auth \`RIGHTFUL_CLIENT_ID:RIGHTFUL_CLIENT_SECRET\` of an API app in this project and body \`token=<access token>\`. Accept it only if \`active\` is true and \`client_id\` is one of your space's apps; roles are in \`${claim}\` (keep the \`${prefix}\` ones).`,
       ];
     default:
       return [

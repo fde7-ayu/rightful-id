@@ -54,6 +54,7 @@ export function createApp(cfg: Config, deps?: { api?: RightfulClient; verifier?:
     cfg,
     api,
     limiter: new RateLimiter(cfg.writesPerMinute),
+    opLimiter: new RateLimiter(cfg.writesPerMinute * 10),
     log: deps?.log ?? ((line) => console.log(line)),
   };
   const prmPath = "/.well-known/oauth-protected-resource";

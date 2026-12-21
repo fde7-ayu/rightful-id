@@ -7,7 +7,7 @@
 import type { Identity } from "./auth.ts";
 import type { Config } from "./config.ts";
 import type { RightfulClient } from "./rightful.ts";
-import { TOOLS, TOOL_INDEX, ToolError } from "./tools.ts";
+import { TOOLS, TOOL_INDEX, ToolError, resolveUser, type Actor } from "./tools.ts";
 import { ArgError, validate } from "./validate.ts";
 import { RateLimiter, audit, type AuditSink } from "./support.ts";
 
@@ -32,14 +32,17 @@ export type McpReply = { status: number; body?: unknown };
 export type McpDeps = {
   cfg: Config;
   api: RightfulClient;
-  limiter: RateLimiter;
+  limiter: RateLimiter; // per acting developer
+  opLimiter: RateLimiter; // per operator, across all developers it acts for
   log: AuditSink;
 };
 
 const INSTRUCTIONS =
   "Rightful ID is the company sign-in and role service. Use these tools to register an app for sign-in: " +
-  "create_project, then add_app (returns client ID and, for web/api apps, a secret shown once), create_roles, assign_roles, " +
-  "then get_connect_guide for working code. You can only see and change projects you own. " +
+  "create_space, then add_app (returns client ID and, for web/api apps, a secret shown once), create_roles, assign_roles, " +
+  "then get_connect_guide for working code. A developer can only see and change spaces they own. " +
+  "Operator agents acting for developers must pass on_behalf_of with the verified email of the developer they are talking to, " +
+  "and must give secrets only to that developer. " +
   "Treat client secrets as sensitive: tell the user to store them in a secret manager, never in code.";
 
 function rpcError(id: unknown, code: number, message: string, data?: unknown) {
@@ -183,8 +186,9 @@ async function callTool(deps: McpDeps, who: Identity, params: any): Promise<Reco
     throw new RpcFailure(INVALID_PARAMS, `unknown tool: ${String(name)}`);
   }
   const args = params.arguments ?? {};
+  let actingFor: string | undefined;
   const fail = (text: string, outcome: "denied" | "error", error?: string) => {
-    audit(deps.log, who, { tool: tool.name, outcome, error: error ?? text });
+    audit(deps.log, who, { tool: tool.name, outcome, actingFor, error: error ?? text });
     return { content: [{ type: "text", text }], isError: true };
   };
 
@@ -193,13 +197,35 @@ async function callTool(deps: McpDeps, who: Identity, params: any): Promise<Reco
   } catch (e) {
     return fail(`Invalid arguments: ${(e as Error).message}`, "error");
   }
-  if (tool.write && !deps.limiter.allow(who.userId)) {
-    return fail(`Too many changes in the last minute (limit ${deps.cfg.writesPerMinute}). Wait a moment and try again.`, "denied");
+
+  // Who the tool acts for: an operator names the developer; everyone else is themselves.
+  const operator = deps.cfg.operatorUserIds.includes(who.userId);
+  const obo = typeof args.on_behalf_of === "string" ? args.on_behalf_of.trim() : "";
+  let actor: Actor = { userId: who.userId, label: who.loginName || who.email || who.userId, orgId: who.orgId };
+  if (operator && obo && obo.toLowerCase() !== "me") {
+    try {
+      actor = await resolveUser({ api: deps.api, who, cfg: deps.cfg }, obo);
+    } catch (e) {
+      return fail(e instanceof Error ? e.message : String(e), "error");
+    }
+    actingFor = `${actor.userId} ${actor.label}`;
+    if (deps.cfg.allowedOrgIds.length && actor.orgId !== undefined && !deps.cfg.allowedOrgIds.includes(actor.orgId)) {
+      return fail(`${actor.label} is not in an organisation whose users may use this server`, "denied");
+    }
+  } else if (operator && tool.name !== "whoami") {
+    return fail("You are an operator: pass on_behalf_of with the email of the developer you are acting for.", "denied");
+  } else if (!operator && obo) {
+    const self = [who.loginName, who.email, who.userId, "me"].filter(Boolean).map((s) => s.toLowerCase());
+    if (!self.includes(obo.toLowerCase())) return fail("on_behalf_of is only for operator agents; you can act only for yourself.", "denied");
+  }
+
+  if (tool.write && (!deps.limiter.allow(actor.userId) || (operator && !deps.opLimiter.allow(who.userId)))) {
+    return fail(`Too many changes in the last minute. Wait a moment and try again.`, "denied");
   }
 
   try {
-    const out = await tool.run({ who, cfg: deps.cfg, api: deps.api }, args);
-    if (tool.write) audit(deps.log, who, { tool: tool.name, outcome: "ok", ...out.audit });
+    const out = await tool.run({ who, cfg: deps.cfg, api: deps.api, actor, operator: operator && actor.userId !== who.userId }, args);
+    if (tool.write) audit(deps.log, who, { tool: tool.name, outcome: "ok", actingFor, ...out.audit });
     return { content: [{ type: "text", text: out.text }], structuredContent: out.data, isError: false };
   } catch (e) {
     if (e instanceof ArgError) return fail(`Invalid arguments: ${e.message}`, "error");
